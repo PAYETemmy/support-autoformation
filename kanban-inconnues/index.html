@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanban des inconnues</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool, calm and exact
+   IDEA a precision instrument: the board is a gauge of how much uncertainty is left
+   PICTURE the four-column board itself, with one orange scale of unknowns resolved above it
+   COLOUR aluminium ground, black ink, orange pointer for the active spike and milestones
+   TYPE Geist 600 display + Geist text
+   LAYOUT laptop: title and gauge across the top, four columns; 720px: two by two; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#0e0f11,#ececee);--mut:light-dark(#55585e,#a4a7ad);--col:light-dark(#f5f5f6,#1c1e21);--card:light-dark(#ffffff,#25282c);--line:light-dark(#cdd0d4,#34373c);--acc:#ff4f00;--accs:light-dark(#ffeee5,#3b1c0e);--acct:light-dark(#b33600,#ff9a6b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 40px;align-items:end;max-width:1400px;margin:0 auto}
+h1{font-size:clamp(32px,4.5vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 10px;text-wrap:balance}
+.rule{margin:0;color:var(--mut);max-width:60ch}
+button{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1400px;margin:0 auto;padding-top:0}
+.col{background:var(--col);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.col.focus{border-color:var(--acc)}
+.col.over{outline:2px dashed var(--acc);outline-offset:2px}
+.col header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2{font-size:19px;font-weight:600;margin:0;letter-spacing:-.01em}
+.cnt{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap;font-size:15px}
+.warn .cnt{color:var(--acct);font-weight:600}
+.hint{margin:0;font-size:14px;color:var(--mut)}
+.alert{margin:0;font-size:14px;background:var(--accs);color:var(--acct);border-radius:8px;padding:8px 10px}
+.cards{display:flex;flex-direction:column;gap:10px;min-height:40px}
+.empty{margin:0;font-size:14px;color:var(--mut);border:1px dashed var(--line);border-radius:8px;padding:12px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;cursor:grab}
+.card.drag{opacity:.45}
+.ct{margin:0;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.cn{margin:0;font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.imp{min-height:32px;font-size:13px;padding:0 10px;border-radius:16px}
+.imp.i0{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.imp.i2{color:var(--mut)}
+.acts{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px;gap:6px}
+.acts button{padding:0 6px;font-size:14px}
+.edit .acts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.add{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:auto}
+input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px;width:100%}
+.edit form{display:grid;gap:6px}
+.edit label{font-size:13px;color:var(--mut)}
+.err{grid-column:1/-1;font-size:13px;color:var(--acct)}
+.err:empty{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="top">
+    <div>
+      <h1>Kanban des inconnues</h1>
+      <p class="rule">Une carte avance seulement vers la droite. Un seul spike à la fois. Prends toujours la plus importante de « À lever ».</p>
+    </div>
+  </div>
+</div>
+<main class="band board" id="board" aria-label="Tableau Kanban"></main>
+<script>
+{
+const KEY='kanban-inconnues-v1';
+const COLS=[
+  {k:'dec',name:'À découvrir',hint:'Questions issues du pre-mortem, pas encore vérifiées.'},
+  {k:'lev',name:'À lever',hint:'Inconnues identifiées. La plus importante est en haut.'},
+  {k:'test',name:'En test',hint:'Le spike en cours, avec sa durée maximale.',wip:1},
+  {k:'ok',name:'Levé',hint:'Réponse trouvée.'}
+];
+const IMP=['Haute','Moyenne','Basse'];
+const SAMPLE=[
+  {id:'a1',col:'dec',t:'Et si iOS bloque l\'accès au micro ?',n:'Pre-mortem',imp:0},
+  {id:'a2',col:'dec',t:'Et si un appel coupe l\'enregistrement ?',n:'Pre-mortem',imp:2},
+  {id:'b1',col:'lev',t:'Où sauvegarder le fichier audio ?',n:'',imp:0},
+  {id:'b2',col:'lev',t:'Comment arrêter l\'enregistrement ?',n:'',imp:1},
+  {id:'b3',col:'lev',t:'Raccourcis peut-il lire un .wav ?',n:'',imp:2},
+  {id:'c1',col:'test',t:'Raccourcis peut-il lancer un script Python ?',n:'Spike : 30 min max',imp:0},
+  {id:'d1',col:'ok',t:'Python peut-il enregistrer 5 s ?',n:'Oui, avec sounddevice.',imp:0},
+  {id:'d2',col:'ok',t:'Sauvegarder en .wav ?',n:'Oui, module wave intégré.',imp:1}
+];
+const clone=a=>a.map(c=>({...c}));
+let S=null,undo=[],editing=null,refocus=null,dragId=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.cards))S={cards:clone(SAMPLE)};
+const board=document.getElementById('board');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const change=fn=>{undo.push(JSON.stringify(S));if(undo.length>40)undo.shift();fn();render()};
+function cardHTML(c,ci){
+  if(editing===c.id){
+    return `<article class="card edit" data-id="${esc(c.id)}"><form data-edit="${esc(c.id)}">
+      <label for="ed-t">Question</label><input type="text" id="ed-t" name="t" value="${esc(c.t)}" autocomplete="off">
+      <label for="ed-n">Note ou réponse</label><input type="text" id="ed-n" name="n" value="${esc(c.n)}" autocomplete="off">
+      <span class="err" aria-live="polite"></span>
+      <div class="acts"><button type="submit" class="pri">Enregistrer</button><button type="button" data-a="cancel">Annuler</button></div>
+    </form></article>`;
+  }
+  return `<article class="card" draggable="true" data-id="${esc(c.id)}">
+    <p class="ct">${esc(c.t)}</p>${c.n?`<p class="cn">${esc(c.n)}</p>`:''}
+    <div class="row"><button type="button" class="imp i${c.imp}" data-a="imp" aria-label="Importance ${IMP[c.imp]}, changer">${IMP[c.imp]}</button></div>
+    <div class="acts"><button type="button" data-a="l" aria-label="Déplacer à gauche" ${ci===0?'disabled':''}>←</button><button type="button" data-a="e">Modifier</button><button type="button" data-a="d">Supprimer</button><button type="button" data-a="r" aria-label="Déplacer à droite" ${ci===COLS.length-1?'disabled':''}>→</button></div>
+  </article>`;
+}
+function render(){
+  board.innerHTML=COLS.map((col,ci)=>{
+    const list=S.cards.filter(c=>c.col===col.k).sort((a,b)=>a.imp-b.imp);
+    const over=col.wip&&list.length>col.wip;
+    return `<section class="col${col.k==='test'?' focus':''}${over?' warn':''}" data-k="${col.k}">
+      <header><h2>${col.name}</h2><span class="cnt">${list.length}${col.wip?' / '+col.wip:''}</span></header>
+      <p class="hint">${col.hint}</p>
+      ${over?'<p class="alert">Limite dépassée : termine un spike avant d\'en lancer un autre.</p>':''}
+      <div class="cards">${list.map(c=>cardHTML(c,ci)).join('')||'<p class="empty">Aucune carte</p>'}</div>
+      <form class="add" data-col="${col.k}"><label class="sr" for="add-${col.k}">Nouvelle carte dans ${col.name}</label><input type="text" id="add-${col.k}" name="t" placeholder="Nouvelle inconnue…" autocomplete="off"><button type="submit">Ajouter</button><span class="err" aria-live="polite"></span></form>
+    </section>`;
+  }).join('');
+  save();
+  if(refocus){const el=document.getElementById(refocus);if(el)el.focus();refocus=null}
+}
+board.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const a=b.dataset.a;
+  if(a==='cancel'){editing=null;render();return}
+  const el=b.closest('[data-id]');const c=el&&S.cards.find(x=>x.id===el.dataset.id);if(!c)return;
+  const ci=COLS.findIndex(x=>x.k===c.col);
+  if(a==='l'&&ci>0)change(()=>{c.col=COLS[ci-1].k});
+  else if(a==='r'&&ci<COLS.length-1)change(()=>{c.col=COLS[ci+1].k});
+  else if(a==='d')change(()=>{S.cards=S.cards.filter(x=>x!==c)});
+  else if(a==='imp')change(()=>{c.imp=(c.imp+1)%3});
+  else if(a==='e'){editing=c.id;refocus='ed-t';render()}
+});
+board.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;const v=f.elements.t.value.trim();
+  if(!v){const er=f.querySelector('.err');if(er)er.textContent='Écris d\'abord la question.';return}
+  if(f.dataset.col){refocus='add-'+f.dataset.col;change(()=>{S.cards.push({id:uid(),col:f.dataset.col,t:v,n:'',imp:1})})}
+  else if(f.dataset.edit){const c=S.cards.find(x=>x.id===f.dataset.edit);if(!c)return;editing=null;change(()=>{c.t=v;c.n=f.elements.n.value.trim()})}
+});
+board.addEventListener('input',e=>{const f=e.target.form;const er=f&&f.querySelector('.err');if(er)er.textContent=''});
+board.addEventListener('dragstart',e=>{const el=e.target.closest&&e.target.closest('[data-id]');if(!el)return;dragId=el.dataset.id;el.classList.add('drag');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId)}catch(_){}});
+board.addEventListener('dragend',()=>{dragId=null;board.querySelectorAll('.drag,.over').forEach(x=>x.classList.remove('drag','over'))});
+board.addEventListener('dragover',e=>{if(!dragId)return;const col=e.target.closest('.col');if(!col)return;e.preventDefault();board.querySelectorAll('.col.over').forEach(x=>{if(x!==col)x.classList.remove('over')});col.classList.add('over')});
+board.addEventListener('drop',e=>{if(!dragId)return;const col=e.target.closest('.col');if(!col)return;e.preventDefault();const c=S.cards.find(x=>x.id===dragId);dragId=null;if(c&&c.col!==col.dataset.k)change(()=>{c.col=col.dataset.k});else render()});
+render();
+}
+</script>
+</body>
+</html>
