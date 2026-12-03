@@ -1649,7 +1649,8 @@ const endDrag = (e, cancelled = false) => {
 // Ne pas annuler touchstart : cela supprime le clic de secours sur les appareils tactiles.
 document.addEventListener('pointerup', e => endDrag(e));
 document.addEventListener('pointercancel', e => endDrag(e, true));
-modeEl.addEventListener('lostpointercapture', e => endDrag(e, true));
+// Au toucher, le bouton touché détient d'abord le doigt ; quand l'interrupteur le reprend, le bouton signale cette perte : on l'ignore.
+modeEl.addEventListener('lostpointercapture', e => { if (e.target === modeEl) endDrag(e, true); });
 window.addEventListener('blur', () => endDrag(null, true));
 let mode0 = 'lire';
 try { mode0 = localStorage.getItem(MKEY) || 'lire'; } catch (e) {}
