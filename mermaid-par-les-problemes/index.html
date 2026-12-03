@@ -19,7 +19,7 @@
    Pastilles des fenêtres : rouge = section suivante, orange = réduire la fenêtre à sa barre, vert = agrandir la fenêtre au-dessus de la page (Échap ou clic à côté pour revenir)
    Sections : deux colonnes (texte 5/11, fenêtre 6/11), alternées, écart 88 px, 120 px de marge verticale, 1160 px de large au plus ; empilées sous 1100 px
    Barre de défilement : poignée gris clair #d4d4d4 (plus foncée au survol, #bdbdbd), fond transparent
-   Mode Écrire : interrupteur « Lire | Écrire » en verre (fond blanc à 20 %, bordure blanche fine à 30 %, ajustée au plus près des deux boutons (2 px de marge), agrandie d'un quart sur téléphone (texte 19 px, boutons de 46 px de haut) et posée 3 px sous le bas de l’écran, ajusté au plus près des deux boutons, flou léger de 2 px, halo blanc intérieur, bords entièrement arrondis), flottant en bas à gauche de l'écran ; sa pastille grossit nettement (×1,65) et devient plus transparente pendant un appui prolongé, se tire d'un côté à l'autre du doigt ou de la souris et revient en place avec un petit rebond ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, compteur et « Recommencer » sous le code, « Aperçu » dessine ce qu'on a écrit ; les explications « Donc » aussi, tapées directement sur le texte sans changer la mise en page ; tout reste en mémoire dans le navigateur
+   Mode Écrire : interrupteur « Lire | Écrire » en verre (fond blanc à 20 %, bordure blanche fine à 30 %, ajustée au plus près des deux boutons (2 px de marge), agrandie d'un quart sur téléphone (texte 19 px, boutons de 46 px de haut) et posée 3 px sous le bas de l’écran, ajusté au plus près des deux boutons, flou léger de 2 px, halo blanc intérieur, bords entièrement arrondis), flottant en bas à gauche de l'écran ; sa pastille grossit nettement (×1,65) et devient plus transparente pendant un appui prolongé, se tire d'un côté à l'autre du doigt ou de la souris en grossissant moins (×1,3) et revient en place avec un petit rebond ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, compteur et « Recommencer » sous le code, « Aperçu » dessine ce qu'on a écrit ; les explications « Donc » aussi, tapées directement sur le texte sans changer la mise en page ; tout reste en mémoire dans le navigateur
    À éviter : toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés */
 /* VOICE calm product page, like typora.io: white, thin, airy, monochrome
    IDEA each part of the course is a feature band: thin title and grey text on one side, a macOS editor window holding the lesson as a serif document on the other
@@ -1617,7 +1617,7 @@ modeEl.addEventListener('pointermove', e => {
   }
   if (!drag.moved) return;
   drag.x = Math.max(-6, Math.min(drag.tw + 6, drag.start + dx));
-  thumb.style.transform = 'translateX(' + drag.x + 'px) scale(1.65)';
+  thumb.style.transform = 'translateX(' + drag.x + 'px) scale(1.3)';
 });
 const endDrag = e => {
   if (!drag || (e && e.pointerId !== drag.id)) return;
