@@ -17,6 +17,7 @@
    Navigation : tout sur une seule page, à plat, qu'on fait défiler du début à la fin ; le plan en haut, en colonnes, fond #f7f7f7, renvoie à chaque partie ; barre du haut jamais fixe ; la pastille rouge descend à la partie suivante ; leçons en préparation en gris clair ; sous 900 px, le plan se replie derrière le bouton « Plan »
    Fond alterné : dans les modules, un contenu sur deux (leçons et projets) en #f8f9fb ; présentation, grille et aide-mémoire en blanc
    Couleurs : fond blanc, filets #e6e6e6, liens #4183c4 ; couleur réservée aux connecteurs : afin de #2f6fb3, au moyen de #9a6412, sauf que #c8432f, donc #22875a
+   Phrase de chaque leçon : « au moyen de », « sauf que » et « donc » commencent chacun une nouvelle ligne
    Pastilles des fenêtres : rouge = section suivante, orange = réduire la fenêtre à sa barre, vert = agrandir la fenêtre au-dessus de la page (Échap ou clic à côté pour revenir)
    Sections : deux colonnes (texte 5/11, fenêtre 6/11), alternées, écart 88 px, 120 px de marge verticale, 1160 px de large au plus ; empilées sous 1100 px
    Barre de défilement : poignée gris clair #d4d4d4 (plus foncée au survol, #bdbdbd), fond transparent
@@ -99,6 +100,8 @@ body.locked{overflow:hidden}
 h2{font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.15;color:var(--ink);margin:0 0 24px}
 .desc{color:var(--grey);margin:0 0 8px;line-height:1.9}
 .desc .c{font-weight:400}
+/* Chaque connecteur après « afin de » commence une nouvelle ligne */
+.desc .c.moy::before,.desc .c.imp::before,.desc .c.don::before,.formula .c.moy::before,.formula .c.imp::before,.formula .c.don::before,.doc blockquote .c.moy::before,.doc blockquote .c.imp::before,.doc blockquote .c.don::before{content:"\A";white-space:pre}
 .feat{list-style:none;padding:0;margin:30px 0 0}
 .feat li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;margin:0 0 20px}
 .feat svg{width:20px;height:20px;margin-top:5px;stroke:#333;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -354,7 +357,7 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 <tr><td>Code</td><td>Source Code Pro 13,5 px, fond <span class="sw" style="background:#f8f8f8"></span>#f8f8f8, bordure #e7eaed ; mots-clés en violet, flèches en orange, commentaires en gris</td></tr>
 <tr><td>Fond et filets</td><td><span class="sw" style="background:#ffffff"></span>blanc, filets <span class="sw" style="background:#e6e6e6"></span>#e6e6e6</td></tr>
 <tr><td>Liens</td><td><span class="sw" style="background:#4183c4"></span>#4183c4</td></tr>
-<tr><td>Connecteurs</td><td>en gras : <span class="c but">afin de</span> #2f6fb3, <span class="c moy">au moyen de</span> #9a6412, <span class="c imp">sauf que</span> #c8432f, <span class="c don">donc</span> #22875a</td></tr>
+<tr><td>Connecteurs</td><td>en gras : <span class="c but">afin de</span> #2f6fb3, <span class="c moy">au moyen de</span> #9a6412, <span class="c imp">sauf que</span> #c8432f, <span class="c don">donc</span> #22875a ; dans la phrase de chaque leçon, « au moyen de », « sauf que » et « donc » commencent chacun une nouvelle ligne</td></tr>
 <tr><td>Sections</td><td>deux colonnes (texte 5/11, fenêtre 6/11), alternées gauche et droite, écart de 88 px, 120 px de marge en haut et en bas, 1160 px de large au plus</td></tr>
 <tr><td>Listes à icônes</td><td>icône au trait de 20 px, libellé 20 px, description grise 15 px</td></tr>
 <tr><td>Navigation</td><td><b>tout sur une seule page, à plat</b>, qu'on fait défiler du début à la fin ; le plan en haut de la page, sur fond <span class="sw" style="background:#f7f7f7"></span>#f7f7f7, une colonne par module, renvoie à chaque partie ; la barre du haut n'est jamais fixe ; la pastille rouge d'une fenêtre descend à la partie suivante ; la grille d'évaluation et l'aide-mémoire ont chacun leur section ; leçons en préparation en gris clair</td></tr>
