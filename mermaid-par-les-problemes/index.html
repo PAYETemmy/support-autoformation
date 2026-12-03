@@ -19,7 +19,7 @@
    Pastilles des fenêtres : rouge = section suivante, orange = réduire la fenêtre à sa barre, vert = agrandir la fenêtre au-dessus de la page (Échap ou clic à côté pour revenir)
    Sections : deux colonnes (texte 5/11, fenêtre 6/11), alternées, écart 88 px, 120 px de marge verticale, 1160 px de large au plus ; empilées sous 1100 px
    Barre de défilement : poignée gris clair #d4d4d4 (plus foncée au survol, #bdbdbd), fond transparent
-   Mode Écrire : interrupteur « Lire | Écrire » en haut à droite ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, compteur et « Recommencer » sous le code, « Aperçu » dessine ce qu'on a écrit ; tout reste en mémoire dans le navigateur
+   Mode Écrire : interrupteur « Lire | Écrire » en haut à droite ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, compteur et « Recommencer » sous le code, « Aperçu » dessine ce qu'on a écrit ; les explications « Donc » aussi, tapées directement sur le texte sans changer la mise en page ; tout reste en mémoire dans le navigateur
    À éviter : toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés */
 /* VOICE calm product page, like typora.io: white, thin, airy, monochrome
    IDEA each part of the course is a feature band: thin title and grey text on one side, a macOS editor window holding the lesson as a serif document on the other
@@ -188,6 +188,18 @@ footer p{margin:0;line-height:1.8}
 .writing .wbar{display:flex}
 .write.done + .wbar,.wbar.done{color:var(--don)}
 @media(max-width:600px){.write{font-size:16px}.mode button{padding:6px 11px}}
+.writing .wp{cursor:text}
+.writing .wp .ch{color:#c2c7cd}
+.writing .wp .ch.ok{color:inherit}
+.writing .wp .ch.ko{color:var(--imp);text-decoration:underline wavy;text-decoration-thickness:1px}
+.writing .wp.focus .ch.cur{box-shadow:-2px 0 0 #111}
+.writing .wp.focus .ch.end{box-shadow:2px 0 0 #111}
+.writing .wp.done .ch{color:var(--don)}
+.wp{position:relative}
+.wta{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;margin:0;resize:none;overflow:hidden;pointer-events:none}
+.wre{display:none}
+.writing .wp.act .wre{display:inline;font:13px var(--sans);color:var(--grey);margin-left:8px;cursor:pointer;background:none;border:0;padding:0}
+.writing .wp .wre:hover{color:var(--link)}
 .todo-note{font:14px var(--sans);color:var(--grey);border-top:1px solid #eeeeee;padding-top:12px;margin:18px 0 0}
 tr.mod td{background:#f8f8f8;font-weight:700}
 @media(max-width:1100px){.band .in{grid-template-columns:minmax(0,1fr)}.band.flip .txt{order:0}.txt{position:static}}
@@ -340,7 +352,7 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 <tr><td>Navigation</td><td><b>tout sur une seule page, à plat</b>, qu'on fait défiler du début à la fin ; le plan en haut de la page, sur fond <span class="sw" style="background:#f7f7f7"></span>#f7f7f7, une colonne par module, renvoie à chaque partie ; la barre du haut n'est jamais fixe ; la pastille rouge d'une fenêtre descend à la partie suivante ; la grille d'évaluation et l'aide-mémoire ont chacun leur section ; leçons en préparation en gris clair</td></tr>
 <tr><td>Fond alterné</td><td>dans les modules, un contenu sur deux (leçons et projets) en <span class="sw" style="background:#f8f9fb"></span>#f8f9fb, en commençant par la leçon 0 ; la présentation, la grille d'évaluation et l'aide-mémoire restent en blanc</td></tr>
 <tr><td>Écran étroit</td><td>sous 1100 px, le texte passe au-dessus de la fenêtre ; sous 900 px (téléphone), le plan se replie : le bouton « Plan », en haut à gauche, l'ouvre en haut de la page, et il se referme dès qu'on choisit une partie, vers laquelle la page descend</td></tr>
-<tr><td>Mode Écrire</td><td>un interrupteur « Lire | Écrire » en haut à droite. En mode Écrire, chaque code devient un modèle <span class="sw" style="background:#c2c7cd"></span>gris clair à recopier par-dessus : les lettres justes passent en noir, les erreurs en rouge soulignées ; « Entrée » reprend l'indentation du modèle ; sous le code, un compteur de caractères justes et « Recommencer » ; « Aperçu » dessine ce qu'on a écrit ; le texte tapé et le mode choisi restent en mémoire dans le navigateur</td></tr>
+<tr><td>Mode Écrire</td><td>un interrupteur « Lire | Écrire » en haut à droite. En mode Écrire, chaque code devient un modèle <span class="sw" style="background:#c2c7cd"></span>gris clair à recopier par-dessus : les lettres justes passent en noir, les erreurs en rouge soulignées ; « Entrée » reprend l'indentation du modèle ; sous le code, un compteur de caractères justes et « Recommencer » ; « Aperçu » dessine ce qu'on a écrit. Les explications « Donc » se réécrivent aussi, directement sur le texte, sans champ ni fond : on clique dedans, les lettres grises passent au noir à mesure qu'on tape, et la mise en page ne bouge pas ; le texte tapé et le mode choisi restent en mémoire dans le navigateur</td></tr>
 <tr><td>Barre de défilement</td><td>poignée gris clair <span class="sw" style="background:#d4d4d4"></span>#d4d4d4, arrondie, sur fond transparent ; un peu plus foncée au survol</td></tr>
 <tr><td>À éviter</td><td>toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés</td></tr>
 </tbody></table></div>
@@ -1452,6 +1464,120 @@ for (const pre of document.querySelectorAll('pre[data-lang=mermaid]')) {
   draw();
   writes.set(pre.id, ta);
 }
+
+const SAME = { '\u00a0': ' ', '\u202f': ' ', '\u2019': "'", '\u00ab': '"', '\u00bb': '"', '\u2014': '-', '\u2013': '-', '\u2026': '.' };
+const same = (a, b) => a === b || SAME[b] === a;
+const wta = document.createElement('textarea');
+wta.className = 'wta';
+wta.spellcheck = false;
+wta.setAttribute('autocapitalize', 'off');
+wta.setAttribute('autocomplete', 'off');
+wta.setAttribute('autocorrect', 'off');
+wta.setAttribute('aria-label', 'Recopie ce texte');
+let activeP = null;
+const proseEls = [];
+const wrapChars = el => {
+  const spans = [];
+  const walk = node => {
+    for (const n of [...node.childNodes]) {
+      if (n.nodeType === 3) {
+        const txt = n.textContent.replace(/\s+/g, ' ');
+        const frag = document.createDocumentFragment();
+        for (const c of txt) {
+          if (!spans.length && c === ' ') { frag.appendChild(document.createTextNode(c)); continue; }
+          const sp = document.createElement('span');
+          sp.className = 'ch';
+          sp.textContent = c;
+          frag.appendChild(sp);
+          spans.push(sp);
+        }
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && !(n.tagName === 'B' && n.textContent.trim() === 'Donc.')) {
+        walk(n);
+      }
+    }
+  };
+  walk(el);
+  return spans;
+};
+const drawP = el => {
+  const t = typedStore[el.dataset.wkey] || '';
+  const sp = el._spans;
+  let good = 0;
+  sp.forEach((x, i) => {
+    let cls = 'ch';
+    if (i < t.length) { if (same(t[i], x.textContent)) { cls += ' ok'; good++; } else cls += ' ko'; }
+    else if (i === t.length) cls += ' cur';
+    x.className = cls;
+  });
+  if (t.length >= sp.length && sp.length) sp[sp.length - 1].classList.add('end');
+  el.classList.toggle('done', good === sp.length && t.length === sp.length);
+};
+const lessonDocs = document.querySelectorAll('section[id^="lecon-"] .win .doc');
+lessonDocs.forEach(doc => {
+  const start = [...doc.children].find(c => c.tagName === 'P' && c.firstElementChild && c.firstElementChild.tagName === 'B' && c.firstElementChild.textContent.trim() === 'Donc.');
+  if (!start) return;
+  const els = [start];
+  for (let n = start.nextElementSibling; n; n = n.nextElementSibling) {
+    if (n.tagName === 'DETAILS' || n.classList.contains('todo-note')) break;
+    if (n.tagName === 'P' && n.firstElementChild && n.firstElementChild.tagName === 'B' && n.firstElementChild.textContent.trim().startsWith('À toi')) break;
+    if (n.tagName === 'P') els.push(n);
+    if (n.tagName === 'UL' || n.tagName === 'OL') els.push(...n.children);
+  }
+  const sec = doc.closest('section').id;
+  els.forEach((el, i) => {
+    el.classList.add('wp');
+    el.dataset.wkey = 'txt:' + sec + ':' + i;
+    el._spans = wrapChars(el);
+    const re = document.createElement('button');
+    re.type = 'button';
+    re.className = 'wre';
+    re.textContent = 'Recommencer';
+    el.appendChild(re);
+    re.addEventListener('pointerdown', ev => ev.preventDefault());
+    re.addEventListener('click', ev => {
+      ev.stopPropagation();
+      delete typedStore[el.dataset.wkey];
+      saveTyped();
+      drawP(el);
+      activate(el);
+    });
+    drawP(el);
+    proseEls.push(el);
+  });
+});
+const activate = el => {
+  if (activeP && activeP !== el) activeP.classList.remove('focus', 'act');
+  activeP = el;
+  el.classList.add('act');
+  el.prepend(wta);
+  wta.value = typedStore[el.dataset.wkey] || '';
+  el.classList.add('focus');
+  wta.focus({ preventScroll: true });
+  wta.setSelectionRange(wta.value.length, wta.value.length);
+};
+for (const el of proseEls) {
+  el.addEventListener('click', e => {
+    if (!document.body.classList.contains('writing')) return;
+    if (e.target.closest('a, button')) return;
+    activate(el);
+  });
+}
+wta.addEventListener('input', () => {
+  if (!activeP) return;
+  const max = activeP._spans.length;
+  let v = wta.value.replace(/\n/g, '');
+  if (v.length > max) v = v.slice(0, max);
+  if (v !== wta.value) wta.value = v;
+  if (v) typedStore[activeP.dataset.wkey] = v; else delete typedStore[activeP.dataset.wkey];
+  saveTyped();
+  drawP(activeP);
+});
+wta.addEventListener('keydown', e => {
+  if (e.key === 'Enter') e.preventDefault();
+  if (e.key.startsWith('Arrow') || e.key === 'Home' || e.key === 'End') e.preventDefault();
+});
+wta.addEventListener('blur', () => { if (activeP) activeP.classList.remove('focus'); });
 const MKEY = 'mermaid-pb-mode';
 const modeBtns = [...document.querySelectorAll('.mode button')];
 const setMode = m => {
