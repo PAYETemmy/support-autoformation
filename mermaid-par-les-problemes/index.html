@@ -19,7 +19,7 @@
    Pastilles des fenêtres : rouge = section suivante, orange = réduire la fenêtre à sa barre, vert = agrandir la fenêtre au-dessus de la page (Échap ou clic à côté pour revenir)
    Sections : deux colonnes (texte 5/11, fenêtre 6/11), alternées, écart 88 px, 120 px de marge verticale, 1160 px de large au plus ; empilées sous 1100 px
    Barre de défilement : poignée gris clair #d4d4d4 (plus foncée au survol, #bdbdbd), fond transparent
-   Mode Écrire : interrupteur « Lire | Écrire » en verre (fond blanc à 20 %, bordure blanche fine à 30 %, ajustée au plus près des deux boutons (2 px de marge), ajusté au plus près des deux boutons, flou léger de 2 px, halo blanc intérieur, bords entièrement arrondis), flottant en bas à gauche de l'écran ; sa pastille se tire d'un côté à l'autre du doigt ou de la souris et revient en place avec un petit rebond ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, compteur et « Recommencer » sous le code, « Aperçu » dessine ce qu'on a écrit ; les explications « Donc » aussi, tapées directement sur le texte sans changer la mise en page ; tout reste en mémoire dans le navigateur
+   Mode Écrire : interrupteur « Lire | Écrire » en verre (fond blanc à 20 %, bordure blanche fine à 30 %, ajustée au plus près des deux boutons (2 px de marge), ajusté au plus près des deux boutons, flou léger de 2 px, halo blanc intérieur, bords entièrement arrondis), flottant en bas à gauche de l'écran ; sa pastille grossit nettement (×1,4) et devient plus transparente pendant un appui prolongé, se tire d'un côté à l'autre du doigt ou de la souris et revient en place avec un petit rebond ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, compteur et « Recommencer » sous le code, « Aperçu » dessine ce qu'on a écrit ; les explications « Donc » aussi, tapées directement sur le texte sans changer la mise en page ; tout reste en mémoire dans le navigateur
    À éviter : toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés */
 /* VOICE calm product page, like typora.io: white, thin, airy, monochrome
    IDEA each part of the course is a feature band: thin title and grey text on one side, a macOS editor window holding the lesson as a serif document on the other
@@ -168,10 +168,12 @@ footer p{margin:0;line-height:1.8}
 .pager a:hover{color:var(--link)}
 .pager a span{font-size:13px;color:var(--grey)}
 .where{display:none}
-.mode{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:2px;border-radius:999px;border:1.5px solid hsl(0 0% 100% / 0.3);background:hsl(0 0% 100% / 0.2);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:inset 0 0 8px 1px hsl(0 0% 100% / 0.6),0 3px 10px -5px rgba(0,0,0,.25);touch-action:none;-webkit-user-select:none;user-select:none}
-.mode .thumb{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;border:1px solid hsl(0 0% 100% / 0.6);background:hsl(0 0% 100% / 0.2);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:inset 0 0 4px 1px hsl(0 0% 100% / 0.6),0 0 0 1px rgba(0,0,0,.07),0 2px 8px -3px rgba(0,0,0,.18);transform:translateX(0) scale(1);transition:transform .45s cubic-bezier(.3,1.45,.5,1);pointer-events:none}
+.mode{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:2px;border-radius:999px;border:1.5px solid hsl(0 0% 100% / 0.3);background:hsl(0 0% 100% / 0.2);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:inset 0 0 8px 1px hsl(0 0% 100% / 0.6),0 3px 10px -5px rgba(0,0,0,.25);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mode .thumb{position:absolute;z-index:0;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;border:1px solid hsl(0 0% 100% / 0.6);background:hsl(0 0% 100% / 0.2);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:inset 0 0 4px 1px hsl(0 0% 100% / 0.6),0 0 0 1px rgba(0,0,0,.07),0 2px 8px -3px rgba(0,0,0,.18);transform:translateX(0) scale(1);transition:transform .45s cubic-bezier(.3,1.45,.5,1),background .25s,box-shadow .25s;pointer-events:none}
 .mode[data-i="1"] .thumb{transform:translateX(100%) scale(1)}
-.mode.drag .thumb{transition:none}
+.mode.press .thumb{transform:translateX(0) scale(1.4);background:hsl(0 0% 100% / 0.12);box-shadow:inset 0 0 6px 1px hsl(0 0% 100% / 0.8),0 0 0 1px rgba(0,0,0,.06),0 10px 24px -8px rgba(0,0,0,.25)}
+.mode.press[data-i="1"] .thumb{transform:translateX(100%) scale(1.4)}
+.mode.drag .thumb{transition:background .2s,box-shadow .2s}
 .mode button{position:relative;z-index:1;font:15px var(--sans);color:#555;background:none;border:0;border-radius:999px;padding:0.4em 1.05em;min-height:36px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mode button[aria-pressed=true]{color:#111}
 .mode button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
@@ -1595,23 +1597,27 @@ const setMode = m => {
 };
 let drag = null;
 let swallow = 0;
+let pressT = 0;
 for (const b of modeBtns) b.addEventListener('click', () => { if (Date.now() < swallow) return; setMode(b.dataset.mode); });
 modeEl.addEventListener('pointerdown', e => {
   if (e.button !== 0) return;
   const step = modeBtns[1].offsetLeft - modeBtns[0].offsetLeft;
   drag = { id: e.pointerId, x0: e.clientX, tw: step, start: modeEl.dataset.i === '1' ? step : 0, moved: false, x: 0 };
+  clearTimeout(pressT);
+  pressT = setTimeout(() => modeEl.classList.add('press'), 140);
 });
 modeEl.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return;
   const dx = e.clientX - drag.x0;
   if (!drag.moved && Math.abs(dx) > 4) {
     drag.moved = true;
-    modeEl.classList.add('drag');
+    modeEl.classList.add('drag', 'press');
+    clearTimeout(pressT);
     try { modeEl.setPointerCapture(e.pointerId); } catch (err) {}
   }
   if (!drag.moved) return;
   drag.x = Math.max(-6, Math.min(drag.tw + 6, drag.start + dx));
-  thumb.style.transform = 'translateX(' + drag.x + 'px) scale(1.08)';
+  thumb.style.transform = 'translateX(' + drag.x + 'px) scale(1.4)';
 });
 const endDrag = e => {
   if (!drag || (e && e.pointerId !== drag.id)) return;
@@ -1619,7 +1625,8 @@ const endDrag = e => {
     setMode(drag.x > drag.tw / 2 ? 'ecrire' : 'lire');
     swallow = Date.now() + 350;
   }
-  modeEl.classList.remove('drag');
+  clearTimeout(pressT);
+  modeEl.classList.remove('drag', 'press');
   thumb.style.transform = '';
   drag = null;
 };
