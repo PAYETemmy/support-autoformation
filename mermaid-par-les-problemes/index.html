@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mermaid par les problèmes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* RÈGLES DE STYLE (reprises de typora.io, affichées aussi dans la section « Règles de style »)
+   Titres : Century Gothic (repli Questrial), graisse normale, 38 à 56 px, #111111
+   Texte courant : même police, 16 px, gris #7d7d7d, interligne 1,8 ; libellés 20 px #333333
+   Fenêtres : document en PT Serif 17 px #2b2b2b ; barre macOS 30 px dégradée #ececec → #d9d9d9, pastilles #ff5f57 #febc2e #28c840, nom du fichier centré + « — Modifié » en gris, coins 6 px, ombre douce
+   Code : Source Code Pro 13,5 px, fond #f8f8f8, bordure #e7eaed ; mots-clés violet, flèches orange, commentaires gris
+   Navigation : tout sur une seule page, à plat, qu'on fait défiler du début à la fin ; le plan en haut, en colonnes, fond #f7f7f7, renvoie à chaque partie ; barre du haut jamais fixe ; la pastille rouge descend à la partie suivante ; leçons en préparation en gris clair ; sous 900 px, le plan se replie derrière le bouton « Plan »
+   Fond alterné : dans les modules, un contenu sur deux (leçons et projets) en #f8f9fb ; présentation, grille et aide-mémoire en blanc
+   Couleurs : fond blanc, filets #e6e6e6, liens #4183c4 ; couleur réservée aux connecteurs : afin de #2f6fb3, au moyen de #9a6412, sauf que #c8432f, donc #22875a
+   Pastilles des fenêtres : rouge = section suivante, orange = réduire la fenêtre à sa barre, vert = agrandir la fenêtre au-dessus de la page (Échap ou clic à côté pour revenir)
+   Sections : deux colonnes (texte 5/11, fenêtre 6/11), alternées, écart 88 px, 120 px de marge verticale, 1160 px de large au plus ; empilées sous 1100 px
+   À éviter : toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés */
+/* VOICE calm product page, like typora.io: white, thin, airy, monochrome
+   IDEA each part of the course is a feature band: thin title and grey text on one side, a macOS editor window holding the lesson as a serif document on the other
+   PICTURE the editor windows themselves, the hero one centred and large
+   COLOUR white, near-black titles, grey text, macOS window chrome; colour only on the four connectors
+   TYPE Questrial (thin geometric sans) for the page, PT Serif inside the windows, Source Code Pro for code
+   LAYOUT centred hero; bands of text left and window right, alternating; phone: text then window */
+:root{color-scheme:light;--sans:"Century Gothic","Questrial","Avenir Next",Arial,sans-serif;--ink:#111111;--txt:#333333;--grey:#7d7d7d;--line:#e6e6e6;--code:#f8f8f8;--link:#4183c4;--but:#2f6fb3;--moy:#9a6412;--imp:#c8432f;--don:#22875a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:#ffffff;color:var(--txt);font:16px/1.8 "Century Gothic","Questrial","Avenir Next",Arial,sans-serif;overflow-x:clip}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;border:1px solid rgba(0,0,0,.12)}
+.rules td:first-child{white-space:nowrap}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+nav.top{background:#ffffff}
+nav.top .in{height:60px;padding:0 20px;display:flex;align-items:center;gap:16px}
+nav.top .brand{font-size:19px;color:var(--ink);white-space:nowrap;text-decoration:none}
+nav.top .brand{flex:none}
+nav.top .links{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:0 1 auto;margin-left:auto}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{flex:none;color:var(--grey);font-size:15px;white-space:nowrap;padding:6px 0}
+nav.top .links a:hover{color:var(--ink);text-decoration:none}
+.hero{text-align:center;padding:clamp(64px,10vw,120px) max(5vw,16px) clamp(56px,8vw,96px)}
+h1{font-weight:400;font-size:clamp(36px,5.4vw,56px);line-height:1.1;color:var(--ink);margin:0 0 18px;letter-spacing:.01em}
+.tag{color:var(--grey);font-size:19px;max-width:640px;margin:0 auto 10px}
+.cap{font-family:"Source Code Pro",monospace;color:#9a9a9a;font-size:14px;margin:0}
+.hero .win{max-width:880px;margin:56px auto 0;text-align:left}
+.win{background:#ffffff;border-radius:6px;overflow:hidden;box-shadow:0 22px 60px -18px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.09)}
+.tb{height:30px;display:grid;grid-template-columns:76px minmax(0,1fr) 76px;align-items:center;background:linear-gradient(#ececec,#d9d9d9);border-bottom:1px solid #c6c6c6}
+.dots{display:flex;gap:8px;padding-left:12px}
+.d{position:relative;width:12px;height:12px;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;font:700 9px/1 -apple-system,Arial,sans-serif;color:transparent}
+.d::before{content:"";position:absolute;inset:-8px}
+.d.r{background:#ff5f57}
+.d.y{background:#febc2e}
+.d.g{background:#28c840}
+.d.r::after{content:"›"}
+.d.y::after{content:"−"}
+.d.g::after{content:"+"}
+.dots:hover .d,.d:focus-visible{color:rgba(0,0,0,.55)}
+.d:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.win.min .doc{display:none}
+.win.max{position:fixed;top:max(16px,3vh);bottom:max(16px,3vh);left:max(12px,4vw);right:max(12px,4vw);max-width:1100px;margin:0 auto;z-index:60;overflow:auto;overscroll-behavior:contain}
+.win.max .tb{position:sticky;top:0;z-index:1}
+.win.max .doc{font-size:18px}
+.veil{position:fixed;inset:0;background:rgba(30,32,36,.38);z-index:55}
+body.locked{overflow:hidden}
+.hint{color:#9a9a9a;font-size:14px;text-align:center;margin:18px 0 0}
+.tb span{text-align:center;font:13px -apple-system,"Helvetica Neue",Arial,sans-serif;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb span em{font-style:normal;color:#8a8a8a}
+.doc{padding:clamp(22px,3.5vw,38px) clamp(18px,3.5vw,40px);font:17px/1.65 "PT Serif",Georgia,serif;color:#2b2b2b}
+.doc h3{font:700 28px/1.2 "PT Serif",Georgia,serif;margin:0 0 16px;color:#222}
+.doc p{margin:0 0 14px}
+.doc ul,.doc ol{margin:0 0 14px;padding-left:24px}
+.doc li{margin:4px 0}
+.doc blockquote{margin:0 0 16px;padding:2px 16px;border-left:4px solid #dfe2e5;color:#555}
+.doc code{font:13.5px "Source Code Pro",monospace;background:#f3f4f4;border:1px solid #e7eaed;border-radius:3px;padding:0 4px;overflow-wrap:anywhere}
+.c{font-weight:700}
+.c.but{color:var(--but)}
+.c.moy{color:var(--moy)}
+.c.imp{color:var(--imp)}
+.c.don{color:var(--don)}
+.formula{font-size:clamp(19px,2.3vw,23px);line-height:1.7}
+.ph{font-style:italic;color:#8a8a8a}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0;margin:20px 0 0;font:15px "Century Gothic","Questrial",sans-serif;color:var(--grey)}
+.band{padding:clamp(56px,7vw,96px) max(4vw,16px)}
+.band .in{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:start}
+.band.flip .txt{order:2}
+.txt{position:sticky;top:24px}
+.num{color:var(--grey);font-size:15px;margin:0 0 6px}
+h2{font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.15;color:var(--ink);margin:0 0 24px}
+.desc{color:var(--grey);margin:0 0 8px;line-height:1.9}
+.desc .c{font-weight:400}
+.feat{list-style:none;padding:0;margin:30px 0 0}
+.feat li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;margin:0 0 20px}
+.feat svg{width:20px;height:20px;margin-top:5px;stroke:#333;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.feat b{display:block;font-weight:400;font-size:20px;color:var(--txt);line-height:1.4}
+.feat span{display:block;color:var(--grey);font-size:15px;line-height:1.75}
+.cb{border:1px solid #e7eaed;border-radius:4px;background:var(--code);margin:0 0 16px;overflow:hidden}
+.cb .bar{display:flex;justify-content:flex-end;gap:2px;padding:4px 6px;border-bottom:1px solid #eeeeee}
+.cb button{font:13px "Century Gothic","Questrial",sans-serif;color:var(--grey);background:none;border:0;border-radius:4px;padding:4px 10px;min-height:30px;cursor:pointer}
+.cb button:hover{color:var(--ink);background:#eeeeee}
+.cb button:focus-visible{outline:2px solid var(--link)}
+pre{margin:0;padding:12px 16px;overflow-x:auto;font:13.5px/1.6 "Source Code Pro",monospace;color:#333}
+.doc pre code{font:inherit;background:none;border:0;padding:0;border-radius:0;overflow-wrap:normal}
+.kw{color:#7a3e9d;font-weight:600}
+.ar{color:#b35c00}
+.cm{color:#999999;font-style:italic}
+.out{background:#ffffff;border-top:1px solid #eeeeee;padding:16px;overflow-x:auto;text-align:center}
+.out svg{max-width:100%;height:auto}
+.out.err{text-align:left;color:var(--imp);font:14px "Century Gothic","Questrial",sans-serif}
+details{margin:0 0 14px}
+summary{cursor:pointer;color:var(--link);font-style:italic;min-height:30px}
+.scroll{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid #dfe2e5;padding:6px 12px;text-align:left;vertical-align:top}
+th{background:#f8f8f8;font-weight:700}
+tr:nth-child(2n) td{background:#fbfbfb}
+td.n{text-align:right;white-space:nowrap}
+.check{list-style:none;padding:0;margin:0 0 10px}
+.check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:5px 0}
+.check input{width:18px;height:18px;margin-top:5px;accent-color:#28c840;flex:none}
+.check input:checked+span{color:#9a9a9a;text-decoration:line-through}
+.doc .check{padding-left:0}
+.doc h3 + .proj{margin:-10px 0 8px;font:14px var(--sans);color:var(--grey)}
+.doc .score{margin-bottom:26px}
+.score{font:15px "Century Gothic","Questrial",sans-serif;color:var(--grey)}
+.solo{max-width:900px;margin:0 auto}
+.solo h2,.solo .desc{text-align:center}
+.solo .win{margin-top:40px}
+footer{background:#fafafa}
+footer .in{padding:24px max(4vw,16px) 40px;font-size:14px;color:var(--grey)}
+footer h4{font-weight:400;font-size:15px;color:var(--txt);margin:0 0 10px}
+footer a{color:var(--link)}
+footer p{margin:0;line-height:1.8}
+.planbtn{display:none;align-items:center;gap:8px;font:15px var(--sans);color:var(--txt);background:#ffffff;border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-height:40px;cursor:pointer}
+.planbtn svg{width:18px;height:18px;stroke:#333;fill:none;stroke-width:1.6;stroke-linecap:round}
+.where{margin-left:auto;color:var(--grey);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app{display:block}
+.plan{background:#f7f7f7;padding:18px max(4vw,16px) 22px;font-size:14px}
+.plan-in{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 28px}
+.plan .key{grid-column:1/-1}
+.plan h5{font-weight:400;font-size:14px;color:#333;margin:12px 8px 6px}
+.plan a{display:flex;gap:6px;align-items:baseline;color:var(--grey);padding:5px 8px;border-radius:5px;line-height:1.45;text-decoration:none}
+.plan a:hover{background:#eceef1;color:#111}
+.plan a.on{background:#e3e6ea;color:#111}
+.plan a .n{flex:none;width:1.7em;color:#a3a3a3}
+.plan a.todo{color:#b0b0b0}
+.plan a.todo.on{color:#555}
+.plan .key{margin:22px 8px 0;font-size:12.5px;color:#a3a3a3;line-height:1.6}
+.pveil{position:fixed;inset:0;background:rgba(30,32,36,.3);z-index:65}
+[data-view][hidden]{display:none}
+.band.tint{background:#f8f9fb}
+.hero .parcours{margin-top:28px}
+.pager{display:flex;justify-content:center;padding:32px max(4vw,16px) 40px;border-top:1px solid #eeeeee}
+.pager:empty,.prevbar:empty{display:none}
+.prevbar{padding:18px max(4vw,16px) 0;text-align:center}
+.prevbar a{display:inline-flex;flex-direction:column-reverse;align-items:center;text-align:center;color:var(--txt);font-size:17px;text-decoration:none;padding:10px 28px}
+.prevbar a:hover{color:var(--link)}
+.prevbar a span{font-size:13px;color:var(--grey)}
+.pager a{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:100%;color:var(--txt);font-size:17px;text-decoration:none;padding:10px 28px}
+.pager a:hover{color:var(--link)}
+.pager a span{font-size:13px;color:var(--grey)}
+.todo-note{font:14px var(--sans);color:var(--grey);border-top:1px solid #eeeeee;padding-top:12px;margin:18px 0 0}
+tr.mod td{background:#f8f8f8;font-weight:700}
+@media(max-width:1100px){.band .in{grid-template-columns:minmax(0,1fr)}.band.flip .txt{order:0}.txt{position:static}}
+@media(max-width:900px){nav.top{position:static;backdrop-filter:none}.app{display:block}.planbtn{display:flex}.where{display:none}.plan{display:none;padding:6px 12px 20px}.plan.open{display:block}}
+@media(max-width:900px){.band .in{grid-template-columns:minmax(0,1fr)}.band.flip .txt{order:0}.txt{position:static}}
+@media(max-width:600px){nav.top .brand{font-size:16px}.tag{font-size:17px}table{font-size:13px}th,td{padding:5px 6px}.doc{font-size:16px}.pager a{max-width:100%}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M4 20l7-7"/><path d="M14.5 4.5a4 4 0 0 0 5 5l-3 3-5-5z"/></symbol>
+</svg>
+
+<nav class="top"><div class="in">
+<button type="button" class="planbtn" id="planbtn" aria-controls="plan" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Plan</button>
+<a class="brand" href="#accueil">Mermaid par les problèmes</a>
+<span class="where" id="where"></span>
+</div></nav>
+
+<div class="app">
+<aside class="plan" id="plan" aria-label="Plan de la formation">
+<div class="plan-in">
+<div class="grp">
+<h5>Présentation</h5>
+<a href="#accueil" data-label="Accueil"><span class="n"></span>Accueil</a>
+<a href="#style" data-label="Règles de style"><span class="n"></span>Règles de style</a>
+<a href="#modele" data-label="Le modèle"><span class="n"></span>Le modèle</a>
+<a href="#objectif" data-label="Objectif"><span class="n"></span>Objectif</a>
+<a href="#methode" data-label="Méthode"><span class="n"></span>Méthode</a>
+</div>
+<div class="grp">
+<h5>Module 1 · Les bases</h5>
+<a href="#lecon-0" data-label="Leçon 0 · Pourquoi Mermaid"><span class="n">0</span>Pourquoi Mermaid</a>
+<a href="#lecon-1" data-label="Leçon 1 · Le premier schéma"><span class="n">1</span>Le premier schéma</a>
+<a href="#lecon-2" data-label="Leçon 2 · Des noms lisibles"><span class="n">2</span>Des noms lisibles</a>
+<a href="#lecon-3" data-label="Leçon 3 · Les formes"><span class="n">3</span>Les formes</a>
+<a href="#lecon-4" data-label="Leçon 4 · Des flèches qui parlent"><span class="n">4</span>Des flèches qui parlent</a>
+<a href="#lecon-5" data-label="Leçon 5 · La direction"><span class="n">5</span>La direction</a>
+<a href="#lecon-6" data-label="Leçon 6 · Les groupes"><span class="n">6</span>Les groupes</a>
+<a href="#lecon-7" data-label="Leçon 7 · Faire ressortir l'important"><span class="n">7</span>Faire ressortir l'important</a>
+<a href="#projet-1" data-label="Projet du module 1"><span class="n">P</span>Projet : le service après-vente</a>
+</div>
+<div class="grp">
+<h5>Module 2 · Formes et liens</h5>
+<a href="#lecon-8" class="todo" data-label="Leçon 8 · Les symboles classiques"><span class="n">8</span>Les symboles classiques</a>
+<a href="#lecon-9" class="todo" data-label="Leçon 9 · Les types de liens"><span class="n">9</span>Les types de liens</a>
+<a href="#lecon-10" class="todo" data-label="Leçon 10 · Les extrémités des liens"><span class="n">10</span>Les extrémités des liens</a>
+<a href="#lecon-11" class="todo" data-label="Leçon 11 · Écrire moins"><span class="n">11</span>Écrire moins</a>
+<a href="#lecon-12" class="todo" data-label="Leçon 12 · Des libellés qui tiennent"><span class="n">12</span>Des libellés qui tiennent</a>
+<a href="#projet-2" class="todo" data-label="Projet du module 2"><span class="n">P</span>Projet : la réservation d'une salle</a>
+</div>
+<div class="grp">
+<h5>Module 3 · Organiser un grand schéma</h5>
+<a href="#lecon-13" class="todo" data-label="Leçon 13 · Des liens vers un groupe"><span class="n">13</span>Des liens vers un groupe</a>
+<a href="#lecon-14" class="todo" data-label="Leçon 14 · Une direction par groupe"><span class="n">14</span>Une direction par groupe</a>
+<a href="#lecon-15" class="todo" data-label="Leçon 15 · Des groupes dans les groupes"><span class="n">15</span>Des groupes dans les groupes</a>
+<a href="#lecon-16" class="todo" data-label="Leçon 16 · Placer les étapes"><span class="n">16</span>Placer les étapes</a>
+<a href="#lecon-17" class="todo" data-label="Leçon 17 · Découper un grand schéma"><span class="n">17</span>Découper un grand schéma</a>
+<a href="#projet-3" class="todo" data-label="Projet du module 3"><span class="n">P</span>Projet : une réclamation client</a>
+</div>
+<div class="grp">
+<h5>Module 4 · Mettre en forme et partager</h5>
+<a href="#lecon-18" class="todo" data-label="Leçon 18 · Styler plus vite"><span class="n">18</span>Styler plus vite</a>
+<a href="#lecon-19" class="todo" data-label="Leçon 19 · Colorer les liens"><span class="n">19</span>Colorer les liens</a>
+<a href="#lecon-20" class="todo" data-label="Leçon 20 · Un thème pour tous les schémas"><span class="n">20</span>Un thème pour tous les schémas</a>
+<a href="#lecon-21" class="todo" data-label="Leçon 21 · Des étapes cliquables"><span class="n">21</span>Des étapes cliquables</a>
+<a href="#lecon-22" class="todo" data-label="Leçon 22 · Intégrer et exporter"><span class="n">22</span>Intégrer et exporter</a>
+<a href="#projet-4" class="todo" data-label="Projet du module 4"><span class="n">P</span>Projet : publier le schéma du SAV</a>
+</div>
+<div class="grp">
+<h5>Évaluation</h5>
+<a href="#grille" data-label="Grille d'évaluation"><span class="n"></span>Grille d'évaluation</a>
+</div>
+<div class="grp">
+<h5>Référence</h5>
+<a href="#aide-memoire" data-label="Aide-mémoire"><span class="n"></span>Aide-mémoire</a>
+</div>
+<p class="key">En gris clair : leçons en préparation. Leur principe et leur code sont prêts, l'exercice reste à écrire.</p>
+</div>
+</aside>
+<div class="main">
+<nav class="prevbar" id="prevbar" aria-label="Partie précédente"></nav>
+
+<header class="hero" id="accueil" data-view="accueil" data-where="">
+<h1>Mermaid par les problèmes</h1>
+<p class="tag">Une formation en 23 leçons et 4 modules. Chaque leçon part de ce que tu sais déjà, montre ce qui manque encore, et apporte la notion qui le règle.</p>
+<p class="cap">/* afin de → au moyen de → sauf que → donc */</p>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-type.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<h3>La phrase type</h3>
+<p class="formula"><span class="c but">Afin de</span> <span class="ph">but</span>, tu <span class="ph">verbe</span> <span class="c moy">au moyen de</span> <span class="ph">moyen</span>, qui <span class="ph">critères déjà remplis</span>, <span class="c imp">sauf que</span> <span class="ph">critère non rempli</span>, <span class="c don">donc</span> <span class="ph">nouvelle notion</span>.</p>
+<blockquote><b>Leçon 3.</b> <span class="c but">Afin de</span> montrer où le processus se divise, tu l'écris <span class="c moy">au moyen de</span> libellés entre crochets, qui donnent un nom lisible à chaque étape, <span class="c imp">sauf que</span> toutes les boîtes ont la même forme, alors que « Paiement accepté ? » est une question, <span class="c don">donc</span> tu changes la forme de chaque boîte selon son rôle.</blockquote>
+<ul class="legend"><li><span class="c but">afin de</span> le but</li><li><span class="c moy">au moyen de</span> le moyen</li><li><span class="c imp">sauf que</span> l'impasse</li><li><span class="c don">donc</span> l'action corrective</li></ul>
+</div>
+</div>
+<p class="hint">Les pastilles des fenêtres fonctionnent : rouge pour passer à la suite, orange pour réduire, vert pour agrandir.</p>
+<div class="win parcours">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>parcours.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<h3>Le parcours</h3>
+<div class="scroll"><table>
+<thead><tr><th>Module</th><th>Leçons</th><th>Ce que tu sauras faire</th></tr></thead>
+<tbody>
+<tr><td>1 · Les bases</td><td class="n">0 à 7</td><td>écrire un organigramme lisible, avec décisions, groupes et couleurs</td></tr>
+<tr><td>2 · Formes et liens</td><td class="n">8 à 12</td><td>utiliser les symboles classiques et des liens qui ont un sens</td></tr>
+<tr><td>3 · Organiser un grand schéma</td><td class="n">13 à 17</td><td>structurer, placer et découper un schéma de plusieurs services</td></tr>
+<tr><td>4 · Mettre en forme et partager</td><td class="n">18 à 22</td><td>appliquer une charte, rendre les étapes cliquables et publier</td></tr>
+</tbody></table></div>
+<p>Chaque module se termine par un projet et sa grille d'évaluation. <a href="#lecon-0">Commencer par la leçon 0 →</a></p>
+</div>
+</div>
+</header>
+
+<section class="band flip" id="style" data-view="style" data-where="Présentation · Règles de style"><div class="in">
+<div class="txt">
+<h2>Règles de style</h2>
+<p class="desc">Cette page reprend le style de typora.io : blanc, fin, aéré, presque sans couleur. Ces règles suffisent pour refaire une page dans le même esprit.</p>
+<ul class="feat">
+<li><svg><use href="#i-doc"/></svg><div><b>Une police fine</b><span>Century Gothic pour les titres et le texte, PT Serif à l'intérieur des fenêtres.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Presque pas de couleur</b><span>Du noir, du gris et du blanc. La couleur est réservée aux quatre connecteurs.</span></div></li>
+<li><svg><use href="#i-bolt"/></svg><div><b>De l'air partout</b><span>Des sections en deux colonnes, alternées, séparées par de grands espaces blancs.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>style.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<div class="scroll"><table class="rules">
+<thead><tr><th>Élément</th><th>Règle</th></tr></thead>
+<tbody>
+<tr><td>Titres</td><td>Century Gothic (repli : Questrial), graisse normale, 38 à 56 px, <span class="sw" style="background:#111111"></span>#111111</td></tr>
+<tr><td>Texte courant</td><td>même police, 16 px, interligne 1,8, <span class="sw" style="background:#7d7d7d"></span>#7d7d7d</td></tr>
+<tr><td>Libellés</td><td>même police, 20 px, <span class="sw" style="background:#333333"></span>#333333</td></tr>
+<tr><td>Fenêtres</td><td>document en PT Serif 17 px ; barre de 30 px dégradée de #ececec à #d9d9d9 ; pastilles <span class="sw" style="background:#ff5f57"></span><span class="sw" style="background:#febc2e"></span><span class="sw" style="background:#28c840"></span>; nom du fichier centré, suivi de «&nbsp;— Modifié&nbsp;» en gris ; coins de 6 px ; ombre douce</td></tr>
+<tr><td>Pastilles</td><td><span class="sw" style="background:#ff5f57"></span>rouge : passer à la section suivante ; <span class="sw" style="background:#febc2e"></span>orange : réduire la fenêtre à sa barre de titre ; <span class="sw" style="background:#28c840"></span>vert : agrandir la fenêtre au-dessus de la page, puis Échap ou un clic à côté pour revenir. Comme sur macOS : l'orange réduit, le vert agrandit</td></tr>
+<tr><td>Code</td><td>Source Code Pro 13,5 px, fond <span class="sw" style="background:#f8f8f8"></span>#f8f8f8, bordure #e7eaed ; mots-clés en violet, flèches en orange, commentaires en gris</td></tr>
+<tr><td>Fond et filets</td><td><span class="sw" style="background:#ffffff"></span>blanc, filets <span class="sw" style="background:#e6e6e6"></span>#e6e6e6</td></tr>
+<tr><td>Liens</td><td><span class="sw" style="background:#4183c4"></span>#4183c4</td></tr>
+<tr><td>Connecteurs</td><td>en gras : <span class="c but">afin de</span> #2f6fb3, <span class="c moy">au moyen de</span> #9a6412, <span class="c imp">sauf que</span> #c8432f, <span class="c don">donc</span> #22875a</td></tr>
+<tr><td>Sections</td><td>deux colonnes (texte 5/11, fenêtre 6/11), alternées gauche et droite, écart de 88 px, 120 px de marge en haut et en bas, 1160 px de large au plus</td></tr>
+<tr><td>Listes à icônes</td><td>icône au trait de 20 px, libellé 20 px, description grise 15 px</td></tr>
+<tr><td>Navigation</td><td><b>tout sur une seule page, à plat</b>, qu'on fait défiler du début à la fin ; le plan en haut de la page, sur fond <span class="sw" style="background:#f7f7f7"></span>#f7f7f7, une colonne par module, renvoie à chaque partie ; la barre du haut n'est jamais fixe ; la pastille rouge d'une fenêtre descend à la partie suivante ; la grille d'évaluation et l'aide-mémoire ont chacun leur section ; leçons en préparation en gris clair</td></tr>
+<tr><td>Fond alterné</td><td>dans les modules, un contenu sur deux (leçons et projets) en <span class="sw" style="background:#f8f9fb"></span>#f8f9fb, en commençant par la leçon 0 ; la présentation, la grille d'évaluation et l'aide-mémoire restent en blanc</td></tr>
+<tr><td>Écran étroit</td><td>sous 1100 px, le texte passe au-dessus de la fenêtre ; sous 900 px (téléphone), le plan se replie : le bouton « Plan », en haut à gauche, l'ouvre en haut de la page, et il se referme dès qu'on choisit une partie, vers laquelle la page descend</td></tr>
+<tr><td>À éviter</td><td>toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="modele" data-view="modele" data-where="Présentation · Le modèle"><div class="in">
+<div class="txt">
+<h2>Un modèle réutilisable</h2>
+<p class="desc">Cette formation suit un modèle valable pour n'importe quel sujet. Copie-le, puis remplace chaque crochet. Les leçons qui suivent en sont un exemple rempli.</p>
+<ul class="feat">
+<li><svg><use href="#i-doc"/></svg><div><b>Une leçon, un critère</b><span>Le « sauf que » de la leçon est ce critère, encore non rempli.</span></div></li>
+<li><svg><use href="#i-bolt"/></svg><div><b>Une chaîne qui tient</b><span>Le moyen d'une leçon, c'est la notion de la leçon précédente.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Une grille alignée</b><span>La grille d'évaluation reprend les critères du début, un par un. L'aide-mémoire compte une ligne par notion.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>modele.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="tpl">Copier</button></div>
+<pre id="tpl"><code># [Sujet] par les problèmes : une formation en [N] leçons
+
+## Objectif et critères de réussite
+
+À la fin de cette formation, tu sais [verbe d'action observable] [ce qui est produit], [dans quelles conditions], [avec quelle qualité].
+
+**Le fil rouge** : [un cas réel, repris dans toutes les leçons].
+**L'exercice d'application** : [un second cas, pour pratiquer].
+**L'outil** : [l'outil utilisé pour pratiquer].
+
+| # | Critère de réussite | Leçon |
+| --- | --- | --- |
+| 1 | [critère 1] | 0 |
+| 2 | [critère 2] | 1 |
+| … | … | … |
+
+## Comment lire chaque leçon
+
+[Reprendre tel quel : la phrase type et les cinq temps.]
+
+## Leçon [n] : [titre]
+
+&gt; **Afin de** [but], tu [verbe] **au moyen de** [notion de la leçon précédente], qui [critères déjà remplis], **sauf que** [critère non rempli], **donc** [nouvelle notion].
+
+**Où on en est.** [L'état laissé par la leçon précédente.] Ça suffit ?
+
+**Sauf que.** [Le critère qui manque, montré sur le fil rouge.]
+
+**Donc.** [La nouvelle notion en deux ou trois règles, puis appliquée au fil rouge.]
+
+**À toi.** [La même notion sur l'exercice d'application.]
+
+Corrigé : [la solution]
+
+**Critère vérifié.** [Ce que l'apprenant doit pouvoir constater.]
+
+## Projet final : [un cas nouveau]
+
+**L'énoncé.** [Un cas qui demande toutes les notions à la fois.]
+
+**La consigne.** [Ce qu'il faut produire.]
+
+**La grille d'évaluation**
+
+- [ ] [critère 1, formulé comme une vérification]
+- [ ] [critère 2]
+- [ ] […]
+
+**Un corrigé possible.** [Une solution, en précisant que d'autres sont justes.]
+
+## Aide-mémoire
+
+| Besoin | Comment faire | Leçon |
+| --- | --- | --- |
+| [besoin] | [syntaxe ou geste] | [n] |</code></pre></div>
+</div>
+</div>
+</div></section>
+
+<section class="band flip" id="objectif" data-view="objectif" data-where="Présentation · Objectif"><div class="in">
+<div class="txt">
+<h2>Objectif</h2>
+<p class="desc">À la fin de cette formation, tu sais écrire, organiser, mettre en forme et publier en Mermaid les organigrammes d'un processus réel, qui s'affichent sans erreur.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Le fil rouge</b><span>Le processus de commande d'une boutique en ligne : une commande arrive, on vérifie le paiement, l'entrepôt prépare le colis, le transporteur le livre.</span></div></li>
+<li><svg><use href="#i-doc"/></svg><div><b>L'exercice d'application</b><span>La demande de congé : un salarié envoie sa demande, son manager l'accepte ou la refuse, les RH l'enregistrent.</span></div></li>
+<li><svg><use href="#i-tool"/></svg><div><b>L'outil</b><span><a href="https://mermaid.live">mermaid.live</a>, l'éditeur en ligne gratuit. Sur cette page, « Aperçu » affiche aussi chaque schéma sous son code.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>criteres.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<h3>Critères de réussite</h3>
+<p>Chaque critère est un « sauf que » à venir : la formation avance en découvrant, un par un, ce qui manque encore.</p>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Critère de réussite</th><th>Leçon</th></tr></thead>
+<tbody>
+<tr class="mod"><td colspan="3">Module 1 · Les bases</td></tr>
+<tr><td class="n">1</td><td>Le schéma se modifie en changeant du texte</td><td class="n"><a href="#lecon-0">0</a></td></tr>
+<tr><td class="n">2</td><td>Les étapes sont reliées dans le bon ordre</td><td class="n"><a href="#lecon-1">1</a></td></tr>
+<tr><td class="n">3</td><td>Chaque étape a un nom lisible</td><td class="n"><a href="#lecon-2">2</a></td></tr>
+<tr><td class="n">4</td><td>Les décisions se distinguent des étapes</td><td class="n"><a href="#lecon-3">3</a></td></tr>
+<tr><td class="n">5</td><td>Chaque sortie de décision dit oui ou non</td><td class="n"><a href="#lecon-4">4</a></td></tr>
+<tr><td class="n">6</td><td>Le schéma tient à l'écran</td><td class="n"><a href="#lecon-5">5</a></td></tr>
+<tr><td class="n">7</td><td>Les étapes sont regroupées par service</td><td class="n"><a href="#lecon-6">6</a></td></tr>
+<tr><td class="n">8</td><td>L'important ressort au premier coup d'œil</td><td class="n"><a href="#lecon-7">7</a></td></tr>
+<tr class="mod"><td colspan="3">Module 2 · Formes et liens</td></tr>
+<tr><td class="n">9</td><td>Données, sous-processus et saisies ont chacun leur symbole</td><td class="n"><a href="#lecon-8">8</a></td></tr>
+<tr><td class="n">10</td><td>Le chemin principal se voit au premier coup d'œil</td><td class="n"><a href="#lecon-9">9</a></td></tr>
+<tr><td class="n">11</td><td>Chaque lien dit s'il s'agit d'une suite, d'un échange ou d'un arrêt</td><td class="n"><a href="#lecon-10">10</a></td></tr>
+<tr><td class="n">12</td><td>Aucun lien n'est écrit deux fois</td><td class="n"><a href="#lecon-11">11</a></td></tr>
+<tr><td class="n">13</td><td>Aucune boîte n'est étirée par son texte</td><td class="n"><a href="#lecon-12">12</a></td></tr>
+<tr class="mod"><td colspan="3">Module 3 · Organiser un grand schéma</td></tr>
+<tr><td class="n">14</td><td>Les passages entre services relient des groupes</td><td class="n"><a href="#lecon-13">13</a></td></tr>
+<tr><td class="n">15</td><td>Chaque groupe se lit dans le sens qui lui convient</td><td class="n"><a href="#lecon-14">14</a></td></tr>
+<tr><td class="n">16</td><td>Les équipes apparaissent à l'intérieur de leur service</td><td class="n"><a href="#lecon-15">15</a></td></tr>
+<tr><td class="n">17</td><td>Chaque étape est placée là où le lecteur l'attend</td><td class="n"><a href="#lecon-16">16</a></td></tr>
+<tr><td class="n">18</td><td>Chaque schéma se lit d'un coup d'œil, le détail est à part</td><td class="n"><a href="#lecon-17">17</a></td></tr>
+<tr class="mod"><td colspan="3">Module 4 · Mettre en forme et partager</td></tr>
+<tr><td class="n">19</td><td>Chaque style se lit à côté de l'étape qu'il colore</td><td class="n"><a href="#lecon-18">18</a></td></tr>
+<tr><td class="n">20</td><td>Le chemin principal ressort par sa couleur</td><td class="n"><a href="#lecon-19">19</a></td></tr>
+<tr><td class="n">21</td><td>Tous les schémas partagent la même apparence</td><td class="n"><a href="#lecon-20">20</a></td></tr>
+<tr><td class="n">22</td><td>Chaque étape documentée mène à sa procédure en un clic</td><td class="n"><a href="#lecon-21">21</a></td></tr>
+<tr><td class="n">23</td><td>Le schéma s'affiche là où on le lit et reste modifiable en texte</td><td class="n"><a href="#lecon-22">22</a></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="methode" data-view="methode" data-where="Présentation · Méthode"><div class="in">
+<div class="txt">
+<h2>Comment lire chaque leçon</h2>
+<p class="desc">Chaque leçon tient en une phrase. Le moyen d'une leçon, c'est la notion apprise juste avant. Le « sauf que » montre ce qu'elle ne suffit pas à faire, et le « donc » apporte la notion suivante.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Le code de la leçon précédente. Demande-toi : « ça suffit ? »</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Le critère de réussite qui manque, montré sur le fil rouge.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Ce que tu dois pouvoir constater à la fin.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>methode.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<h3>Les cinq temps</h3>
+<ol>
+<li><b>Où on en est</b> : le point de départ, et la question « ça suffit ? ».</li>
+<li><b>Sauf que</b> : le critère qui manque.</li>
+<li><b>Donc</b> : la nouvelle notion, appliquée au fil rouge.</li>
+<li><b>À toi</b> : la même notion sur la demande de congé, puis le corrigé.</li>
+<li><b>Critère vérifié</b> : ce que tu dois constater.</li>
+</ol>
+<p>Cette construction suit trois repères classiques. Merrill (2002) : on apprend en résolvant des problèmes réels de plus en plus complexes. Sweller : une seule notion nouvelle à la fois. Prédire, Observer, Expliquer : on te laisse penser « c'est bon » avant de montrer ce qui manque.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-0" data-view="lecon-0" data-where="Module 1 · Leçon 0"><div class="in">
+<div class="txt">
+<p class="num">Leçon 0</p>
+<h2>Pourquoi Mermaid</h2>
+<p class="desc"><span class="c but">Afin d'</span>obtenir le schéma du processus de commande, tu le dessines <span class="c moy">au moyen d'</span>un logiciel de dessin, qui te permet de placer tes boîtes, de les relier par des flèches et d'exporter une image propre, <span class="c imp">sauf qu'</span>à chaque modification tu dois tout redéplacer à la main, <span class="c don">donc</span> tu écris ton schéma en texte avec Mermaid, qui le dessine tout seul.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Tu dessines tes boîtes à la souris, tu traces les flèches, tu exportes une image propre. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Une nouvelle étape arrive entre le paiement et la préparation : il faut décaler toutes les boîtes, refaire les flèches, réexporter. Et recommencer la semaine suivante.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Tu as modifié un schéma en changeant une seule lettre, sans rien déplacer.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-0.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> Avec Mermaid, tu ne dessines plus : tu décris le schéma en texte, et l'outil calcule la mise en page. Ajouter une étape, c'est ajouter une ligne. Le texte s'affiche aussi directement dans GitHub, GitLab, Notion ou Obsidian, et se range avec tes notes.</p>
+<p><b>À toi.</b> Ouvre <a href="https://mermaid.live">mermaid.live</a>, efface l'exemple de la partie gauche et colle ces deux lignes :</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c0">Copier</button><button type="button" class="run" data-for="c0">Aperçu</button></div><pre id="c0" data-lang="mermaid"><code>flowchart TD
+    A --&gt; B</code></pre><div class="out" hidden></div></div>
+<p>Remplace ensuite <code>B</code> par <code>C</code> et regarde le schéma se mettre à jour.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lecon-1" data-view="lecon-1" data-where="Module 1 · Leçon 1"><div class="in">
+<div class="txt">
+<p class="num">Leçon 1</p>
+<h2>Le premier schéma</h2>
+<p class="desc"><span class="c but">Afin de</span> représenter le processus de commande, tu travailles <span class="c moy">au moyen de</span> l'éditeur Mermaid, qui affiche ce que tu écris, <span class="c imp">sauf que</span> Mermaid ne sait encore ni quel type de schéma tu veux, ni dans quel ordre vont les étapes, <span class="c don">donc</span> tu déclares un flowchart et tu relies les étapes par des flèches.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>L'éditeur est ouvert, la page est vide. Tu sais que Mermaid dessine à partir du texte. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Mermaid sait dessiner une dizaine de sortes de schémas, et il ne devine ni la sorte que tu veux, ni l'ordre de tes étapes.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Les quatre étapes s'affichent, reliées dans le bon ordre.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-1.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> Trois règles suffisent pour commencer :</p>
+<ul>
+<li>la première ligne annonce le type : <code>flowchart TD</code>, un organigramme qui se lit de haut en bas ;</li>
+<li>chaque étape porte un identifiant, une lettre ou un mot sans espace : <code>A</code>, <code>B</code>, <code>paiement</code> ;</li>
+<li><code>--&gt;</code> relie deux étapes dans le sens de la flèche.</li>
+</ul>
+<p>Pour le fil rouge, A est la commande reçue, B le paiement vérifié, C le colis préparé et D le colis livré :</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c1">Copier</button><button type="button" class="run" data-for="c1">Aperçu</button></div><pre id="c1" data-lang="mermaid"><code>flowchart TD
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D</code></pre><div class="out" hidden></div></div>
+<p>Les espaces en début de ligne sont facultatifs, mais ils rendent le code plus lisible. Une ligne qui commence par <code>%%</code> est un commentaire : Mermaid l'ignore.</p>
+<p><b>À toi.</b> Écris la demande de congé en quatre étapes : A, la demande est envoyée ; B, le manager la valide ; C, les RH l'enregistrent ; D, le salarié est informé. Astuce : plusieurs flèches peuvent tenir sur une seule ligne.</p>
+<details><summary>Corrigé</summary>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c1s">Copier</button><button type="button" class="run" data-for="c1s">Aperçu</button></div><pre id="c1s" data-lang="mermaid"><code>flowchart TD
+    %% Demande de congé
+    A --&gt; B --&gt; C --&gt; D</code></pre><div class="out" hidden></div></div>
+</details>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-2" data-view="lecon-2" data-where="Module 1 · Leçon 2"><div class="in">
+<div class="txt">
+<p class="num">Leçon 2</p>
+<h2>Des noms lisibles</h2>
+<p class="desc"><span class="c but">Afin de</span> rendre le schéma compréhensible par tous, tu l'écris <span class="c moy">au moyen de</span> flèches entre identifiants, qui relient les étapes dans le bon ordre, <span class="c imp">sauf que</span> le schéma n'affiche que A, B, C et D, <span class="c don">donc</span> tu donnes à chaque étape un libellé entre crochets.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Le processus de commande s'affiche : quatre boîtes, trois flèches, dans le bon ordre. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Montre ce schéma à un collègue : il voit A, B, C, D. Toi seul sais ce que chaque lettre veut dire.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Chaque étape a un nom lisible, et le schéma s'affiche sans erreur.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-2.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> On écrit le libellé entre crochets juste après l'identifiant : <code>A[Commande reçue]</code>. On le déclare une seule fois. Ensuite, l'identifiant suffit pour relier l'étape :</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c2">Copier</button><button type="button" class="run" data-for="c2">Aperçu</button></div><pre id="c2" data-lang="mermaid"><code>flowchart TD
+    A[Commande reçue] --&gt; B[Paiement vérifié]
+    B --&gt; C[Colis préparé]
+    C --&gt; D[Colis livré]</code></pre><div class="out" hidden></div></div>
+<p><b>Le piège des caractères spéciaux.</b> Les parenthèses, les accolades et les crochets ont un sens pour Mermaid. Écrire <code>B[Paiement vérifié (CB)]</code> provoque une erreur. La parade : mettre le libellé entre guillemets, <code>B["Paiement vérifié (CB)"]</code>.</p>
+<p><b>À toi.</b> Donne un libellé à chaque étape de la demande de congé, et précise entre parenthèses que le salarié est informé par e-mail.</p>
+<details><summary>Corrigé</summary>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c2s">Copier</button><button type="button" class="run" data-for="c2s">Aperçu</button></div><pre id="c2s" data-lang="mermaid"><code>flowchart TD
+    A[Demande envoyée] --&gt; B[Le manager valide]
+    B --&gt; C[Les RH enregistrent]
+    C --&gt; D["Salarié informé (par e-mail)"]</code></pre><div class="out" hidden></div></div>
+</details>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lecon-3" data-view="lecon-3" data-where="Module 1 · Leçon 3"><div class="in">
+<div class="txt">
+<p class="num">Leçon 3</p>
+<h2>Les formes</h2>
+<p class="desc"><span class="c but">Afin de</span> montrer où le processus se divise, tu l'écris <span class="c moy">au moyen de</span> libellés entre crochets, qui donnent un nom lisible à chaque étape, <span class="c imp">sauf que</span> toutes les boîtes ont la même forme, alors que « Paiement accepté ? » est une question et pas une action, <span class="c don">donc</span> tu changes la forme de chaque boîte selon son rôle.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Quatre étapes nommées, dans l'ordre. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Un paiement peut être refusé : le processus se divise en deux chemins. Avec des rectangles partout, rien ne montre la question, ni le début, ni la fin.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>On distingue d'un coup d'œil les actions, les décisions, le début et la fin.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-3.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> La forme dépend des signes qui entourent le libellé :</p>
+<div class="scroll"><table>
+<thead><tr><th>Rôle</th><th>Forme</th><th>Syntaxe</th></tr></thead>
+<tbody>
+<tr><td>Action</td><td>rectangle</td><td><code>C[Préparer le colis]</code></td></tr>
+<tr><td>Décision</td><td>losange</td><td><code>B{Paiement accepté ?}</code></td></tr>
+<tr><td>Début ou fin</td><td>bords ronds</td><td><code>A([Commande reçue])</code></td></tr>
+</tbody></table></div>
+<p>Une décision a plusieurs flèches qui en sortent, une par chemin possible :</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c3">Copier</button><button type="button" class="run" data-for="c3">Aperçu</button></div><pre id="c3" data-lang="mermaid"><code>flowchart TD
+    A([Commande reçue]) --&gt; B{Paiement accepté ?}
+    B --&gt; C[Préparer le colis]
+    B --&gt; E[Relancer le client]
+    C --&gt; D([Colis livré])</code></pre><div class="out" hidden></div></div>
+<p><b>À toi.</b> Dans la demande de congé, le manager peut refuser. Fais-en une décision, avec deux fins possibles : un refus et un accord.</p>
+<details><summary>Corrigé</summary>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c3s">Copier</button><button type="button" class="run" data-for="c3s">Aperçu</button></div><pre id="c3s" data-lang="mermaid"><code>flowchart TD
+    A([Demande envoyée]) --&gt; B{Le manager valide ?}
+    B --&gt; C[Les RH enregistrent]
+    B --&gt; D([Refus envoyé au salarié])
+    C --&gt; E([Accord envoyé au salarié])</code></pre><div class="out" hidden></div></div>
+</details>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-4" data-view="lecon-4" data-where="Module 1 · Leçon 4"><div class="in">
+<div class="txt">
+<p class="num">Leçon 4</p>
+<h2>Des flèches qui parlent</h2>
+<p class="desc"><span class="c but">Afin d'</span>indiquer au lecteur quel chemin suivre, tu écris le schéma <span class="c moy">au moyen de</span> formes, qui distinguent les actions des décisions, <span class="c imp">sauf que</span> les deux flèches qui sortent du losange ne disent pas laquelle correspond à « oui », <span class="c don">donc</span> tu écris un libellé sur chaque flèche.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Le losange « Paiement accepté ? » a deux sorties, et chaque boîte a la forme de son rôle. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Vers quelle boîte aller quand le paiement est accepté ? Le lecteur doit le deviner d'après les libellés.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Chaque sortie de décision dit oui ou non.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-4.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> On écrit le libellé au milieu de la flèche : <code>B -- oui --&gt; C</code>. Un détail du métier en profite pour apparaître : un client relancé peut payer à nouveau, et on revérifie alors son paiement. Une flèche qui remonte vers le losange suffit à le montrer.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c4">Copier</button><button type="button" class="run" data-for="c4">Aperçu</button></div><pre id="c4" data-lang="mermaid"><code>flowchart TD
+    A([Commande reçue]) --&gt; B{Paiement accepté ?}
+    B -- oui --&gt; C[Préparer le colis]
+    B -- non --&gt; E[Relancer le client]
+    E --&gt; B
+    C --&gt; D([Colis livré])</code></pre><div class="out" hidden></div></div>
+<p>Une autre écriture donne le même résultat : le libellé entre deux barres verticales, juste après la flèche, <code>B --&gt;|oui| C</code>. Choisis-en une et garde-la dans tout le schéma.</p>
+<p><b>À toi.</b> Ajoute « oui » et « non » sur les sorties du losange de la demande de congé.</p>
+<details><summary>Corrigé</summary>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c4s">Copier</button><button type="button" class="run" data-for="c4s">Aperçu</button></div><pre id="c4s" data-lang="mermaid"><code>flowchart TD
+    A([Demande envoyée]) --&gt; B{Le manager valide ?}
+    B -- oui --&gt; C[Les RH enregistrent]
+    B -- non --&gt; D([Refus envoyé au salarié])
+    C --&gt; E([Accord envoyé au salarié])</code></pre><div class="out" hidden></div></div>
+</details>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lecon-5" data-view="lecon-5" data-where="Module 1 · Leçon 5"><div class="in">
+<div class="txt">
+<p class="num">Leçon 5</p>
+<h2>La direction</h2>
+<p class="desc"><span class="c but">Afin de</span> lire le schéma sans faire défiler l'écran, tu l'écris <span class="c moy">au moyen de</span> flèches étiquetées, qui disent quel chemin suivre, <span class="c imp">sauf que</span> le processus complet s'allonge vers le bas et ne tient plus à l'écran, <span class="c don">donc</span> tu changes la direction du schéma.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Le schéma dit où il commence, où il se divise et quel chemin suivre. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Après la préparation viennent l'expédition, puis l'envoi du suivi au client. De haut en bas, les boîtes s'empilent et il faut faire défiler.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Le schéma entier tient à l'écran, sans défiler.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-5.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> Les deux lettres après <code>flowchart</code> donnent la direction :</p>
+<ul>
+<li><code>TD</code> (ou <code>TB</code>) : de haut en bas ;</li>
+<li><code>LR</code> : de gauche à droite ;</li>
+<li><code>RL</code> et <code>BT</code> existent aussi, mais servent rarement.</li>
+</ul>
+<p>La règle pratique : une longue chaîne d'étapes se lit mieux en <code>LR</code>, un processus avec beaucoup de branches se lit mieux en <code>TD</code>. On ne change qu'un mot :</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c5">Copier</button><button type="button" class="run" data-for="c5">Aperçu</button></div><pre id="c5" data-lang="mermaid"><code>flowchart LR
+    A([Commande reçue]) --&gt; B{Paiement accepté ?}
+    B -- oui --&gt; C[Préparer le colis]
+    B -- non --&gt; E[Relancer le client]
+    E --&gt; B
+    C --&gt; F[Expédier le colis]
+    F --&gt; G[Envoyer le suivi au client]
+    G --&gt; D([Colis livré])</code></pre><div class="out" hidden></div></div>
+<p><b>À toi.</b> Passe ton schéma de demande de congé en <code>LR</code>, puis reviens en <code>TD</code>. Lequel se lit le mieux ?</p>
+<details><summary>Corrigé</summary>
+<p>Il n'y a pas de bonne réponse unique. Avec quatre étapes et une seule décision, les deux se lisent bien. Ce qui compte, c'est d'avoir essayé les deux avant de choisir.</p>
+</details>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-6" data-view="lecon-6" data-where="Module 1 · Leçon 6"><div class="in">
+<div class="txt">
+<p class="num">Leçon 6</p>
+<h2>Les groupes</h2>
+<p class="desc"><span class="c but">Afin de</span> voir qui fait quoi, tu écris le schéma <span class="c moy">au moyen d'</span>un organigramme de gauche à droite, qui tient à l'écran, <span class="c imp">sauf que</span> les étapes de la boutique, de l'entrepôt et du transporteur sont mélangées, <span class="c don">donc</span> tu regroupes les étapes par service.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Le processus complet tient à l'écran, de gauche à droite. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Le responsable de l'entrepôt demande : « Qu'est-ce qui est à moi, là-dedans ? » Le schéma ne le dit pas.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Chaque service voit d'un coup d'œil les étapes qui sont les siennes.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-6.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> Un groupe s'ouvre par <code>subgraph</code>, suivi d'un identifiant et d'un titre entre crochets, et se ferme par <code>end</code>. Les étapes déclarées à l'intérieur appartiennent au groupe. Les flèches qui passent d'un groupe à l'autre s'écrivent après, en dehors des groupes :</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c6">Copier</button><button type="button" class="run" data-for="c6">Aperçu</button></div><pre id="c6" data-lang="mermaid"><code>flowchart LR
+    subgraph boutique [Boutique]
+        A([Commande reçue]) --&gt; B{Paiement accepté ?}
+        B -- non --&gt; E[Relancer le client]
+        E --&gt; B
+    end
+    subgraph entrepot [Entrepôt]
+        C[Préparer le colis] --&gt; F[Expédier le colis]
+    end
+    subgraph transporteur [Transporteur]
+        G[Envoyer le suivi au client] --&gt; D([Colis livré])
+    end
+    B -- oui --&gt; C
+    F --&gt; G</code></pre><div class="out" hidden></div></div>
+<p>Le titre peut contenir des accents, mais garde des identifiants sans accent ni espace (<code>entrepot</code>, pas <code>Entrepôt</code>) : c'est plus sûr.</p>
+<p><b>À toi.</b> Répartis la demande de congé en trois groupes : Salarié, Manager, RH.</p>
+<details><summary>Corrigé</summary>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c6s">Copier</button><button type="button" class="run" data-for="c6s">Aperçu</button></div><pre id="c6s" data-lang="mermaid"><code>flowchart LR
+    subgraph salarie [Salarié]
+        A([Demande envoyée])
+        D([Refus reçu])
+        E([Accord reçu])
+    end
+    subgraph manager [Manager]
+        B{Valider ?}
+    end
+    subgraph rh [RH]
+        C[Enregistrer le congé]
+    end
+    A --&gt; B
+    B -- oui --&gt; C
+    B -- non --&gt; D
+    C --&gt; E</code></pre><div class="out" hidden></div></div>
+</details>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lecon-7" data-view="lecon-7" data-where="Module 1 · Leçon 7"><div class="in">
+<div class="txt">
+<p class="num">Leçon 7</p>
+<h2>Faire ressortir l'important</h2>
+<p class="desc"><span class="c but">Afin de</span> faire sauter aux yeux l'étape à surveiller, tu écris le schéma <span class="c moy">au moyen de</span> groupes, qui montrent qui fait quoi, <span class="c imp">sauf que</span> la relance du client, le seul endroit où une commande peut se perdre, a la même apparence que tout le reste, <span class="c don">donc</span> tu crées un style et tu l'appliques à cette étape.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Le schéma est complet, lisible, et chaque service y trouve ses étapes. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>En réunion, tu veux attirer l'attention sur la relance du client : c'est là que les commandes se perdent. Rien ne la distingue.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>L'étape importante ressort au premier coup d'œil, et c'est la seule.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-7.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> Un style se crée en deux lignes, à ajouter à la fin du code de la leçon 6. L'aperçu les montre à la suite de ce code :</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c7">Copier</button><button type="button" class="run" data-for="c7">Aperçu</button></div><pre id="c7" data-lang="mermaid" data-base="c6"><code>    classDef alerte fill:#fde2e1,stroke:#c0392b,stroke-width:2px
+    class E alerte</code></pre><div class="out" hidden></div></div>
+<ul>
+<li><code>classDef</code> crée un style et lui donne un nom, ici <code>alerte</code> : <code>fill</code> est la couleur du fond, <code>stroke</code> celle du bord, <code>stroke-width</code> son épaisseur ;</li>
+<li><code>class</code> applique ce style à une ou plusieurs étapes, séparées par des virgules : <code>class E,F alerte</code>.</li>
+</ul>
+<p>Une règle à garder : une couleur = un sens. Si tout est en couleur, plus rien ne ressort.</p>
+<p><b>À toi.</b> Dans la demande de congé, mets en évidence le refus reçu par le salarié.</p>
+<details><summary>Corrigé</summary>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c7s">Copier</button><button type="button" class="run" data-for="c7s">Aperçu</button></div><pre id="c7s" data-lang="mermaid" data-base="c6s"><code>    classDef alerte fill:#fde2e1,stroke:#c0392b,stroke-width:2px
+    class D alerte</code></pre><div class="out" hidden></div></div>
+</details>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="projet-1" data-view="projet-1" data-where="Module 1 · Projet"><div class="in">
+<div class="txt">
+<p class="num">Projet du module 1</p>
+<h2>Le service après-vente</h2>
+<p class="desc">Un client signale un problème sur un produit. Le SAV vérifie si le produit est encore sous garantie. Si c'est le cas, l'entrepôt envoie un produit de remplacement, que le client reçoit. Sinon, le SAV envoie un devis de réparation. Si le client l'accepte, le SAV répare le produit et le client le reçoit réparé. S'il le refuse, le dossier est clos sans solution, et la direction veut surveiller ces dossiers-là.</p>
+<ul class="feat">
+<li><svg><use href="#i-tool"/></svg><div><b>La consigne</b><span>Écris ce processus en Mermaid dans mermaid.live, sans le découper en leçons.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>La vérification</b><span>Coche la partie « Module 1 » de la <a href="#grille">grille d'évaluation</a> : elle reprend les huit critères de réussite du module.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>projet-final.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>La vérification.</b> Vérifie ton schéma avec la partie « Module 1 » de la <a href="#grille">grille d'évaluation</a>.</p>
+<details><summary>Un corrigé possible</summary>
+<p>D'autres versions sont justes, du moment qu'elles remplissent la grille.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="cp">Copier</button><button type="button" class="run" data-for="cp">Aperçu</button></div><pre id="cp" data-lang="mermaid"><code>flowchart LR
+    subgraph client [Client]
+        A([Problème signalé])
+        F([Produit de remplacement reçu])
+        H{Accepte le devis ?}
+        K([Produit réparé reçu])
+        J([Dossier clos sans solution])
+    end
+    subgraph sav [SAV]
+        B{Sous garantie ?}
+        G[Envoyer un devis de réparation]
+        I[Réparer le produit]
+    end
+    subgraph entrepot [Entrepôt]
+        C[Envoyer un produit de remplacement]
+    end
+    A --&gt; B
+    B -- oui --&gt; C
+    C --&gt; F
+    B -- non --&gt; G
+    G --&gt; H
+    H -- oui --&gt; I
+    I --&gt; K
+    H -- non --&gt; J
+    classDef alerte fill:#fde2e1,stroke:#c0392b,stroke-width:2px
+    class J alerte</code></pre><div class="out" hidden></div></div>
+</details>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lecon-8" data-view="lecon-8" data-where="Module 2 · Leçon 8"><div class="in">
+<div class="txt">
+<p class="num">Leçon 8</p>
+<h2>Les symboles classiques</h2>
+<p class="desc"><span class="c but">Afin de</span> distinguer les données et les sous-processus des simples actions, tu écris le schéma <span class="c moy">au moyen de</span> rectangles, de losanges et de bords ronds, qui montrent le rôle de chaque boîte, <span class="c imp">sauf que</span> la base clients et la facturation ne sont pas des actions comme les autres, <span class="c don">donc</span> tu utilises les symboles classiques des organigrammes.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Tes boîtes distinguent les actions, les décisions, le début et la fin. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Le paiement consulte la base clients, et la facturation est un processus à part entière. En rectangles, on ne voit ni l'une ni l'autre.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Données, sous-processus et saisies ont chacun leur symbole.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-8.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> Quatre symboles classiques s'ajoutent : le cylindre pour des données, <code>[( )]</code> ; le double cadre pour un sous-processus, <code>[[ ]]</code> ; le parallélogramme pour une saisie ou une sortie, <code>[/ /]</code> ; l'hexagone pour une préparation, <code>{{ }}</code>.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c8">Copier</button><button type="button" class="run" data-for="c8">Aperçu</button></div><pre id="c8" data-lang="mermaid"><code>flowchart LR
+    A([Commande reçue]) --&gt; S[/Saisie de l'adresse/]
+    S --&gt; B{Paiement accepté ?}
+    DB[(Base clients)] --&gt; B
+    B -- oui --&gt; F[[Facturation]]
+    F --&gt; P{{Préparer le colis}}</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band flip tint" id="lecon-9" data-view="lecon-9" data-where="Module 2 · Leçon 9"><div class="in">
+<div class="txt">
+<p class="num">Leçon 9</p>
+<h2>Les types de liens</h2>
+<p class="desc"><span class="c but">Afin de</span> distinguer le chemin principal des chemins rares, tu écris le schéma <span class="c moy">au moyen de</span> flèches étiquetées, qui disent quel chemin suivre, <span class="c imp">sauf que</span> toutes les flèches se ressemblent alors que la relance du client est rare, <span class="c don">donc</span> tu changes le trait des flèches selon leur importance.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Chaque sortie de décision dit oui ou non, et chaque boîte a son symbole. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>La relance du client arrive rarement, mais sa flèche pèse autant que le chemin normal. Le lecteur ne voit pas le parcours habituel.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Le chemin principal se voit au premier coup d'œil.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-9.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> <code>==&gt;</code> trace une flèche épaisse pour le chemin principal, <code>-.-&gt;</code> une flèche en pointillé pour un chemin rare ou facultatif. Avec un libellé : <code>== oui ==&gt;</code> et <code>-. non .-&gt;</code>.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c9">Copier</button><button type="button" class="run" data-for="c9">Aperçu</button></div><pre id="c9" data-lang="mermaid"><code>flowchart LR
+    A([Commande reçue]) ==&gt; B{Paiement accepté ?}
+    B == oui ==&gt; C[Préparer le colis]
+    B -. non .-&gt; E[Relancer le client]
+    E -.-&gt; B
+    C ==&gt; D([Colis livré])</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band" id="lecon-10" data-view="lecon-10" data-where="Module 2 · Leçon 10"><div class="in">
+<div class="txt">
+<p class="num">Leçon 10</p>
+<h2>Les extrémités des liens</h2>
+<p class="desc"><span class="c but">Afin de</span> montrer les échanges qui ne sont pas des étapes, tu écris le schéma <span class="c moy">au moyen de</span> flèches pleines, épaisses ou en pointillé, qui donnent le sens et l'importance de chaque chemin, <span class="c imp">sauf que</span> la boutique et la banque s'échangent des informations dans les deux sens, <span class="c don">donc</span> tu changes les extrémités des liens.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Le chemin principal ressort. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Une flèche veut dire « ensuite ». Or la boutique interroge la banque, qui lui répond : ce n'est pas une suite d'étapes, c'est un échange.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Chaque lien dit s'il s'agit d'une suite, d'un échange ou d'un arrêt.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-10.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> <code>&lt;--&gt;</code> relie dans les deux sens, <code>---</code> relie sans indiquer de sens, <code>--x</code> termine un lien par une croix, pour un arrêt, et <code>--o</code> par un rond.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c10">Copier</button><button type="button" class="run" data-for="c10">Aperçu</button></div><pre id="c10" data-lang="mermaid"><code>flowchart LR
+    B{Paiement accepté ?} &lt;--&gt; BQ[(Banque)]
+    B -- oui --&gt; C[Préparer le colis]
+    B --x X([Commande annulée])
+    C --- N[Emballage cadeau possible]</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band flip tint" id="lecon-11" data-view="lecon-11" data-where="Module 2 · Leçon 11"><div class="in">
+<div class="txt">
+<p class="num">Leçon 11</p>
+<h2>Écrire moins</h2>
+<p class="desc"><span class="c but">Afin de</span> garder un code court, tu l'écris <span class="c moy">au moyen d'</span>une ligne par flèche, qui relie chaque paire d'étapes, <span class="c imp">sauf que</span> le code se répète dès qu'une étape en déclenche plusieurs, <span class="c don">donc</span> tu regroupes les liens avec l'esperluette.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Ton schéma est juste et lisible. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Une fois le paiement accepté, trois actions partent en même temps : préparer le colis, envoyer la facture, mettre à jour le stock. Trois lignes presque identiques.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Aucun lien n'est écrit deux fois.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-11.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> <code>&amp;</code> relie plusieurs étapes d'un coup : <code>A --&gt; C &amp; F &amp; S</code> part de A vers les trois. Ça marche aussi dans l'autre sens : <code>C &amp; F &amp; S --&gt; D</code>.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c11">Copier</button><button type="button" class="run" data-for="c11">Aperçu</button></div><pre id="c11" data-lang="mermaid"><code>flowchart LR
+    A([Paiement accepté]) --&gt; C[Préparer le colis] &amp; F[Envoyer la facture] &amp; S[Mettre à jour le stock]
+    C &amp; F &amp; S --&gt; D([Commande traitée])</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band" id="lecon-12" data-view="lecon-12" data-where="Module 2 · Leçon 12"><div class="in">
+<div class="txt">
+<p class="num">Leçon 12</p>
+<h2>Des libellés qui tiennent</h2>
+<p class="desc"><span class="c but">Afin de</span> garder des boîtes de taille raisonnable, tu écris les libellés <span class="c moy">au moyen de</span> crochets et de guillemets, qui acceptent tous les caractères, <span class="c imp">sauf qu'</span>un libellé long étire sa boîte sur toute la largeur, <span class="c don">donc</span> tu coupes les lignes et tu mets le texte en forme.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Tes libellés s'affichent sans erreur. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>« Vérifier l'adresse et le délai annoncé au client » donne une boîte immense, qui déforme tout le schéma.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Aucune boîte n'est étirée par son texte.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-12.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> <code>&lt;br&gt;</code> coupe la ligne. Entre guillemets et accents graves, le libellé accepte le gras et l'italique, comme en Markdown.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c12">Copier</button><button type="button" class="run" data-for="c12">Aperçu</button></div><pre id="c12" data-lang="mermaid"><code>flowchart TD
+    A([Commande reçue]) --&gt; V["Vérifier l'adresse&lt;br&gt;et le délai annoncé"]
+    V --&gt; C["`**Préparer** le colis sous _24 h_`"]</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band flip tint" id="projet-2" data-view="projet-2" data-where="Module 2 · Projet"><div class="in">
+<div class="txt">
+<p class="num">Projet du module 2</p>
+<h2>La réservation d'une salle</h2>
+<p class="desc">Un salarié saisit sa demande de réservation : date, horaire et nombre de personnes. Le système consulte le planning des salles, qui lui répond. Si une salle est libre, la réservation est confirmée et le planning mis à jour ; sinon, le salarié reçoit des créneaux de remplacement. La réservation habituelle doit ressortir.</p>
+<ul class="feat">
+<li><svg><use href="#i-tool"/></svg><div><b>La consigne</b><span>Écris ce processus en Mermaid avec les symboles et les liens du module 2, puis vérifie-le avec la grille.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>La vérification</b><span>Coche la partie « Module 2 » de la <a href="#grille">grille d'évaluation</a> : elle reprend les critères de réussite du module.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>projet-2.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>La vérification.</b> Vérifie ton travail avec la partie « Module 2 » de la <a href="#grille">grille d'évaluation</a>.</p>
+<p class="todo-note">Projet en préparation : le corrigé reste à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band" id="lecon-13" data-view="lecon-13" data-where="Module 3 · Leçon 13"><div class="in">
+<div class="txt">
+<p class="num">Leçon 13</p>
+<h2>Des liens vers un groupe</h2>
+<p class="desc"><span class="c but">Afin d'</span>alléger les liens entre services, tu écris le schéma <span class="c moy">au moyen de</span> groupes, qui montrent qui fait quoi, <span class="c imp">sauf que</span> relier une étape d'un service à une étape d'un autre ne dit pas clairement que le dossier change de service, <span class="c don">donc</span> tu relies directement les groupes entre eux.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Chaque service a son groupe. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Le passage de la boutique à l'entrepôt part d'une étape prise au hasard. Ce qui compte, c'est que le dossier change de service.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Les passages entre services relient des groupes.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-13.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> Un groupe a un identifiant : on peut le relier comme une étape. <code>boutique --&gt; entrepot</code> relie les deux groupes.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c13">Copier</button><button type="button" class="run" data-for="c13">Aperçu</button></div><pre id="c13" data-lang="mermaid"><code>flowchart LR
+    subgraph boutique [Boutique]
+        A([Commande reçue]) --&gt; B{Paiement accepté ?}
+    end
+    subgraph entrepot [Entrepôt]
+        C[Préparer le colis] --&gt; F[Expédier le colis]
+    end
+    boutique --&gt; entrepot</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band flip tint" id="lecon-14" data-view="lecon-14" data-where="Module 3 · Leçon 14"><div class="in">
+<div class="txt">
+<p class="num">Leçon 14</p>
+<h2>Une direction par groupe</h2>
+<p class="desc"><span class="c but">Afin de</span> lire chaque service dans le sens qui lui convient, tu écris le schéma <span class="c moy">au moyen de</span> groupes reliés entre eux, qui montrent les passages d'un service à l'autre, <span class="c imp">sauf que</span> toutes les étapes suivent la direction du schéma entier, <span class="c don">donc</span> tu donnes une direction à chaque groupe.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Les groupes sont reliés entre eux. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Le schéma va de gauche à droite, mais dans l'entrepôt, les étapes se lisent mieux de haut en bas.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Chaque groupe se lit dans le sens qui lui convient.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-14.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> La ligne <code>direction TB</code> au début d'un groupe change son sens. Attention : si une étape du groupe est reliée à l'extérieur, Mermaid ignore cette direction. Relie alors le groupe lui-même.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c14">Copier</button><button type="button" class="run" data-for="c14">Aperçu</button></div><pre id="c14" data-lang="mermaid"><code>flowchart LR
+    subgraph boutique [Boutique]
+        A([Commande reçue]) --&gt; B{Paiement accepté ?}
+    end
+    subgraph entrepot [Entrepôt]
+        direction TB
+        C[Préparer le colis] --&gt; F[Expédier le colis]
+    end
+    boutique --&gt; entrepot</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band" id="lecon-15" data-view="lecon-15" data-where="Module 3 · Leçon 15"><div class="in">
+<div class="txt">
+<p class="num">Leçon 15</p>
+<h2>Des groupes dans les groupes</h2>
+<p class="desc"><span class="c but">Afin de</span> montrer les équipes d'un service, tu écris le schéma <span class="c moy">au moyen de</span> groupes orientés, qui se lisent chacun dans leur sens, <span class="c imp">sauf que</span> l'entrepôt compte deux équipes que rien ne sépare, <span class="c don">donc</span> tu places des groupes à l'intérieur d'un groupe.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Chaque service se lit dans son sens. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Dans l'entrepôt, une équipe prépare et une autre expédie. Le schéma les mélange.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Les équipes apparaissent à l'intérieur de leur service.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-15.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> Un <code>subgraph</code> peut en contenir d'autres. Chaque groupe intérieur s'ouvre et se ferme avec son propre <code>end</code>.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c15">Copier</button><button type="button" class="run" data-for="c15">Aperçu</button></div><pre id="c15" data-lang="mermaid"><code>flowchart LR
+    subgraph entrepot [Entrepôt]
+        subgraph prepa [Préparation]
+            C[Préparer le colis]
+        end
+        subgraph expe [Expédition]
+            F[Expédier le colis]
+        end
+        prepa --&gt; expe
+    end</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band flip tint" id="lecon-16" data-view="lecon-16" data-where="Module 3 · Leçon 16"><div class="in">
+<div class="txt">
+<p class="num">Leçon 16</p>
+<h2>Placer les étapes</h2>
+<p class="desc"><span class="c but">Afin de</span> placer les étapes là où le lecteur les attend, tu écris le schéma <span class="c moy">au moyen de</span> groupes imbriqués, qui montrent services et équipes, <span class="c imp">sauf que</span> Mermaid place parfois une étape loin de celle qu'elle suit, <span class="c don">donc</span> tu règles la longueur des liens et tu ajoutes des liens invisibles.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Le schéma montre les services et leurs équipes. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>La relance du client se retrouve collée au colis, comme si elle venait juste après. Le lecteur croit à une suite qui n'existe pas.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Chaque étape est placée là où le lecteur l'attend.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-16.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> Un lien plus long, <code>----&gt;</code>, éloigne une étape. Un lien invisible, <code>~~~</code>, aligne deux étapes sans tracer de trait. L'ordre dans lequel tu déclares les étapes compte aussi.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c16">Copier</button><button type="button" class="run" data-for="c16">Aperçu</button></div><pre id="c16" data-lang="mermaid"><code>flowchart LR
+    A([Commande reçue]) --&gt; B{Paiement accepté ?}
+    B --&gt;|oui| C[Préparer le colis]
+    B ----&gt;|non| E[Relancer le client]
+    C ~~~ E</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band" id="lecon-17" data-view="lecon-17" data-where="Module 3 · Leçon 17"><div class="in">
+<div class="txt">
+<p class="num">Leçon 17</p>
+<h2>Découper un grand schéma</h2>
+<p class="desc"><span class="c but">Afin de</span> garder chaque schéma lisible d'un coup d'œil, tu l'écris <span class="c moy">au moyen de</span> liens réglés et de groupes, qui placent chaque étape au bon endroit, <span class="c imp">sauf que</span> le processus complet dépasse trente étapes et ne se lit plus, <span class="c don">donc</span> tu le découpes en un schéma principal et des schémas détaillés.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Chaque étape est à sa place. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Avec la préparation, l'expédition, la facturation et le service client, le schéma déborde de l'écran, même de gauche à droite.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Chaque schéma se lit d'un coup d'œil, le détail est à part.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-17.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> Dans le schéma principal, un sous-processus <code>[[ ]]</code> résume une partie. Son détail fait l'objet d'un second schéma, qui porte le même nom. Un commentaire <code>%%</code> le signale.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c17">Copier</button><button type="button" class="run" data-for="c17">Aperçu</button></div><pre id="c17" data-lang="mermaid"><code>flowchart LR
+    A([Commande reçue]) --&gt; B{Paiement accepté ?}
+    B -- oui --&gt; P[[Préparation du colis]]
+    P --&gt; D([Colis livré])
+    %% Le détail de « Préparation du colis » est dans un second schéma</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band flip tint" id="projet-3" data-view="projet-3" data-where="Module 3 · Projet"><div class="in">
+<div class="txt">
+<p class="num">Projet du module 3</p>
+<h2>Une réclamation client</h2>
+<p class="desc">Une réclamation traverse trois services. Le service client l'enregistre, le service qualité l'analyse avec ses deux équipes, diagnostic et décision, puis la comptabilité rembourse si besoin. Le processus complet est trop long pour un seul schéma : il faut un schéma principal et un schéma détaillé de l'analyse.</p>
+<ul class="feat">
+<li><svg><use href="#i-tool"/></svg><div><b>La consigne</b><span>Écris le schéma principal et le schéma détaillé, puis vérifie-les avec la grille.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>La vérification</b><span>Coche la partie « Module 3 » de la <a href="#grille">grille d'évaluation</a> : elle reprend les critères de réussite du module.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>projet-3.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>La vérification.</b> Vérifie ton travail avec la partie « Module 3 » de la <a href="#grille">grille d'évaluation</a>.</p>
+<p class="todo-note">Projet en préparation : le corrigé reste à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band" id="lecon-18" data-view="lecon-18" data-where="Module 4 · Leçon 18"><div class="in">
+<div class="txt">
+<p class="num">Leçon 18</p>
+<h2>Styler plus vite</h2>
+<p class="desc"><span class="c but">Afin de</span> lire le style à côté de l'étape qu'il colore, tu l'écris <span class="c moy">au moyen de</span> classDef et de class, qui donnent une apparence aux étapes choisies, <span class="c imp">sauf que</span> chaque étape colorée demande une ligne de plus, loin d'elle, à la fin du code, <span class="c don">donc</span> tu poses le style directement sur l'étape.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Tu sais créer un style et l'appliquer. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Dans un grand schéma, la ligne <code>class</code> se retrouve cinquante lignes plus bas que l'étape qu'elle colore.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Chaque style se lit à côté de l'étape qu'il colore.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-18.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> <code>:::alerte</code> juste après une étape lui applique le style. Pour une retouche unique, <code>style A fill:#e6f2ff</code> colore une seule étape sans créer de style.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c18">Copier</button><button type="button" class="run" data-for="c18">Aperçu</button></div><pre id="c18" data-lang="mermaid"><code>flowchart LR
+    A([Commande reçue]) --&gt; B{Paiement accepté ?}
+    B -- non --&gt; E[Relancer le client]:::alerte
+    classDef alerte fill:#fde2e1,stroke:#c0392b
+    style A fill:#e6f2ff,stroke:#2f6fb3</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band flip tint" id="lecon-19" data-view="lecon-19" data-where="Module 4 · Leçon 19"><div class="in">
+<div class="txt">
+<p class="num">Leçon 19</p>
+<h2>Colorer les liens</h2>
+<p class="desc"><span class="c but">Afin de</span> faire ressortir le parcours habituel, tu écris le schéma <span class="c moy">au moyen de</span> flèches épaisses, qui marquent le chemin principal, <span class="c imp">sauf que</span> ce chemin reste de la même couleur que tout le reste, <span class="c don">donc</span> tu colores les liens.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Le chemin principal est en trait épais. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Imprimé ou projeté, le trait épais se distingue mal. Le parcours habituel ne saute pas aux yeux.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Le chemin principal ressort par sa couleur.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-19.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> <code>linkStyle</code> colore les liens d'après leur numéro, compté à partir de 0 dans l'ordre où tu les écris : <code>linkStyle 0,1 stroke:#22875a</code>.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c19">Copier</button><button type="button" class="run" data-for="c19">Aperçu</button></div><pre id="c19" data-lang="mermaid"><code>flowchart LR
+    A([Commande reçue]) --&gt; B{Paiement accepté ?}
+    B -- oui --&gt; C[Préparer le colis]
+    B -- non --&gt; E[Relancer le client]
+    linkStyle 0,1 stroke:#22875a,stroke-width:3px</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band" id="lecon-20" data-view="lecon-20" data-where="Module 4 · Leçon 20"><div class="in">
+<div class="txt">
+<p class="num">Leçon 20</p>
+<h2>Un thème pour tous les schémas</h2>
+<p class="desc"><span class="c but">Afin d'</span>appliquer la même charte à tous tes schémas, tu les écris <span class="c moy">au moyen de</span> styles posés étape par étape, qui colorent ce qui compte, <span class="c imp">sauf que</span> chaque schéma finit avec ses propres couleurs, <span class="c don">donc</span> tu choisis un thème dans l'en-tête du schéma.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Tu sais colorer les étapes et les liens. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Dix schémas, dix jeux de couleurs choisis à la main : la documentation ressemble à un patchwork.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Tous les schémas partagent la même apparence.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-20.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> Un en-tête entre deux lignes <code>---</code> règle le thème du schéma : <code>default</code>, <code>neutral</code>, <code>forest</code>, <code>dark</code> ou <code>base</code>. Les outils plus anciens utilisent à la place une ligne <code>%%{init: …}%%</code>.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c20">Copier</button><button type="button" class="run" data-for="c20">Aperçu</button></div><pre id="c20" data-lang="mermaid"><code>---
+config:
+  theme: forest
+---
+flowchart LR
+    A([Commande reçue]) --&gt; B{Paiement accepté ?}
+    B -- oui --&gt; C[Préparer le colis]</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band flip tint" id="lecon-21" data-view="lecon-21" data-where="Module 4 · Leçon 21"><div class="in">
+<div class="txt">
+<p class="num">Leçon 21</p>
+<h2>Des étapes cliquables</h2>
+<p class="desc"><span class="c but">Afin de</span> relier chaque étape à sa procédure, tu écris le schéma <span class="c moy">au moyen d'</span>un thème commun, qui donne à tous les schémas la même apparence, <span class="c imp">sauf que</span> le lecteur doit encore chercher ailleurs la procédure de chaque étape, <span class="c don">donc</span> tu rends les étapes cliquables.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Tes schémas ont tous la même charte. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Le préparateur voit « Préparer le colis », mais la procédure détaillée est rangée dans un autre outil. Il perd du temps à la chercher.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Chaque étape documentée mène à sa procédure en un clic.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-21.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> <code>click C href "…"</code> ouvre une page quand on clique sur l'étape C. Certains outils désactivent les clics par sécurité, comme l'aperçu de cette page.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c21">Copier</button><button type="button" class="run" data-for="c21">Aperçu</button></div><pre id="c21" data-lang="mermaid"><code>flowchart LR
+    A([Commande reçue]) --&gt; C[Préparer le colis]
+    click C href "https://example.com/procedures/preparation" "Voir la procédure"</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band" id="lecon-22" data-view="lecon-22" data-where="Module 4 · Leçon 22"><div class="in">
+<div class="txt">
+<p class="num">Leçon 22</p>
+<h2>Intégrer et exporter</h2>
+<p class="desc"><span class="c but">Afin de</span> faire vivre le schéma là où les gens le lisent, tu le construis <span class="c moy">au moyen de</span> mermaid.live, qui l'affiche à mesure que tu écris, <span class="c imp">sauf que</span> le schéma doit apparaître dans ta documentation, pas dans un éditeur, <span class="c don">donc</span> tu l'intègres dans un document ou tu l'exportes en image.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Ton schéma est complet, coloré et cliquable. Ça suffit ?</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Personne n'ira l'ouvrir dans mermaid.live. Il doit s'afficher dans la documentation, le wiki ou la présentation de l'équipe.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Le schéma s'affiche là où on le lit et reste modifiable en texte.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-22.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>Donc.</b> Dans GitHub, GitLab, Notion ou Obsidian, un bloc de code marqué <code>mermaid</code> s'affiche directement en schéma. Pour une présentation ou un e-mail, exporte-le en SVG ou en PNG depuis mermaid.live.</p>
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="c22">Copier</button></div><pre id="c22" data-lang="markdown"><code>```mermaid
+flowchart LR
+    A([Commande reçue]) --&gt; B{Paiement accepté ?}
+```</code></pre><div class="out" hidden></div></div>
+<p class="todo-note">Leçon en préparation : l'exercice « À toi » et son corrigé restent à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band flip tint" id="projet-4" data-view="projet-4" data-where="Module 4 · Projet"><div class="in">
+<div class="txt">
+<p class="num">Projet du module 4</p>
+<h2>Publier le schéma du SAV</h2>
+<p class="desc">Reprends le schéma du service après-vente du module 1. Applique-lui un thème, colore le chemin habituel, rends l'étape « Réparer le produit » cliquable vers sa procédure, puis intègre le schéma dans un document Markdown.</p>
+<ul class="feat">
+<li><svg><use href="#i-tool"/></svg><div><b>La consigne</b><span>Produis le document Markdown qui contient le schéma, puis vérifie-le avec la grille.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>La vérification</b><span>Coche la partie « Module 4 » de la <a href="#grille">grille d'évaluation</a> : elle reprend les critères de réussite du module.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>projet-4.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>La vérification.</b> Vérifie ton travail avec la partie « Module 4 » de la <a href="#grille">grille d'évaluation</a>.</p>
+<p class="todo-note">Projet en préparation : le corrigé reste à écrire.</p>
+</div>
+</div>
+</div></section>
+<section class="band" id="grille" data-view="grille" data-where="Évaluation · Grille d'évaluation"><div class="solo">
+<h2>Grille d'évaluation</h2>
+<p class="desc">Tous les critères de réussite de la formation, module par module. À la fin de chaque module, vérifie ton projet en cochant sa partie.</p>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>grille.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<h3>Module 1 · Les bases</h3>
+<p class="proj">Projet : le service après-vente</p>
+<ul class="check" id="grille-1">
+<li><label><input type="checkbox" id="g1"><span>Je peux modifier le schéma en changeant seulement du texte.</span></label></li>
+<li><label><input type="checkbox" id="g2"><span>Les étapes sont reliées dans l'ordre de l'énoncé.</span></label></li>
+<li><label><input type="checkbox" id="g3"><span>Chaque étape a un nom lisible, sans lettre seule.</span></label></li>
+<li><label><input type="checkbox" id="g4"><span>Les deux décisions sont des losanges, et le début et les fins ont des bords ronds.</span></label></li>
+<li><label><input type="checkbox" id="g5"><span>Chaque sortie de décision dit « oui » ou « non ».</span></label></li>
+<li><label><input type="checkbox" id="g6"><span>Le schéma entier tient à l'écran.</span></label></li>
+<li><label><input type="checkbox" id="g7"><span>Les étapes sont réparties en trois groupes : Client, SAV, Entrepôt.</span></label></li>
+<li><label><input type="checkbox" id="g8"><span>Seuls les dossiers clos sans solution sont mis en évidence.</span></label></li>
+</ul>
+<p class="score"></p>
+<h3>Module 2 · Formes et liens</h3>
+<p class="proj">Projet : la réservation d'une salle</p>
+<ul class="check" data-key="mermaid-pb-grille-2">
+<li><label><input type="checkbox" id="g2-1"><span>Données, sous-processus et saisies ont chacun leur symbole.</span></label></li>
+<li><label><input type="checkbox" id="g2-2"><span>Le chemin principal se voit au premier coup d'œil.</span></label></li>
+<li><label><input type="checkbox" id="g2-3"><span>Chaque lien dit s'il s'agit d'une suite, d'un échange ou d'un arrêt.</span></label></li>
+<li><label><input type="checkbox" id="g2-4"><span>Aucun lien n'est écrit deux fois.</span></label></li>
+<li><label><input type="checkbox" id="g2-5"><span>Aucune boîte n'est étirée par son texte.</span></label></li>
+</ul>
+<p class="score"></p>
+<h3>Module 3 · Organiser un grand schéma</h3>
+<p class="proj">Projet : une réclamation client</p>
+<ul class="check" data-key="mermaid-pb-grille-3">
+<li><label><input type="checkbox" id="g3-1"><span>Les passages entre services relient des groupes.</span></label></li>
+<li><label><input type="checkbox" id="g3-2"><span>Chaque groupe se lit dans le sens qui lui convient.</span></label></li>
+<li><label><input type="checkbox" id="g3-3"><span>Les équipes apparaissent à l'intérieur de leur service.</span></label></li>
+<li><label><input type="checkbox" id="g3-4"><span>Chaque étape est placée là où le lecteur l'attend.</span></label></li>
+<li><label><input type="checkbox" id="g3-5"><span>Chaque schéma se lit d'un coup d'œil, le détail est à part.</span></label></li>
+</ul>
+<p class="score"></p>
+<h3>Module 4 · Mettre en forme et partager</h3>
+<p class="proj">Projet : publier le schéma du SAV</p>
+<ul class="check" data-key="mermaid-pb-grille-4">
+<li><label><input type="checkbox" id="g4-1"><span>Chaque style se lit à côté de l'étape qu'il colore.</span></label></li>
+<li><label><input type="checkbox" id="g4-2"><span>Le chemin principal ressort par sa couleur.</span></label></li>
+<li><label><input type="checkbox" id="g4-3"><span>Tous les schémas partagent la même apparence.</span></label></li>
+<li><label><input type="checkbox" id="g4-4"><span>Chaque étape documentée mène à sa procédure en un clic.</span></label></li>
+<li><label><input type="checkbox" id="g4-5"><span>Le schéma s'affiche là où on le lit et reste modifiable en texte.</span></label></li>
+</ul>
+<p class="score"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="aide-memoire" data-view="aide-memoire" data-where="Référence · Aide-mémoire"><div class="solo">
+<h2>Aide-mémoire</h2>
+<p class="desc">Toute la syntaxe vue dans la formation, dans l'ordre des leçons.</p>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>aide-memoire.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<div class="scroll"><table>
+<thead><tr><th>Besoin</th><th>Syntaxe</th><th>Leçon</th></tr></thead>
+<tbody>
+<tr><td>Déclarer un organigramme</td><td><code>flowchart TD</code></td><td class="n">1</td></tr>
+<tr><td>Relier deux étapes</td><td><code>A --&gt; B</code></td><td class="n">1</td></tr>
+<tr><td>Écrire un commentaire</td><td><code>%% texte</code></td><td class="n">1</td></tr>
+<tr><td>Nommer une étape</td><td><code>A[Commande reçue]</code></td><td class="n">2</td></tr>
+<tr><td>Libellé avec caractères spéciaux</td><td><code>A["Paiement (CB)"]</code></td><td class="n">2</td></tr>
+<tr><td>Décision</td><td><code>B{Paiement accepté ?}</code></td><td class="n">3</td></tr>
+<tr><td>Début ou fin</td><td><code>A([Commande reçue])</code></td><td class="n">3</td></tr>
+<tr><td>Flèche avec libellé</td><td><code>B -- oui --&gt; C</code> ou <code>B --&gt;|oui| C</code></td><td class="n">4</td></tr>
+<tr><td>Direction</td><td><code>TD</code>, <code>LR</code>, <code>RL</code>, <code>BT</code></td><td class="n">5</td></tr>
+<tr><td>Groupe</td><td><code>subgraph id [Titre]</code> … <code>end</code></td><td class="n">6</td></tr>
+<tr><td>Créer un style</td><td><code>classDef nom fill:#fde2e1,stroke:#c0392b</code></td><td class="n">7</td></tr>
+<tr><td>Appliquer un style</td><td><code>class A,B nom</code></td><td class="n">7</td></tr>
+<tr><td>Données</td><td><code>A[(Base clients)]</code></td><td class="n">8</td></tr>
+<tr><td>Sous-processus</td><td><code>A[[Facturation]]</code></td><td class="n">8</td></tr>
+<tr><td>Saisie ou sortie</td><td><code>A[/Saisie de l'adresse/]</code></td><td class="n">8</td></tr>
+<tr><td>Préparation</td><td><code>A{{Préparer le colis}}</code></td><td class="n">8</td></tr>
+<tr><td>Chemin principal</td><td><code>A ==&gt; B</code> ou <code>A == oui ==&gt; B</code></td><td class="n">9</td></tr>
+<tr><td>Chemin rare</td><td><code>A -.-&gt; B</code> ou <code>A -. non .-&gt; B</code></td><td class="n">9</td></tr>
+<tr><td>Échange dans les deux sens</td><td><code>A &lt;--&gt; B</code></td><td class="n">10</td></tr>
+<tr><td>Lien sans sens</td><td><code>A --- B</code></td><td class="n">10</td></tr>
+<tr><td>Fin en croix ou en rond</td><td><code>A --x B</code>, <code>A --o B</code></td><td class="n">10</td></tr>
+<tr><td>Plusieurs liens d'un coup</td><td><code>A --&gt; B &amp; C &amp; D</code></td><td class="n">11</td></tr>
+<tr><td>Retour à la ligne</td><td><code>A["Ligne 1&lt;br&gt;ligne 2"]</code></td><td class="n">12</td></tr>
+<tr><td>Gras et italique</td><td><code>A["`**gras** _italique_`"]</code></td><td class="n">12</td></tr>
+<tr><td>Lien vers un groupe</td><td><code>boutique --&gt; entrepot</code></td><td class="n">13</td></tr>
+<tr><td>Direction d'un groupe</td><td><code>direction TB</code>, dans le groupe</td><td class="n">14</td></tr>
+<tr><td>Groupe dans un groupe</td><td><code>subgraph</code> … <code>end</code>, imbriqués</td><td class="n">15</td></tr>
+<tr><td>Lien plus long</td><td><code>A ----&gt;|non| B</code></td><td class="n">16</td></tr>
+<tr><td>Lien invisible</td><td><code>A ~~~ B</code></td><td class="n">16</td></tr>
+<tr><td>Renvoyer à un autre schéma</td><td><code>A[[Préparation du colis]]</code></td><td class="n">17</td></tr>
+<tr><td>Style posé sur l'étape</td><td><code>A[Relancer]:::alerte</code></td><td class="n">18</td></tr>
+<tr><td>Style d'une seule étape</td><td><code>style A fill:#e6f2ff</code></td><td class="n">18</td></tr>
+<tr><td>Colorer des liens</td><td><code>linkStyle 0,1 stroke:#22875a</code></td><td class="n">19</td></tr>
+<tr><td>Thème</td><td><code>config:</code> puis <code>theme: forest</code>, entre deux lignes <code>---</code></td><td class="n">20</td></tr>
+<tr><td>Étape cliquable</td><td><code>click A href "https://…"</code></td><td class="n">21</td></tr>
+<tr><td>Intégrer dans un document</td><td>un bloc de code marqué <code>mermaid</code></td><td class="n">22</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div></section>
+
+<nav class="pager" id="pager" aria-label="Partie précédente et suivante"></nav>
+<footer><div class="in"><p>Formation construite sur le format « afin de, au moyen de, sauf que, donc ». Repères : Merrill, Mager, Sweller. Pour pratiquer : <a href="https://mermaid.live">mermaid.live</a>.</p></div></footer>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+{
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const hl = t => {
+  let h = esc(t);
+  h = h.replace(/^(\s*)(%%.*)$/gm, '$1<span class="cm">$2</span>');
+  h = h.replace(/^(\s*)(flowchart|subgraph|end|classDef|class)\b/gm, '$1<span class="kw">$2</span>');
+  h = h.replace(/(--\s[^\n]*?\s--&gt;|--&gt;\|[^|\n]*\||--&gt;)/g, '<span class="ar">$1</span>');
+  return h;
+};
+for (const pre of document.querySelectorAll('pre[data-lang=mermaid]')) {
+  const c = pre.querySelector('code');
+  c.innerHTML = hl(c.textContent);
+}
+
+const source = pre => {
+  let src = pre.textContent;
+  if (pre.dataset.base) {
+    const base = document.getElementById(pre.dataset.base);
+    if (base) src = base.textContent + '\n' + src;
+  }
+  return src;
+};
+let count = 0;
+const run = async btn => {
+  const pre = document.getElementById(btn.dataset.for);
+  const out = btn.closest('.cb').querySelector('.out');
+  if (!out.hidden) { out.hidden = true; btn.textContent = 'Aperçu'; return; }
+  out.classList.remove('err');
+  out.hidden = false;
+  if (!window.mermaid) {
+    out.classList.add('err');
+    out.textContent = "Le moteur Mermaid n'a pas pu se charger. Colle ce code dans mermaid.live pour voir le résultat.";
+    return;
+  }
+  out.textContent = 'Dessin en cours…';
+  try {
+    window.mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict', fontFamily: 'PT Serif, Georgia, serif' });
+    count += 1;
+    const result = await window.mermaid.render('mmd' + count, source(pre));
+    out.innerHTML = result.svg;
+    btn.textContent = 'Masquer';
+  } catch (e) {
+    out.classList.add('err');
+    out.textContent = 'Erreur de syntaxe : ' + String(e && e.message ? e.message : e);
+    const stray = document.getElementById('dmmd' + count);
+    if (stray) stray.remove();
+  }
+};
+const copy = async btn => {
+  const pre = document.getElementById(btn.dataset.for);
+  try {
+    await navigator.clipboard.writeText(pre.textContent);
+    btn.textContent = 'Copié';
+  } catch (e) {
+    const r = document.createRange();
+    r.selectNodeContents(pre);
+    const sel = getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+    btn.textContent = 'Sélectionné';
+  }
+  setTimeout(() => { btn.textContent = 'Copier'; }, 1600);
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.classList.contains('run')) run(b);
+  if (b.classList.contains('copy')) copy(b);
+});
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let veil = null;
+const unmax = win => {
+  win.classList.remove('max');
+  win.querySelector('.d.g').setAttribute('aria-pressed', 'false');
+  win.querySelector('.d.g').title = 'Agrandir';
+  document.body.classList.remove('locked');
+  if (veil) { veil.remove(); veil = null; }
+};
+const maxi = win => {
+  for (const w of document.querySelectorAll('.win.max')) unmax(w);
+  win.classList.remove('min');
+  win.querySelector('.d.y').setAttribute('aria-pressed', 'false');
+  win.classList.add('max');
+  win.querySelector('.d.g').setAttribute('aria-pressed', 'true');
+  win.querySelector('.d.g').title = 'Rétablir';
+  document.body.classList.add('locked');
+  veil = document.createElement('div');
+  veil.className = 'veil';
+  veil.addEventListener('click', () => unmax(win));
+  document.body.appendChild(veil);
+};
+document.addEventListener('click', e => {
+  const d = e.target.closest('.d');
+  if (!d) return;
+  const win = d.closest('.win');
+  if (d.classList.contains('r')) {
+    if (win.classList.contains('max')) unmax(win);
+    goNext(win.closest('[data-view]').dataset.view);
+  } else if (d.classList.contains('y')) {
+    if (win.classList.contains('max')) unmax(win);
+    const on = win.classList.toggle('min');
+    d.setAttribute('aria-pressed', String(on));
+    d.title = on ? 'Rétablir' : 'Réduire';
+  } else if (d.classList.contains('g')) {
+    if (win.classList.contains('max')) unmax(win); else maxi(win);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const w = document.querySelector('.win.max');
+  if (w) unmax(w);
+});
+
+const plan = document.getElementById('plan');
+const planbtn = document.getElementById('planbtn');
+const links = [...plan.querySelectorAll('a[href^="#"]')];
+const order = links.map(a => a.getAttribute('href').slice(1));
+const views = new Map([...document.querySelectorAll('[data-view]')].map(v => [v.dataset.view, v]));
+const pager = document.getElementById('pager');
+const prevbar = document.getElementById('prevbar');
+const where = document.getElementById('where');
+let current = 'accueil';
+let pveil = null;
+const closePlan = () => {
+  plan.classList.remove('open');
+  planbtn.setAttribute('aria-expanded', 'false');
+  if (pveil) { pveil.remove(); pveil = null; }
+};
+const openPlan = () => {
+  plan.classList.add('open');
+  planbtn.setAttribute('aria-expanded', 'true');
+  window.scrollTo(0, 0);
+};
+planbtn.addEventListener('click', () => { if (plan.classList.contains('open')) closePlan(); else openPlan(); });
+plan.addEventListener('click', e => { if (e.target.closest('a')) closePlan(); });
+const labelOf = id => { const a = links.find(l => l.getAttribute('href') === '#' + id); return a ? a.dataset.label : ''; };
+const show = (id, atTop, instant) => {
+  if (!views.has(id)) id = 'accueil';
+  for (const w of document.querySelectorAll('.win.max')) unmax(w);
+  current = id;
+  for (const a of links) a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+  closePlan();
+  const how = instant ? 'instant' : 'auto';
+  if (atTop || id === 'accueil') { window.scrollTo({ top: 0, behavior: how }); return; }
+  window.scrollTo({ top: views.get(id).getBoundingClientRect().top + window.scrollY, behavior: how });
+};
+const go = id => { if (location.hash === '#' + id) show(id); else location.hash = id; };
+const goNext = from => {
+  const i = order.indexOf(from || current);
+  go(order[i + 1] || order[0]);
+};
+plan.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); show(location.hash.slice(1)); }
+});
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePlan(); });
+show(location.hash.slice(1) || 'accueil', !location.hash, true);
+
+for (const list of document.querySelectorAll('ul.check')) {
+  const key = list.dataset.key || 'mermaid-pb-grille';
+  const boxes = [...list.querySelectorAll('input')];
+  const score = list.nextElementSibling;
+  const total = boxes.length;
+  const showScore = () => {
+    const n = boxes.filter(b => b.checked).length;
+    score.textContent = n + (n > 1 ? ' critères' : ' critère') + ' sur ' + total + ' ' + (n > 1 ? 'remplis' : 'rempli') + '.';
+  };
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { saved = {}; }
+  for (const b of boxes) {
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', () => {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
+      showScore();
+    });
+  }
+  showScore();
+}
+}
+</script>
+</body>
+</html>
