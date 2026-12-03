@@ -19,7 +19,7 @@
    Pastilles des fenêtres : rouge = section suivante, orange = réduire la fenêtre à sa barre, vert = agrandir la fenêtre au-dessus de la page (Échap ou clic à côté pour revenir)
    Sections : deux colonnes (texte 5/11, fenêtre 6/11), alternées, écart 88 px, 120 px de marge verticale, 1160 px de large au plus ; empilées sous 1100 px
    Barre de défilement : poignée gris clair #d4d4d4 (plus foncée au survol, #bdbdbd), fond transparent
-   Mode Écrire : interrupteur « Lire | Écrire » en verre dépoli, façon « Liquid Glass » d'iOS, flottant en bas à gauche de l'écran ; sa pastille se tire d'un côté à l'autre du doigt ou de la souris et revient en place avec un petit rebond ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, compteur et « Recommencer » sous le code, « Aperçu » dessine ce qu'on a écrit ; les explications « Donc » aussi, tapées directement sur le texte sans changer la mise en page ; tout reste en mémoire dans le navigateur
+   Mode Écrire : interrupteur « Lire | Écrire » en verre (fond blanc à 20 %, bordure blanche à 30 %, flou léger de 2 px, halo blanc intérieur), flottant en bas à gauche de l'écran ; sa pastille se tire d'un côté à l'autre du doigt ou de la souris et revient en place avec un petit rebond ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, compteur et « Recommencer » sous le code, « Aperçu » dessine ce qu'on a écrit ; les explications « Donc » aussi, tapées directement sur le texte sans changer la mise en page ; tout reste en mémoire dans le navigateur
    À éviter : toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés */
 /* VOICE calm product page, like typora.io: white, thin, airy, monochrome
    IDEA each part of the course is a feature band: thin title and grey text on one side, a macOS editor window holding the lesson as a serif document on the other
@@ -168,11 +168,11 @@ footer p{margin:0;line-height:1.8}
 .pager a:hover{color:var(--link)}
 .pager a span{font-size:13px;color:var(--grey)}
 .where{display:none}
-.mode{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:26px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);box-shadow:0 12px 32px -12px rgba(0,0,0,.38),0 1px 2px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 1px rgba(0,0,0,.05);touch-action:none;-webkit-user-select:none;user-select:none}
-.mode .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:22px;background:rgba(255,255,255,.78);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(0,0,0,.06),0 3px 10px -3px rgba(0,0,0,.2);transform:translateX(0) scale(1);transition:transform .45s cubic-bezier(.3,1.45,.5,1),background .25s,box-shadow .25s;pointer-events:none}
-.mode[data-i="1"] .thumb{transform:translateX(100%) scale(1)}
-.mode.drag .thumb{transition:background .2s,box-shadow .2s;background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 3px 8px rgba(255,255,255,.65),inset 0 -3px 6px rgba(0,0,0,.05),0 8px 22px -8px rgba(0,0,0,.3)}
-.mode button{position:relative;z-index:1;font:15px var(--sans);color:#555;background:none;border:0;border-radius:22px;padding:8px 18px;min-height:40px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mode{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:0.35em;padding:0.4em;border-radius:1em;border:3px solid hsl(0 0% 100% / 0.3);background:hsl(0 0% 100% / 0.2);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:inset 0 0 8px 1px hsl(0 0% 100% / 0.6),0 8px 24px -10px rgba(0,0,0,.28);touch-action:none;-webkit-user-select:none;user-select:none}
+.mode .thumb{position:absolute;top:0.4em;bottom:0.4em;left:0.4em;width:calc(50% - 0.4em - 0.175em);border-radius:0.5em;border:1px solid hsl(0 0% 100% / 0.6);background:hsl(0 0% 100% / 0.2);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:inset 0 0 4px 1px hsl(0 0% 100% / 0.6),0 0 0 1px rgba(0,0,0,.07),0 2px 8px -3px rgba(0,0,0,.18);transform:translateX(0) scale(1);transition:transform .45s cubic-bezier(.3,1.45,.5,1);pointer-events:none}
+.mode[data-i="1"] .thumb{transform:translateX(calc(100% + 0.35em)) scale(1)}
+.mode.drag .thumb{transition:none}
+.mode button{position:relative;z-index:1;font:15px var(--sans);color:#555;background:none;border:0;border-radius:0.5em;padding:0.5em 1em;min-height:40px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mode button[aria-pressed=true]{color:#111}
 .mode button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
 @media(prefers-reduced-motion:reduce){.mode .thumb{transition:none}}
@@ -1598,7 +1598,8 @@ let swallow = 0;
 for (const b of modeBtns) b.addEventListener('click', () => { if (Date.now() < swallow) return; setMode(b.dataset.mode); });
 modeEl.addEventListener('pointerdown', e => {
   if (e.button !== 0) return;
-  drag = { id: e.pointerId, x0: e.clientX, tw: thumb.offsetWidth, start: modeEl.dataset.i === '1' ? thumb.offsetWidth : 0, moved: false, x: 0 };
+  const step = modeBtns[1].offsetLeft - modeBtns[0].offsetLeft;
+  drag = { id: e.pointerId, x0: e.clientX, tw: step, start: modeEl.dataset.i === '1' ? step : 0, moved: false, x: 0 };
 });
 modeEl.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return;
@@ -1610,7 +1611,7 @@ modeEl.addEventListener('pointermove', e => {
   }
   if (!drag.moved) return;
   drag.x = Math.max(-6, Math.min(drag.tw + 6, drag.start + dx));
-  thumb.style.transform = 'translateX(' + drag.x + 'px) scale(1.14)';
+  thumb.style.transform = 'translateX(' + drag.x + 'px) scale(1.08)';
 });
 const endDrag = e => {
   if (!drag || (e && e.pointerId !== drag.id)) return;
