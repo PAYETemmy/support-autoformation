@@ -1611,7 +1611,7 @@ modeEl.addEventListener('pointerdown', e => {
 modeEl.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return;
   const dx = e.clientX - drag.x0;
-  if (!drag.moved && Math.abs(dx) > 4) {
+  if (!drag.moved && Math.abs(dx) > (e.pointerType === 'touch' ? 10 : 4)) {
     drag.moved = true;
     modeEl.classList.add('drag', 'press');
     clearTimeout(pressT);
@@ -1625,6 +1625,10 @@ const endDrag = e => {
   if (!drag || (e && e.pointerId !== drag.id)) return;
   if (drag.moved) {
     setMode(drag.x > drag.tw / 2 ? 'ecrire' : 'lire');
+    swallow = Date.now() + 350;
+  } else if (e && e.type === 'pointerup') {
+    const r = modeEl.getBoundingClientRect();
+    setMode(e.clientX - r.left > r.width / 2 ? 'ecrire' : 'lire');
     swallow = Date.now() + 350;
   }
   clearTimeout(pressT);
