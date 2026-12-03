@@ -19,7 +19,7 @@
    Pastilles des fenêtres : rouge = section suivante, orange = réduire la fenêtre à sa barre, vert = agrandir la fenêtre au-dessus de la page (Échap ou clic à côté pour revenir)
    Sections : deux colonnes (texte 5/11, fenêtre 6/11), alternées, écart 88 px, 120 px de marge verticale, 1160 px de large au plus ; empilées sous 1100 px
    Barre de défilement : poignée gris clair #d4d4d4 (plus foncée au survol, #bdbdbd), fond transparent
-   Mode Écrire : interrupteur « Lire | Écrire » en haut à droite ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, compteur et « Recommencer » sous le code, « Aperçu » dessine ce qu'on a écrit ; les explications « Donc » aussi, tapées directement sur le texte sans changer la mise en page ; tout reste en mémoire dans le navigateur
+   Mode Écrire : interrupteur « Lire | Écrire » flottant en bas à gauche de l'écran ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, compteur et « Recommencer » sous le code, « Aperçu » dessine ce qu'on a écrit ; les explications « Donc » aussi, tapées directement sur le texte sans changer la mise en page ; tout reste en mémoire dans le navigateur
    À éviter : toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés */
 /* VOICE calm product page, like typora.io: white, thin, airy, monochrome
    IDEA each part of the course is a feature band: thin title and grey text on one side, a macOS editor window holding the lesson as a serif document on the other
@@ -168,7 +168,7 @@ footer p{margin:0;line-height:1.8}
 .pager a:hover{color:var(--link)}
 .pager a span{font-size:13px;color:var(--grey)}
 .where{display:none}
-.mode{display:inline-flex;flex:none;margin-left:auto;border:1px solid #e3e3e3;border-radius:20px;padding:2px}
+.mode{display:inline-flex;position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;border:1px solid #e3e3e3;border-radius:20px;padding:2px;background:#ffffff;box-shadow:0 8px 22px -10px rgba(0,0,0,.3)}
 .mode button{font:14px var(--sans);color:var(--grey);background:none;border:0;border-radius:18px;padding:6px 14px;min-height:34px;cursor:pointer}
 .mode button[aria-pressed=true]{background:#efefef;color:#111}
 .mode button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
@@ -224,7 +224,6 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 <button type="button" class="planbtn" id="planbtn" aria-controls="plan" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Plan</button>
 <a class="brand" href="#accueil">Mermaid par les problèmes</a>
 <span class="where" id="where"></span>
-<div class="mode" role="group" aria-label="Mode de lecture"><button type="button" data-mode="lire" aria-pressed="true">Lire</button><button type="button" data-mode="ecrire" aria-pressed="false">Écrire</button></div>
 </div></nav>
 
 <div class="app">
@@ -304,7 +303,7 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 <ul class="legend"><li><span class="c but">afin de</span> le but</li><li><span class="c moy">au moyen de</span> le moyen</li><li><span class="c imp">sauf que</span> l'impasse</li><li><span class="c don">donc</span> l'action corrective</li></ul>
 </div>
 </div>
-<p class="hint">Les pastilles des fenêtres fonctionnent : rouge pour passer à la suite, orange pour réduire, vert pour agrandir. En haut à droite, « Écrire » te laisse recopier chaque code par-dessus son modèle, pour l'apprendre en l'écrivant.</p>
+<p class="hint">Les pastilles des fenêtres fonctionnent : rouge pour passer à la suite, orange pour réduire, vert pour agrandir. En bas à gauche de l'écran, « Écrire » te laisse recopier chaque code par-dessus son modèle, pour l'apprendre en l'écrivant.</p>
 <div class="win parcours">
 <div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>parcours.md <em>— Modifié</em></span><div></div></div>
 <div class="doc">
@@ -352,7 +351,7 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 <tr><td>Navigation</td><td><b>tout sur une seule page, à plat</b>, qu'on fait défiler du début à la fin ; le plan en haut de la page, sur fond <span class="sw" style="background:#f7f7f7"></span>#f7f7f7, une colonne par module, renvoie à chaque partie ; la barre du haut n'est jamais fixe ; la pastille rouge d'une fenêtre descend à la partie suivante ; la grille d'évaluation et l'aide-mémoire ont chacun leur section ; leçons en préparation en gris clair</td></tr>
 <tr><td>Fond alterné</td><td>dans les modules, un contenu sur deux (leçons et projets) en <span class="sw" style="background:#f8f9fb"></span>#f8f9fb, en commençant par la leçon 0 ; la présentation, la grille d'évaluation et l'aide-mémoire restent en blanc</td></tr>
 <tr><td>Écran étroit</td><td>sous 1100 px, le texte passe au-dessus de la fenêtre ; sous 900 px (téléphone), le plan se replie : le bouton « Plan », en haut à gauche, l'ouvre en haut de la page, et il se referme dès qu'on choisit une partie, vers laquelle la page descend</td></tr>
-<tr><td>Mode Écrire</td><td>un interrupteur « Lire | Écrire » en haut à droite. En mode Écrire, chaque code devient un modèle <span class="sw" style="background:#c2c7cd"></span>gris clair à recopier par-dessus : les lettres justes passent en noir, les erreurs en rouge soulignées ; « Entrée » reprend l'indentation du modèle ; sous le code, un compteur de caractères justes et « Recommencer » ; « Aperçu » dessine ce qu'on a écrit. Les explications « Donc » se réécrivent aussi, directement sur le texte, sans champ ni fond : on clique dedans, les lettres grises passent au noir à mesure qu'on tape, et la mise en page ne bouge pas ; le texte tapé et le mode choisi restent en mémoire dans le navigateur</td></tr>
+<tr><td>Mode Écrire</td><td>un interrupteur « Lire | Écrire » flottant en bas à gauche de l'écran. En mode Écrire, chaque code devient un modèle <span class="sw" style="background:#c2c7cd"></span>gris clair à recopier par-dessus : les lettres justes passent en noir, les erreurs en rouge soulignées ; « Entrée » reprend l'indentation du modèle ; sous le code, un compteur de caractères justes et « Recommencer » ; « Aperçu » dessine ce qu'on a écrit. Les explications « Donc » se réécrivent aussi, directement sur le texte, sans champ ni fond : on clique dedans, les lettres grises passent au noir à mesure qu'on tape, et la mise en page ne bouge pas ; le texte tapé et le mode choisi restent en mémoire dans le navigateur</td></tr>
 <tr><td>Barre de défilement</td><td>poignée gris clair <span class="sw" style="background:#d4d4d4"></span>#d4d4d4, arrondie, sur fond transparent ; un peu plus foncée au survol</td></tr>
 <tr><td>À éviter</td><td>toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés</td></tr>
 </tbody></table></div>
@@ -1371,6 +1370,8 @@ flowchart LR
 <footer><div class="in"><p>Formation construite sur le format « afin de, au moyen de, sauf que, donc ». Repères : Merrill, Mager, Sweller. Pour pratiquer : <a href="https://mermaid.live">mermaid.live</a>.</p></div></footer>
 </div>
 </div>
+
+<div class="mode" role="group" aria-label="Mode de lecture"><button type="button" data-mode="lire" aria-pressed="true">Lire</button><button type="button" data-mode="ecrire" aria-pressed="false">Écrire</button></div>
 
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>
