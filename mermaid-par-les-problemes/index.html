@@ -13,7 +13,7 @@
    Texte courant : même police, 16 px, gris #7d7d7d, interligne 1,8 ; libellés 20 px #333333
    Fenêtres : document en PT Serif 17 px #2b2b2b ; barre macOS 30 px dégradée #ececec → #d9d9d9, pastilles #ff5f57 #febc2e #28c840, nom du fichier centré + « — Modifié » en gris, coins 6 px, ombre douce
    Code : Source Code Pro 13,5 px, fond #f8f8f8, bordure #e7eaed ; mots-clés violet, flèches orange, commentaires gris
-   Navigation : tout sur une seule page, à plat, qu'on fait défiler du début à la fin ; le plan en haut, en colonnes, fond #f7f7f7, renvoie à chaque partie ; barre du haut jamais fixe ; la pastille rouge descend à la partie suivante ; leçons en préparation en gris clair ; sous 900 px, le plan se replie derrière le bouton « Plan », et un petit bouton rond fixé en bas à gauche l'ouvre de n'importe où
+   Navigation : tout sur une seule page, à plat, qu'on fait défiler du début à la fin ; le plan en haut, en colonnes, fond #f7f7f7, renvoie à chaque partie ; barre du haut jamais fixe ; la pastille rouge descend à la partie suivante ; leçons en préparation en gris clair ; sous 900 px, le plan se replie derrière le bouton « Plan », et un petit bouton rond fixé en bas à gauche l'affiche par-dessus la page, là où on est
    Fond alterné : dans les modules, un contenu sur deux (leçons et projets) en #f8f9fb ; présentation, grille et aide-mémoire en blanc
    Couleurs : fond blanc, filets #e6e6e6, liens #4183c4 ; couleur réservée aux connecteurs : afin de #2f6fb3, au moyen de #9a6412, sauf que #c8432f, donc #22875a
    Pastilles des fenêtres : rouge = section suivante, orange = réduire la fenêtre à sa barre, vert = agrandir la fenêtre au-dessus de la page (Échap ou clic à côté pour revenir)
@@ -166,6 +166,9 @@ footer p{margin:0;line-height:1.8}
 .pager a{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:100%;color:var(--txt);font-size:17px;text-decoration:none;padding:10px 28px}
 .pager a:hover{color:var(--link)}
 .pager a span{font-size:13px;color:var(--grey)}
+.sheetclose{display:none}
+.plan.sheet{display:block;position:fixed;top:0;left:0;right:0;bottom:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 12px calc(140px + env(safe-area-inset-bottom))}
+.plan.sheet .sheetclose{display:block;position:sticky;top:0;z-index:1;margin:0 -12px 6px;width:calc(100% + 24px);text-align:right;font:15px var(--sans);color:var(--txt);background:#f7f7f7;border:0;padding:16px 20px;min-height:48px;cursor:pointer}
 .fab{display:none;position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid #e3e3e3;background:#ffffff;box-shadow:0 8px 22px -8px rgba(0,0,0,.3);cursor:pointer;place-items:center;padding:0}
 .fab svg{width:20px;height:20px;stroke:#333;fill:none;stroke-width:1.8;stroke-linecap:round}
 .fab:focus-visible{outline:2px solid var(--link);outline-offset:2px}
@@ -197,6 +200,7 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 
 <div class="app">
 <aside class="plan" id="plan" aria-label="Plan de la formation">
+<button type="button" class="sheetclose" id="sheetclose">Fermer ×</button>
 <div class="plan-in">
 <div class="grp">
 <h5>Présentation</h5>
@@ -319,7 +323,7 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 <tr><td>Listes à icônes</td><td>icône au trait de 20 px, libellé 20 px, description grise 15 px</td></tr>
 <tr><td>Navigation</td><td><b>tout sur une seule page, à plat</b>, qu'on fait défiler du début à la fin ; le plan en haut de la page, sur fond <span class="sw" style="background:#f7f7f7"></span>#f7f7f7, une colonne par module, renvoie à chaque partie ; la barre du haut n'est jamais fixe ; la pastille rouge d'une fenêtre descend à la partie suivante ; la grille d'évaluation et l'aide-mémoire ont chacun leur section ; leçons en préparation en gris clair</td></tr>
 <tr><td>Fond alterné</td><td>dans les modules, un contenu sur deux (leçons et projets) en <span class="sw" style="background:#f8f9fb"></span>#f8f9fb, en commençant par la leçon 0 ; la présentation, la grille d'évaluation et l'aide-mémoire restent en blanc</td></tr>
-<tr><td>Écran étroit</td><td>sous 1100 px, le texte passe au-dessus de la fenêtre ; sous 900 px (téléphone), le plan se replie : le bouton « Plan », en haut à gauche, l'ouvre en haut de la page, et il se referme dès qu'on choisit une partie, vers laquelle la page descend ; un petit bouton rond, fixé en bas à gauche, ouvre le plan de n'importe où dans la page</td></tr>
+<tr><td>Écran étroit</td><td>sous 1100 px, le texte passe au-dessus de la fenêtre ; sous 900 px (téléphone), le plan se replie : le bouton « Plan », en haut à gauche, l'ouvre en haut de la page, et il se referme dès qu'on choisit une partie, vers laquelle la page descend ; un petit bouton rond, fixé en bas à gauche, affiche le plan par-dessus la page, là où on est, sans la faire bouger ; « Fermer » ou le choix d'une partie le referme</td></tr>
 <tr><td>Barre de défilement</td><td>poignée gris clair <span class="sw" style="background:#d4d4d4"></span>#d4d4d4, arrondie, sur fond transparent ; un peu plus foncée au survol</td></tr>
 <tr><td>À éviter</td><td>toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés</td></tr>
 </tbody></table></div>
@@ -1469,6 +1473,8 @@ let current = 'accueil';
 let pveil = null;
 const closePlan = () => {
   plan.classList.remove('open');
+  plan.classList.remove('sheet');
+  document.body.classList.remove('locked');
   planbtn.setAttribute('aria-expanded', 'false');
   if (pveil) { pveil.remove(); pveil = null; }
 };
@@ -1478,7 +1484,13 @@ const openPlan = () => {
   window.scrollTo(0, 0);
 };
 planbtn.addEventListener('click', () => { if (plan.classList.contains('open')) closePlan(); else openPlan(); });
-document.getElementById('fab').addEventListener('click', () => { if (plan.classList.contains('open') && window.scrollY < 10) closePlan(); else openPlan(); });
+const openSheet = () => {
+  plan.classList.add('sheet');
+  plan.scrollTop = 0;
+  document.body.classList.add('locked');
+};
+document.getElementById('fab').addEventListener('click', () => { if (plan.classList.contains('sheet')) closePlan(); else openSheet(); });
+document.getElementById('sheetclose').addEventListener('click', () => closePlan());
 plan.addEventListener('click', e => { if (e.target.closest('a')) closePlan(); });
 const labelOf = id => { const a = links.find(l => l.getAttribute('href') === '#' + id); return a ? a.dataset.label : ''; };
 const show = (id, atTop, instant) => {
