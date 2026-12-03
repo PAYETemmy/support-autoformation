@@ -19,6 +19,7 @@
    Pastilles des fenêtres : rouge = section suivante, orange = réduire la fenêtre à sa barre, vert = agrandir la fenêtre au-dessus de la page (Échap ou clic à côté pour revenir)
    Sections : deux colonnes (texte 5/11, fenêtre 6/11), alternées, écart 88 px, 120 px de marge verticale, 1160 px de large au plus ; empilées sous 1100 px
    Barre de défilement : poignée gris clair #d4d4d4 (plus foncée au survol, #bdbdbd), fond transparent
+   Mode Écrire : interrupteur « Lire | Écrire » en haut à droite ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, compteur et « Recommencer » sous le code, « Aperçu » dessine ce qu'on a écrit ; tout reste en mémoire dans le navigateur
    À éviter : toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés */
 /* VOICE calm product page, like typora.io: white, thin, airy, monochrome
    IDEA each part of the course is a feature band: thin title and grey text on one side, a macOS editor window holding the lesson as a serif document on the other
@@ -40,8 +41,8 @@ a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 nav.top{background:#ffffff}
 nav.top .in{height:60px;padding:0 20px;display:flex;align-items:center;gap:16px}
-nav.top .brand{font-size:19px;color:var(--ink);white-space:nowrap;text-decoration:none}
-nav.top .brand{flex:none}
+nav.top .brand{font-size:19px;color:var(--ink);white-space:nowrap;text-decoration:none;min-width:0;overflow:hidden;text-overflow:ellipsis}
+nav.top .brand{flex:0 1 auto}
 nav.top .links{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:0 1 auto;margin-left:auto}
 nav.top .links::-webkit-scrollbar{display:none}
 nav.top .links a{flex:none;color:var(--grey);font-size:15px;white-space:nowrap;padding:6px 0}
@@ -138,7 +139,7 @@ footer .in{padding:24px max(4vw,16px) 40px;font-size:14px;color:var(--grey)}
 footer h4{font-weight:400;font-size:15px;color:var(--txt);margin:0 0 10px}
 footer a{color:var(--link)}
 footer p{margin:0;line-height:1.8}
-.planbtn{display:none;align-items:center;gap:8px;font:15px var(--sans);color:var(--txt);background:#ffffff;border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-height:40px;cursor:pointer}
+.planbtn{flex:none;display:none;align-items:center;gap:8px;font:15px var(--sans);color:var(--txt);background:#ffffff;border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-height:40px;cursor:pointer}
 .planbtn svg{width:18px;height:18px;stroke:#333;fill:none;stroke-width:1.6;stroke-linecap:round}
 .where{margin-left:auto;color:var(--grey);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .app{display:block}
@@ -166,6 +167,27 @@ footer p{margin:0;line-height:1.8}
 .pager a{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:100%;color:var(--txt);font-size:17px;text-decoration:none;padding:10px 28px}
 .pager a:hover{color:var(--link)}
 .pager a span{font-size:13px;color:var(--grey)}
+.where{display:none}
+.mode{display:inline-flex;flex:none;margin-left:auto;border:1px solid #e3e3e3;border-radius:20px;padding:2px}
+.mode button{font:14px var(--sans);color:var(--grey);background:none;border:0;border-radius:18px;padding:6px 14px;min-height:34px;cursor:pointer}
+.mode button[aria-pressed=true]{background:#efefef;color:#111}
+.mode button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+.wscroll{display:none;overflow-x:auto}
+.writing .cb pre[data-lang=mermaid]{display:none}
+.writing .wscroll{display:block}
+.write{display:grid;min-width:100%;width:max-content;font:13.5px/1.6 "Source Code Pro",monospace}
+.write:focus-within{box-shadow:inset 0 0 0 2px rgba(65,131,196,.3)}
+.wview,.write textarea{grid-area:1/1;margin:0;padding:12px 16px;font:inherit;white-space:pre;tab-size:4;letter-spacing:normal;border:0}
+.wview{color:#222}
+.wview .rest{color:#c2c7cd}
+.wview .ko{color:var(--imp);text-decoration:underline wavy;text-decoration-thickness:1px}
+.write.done .wview{color:var(--don)}
+.write textarea{box-sizing:border-box;width:100%;height:100%;min-height:0;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:#111;resize:none;outline:none;overflow:hidden}
+.write textarea::selection{background:rgba(65,131,196,.25)}
+.wbar{display:none;justify-content:space-between;align-items:center;gap:8px;padding:4px 6px 4px 16px;border-top:1px solid #eeeeee;font:13px var(--sans);color:var(--grey)}
+.writing .wbar{display:flex}
+.write.done + .wbar,.wbar.done{color:var(--don)}
+@media(max-width:600px){.write{font-size:16px}.mode button{padding:6px 11px}}
 .todo-note{font:14px var(--sans);color:var(--grey);border-top:1px solid #eeeeee;padding-top:12px;margin:18px 0 0}
 tr.mod td{background:#f8f8f8;font-weight:700}
 @media(max-width:1100px){.band .in{grid-template-columns:minmax(0,1fr)}.band.flip .txt{order:0}.txt{position:static}}
@@ -190,6 +212,7 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 <button type="button" class="planbtn" id="planbtn" aria-controls="plan" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Plan</button>
 <a class="brand" href="#accueil">Mermaid par les problèmes</a>
 <span class="where" id="where"></span>
+<div class="mode" role="group" aria-label="Mode de lecture"><button type="button" data-mode="lire" aria-pressed="true">Lire</button><button type="button" data-mode="ecrire" aria-pressed="false">Écrire</button></div>
 </div></nav>
 
 <div class="app">
@@ -269,7 +292,7 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 <ul class="legend"><li><span class="c but">afin de</span> le but</li><li><span class="c moy">au moyen de</span> le moyen</li><li><span class="c imp">sauf que</span> l'impasse</li><li><span class="c don">donc</span> l'action corrective</li></ul>
 </div>
 </div>
-<p class="hint">Les pastilles des fenêtres fonctionnent : rouge pour passer à la suite, orange pour réduire, vert pour agrandir.</p>
+<p class="hint">Les pastilles des fenêtres fonctionnent : rouge pour passer à la suite, orange pour réduire, vert pour agrandir. En haut à droite, « Écrire » te laisse recopier chaque code par-dessus son modèle, pour l'apprendre en l'écrivant.</p>
 <div class="win parcours">
 <div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>parcours.md <em>— Modifié</em></span><div></div></div>
 <div class="doc">
@@ -317,6 +340,7 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 <tr><td>Navigation</td><td><b>tout sur une seule page, à plat</b>, qu'on fait défiler du début à la fin ; le plan en haut de la page, sur fond <span class="sw" style="background:#f7f7f7"></span>#f7f7f7, une colonne par module, renvoie à chaque partie ; la barre du haut n'est jamais fixe ; la pastille rouge d'une fenêtre descend à la partie suivante ; la grille d'évaluation et l'aide-mémoire ont chacun leur section ; leçons en préparation en gris clair</td></tr>
 <tr><td>Fond alterné</td><td>dans les modules, un contenu sur deux (leçons et projets) en <span class="sw" style="background:#f8f9fb"></span>#f8f9fb, en commençant par la leçon 0 ; la présentation, la grille d'évaluation et l'aide-mémoire restent en blanc</td></tr>
 <tr><td>Écran étroit</td><td>sous 1100 px, le texte passe au-dessus de la fenêtre ; sous 900 px (téléphone), le plan se replie : le bouton « Plan », en haut à gauche, l'ouvre en haut de la page, et il se referme dès qu'on choisit une partie, vers laquelle la page descend</td></tr>
+<tr><td>Mode Écrire</td><td>un interrupteur « Lire | Écrire » en haut à droite. En mode Écrire, chaque code devient un modèle <span class="sw" style="background:#c2c7cd"></span>gris clair à recopier par-dessus : les lettres justes passent en noir, les erreurs en rouge soulignées ; « Entrée » reprend l'indentation du modèle ; sous le code, un compteur de caractères justes et « Recommencer » ; « Aperçu » dessine ce qu'on a écrit ; le texte tapé et le mode choisi restent en mémoire dans le navigateur</td></tr>
 <tr><td>Barre de défilement</td><td>poignée gris clair <span class="sw" style="background:#d4d4d4"></span>#d4d4d4, arrondie, sur fond transparent ; un peu plus foncée au survol</td></tr>
 <tr><td>À éviter</td><td>toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés</td></tr>
 </tbody></table></div>
@@ -1352,8 +1376,97 @@ for (const pre of document.querySelectorAll('pre[data-lang=mermaid]')) {
   c.innerHTML = hl(c.textContent);
 }
 
+const WKEY = 'mermaid-pb-ecrit';
+let typedStore = {};
+try { typedStore = JSON.parse(localStorage.getItem(WKEY) || '{}') || {}; } catch (e) { typedStore = {}; }
+const saveTyped = () => { try { localStorage.setItem(WKEY, JSON.stringify(typedStore)); } catch (e) {} };
+const writes = new Map();
+for (const pre of document.querySelectorAll('pre[data-lang=mermaid]')) {
+  const expected = pre.textContent;
+  const lines = expected.split('\n');
+  const wscroll = document.createElement('div');
+  wscroll.className = 'wscroll';
+  const box = document.createElement('div');
+  box.className = 'write';
+  const view = document.createElement('div');
+  view.className = 'wview';
+  view.setAttribute('aria-hidden', 'true');
+  const ta = document.createElement('textarea');
+  ta.rows = 1;
+  ta.cols = 1;
+  ta.spellcheck = false;
+  ta.setAttribute('autocapitalize', 'off');
+  ta.setAttribute('autocomplete', 'off');
+  ta.setAttribute('autocorrect', 'off');
+  ta.setAttribute('wrap', 'off');
+  ta.setAttribute('aria-label', 'Recopie ce code par-dessus le modèle');
+  box.append(view, ta);
+  wscroll.appendChild(box);
+  const wbar = document.createElement('div');
+  wbar.className = 'wbar';
+  const prog = document.createElement('span');
+  const reset = document.createElement('button');
+  reset.type = 'button';
+  reset.textContent = 'Recommencer';
+  wbar.append(prog, reset);
+  pre.after(wscroll);
+  wscroll.after(wbar);
+  const draw = () => {
+    const t = ta.value;
+    let h = '';
+    let ok = 0;
+    for (let i = 0; i < t.length; i++) {
+      const ch = t[i];
+      if (ch === '\n') { h += '\n'; if (expected[i] === '\n') ok++; continue; }
+      if (ch === expected[i]) { ok++; h += esc(ch); }
+      else h += '<span class="ko">' + (ch === ' ' ? '·' : esc(ch)) + '</span>';
+    }
+    h += '<span class="rest">' + esc(expected.slice(t.length)) + '</span>';
+    view.innerHTML = h + '\n';
+    const done = t.replace(/\s+$/, '') === expected.replace(/\s+$/, '');
+    box.classList.toggle('done', done);
+    wbar.classList.toggle('done', done);
+    prog.textContent = done ? 'Recopié sans faute' : ok + ' / ' + expected.length + ' caractères justes';
+  };
+  ta.value = typedStore[pre.id] || '';
+  ta.addEventListener('input', () => {
+    if (ta.value) typedStore[pre.id] = ta.value; else delete typedStore[pre.id];
+    saveTyped();
+    draw();
+  });
+  ta.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    const next = ta.value.slice(0, ta.selectionStart).split('\n').length;
+    const indent = ((lines[next] || '').match(/^ */) || [''])[0];
+    ta.setRangeText('\n' + indent, ta.selectionStart, ta.selectionEnd, 'end');
+    ta.dispatchEvent(new Event('input'));
+  });
+  reset.addEventListener('click', () => {
+    ta.value = '';
+    delete typedStore[pre.id];
+    saveTyped();
+    draw();
+    ta.focus();
+  });
+  draw();
+  writes.set(pre.id, ta);
+}
+const MKEY = 'mermaid-pb-mode';
+const modeBtns = [...document.querySelectorAll('.mode button')];
+const setMode = m => {
+  document.body.classList.toggle('writing', m === 'ecrire');
+  for (const b of modeBtns) b.setAttribute('aria-pressed', String(b.dataset.mode === m));
+  try { localStorage.setItem(MKEY, m); } catch (e) {}
+};
+for (const b of modeBtns) b.addEventListener('click', () => setMode(b.dataset.mode));
+let mode0 = 'lire';
+try { mode0 = localStorage.getItem(MKEY) || 'lire'; } catch (e) {}
+setMode(mode0);
+
 const source = pre => {
-  let src = pre.textContent;
+  const mine = writes.get(pre.id);
+  let src = document.body.classList.contains('writing') && mine && mine.value.trim() ? mine.value : pre.textContent;
   if (pre.dataset.base) {
     const base = document.getElementById(pre.dataset.base);
     if (base) src = base.textContent + '\n' + src;
