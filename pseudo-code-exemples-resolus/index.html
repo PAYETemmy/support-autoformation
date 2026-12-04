@@ -13,7 +13,7 @@
    Titres : Century Gothic (repli Questrial), graisse normale, 38 à 56 px, #111111
    Texte courant : même police, 16 px, gris #7d7d7d, interligne 1,8 ; libellés 20 px #333333
    Fenêtres : document en PT Serif 17 px #2b2b2b ; barre macOS 30 px dégradée #ececec → #d9d9d9, pastilles #ff5f57 #febc2e #28c840, nom du fichier centré + « — Modifié » en gris, coins 6 px, ombre douce
-   Code : Source Code Pro 13,5 px (11,5 px sur téléphone), fond #f8f8f8, bordure #e7eaed ; mots-clés violet, flèches orange, commentaires gris
+   Code : Source Code Pro 13,5 px (11,5 px sur téléphone, 13 px dans une fenêtre agrandie sur téléphone), fond #f8f8f8, bordure #e7eaed ; mots-clés violet, flèches orange, commentaires gris
    Navigation : tout sur une seule page, à plat, qu'on fait défiler du début à la fin ; le plan en haut, en colonnes, fond transparent, renvoie à chaque partie ; barre du haut jamais fixe ; la pastille rouge descend à la partie suivante ; leçons en préparation en gris clair ; sous 900 px, le plan se replie derrière le bouton « Plan »
    Fond alterné : dans les modules, un contenu sur deux (leçons et projets) en #f8f9fb ; présentation, grille et aide-mémoire en blanc
    Couleurs : fond blanc, filets #e6e6e6, liens #4183c4 ; couleur réservée aux connecteurs : afin de #2f6fb3, au moyen de #9a6412, sauf que #c8432f, donc #22875a
@@ -235,7 +235,7 @@ body.writing .outils,body.clicking .outils{display:grid}
 /* Dans les leçons, le code remplit toute la fenêtre, sans rien d'autre */
 .doc.code{padding:0;background:var(--code)}
 .doc.code pre,.doc.code .wview{padding:clamp(20px,3vw,30px) clamp(18px,3vw,32px)}
-@media(max-width:600px){pre[data-lang=algo],.write,.clic{font-size:11.5px}.mode{padding:1px;bottom:-3px}.web .mode{left:max(17px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) - 13px)}.mode .thumb{top:1px;bottom:1px}.mode button{font-size:17px;min-height:46px}}
+@media(max-width:600px){pre[data-lang=algo],.write,.clic{font-size:11.5px}.win.max pre[data-lang=algo],.win.max .write,.win.max .clic{font-size:13px}.mode{padding:1px;bottom:-3px}.web .mode{left:max(17px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) - 13px)}.mode .thumb{top:1px;bottom:1px}.mode button{font-size:17px;min-height:46px}}
 .todo-note{font:14px var(--sans);color:var(--grey);border-top:1px solid #eeeeee;padding-top:12px;margin:18px 0 0}
 tr.mod td{background:#f8f8f8;font-weight:700}
 @media(max-width:1100px){.band .in{grid-template-columns:minmax(0,1fr)}.band.flip .txt{order:0}.txt{position:static}}
@@ -376,7 +376,7 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 <tr><td>Libellés</td><td>même police, 20 px, <span class="sw" style="background:#333333"></span>#333333</td></tr>
 <tr><td>Fenêtres</td><td>document en PT Serif 17 px ; barre de 30 px dégradée de #ececec à #d9d9d9 ; pastilles <span class="sw" style="background:#ff5f57"></span><span class="sw" style="background:#febc2e"></span><span class="sw" style="background:#28c840"></span>; nom du fichier centré, suivi de «&nbsp;— Modifié&nbsp;» en gris ; coins de 6 px ; ombre douce</td></tr>
 <tr><td>Pastilles</td><td><span class="sw" style="background:#ff5f57"></span>rouge : passer à la section suivante ; <span class="sw" style="background:#febc2e"></span>orange : réduire la fenêtre à sa barre de titre ; <span class="sw" style="background:#28c840"></span>vert : agrandir la fenêtre au-dessus de la page, puis Échap ou un clic à côté pour revenir. Comme sur macOS : l'orange réduit, le vert agrandit</td></tr>
-<tr><td>Code</td><td>Source Code Pro 13,5 px (11,5 px sur téléphone), fond <span class="sw" style="background:#f8f8f8"></span>#f8f8f8, bordure #e7eaed ; mots-clés en violet, flèches en orange, commentaires en gris</td></tr>
+<tr><td>Code</td><td>Source Code Pro 13,5 px (11,5 px sur téléphone, 13 px dans une fenêtre agrandie sur téléphone), fond <span class="sw" style="background:#f8f8f8"></span>#f8f8f8, bordure #e7eaed ; mots-clés en violet, flèches en orange, commentaires en gris</td></tr>
 <tr><td>Fond et filets</td><td><span class="sw" style="background:#ffffff"></span>blanc, filets <span class="sw" style="background:#e6e6e6"></span>#e6e6e6</td></tr>
 <tr><td>Liens</td><td><span class="sw" style="background:#4183c4"></span>#4183c4</td></tr>
 <tr><td>Connecteurs</td><td>en gras : <span class="c but">afin de</span> #2f6fb3, <span class="c moy">au moyen de</span> #9a6412, <span class="c imp">sauf que</span> #c8432f, <span class="c don">donc</span> #22875a ; dans la phrase de chaque leçon, « au moyen de », « sauf que » et « donc » commencent chacun une nouvelle ligne</td></tr>
