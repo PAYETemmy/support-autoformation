@@ -22,7 +22,8 @@
    Leçons : à gauche, le titre puis deux points (Prérequis : le but de la leçon précédente ; But technique : un verbe d'action et la notion visée, sans « afin de ») ; la fenêtre ne contient que le code de l'exemple de référence, qui la remplit, avec un commentaire pour chaque élément, Début et Fin compris (niveau 0)
    Sections : deux colonnes (texte 5/11, fenêtre 6/11), alternées, écart 88 px, 120 px de marge verticale, 1160 px de large au plus ; empilées sous 1100 px
    Barre de défilement : poignée gris clair #d4d4d4 (plus foncée au survol, #bdbdbd), fond transparent
-   Mode Écrire : interrupteur « Lire | Écrire | Cliquer », « Écrire » au centre, « Lire » et « Cliquer » de même largeur de part et d'autre, une demi-lettre de marge autour de chaque mot, en verre (fond blanc à 20 %, bordure blanche fine à 30 %, ajustée au plus près des trois boutons (2 px de marge sur ordinateur, 1 px sur téléphone), agrandie sur téléphone (texte 17 px, boutons de 46 px de haut) et posée 3 px sous le bas de l’écran dans la version Claude, posée 13 px dans la zone de la barre d’accueil de l’iPhone et à 17 px du bord gauche sur le site GitHub (le site occupe tout l’écran et laisse libres les zones réservées), ajusté au plus près des trois boutons, flou léger de 2 px, halo blanc intérieur, bords entièrement arrondis), flottant en bas à gauche de l'écran sur téléphone, d'où il s'allonge vers la droite, centré en bas sur ordinateur ; sa pastille grossit nettement (×1,65) et devient plus transparente pendant un appui prolongé, se tire d'un côté à l'autre du doigt ou de la souris en grossissant un peu moins (×1,45) et revient en place avec un petit rebond ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus, sans bouton ni compteur : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, la flèche ← se tape avec la touche < (ou <-) ; dès qu'un élément (Début, une déclaration, une instruction, Si, Sinon, FinSi, Fin…) est recopié sans faute, son commentaire s'insère au-dessus de lui en gris italique : la ligne s'ouvre, puis ses lettres apparaissent l'une après l'autre (35 ms d'écart), chacune passant du flou au net et de 1,6 fois sa taille à sa taille normale en 300 ms, après un délai de 651 ms ; une faute dans l'élément le fait disparaître ; en mode Lire, le code s'affiche avec tous ses commentaires ; tout reste en mémoire dans le navigateur
+   Mode Écrire : interrupteur « Lire | Écrire | Cliquer », « Écrire » au centre, « Lire » et « Cliquer » de même largeur de part et d'autre, une demi-lettre de marge autour de chaque mot, en verre (fond blanc à 20 %, bordure blanche fine à 30 %, ajustée au plus près des trois boutons (2 px de marge sur ordinateur, 1 px sur téléphone), agrandie sur téléphone (texte 17 px, boutons de 46 px de haut) et posée 3 px sous le bas de l’écran dans la version Claude, posée 13 px dans la zone de la barre d’accueil de l’iPhone et à 17 px du bord gauche sur le site GitHub (le site occupe tout l’écran et laisse libres les zones réservées), ajusté au plus près des trois boutons, flou léger de 2 px, halo blanc intérieur, bords entièrement arrondis), flottant en bas à gauche de l'écran sur téléphone, d'où il s'allonge vers la droite, centré en bas sur ordinateur ; sa pastille grossit nettement (×1,65) et devient plus transparente pendant un appui prolongé, se tire d'un côté à l'autre du doigt ou de la souris en grossissant un peu moins (×1,45) et revient en place avec un petit rebond ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus, sans bouton ni compteur dans la fenêtre : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, la flèche ← se tape avec la touche < (ou <-) ; dès qu'un élément (Début, une déclaration, une instruction, Si, Sinon, FinSi, Fin…) est recopié sans faute, son commentaire s'insère au-dessus de lui en gris italique : la ligne s'ouvre, puis ses lettres apparaissent l'une après l'autre (35 ms d'écart), chacune passant du flou au net et de 1,6 fois sa taille à sa taille normale en 300 ms, après un délai de 651 ms ; une faute dans l'élément le fait disparaître ; en mode Lire, le code s'affiche avec tous ses commentaires ; tout reste en mémoire dans le navigateur
+   Annuler et Effacer : en modes Écrire et Cliquer, deux boutons dans le même verre que l'interrupteur, 8 px à sa droite (ensemble au centre sur ordinateur) ; Annuler revient en arrière d'un mot ou d'un signe (le dernier tapé ou le dernier cliqué), Effacer remet le code à zéro, et Annuler juste après Effacer remet tout ; ils agissent sur le code qu'on vient d'utiliser s'il est à l'écran, sinon sur le plus visible
    Mode Cliquer : le code en modèle gris clair, comme en mode Écrire ; un clic ou un toucher sur un mot ou sur un signe (parenthèse, guillemet, virgule, flèche, opérateur) l'écrit, seuls les espaces s'écrivant tout seuls, et la zone de clic couvre toute la hauteur de la ligne, lettre après lettre (35 ms d'écart), chacune passant du flou au net et de 1,6 fois sa taille à sa taille normale en 300 ms ; au survol, le mot ou le signe à écrire se surligne en gris très clair ; un second clic l'efface ; un élément complet fait apparaître son commentaire, comme en mode Écrire ; les mots écrits restent en mémoire dans le navigateur
    À éviter : toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés */
 /* VOICE calm product page, like typora.io: white, thin, airy, monochrome
@@ -187,6 +188,11 @@ footer p{margin:0;line-height:1.8}
 .mode button[aria-pressed=true]{color:#111}
 .mode button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
 @media(prefers-reduced-motion:reduce){.mode.prete .thumb{transition:none}}
+/* Annuler et Effacer : même verre que l'interrupteur, à sa droite, seulement en modes Écrire et Cliquer */
+.outils{display:none;grid-template-columns:auto auto}
+body.writing .outils,body.clicking .outils{display:grid}
+.outils button{transition:background .15s}
+.outils button:active{background:hsl(0 0% 100% / 0.6)}
 /* Mode Écrire : le code à recopier ; chaque élément recopié sans faute fait apparaître son commentaire au-dessus de lui */
 .wscroll{display:none;overflow-x:auto}
 .writing pre[data-lang=algo]{display:none}
@@ -380,7 +386,8 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 <tr><td>Navigation</td><td><b>tout sur une seule page, à plat</b>, qu'on fait défiler du début à la fin ; le plan en haut de la page, sur fond transparent, une colonne par module, renvoie à chaque partie ; la barre du haut n'est jamais fixe ; la pastille rouge d'une fenêtre descend à la partie suivante ; la grille d'évaluation et l'aide-mémoire ont chacun leur section ; leçons en préparation en gris clair</td></tr>
 <tr><td>Fond alterné</td><td>dans les modules, un contenu sur deux (leçons et projets) en <span class="sw" style="background:#f8f9fb"></span>#f8f9fb, en commençant par la leçon 0 ; la présentation, la grille d'évaluation et l'aide-mémoire restent en blanc</td></tr>
 <tr><td>Écran étroit</td><td>sous 1100 px, le texte passe au-dessus de la fenêtre ; sous 900 px (téléphone), le plan se replie : le bouton « Plan », en haut à gauche, l'ouvre en haut de la page, et il se referme dès qu'on choisit une partie, vers laquelle la page descend</td></tr>
-<tr><td>Mode Écrire</td><td>un interrupteur « Lire | Écrire | Cliquer », « Écrire » au centre, « Lire » et « Cliquer » de même largeur de part et d'autre, une demi-lettre de marge autour de chaque mot, en verre dépoli, façon « Liquid Glass » d'iOS, flottant en bas à gauche de l'écran sur téléphone, d'où il s'allonge vers la droite, centré en bas sur ordinateur ; sa pastille se tire d'un côté à l'autre du doigt ou de la souris et revient en place avec un petit rebond. En mode Écrire, chaque code devient un modèle <span class="sw" style="background:#c2c7cd"></span>gris clair à recopier par-dessus, sans bouton ni compteur : les lettres justes passent en noir, les erreurs en rouge soulignées ; « Entrée » reprend l'indentation du modèle ; la flèche ← se tape avec la touche &lt; (ou &lt;-). Dès qu'un élément est recopié sans faute, son commentaire s'insère au-dessus de lui, en gris italique : la ligne s'ouvre, puis ses lettres apparaissent l'une après l'autre (35 ms d'écart), chacune passant du flou au net et de 1,6 fois sa taille à sa taille normale en 300 ms, après un délai de 651 ms ; une faute dans l'élément le fait disparaître. En mode Lire, le code s'affiche avec tous ses commentaires. Le texte tapé et le mode choisi restent en mémoire dans le navigateur</td></tr>
+<tr><td>Mode Écrire</td><td>un interrupteur « Lire | Écrire | Cliquer », « Écrire » au centre, « Lire » et « Cliquer » de même largeur de part et d'autre, une demi-lettre de marge autour de chaque mot, en verre dépoli, façon « Liquid Glass » d'iOS, flottant en bas à gauche de l'écran sur téléphone, d'où il s'allonge vers la droite, centré en bas sur ordinateur ; sa pastille se tire d'un côté à l'autre du doigt ou de la souris et revient en place avec un petit rebond. En mode Écrire, chaque code devient un modèle <span class="sw" style="background:#c2c7cd"></span>gris clair à recopier par-dessus, sans bouton ni compteur dans la fenêtre : les lettres justes passent en noir, les erreurs en rouge soulignées ; « Entrée » reprend l'indentation du modèle ; la flèche ← se tape avec la touche &lt; (ou &lt;-). Dès qu'un élément est recopié sans faute, son commentaire s'insère au-dessus de lui, en gris italique : la ligne s'ouvre, puis ses lettres apparaissent l'une après l'autre (35 ms d'écart), chacune passant du flou au net et de 1,6 fois sa taille à sa taille normale en 300 ms, après un délai de 651 ms ; une faute dans l'élément le fait disparaître. En mode Lire, le code s'affiche avec tous ses commentaires. Le texte tapé et le mode choisi restent en mémoire dans le navigateur</td></tr>
+<tr><td>Annuler et Effacer</td><td>en modes Écrire et Cliquer, deux boutons dans le même verre que l'interrupteur, 8 px à sa droite (ensemble au centre sur ordinateur) ; Annuler revient en arrière d'un mot ou d'un signe, le dernier tapé ou le dernier cliqué ; Effacer remet le code à zéro, et Annuler juste après Effacer remet tout ; ils agissent sur le code qu'on vient d'utiliser s'il est à l'écran, sinon sur le plus visible</td></tr>
 <tr><td>Mode Cliquer</td><td>le code en modèle gris clair, comme en mode Écrire ; un clic ou un toucher sur un mot ou sur un signe (parenthèse, guillemet, virgule, flèche, opérateur) l'écrit, seuls les espaces s'écrivant tout seuls, et la zone de clic couvre toute la hauteur de la ligne : ses lettres apparaissent l'une après l'autre (35 ms d'écart), chacune passant du flou au net et de 1,6 fois sa taille à sa taille normale en 300 ms ; au survol, le mot ou le signe à écrire se surligne en gris très clair ; un second clic l'efface ; un élément complet fait apparaître son commentaire, comme en mode Écrire ; les mots écrits restent en mémoire dans le navigateur</td></tr>
 <tr><td>Barre de défilement</td><td>poignée gris clair <span class="sw" style="background:#d4d4d4"></span>#d4d4d4, arrondie, sur fond transparent ; un peu plus foncée au survol</td></tr>
 <tr><td>À éviter</td><td>toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés</td></tr>
@@ -1870,6 +1877,7 @@ Fin</code></pre></div>
 </div>
 
 <div class="mode" role="group" aria-label="Mode de lecture" data-i="0"><span class="thumb" aria-hidden="true"></span><button type="button" data-mode="lire" aria-pressed="true">Lire</button><button type="button" data-mode="ecrire" aria-pressed="false">Écrire</button><button type="button" data-mode="cliquer" aria-pressed="false">Cliquer</button></div>
+<div class="mode outils" role="group" aria-label="Annuler ou effacer"><button type="button" data-outil="annuler" title="Revenir en arrière d'un mot ou d'un signe ; juste après Effacer, tout remettre">Annuler</button><button type="button" data-outil="effacer" title="Effacer tout ce code">Effacer</button></div>
 
 <script>
 {
@@ -1901,6 +1909,9 @@ const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.cla
 // Ce qui se clique : un mot (avec l'apostrophe ou le point qu'il encadre : Jusqu'à, 49.90),
 // un opérateur de deux signes (<> <= >= .. //) ou un signe seul ( ( " , ← * : … ) ; les espaces s'écrivent tout seuls
 const jetonRe = /[\p{L}\p{N}_]+(?:['.][\p{L}\p{N}_]+)*|<>|<=|>=|\.\.|\/\/|\S/gu;
+// Annuler et Effacer agissent sur le code en cours : chaque code y inscrit son Écrire et son Cliquer
+const codes = { ecrire: [], cliquer: [] };
+let actif = null;
 for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
   const expected = pre.textContent;
   const lines = expected.split('\n');
@@ -1913,6 +1924,9 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     return { a: a - 1, b: b - 1, txt: li.textContent.trim() };
   }) : [];
   pre.querySelector('code').innerHTML = hl(expected, notes);
+  // Les mots et les signes du code, ligne par ligne : les espaces n'en font pas partie
+  const jetons = [];
+  lines.forEach((l, n) => { for (const m of l.matchAll(jetonRe)) jetons.push([starts[n] + m.index, starts[n] + m.index + m[0].length]); });
 
   // Le modèle, pour Écrire comme pour Cliquer : une ligne par ligne, une lettre par caractère, les commentaires entre les lignes
   const vue = () => {
@@ -1982,6 +1996,24 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     box.append(view, ta);
     wscroll.append(box);
     pre.after(wscroll);
+    const ctrl = {
+      box,
+      vide: () => !ta.value,
+      lire: () => ta.value,
+      remettre: v => {
+        ta.value = prev = v;
+        if (v) typedStore[pre.id] = v; else delete typedStore[pre.id];
+        saveTyped();
+        draw(false);
+      },
+      reculer: () => {
+        let n = ta.value.length;
+        while (n && /\s/.test(ta.value[n - 1])) n--;
+        const j = jetons.find(([d, f]) => d < n && n <= f);
+        ctrl.remettre(ta.value.slice(0, j ? j[0] : Math.max(0, n - 1)));
+      },
+    };
+    codes.ecrire.push(ctrl);
     // Le champ de saisie, invisible, suit le curseur dessiné
     const placeTa = () => { ta.style.top = caret.offsetTop + 'px'; ta.style.left = caret.offsetLeft + 'px'; };
     const draw = anim => {
@@ -2009,6 +2041,8 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     ta.value = prev;
     const auBout = () => { const n = ta.value.length; ta.setSelectionRange(n, n); };
     ta.addEventListener('input', () => {
+      actif = ctrl;
+      delete ctrl.sauve;
       let v = ta.value;
       // « <- » se tape aussi pour la flèche ←
       if (v === prev + '-' && prev.endsWith('<') && expected[prev.length - 1] === '←') v = prev;
@@ -2030,7 +2064,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
       ta.value += '\n' + indent;
       ta.dispatchEvent(new Event('input'));
     });
-    ta.addEventListener('focus', auBout);
+    ta.addEventListener('focus', () => { actif = ctrl; auBout(); });
     box.addEventListener('mousedown', e => e.preventDefault());
     box.addEventListener('click', () => { placeTa(); ta.focus({ preventScroll: true }); auBout(); });
     draw(false);
@@ -2043,14 +2077,10 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     const box = mk('div', 'clic');
     const groupe = new Array(expected.length).fill(-1);
     const groupes = [];
-    lines.forEach((l, n) => {
-      for (const m of l.matchAll(jetonRe)) {
-        const deb = starts[n] + m.index;
-        const fin = deb + m[0].length;
-        for (let i = deb; i < fin; i++) groupe[i] = groupes.length;
-        groupes.push({ deb, fin, el: null });
-      }
-    });
+    for (const [deb, fin] of jetons) {
+      for (let i = deb; i < fin; i++) groupe[i] = groupes.length;
+      groupes.push({ deb, fin, el: null });
+    }
     groupes.forEach((g, j) => {
       g.el = mk('span', 'grp');
       g.el.dataset.g = j;
@@ -2060,6 +2090,31 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     box.append(view);
     cscroll.append(box);
     pre.after(cscroll);
+    const garder = () => {
+      if (faits.size) clicStore[pre.id] = [...faits]; else delete clicStore[pre.id];
+      saveClic();
+    };
+    const ctrl = {
+      box,
+      vide: () => !faits.size,
+      lire: () => [...faits],
+      remettre: v => {
+        faits.clear();
+        for (const j of v) faits.add(j);
+        chars.forEach(s => s.classList.remove('ecrit'));
+        garder();
+        draw(false);
+      },
+      // les mots et signes sont gardés dans l'ordre où ils ont été écrits : le dernier s'efface
+      reculer: () => {
+        const j = [...faits].pop();
+        for (let i = groupes[j].deb; i < groupes[j].fin; i++) chars[i].classList.remove('ecrit');
+        faits.delete(j);
+        garder();
+        draw(true);
+      },
+    };
+    codes.cliquer.push(ctrl);
     const faits = new Set((clicStore[pre.id] || []).filter(j => j < groupes.length));
     const draw = anim => {
       groupes.forEach((g, j) => {
@@ -2082,6 +2137,8 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
       const g = e.target.closest('.grp');
       if (!g) return;
       const j = Number(g.dataset.g);
+      actif = ctrl;
+      delete ctrl.sauve;
       // un second clic efface le mot
       if (faits.has(j)) {
         faits.delete(j);
@@ -2090,8 +2147,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
         faits.add(j);
         ecrire(j);
       }
-      if (faits.size) clicStore[pre.id] = [...faits]; else delete clicStore[pre.id];
-      saveClic();
+      garder();
       draw(true);
     });
     draw(false);
@@ -2100,8 +2156,9 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
 
 const MKEY = 'pseudo-pb-mode';
 const MODES = ['lire', 'ecrire', 'cliquer'];
-const modeBtns = [...document.querySelectorAll('.mode button')];
-const modeEl = document.querySelector('.mode');
+const modeBtns = [...document.querySelectorAll('.mode:not(.outils) button')];
+const modeEl = document.querySelector('.mode:not(.outils)');
+const outilsEl = document.querySelector('.outils');
 const thumb = modeEl.querySelector('.thumb');
 // La pastille prend la place et la largeur du bouton choisi
 const placeThumb = () => {
@@ -2184,16 +2241,56 @@ let mode0 = 'lire';
 try { mode0 = localStorage.getItem(MKEY) || 'lire'; } catch (e) {}
 setMode(mode0);
 
-// Sur ordinateur, « Lire | Écrire | Cliquer » est centré en bas de l'écran ; sur téléphone, il reste en bas à gauche et s'allonge vers la droite
+// Sur ordinateur, « Lire | Écrire | Cliquer » est centré en bas de l'écran, avec Annuler et Effacer en modes Écrire et Cliquer ;
+// sur téléphone, il reste en bas à gauche et s'allonge vers la droite, Annuler et Effacer 8 px à sa droite
 const narrow = matchMedia('(max-width: 600px)');
 const placeMode = () => {
-  modeEl.style.left = narrow.matches ? '' : (document.documentElement.clientWidth - modeEl.getBoundingClientRect().width) / 2 + 'px';
+  const avecOutils = document.body.classList.contains('writing') || document.body.classList.contains('clicking');
+  const mw = modeEl.getBoundingClientRect().width;
+  if (narrow.matches) {
+    modeEl.style.left = '';
+    outilsEl.style.left = (modeEl.getBoundingClientRect().right + 8) + 'px';
+    return;
+  }
+  const x = (document.documentElement.clientWidth - mw - (avecOutils ? 8 + outilsEl.getBoundingClientRect().width : 0)) / 2;
+  modeEl.style.left = x + 'px';
+  outilsEl.style.left = (x + mw + 8) + 'px';
 };
+new MutationObserver(placeMode).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 placeMode();
 window.addEventListener('resize', () => { placeThumb(); placeMode(); });
 if (document.fonts) document.fonts.ready.then(() => { placeThumb(); placeMode(); });
 // la police peut arriver après coup et changer la largeur des boutons : la pastille et le centrage suivent
-if (window.ResizeObserver) new ResizeObserver(() => { placeThumb(); placeMode(); }).observe(modeEl);
+if (window.ResizeObserver) { const ro = new ResizeObserver(() => { placeThumb(); placeMode(); }); ro.observe(modeEl); ro.observe(outilsEl); }
+
+// Annuler et Effacer : sur le code qu'on vient d'utiliser s'il est à l'écran, sinon sur le plus visible
+const visible = el => { const r = el.getBoundingClientRect(); return r.width ? Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) : 0; };
+const cible = () => {
+  const liste = document.body.classList.contains('writing') ? codes.ecrire : document.body.classList.contains('clicking') ? codes.cliquer : [];
+  if (actif && liste.includes(actif) && visible(actif.box)) return actif;
+  let best = null;
+  for (const c of liste) if (visible(c.box) > (best ? visible(best.box) : 0)) best = c;
+  return best;
+};
+// la souris ne retire pas le curseur du code ; au toucher, on le lui rend
+let avantOutil = null;
+outilsEl.addEventListener('mousedown', e => e.preventDefault());
+outilsEl.addEventListener('pointerdown', () => { avantOutil = document.activeElement; });
+outilsEl.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  const c = cible();
+  if (!b || !c) return;
+  if (b.dataset.outil === 'annuler') {
+    // juste après Effacer, Annuler remet tout
+    if (c.sauve !== undefined) { c.remettre(c.sauve); delete c.sauve; }
+    else if (!c.vide()) c.reculer();
+  } else if (!c.vide()) {
+    c.sauve = c.lire();
+    c.remettre(Array.isArray(c.sauve) ? [] : '');
+  }
+  actif = c;
+  if (avantOutil && avantOutil.tagName === 'TEXTAREA' && c.box.contains(avantOutil)) avantOutil.focus({ preventScroll: true });
+});
 // la pastille ne s'anime qu'une fois en place, pas au chargement
 requestAnimationFrame(() => requestAnimationFrame(() => modeEl.classList.add('prete')));
 
