@@ -19,11 +19,11 @@
    Couleurs : fond blanc, filets #e6e6e6, liens #4183c4 ; couleur réservée aux connecteurs : afin de #2f6fb3, au moyen de #9a6412, sauf que #c8432f, donc #22875a
    Phrase de chaque leçon : « au moyen de », « sauf que » et « donc » commencent chacun une nouvelle ligne
    Pastilles des fenêtres : rouge, orange, vert, décoratives, comme sur macOS ; elles ne font rien
-   Leçons : une seule étude de cas, dans une fenêtre au premier plan qui remplit l'écran ; son contenu défile, la page reste en place ; chaque ligne du code appartient à une leçon : lignes des leçons finies écrites, lignes de la leçon en cours déverrouillées sur un fond bleuté très pâle, lignes des leçons suivantes verrouillées, pâlies (#e3e6ea) ; au-dessus de la leçon en cours, en commentaire : « Leçon n · titre », « État actuel » et « But » (un but technique, sans « afin de ») ; la leçon finie, la suivante se déverrouille, et la fenêtre y passe une fois écrit le commentaire de la dernière ligne (tout de suite si l'on continue) ; un commentaire pour chaque élément, Début et Fin compris (niveau 0) ; l'énoncé, en français, toujours en haut
+   Leçons : une seule étude de cas, dans une fenêtre au premier plan qui remplit l'écran ; son contenu défile, la page reste en place ; chaque ligne du code appartient à une leçon : lignes des leçons finies écrites, lignes de la leçon en cours déverrouillées sur un fond bleuté très pâle, lignes des leçons suivantes verrouillées, pâlies (#e3e6ea) ; au-dessus de la leçon en cours, en commentaire : « Leçon n · titre », « Contexte » (la partie du cas qu'elle traite : le contexte se donne au fur et à mesure), « État actuel » (ce que fait déjà le code) et « But » (un but technique, sans « afin de ») ; la leçon finie, la suivante se déverrouille, et la fenêtre y passe une fois écrit le commentaire de la dernière ligne (tout de suite si l'on continue) ; un commentaire pour chaque élément, Début et Fin compris (niveau 0) ; la leçon 0, toujours en haut, pose le cas
    Sections : deux colonnes (texte 5/11, fenêtre 6/11), alternées, écart 88 px, 120 px de marge verticale, 1160 px de large au plus ; empilées sous 1100 px ; l'étude de cas, elle, n'a qu'une fenêtre, sans texte à côté
    Barre de défilement : poignée gris clair #d4d4d4 (plus foncée au survol, #bdbdbd), fond transparent
    Mode Écrire : interrupteur « Lire | Écrire | Cliquer », « Écrire » au centre, « Lire » et « Cliquer » de même largeur de part et d'autre, une demi-lettre de marge autour de chaque mot, en verre (fond blanc à 20 %, bordure blanche fine à 30 %, ajustée au plus près des trois boutons (2 px de marge sur ordinateur, 1 px sur téléphone), agrandie sur téléphone (texte 17 px, boutons de 46 px de haut) et posée 3 px sous le bas de l’écran dans la version Claude, posée 13 px dans la zone de la barre d’accueil de l’iPhone et à 17 px du bord gauche sur le site GitHub (le site occupe tout l’écran et laisse libres les zones réservées), ajusté au plus près des trois boutons, flou léger de 2 px, halo blanc intérieur, bords entièrement arrondis), flottant en bas à gauche de l'écran sur téléphone, d'où il s'allonge vers la droite, centré en bas sur ordinateur ; sa pastille grossit nettement (×1,65) et devient plus transparente pendant un appui prolongé, se tire d'un côté à l'autre du doigt ou de la souris en grossissant un peu moins (×1,45) et revient en place avec un petit rebond ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus, sans bouton ni compteur dans la fenêtre : lettres justes en noir, erreurs en rouge soulignées, Entrée passe à la ligne suivante de la leçon, avec son indentation, et un retour arrière au début d'une leçon revient dans la précédente ; la flèche ← se tape avec la touche < (ou <-) ; dès qu'un élément (Début, une déclaration, une instruction, Si, Sinon, FinSi, Fin…) est recopié sans faute, son commentaire s'insère au-dessus de lui en gris italique : la ligne s'ouvre, puis ses lettres apparaissent l'une après l'autre (35 ms d'écart), chacune passant du flou au net et de 1,6 fois sa taille à sa taille normale en 300 ms, après un délai de 651 ms ; une faute dans l'élément le fait disparaître ; en mode Lire, le code s'affiche avec tous ses commentaires ; tout reste en mémoire dans le navigateur
-   Annuler et Effacer : en modes Écrire et Cliquer, deux boutons dans le même verre que l'interrupteur, 8 px à sa droite (ensemble au centre sur ordinateur) ; Annuler revient en arrière d'un mot ou d'un signe (le dernier tapé ou le dernier cliqué), au besoin dans la leçon précédente ; Effacer remet le code à zéro (dans l'étude de cas, toutes les leçons), et Annuler juste après Effacer remet tout ; ils agissent sur le code qu'on vient d'utiliser s'il est à l'écran, sinon sur le plus visible
+   Annuler et Effacer : en modes Écrire et Cliquer, deux boutons dans le même verre que l'interrupteur, 8 px à sa droite (ensemble au centre sur ordinateur) ; Annuler revient en arrière d'un mot ou d'un signe (le dernier tapé ou le dernier cliqué), au besoin dans la leçon précédente ; Effacer demande confirmation : au premier clic, ses lettres passent au rouge, au second il remet le code à zéro (dans l'étude de cas, toutes les leçons) ; pendant la confirmation, Annuler la retire ; juste après Effacer, Annuler remet tout ; ils agissent sur le code qu'on vient d'utiliser s'il est à l'écran, sinon sur le plus visible
    Mode Cliquer : le code en modèle gris clair, comme en mode Écrire ; un clic ou un toucher sur un mot ou sur un signe (parenthèse, guillemet, virgule, flèche, opérateur) de la leçon en cours l'écrit, seuls les espaces s'écrivant tout seuls, et la zone de clic couvre toute la hauteur de la ligne, lettre après lettre (35 ms d'écart), chacune passant du flou au net et de 1,6 fois sa taille à sa taille normale en 300 ms ; au survol, le mot ou le signe à écrire se surligne en gris très clair ; un second clic l'efface ; un élément complet fait apparaître son commentaire, comme en mode Écrire ; les mots écrits restent en mémoire dans le navigateur
    À éviter : toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés */
 /* VOICE calm product page, like typora.io: white, thin, airy, monochrome
@@ -179,6 +179,8 @@ footer p{margin:0;line-height:1.8}
 body.writing .outils,body.clicking .outils{display:grid}
 .outils button{transition:background .15s}
 .outils button:active{background:hsl(0 0% 100% / 0.6)}
+/* Effacer attend sa confirmation : ses lettres passent au rouge */
+.outils button.arme{color:var(--imp)}
 /* Mode Écrire : le code à recopier ; chaque élément recopié sans faute fait apparaître son commentaire au-dessus de lui */
 .wscroll{display:none;overflow-x:auto}
 .writing pre[data-lang=algo]{display:none}
@@ -200,8 +202,6 @@ body.writing .outils,body.clicking .outils{display:grid}
 .cmt{display:grid;grid-template-rows:0fr}
 .cmt.on{grid-template-rows:1fr;transition:grid-template-rows .3s ease-out}
 .cmt.bloc{--wp-cascade:12ms}
-/* Le contexte (l'énoncé) se sépare des leçons par une ligne vide de plus */
-.cmt.enonce{margin-bottom:1.6em}
 .cmt .cin{min-height:0;overflow:hidden;color:#999;font-style:italic}
 .cmt.ouvert .cin{overflow:visible}
 .cmt.on .cl{display:inline-block;animation:cm-apparait var(--wp-fondu) ease-out calc(var(--wp-delai) + (var(--k0, 0) + var(--k, 0)) * var(--wp-cascade)) both}
@@ -539,35 +539,35 @@ Fin</code></pre>
 <li data-l="132">Fin : puis la trace, ligne par ligne, à la main</li>
 </ol>
 <ol class="etapes" hidden>
-<li data-n="0" data-titre="Pourquoi le pseudo-code" data-enonce><p>Une boutique en ligne traite une commande, en français :</p><p>le client donne son nom et dit s'il est membre ;</p><p>il saisit ses articles, 10 au plus : prix et quantité ;</p><p>il choisit la livraison, à domicile ou en point relais ;</p><p>le port coûte 4,90 €, offert aux membres dès 50 € ;</p><p>dès 100 € d'achats, une remise de 10 % s'applique ;</p><p>un article à plus de 100 € se livre contre signature ;</p><p>le transporteur assure l'article le plus cher ;</p><p>le client a trois essais pour payer ;</p><p>payée, la commande part à l'entrepôt avec la livraison</p><p>et le nombre d'objets ; sinon, elle est annulée.</p><p>Ce texte laisse des questions : dans quel ordre ?</p><p>Que faire si le paiement échoue ? Le pseudo-code</p><p>y répond, une instruction précise par ligne.</p></li>
-<li data-n="1" data-titre="La structure d&#x27;un algorithme"><span class="etat">la commande n'est décrite qu'en français, dans l'énoncé ci-dessus.</span><span class="but">Délimiter un algorithme : son nom, son début et sa fin.</span></li>
-<li data-n="2" data-titre="Les variables"><span class="etat">l'algorithme a un nom, un début et une fin, mais ne garde aucune valeur.</span><span class="but">Déclarer des variables typées et leur affecter une valeur.</span></li>
-<li data-n="3" data-titre="Lire et écrire"><span class="etat">l'algorithme garde le client, son statut de membre et le port, sans rien demander à personne.</span><span class="but">Saisir des valeurs avec Lire et afficher des résultats avec Écrire.</span></li>
-<li data-n="4" data-titre="Les calculs"><span class="etat">l'algorithme demande le nom du client, le salue, puis lui demande s'il est membre.</span><span class="but">Calculer une valeur avec une expression et ses opérateurs.</span></li>
-<li data-n="5" data-titre="La condition"><span class="etat">l'algorithme calcule le montant à payer : le total des articles plus le port.</span><span class="but">Exécuter des instructions seulement si une condition est vraie.</span></li>
-<li data-n="6" data-titre="Les conditions composées"><span class="etat">l'algorithme demande si le paiement passe, et choisit quoi afficher sur ce seul critère.</span><span class="but">Combiner plusieurs conditions avec ET, OU et NON.</span></li>
-<li data-n="7" data-titre="La boucle Pour"><span class="etat">le port est offert aux membres dès 50 €, mais aucun article n'est encore saisi.</span><span class="but">Répéter des instructions un nombre de fois connu d'avance.</span></li>
-<li data-n="8" data-titre="Le cumul"><span class="etat">chaque article est saisi, prix et quantité, mais rien ne s'additionne.</span><span class="but">Additionner des valeurs successives dans une variable de cumul.</span></li>
-<li data-n="9" data-titre="La boucle Tant que"><span class="etat">le total s'additionne, même si le nombre d'articles saisi est absurde.</span><span class="but">Répéter des instructions tant qu'une condition reste vraie.</span></li>
-<li data-n="10" data-titre="Répéter jusqu&#x27;à"><span class="etat">le nombre d'articles est contrôlé ; la livraison n'est pas encore demandée.</span><span class="but">Répéter une saisie jusqu'à ce que la valeur soit valide.</span></li>
-<li data-n="11" data-titre="Une boucle qui s&#x27;arrête"><span class="etat">le paiement n'est demandé qu'une fois : un seul refus annule la commande.</span><span class="but">Garantir l'arrêt d'une boucle avec un compteur.</span></li>
-<li data-n="12" data-titre="Le tableau"><span class="etat">après la saisie, seul le prix du dernier article reste en mémoire.</span><span class="but">Ranger des valeurs de même type dans un tableau.</span></li>
-<li data-n="13" data-titre="Parcourir un tableau"><span class="etat">chaque prix est rangé dans sa case, mais la facture ne les affiche pas.</span><span class="but">Parcourir avec une boucle les cases remplies d'un tableau.</span></li>
-<li data-n="14" data-titre="Chercher dans un tableau"><span class="etat">la facture liste les prix ; rien ne repère un article à plus de 100 €.</span><span class="but">Chercher une valeur dans un tableau et s'arrêter dès qu'elle est trouvée.</span></li>
-<li data-n="15" data-titre="Le maximum"><span class="etat">un article à plus de 100 € est repéré ; le transporteur veut assurer le plus cher.</span><span class="but">Trouver la plus grande valeur d'un tableau et sa position.</span></li>
-<li data-n="16" data-titre="Des tableaux parallèles"><span class="etat">les prix sont rangés, pas les quantités : la facture ne les détaille pas.</span><span class="but">Relier les données d'un même élément dans deux tableaux parallèles.</span></li>
-<li data-n="17" data-titre="La procédure"><span class="etat">l'en-tête de la boutique manque, au début comme sur le bon de l'entrepôt.</span><span class="but">Écrire une procédure une seule fois et l'appeler par son nom.</span></li>
-<li data-n="18" data-titre="Les paramètres"><span class="etat">le récapitulatif du client et du montant à payer manque encore.</span><span class="but">Transmettre des valeurs à une procédure par ses paramètres.</span></li>
-<li data-n="19" data-titre="La fonction"><span class="etat">la remise de 10 % dès 100 € n'est pas encore appliquée.</span><span class="but">Écrire une fonction qui calcule et renvoie un résultat.</span></li>
-<li data-n="20" data-titre="Les variables locales"><span class="etat">l'entrepôt attend le nombre d'objets à préparer.</span><span class="but">Déclarer dans un sous-programme ses propres variables, locales.</span></li>
-<li data-n="21" data-titre="Tester un algorithme"><span class="etat">le programme est complet ; la remise n'a jamais été vérifiée.</span><span class="but">Vérifier un algorithme avec un jeu d'essai et une trace.</span></li>
+<li data-n="0" data-titre="Pourquoi le pseudo-code" data-enonce><p>Contexte : une boutique en ligne veut confier le traitement de ses commandes à un programme ; le cas se précise de leçon en leçon.</p><p>État actuel : le traitement n'est décrit qu'en français, et laisse des questions : dans quel ordre ? Que faire si un paiement échoue ?</p><p>But : Décrire un traitement sans ambiguïté, une instruction précise par ligne.</p></li>
+<li data-n="1" data-titre="La structure d&#x27;un algorithme"><span class="contexte">la boutique veut un programme qui traite une commande, du début à la fin.</span><span class="etat">rien n'est encore écrit en pseudo-code.</span><span class="but">Délimiter un algorithme : son nom, son début et sa fin.</span></li>
+<li data-n="2" data-titre="Les variables"><span class="contexte">chaque commande a un client, membre de la boutique ou non ; le port coûte 4,90 €.</span><span class="etat">l'algorithme a un nom, un début et une fin, mais ne garde aucune valeur.</span><span class="but">Déclarer des variables typées et leur affecter une valeur.</span></li>
+<li data-n="3" data-titre="Lire et écrire"><span class="contexte">le client donne son nom, puis dit s'il est membre.</span><span class="etat">l'algorithme garde le client, son statut de membre et le port, sans rien demander à personne.</span><span class="but">Saisir des valeurs avec Lire et afficher des résultats avec Écrire.</span></li>
+<li data-n="4" data-titre="Les calculs"><span class="contexte">le client paie le total de ses articles, plus le port.</span><span class="etat">l'algorithme demande le nom du client, le salue, puis lui demande s'il est membre.</span><span class="but">Calculer une valeur avec une expression et ses opérateurs.</span></li>
+<li data-n="5" data-titre="La condition"><span class="contexte">la commande n'est validée que si le paiement est accepté ; sinon, elle est annulée.</span><span class="etat">l'algorithme calcule le montant à payer : le total des articles plus le port.</span><span class="but">Exécuter des instructions seulement si une condition est vraie.</span></li>
+<li data-n="6" data-titre="Les conditions composées"><span class="contexte">le port est offert aux membres dès 50 € d'achats.</span><span class="etat">l'algorithme demande si le paiement passe, et choisit quoi afficher sur ce seul critère.</span><span class="but">Combiner plusieurs conditions avec ET, OU et NON.</span></li>
+<li data-n="7" data-titre="La boucle Pour"><span class="contexte">le client saisit ses articles, 10 au plus : pour chacun, son prix et sa quantité.</span><span class="etat">le port est offert aux membres dès 50 €, mais aucun article n'est encore saisi.</span><span class="but">Répéter des instructions un nombre de fois connu d'avance.</span></li>
+<li data-n="8" data-titre="Le cumul"><span class="contexte">le total de la commande additionne, pour chaque article, son prix fois sa quantité.</span><span class="etat">chaque article est saisi, prix et quantité, mais rien ne s'additionne.</span><span class="but">Additionner des valeurs successives dans une variable de cumul.</span></li>
+<li data-n="9" data-titre="La boucle Tant que"><span class="contexte">le nombre d'articles va de 1 à 10 : en dehors, on le redemande.</span><span class="etat">le total s'additionne, même si le nombre d'articles saisi est absurde.</span><span class="but">Répéter des instructions tant qu'une condition reste vraie.</span></li>
+<li data-n="10" data-titre="Répéter jusqu&#x27;à"><span class="contexte">le client choisit la livraison, à domicile ou en point relais ; elle part à l'entrepôt avec la commande.</span><span class="etat">le nombre d'articles est contrôlé ; la livraison n'est pas encore demandée.</span><span class="but">Répéter une saisie jusqu'à ce que la valeur soit valide.</span></li>
+<li data-n="11" data-titre="Une boucle qui s&#x27;arrête"><span class="contexte">le client a trois essais pour payer.</span><span class="etat">le paiement n'est demandé qu'une fois : un seul refus annule la commande.</span><span class="but">Garantir l'arrêt d'une boucle avec un compteur.</span></li>
+<li data-n="12" data-titre="Le tableau"><span class="contexte">la facture reprend le prix de chaque article.</span><span class="etat">après la saisie, seul le prix du dernier article reste en mémoire.</span><span class="but">Ranger des valeurs de même type dans un tableau.</span></li>
+<li data-n="13" data-titre="Parcourir un tableau"><span class="contexte">la facture liste chaque article avec son prix.</span><span class="etat">chaque prix est rangé dans sa case, mais la facture ne les affiche pas.</span><span class="but">Parcourir avec une boucle les cases remplies d'un tableau.</span></li>
+<li data-n="14" data-titre="Chercher dans un tableau"><span class="contexte">un article à plus de 100 € se livre contre signature.</span><span class="etat">la facture liste les prix ; rien ne repère un article à plus de 100 €.</span><span class="but">Chercher une valeur dans un tableau et s'arrêter dès qu'elle est trouvée.</span></li>
+<li data-n="15" data-titre="Le maximum"><span class="contexte">le transporteur assure l'article le plus cher.</span><span class="etat">un article à plus de 100 € est repéré, mais rien ne désigne le plus cher.</span><span class="but">Trouver la plus grande valeur d'un tableau et sa position.</span></li>
+<li data-n="16" data-titre="Des tableaux parallèles"><span class="contexte">la facture détaille aussi, pour chaque article, sa quantité et son montant.</span><span class="etat">les prix sont rangés, pas les quantités : la facture ne les détaille pas.</span><span class="but">Relier les données d'un même élément dans deux tableaux parallèles.</span></li>
+<li data-n="17" data-titre="La procédure"><span class="contexte">l'en-tête de la boutique s'affiche au début, puis de nouveau sur le bon de l'entrepôt.</span><span class="etat">l'algorithme n'affiche aucun en-tête.</span><span class="but">Écrire une procédure une seule fois et l'appeler par son nom.</span></li>
+<li data-n="18" data-titre="Les paramètres"><span class="contexte">avant le paiement, un récapitulatif rappelle le client et le montant à payer.</span><span class="etat">le montant à payer est calculé, mais rien ne le rappelle au client avant le paiement.</span><span class="but">Transmettre des valeurs à une procédure par ses paramètres.</span></li>
+<li data-n="19" data-titre="La fonction"><span class="contexte">dès 100 € d'achats, une remise de 10 % s'applique.</span><span class="etat">le montant à payer ne tient compte d'aucune remise.</span><span class="but">Écrire une fonction qui calcule et renvoie un résultat.</span></li>
+<li data-n="20" data-titre="Les variables locales"><span class="contexte">l'entrepôt reçoit aussi le nombre d'objets à préparer.</span><span class="etat">la commande validée part à l'entrepôt avec la livraison, sans le nombre d'objets.</span><span class="but">Déclarer dans un sous-programme ses propres variables, locales.</span></li>
+<li data-n="21" data-titre="Tester un algorithme"><span class="contexte">avant de mettre le programme en service, la boutique veut vérifier la remise.</span><span class="etat">le programme est complet ; la remise n'a jamais été vérifiée.</span><span class="but">Vérifier un algorithme avec un jeu d'essai et une trace.</span></li>
 </ol>
 </div>
 </div>
 </section>
 
 <div class="mode" role="group" aria-label="Mode de lecture" data-i="0"><span class="thumb" aria-hidden="true"></span><button type="button" data-mode="lire" aria-pressed="true">Lire</button><button type="button" data-mode="ecrire" aria-pressed="false">Écrire</button><button type="button" data-mode="cliquer" aria-pressed="false">Cliquer</button></div>
-<div class="mode outils" role="group" aria-label="Annuler ou effacer"><button type="button" data-outil="annuler" title="Revenir en arrière d'un mot ou d'un signe ; juste après Effacer, tout remettre">Annuler</button><button type="button" data-outil="effacer" title="Tout effacer dans ce code : dans l'étude de cas, toutes les leçons">Effacer</button></div>
+<div class="mode outils" role="group" aria-label="Annuler ou effacer"><button type="button" data-outil="annuler" title="Revenir en arrière d'un mot ou d'un signe ; juste après Effacer, tout remettre">Annuler</button><button type="button" data-outil="effacer" title="Tout effacer dans ce code : un premier clic demande confirmation, le second efface ; Annuler retire la confirmation">Effacer</button></div>
 
 <script>
 {
@@ -677,7 +677,10 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
   if (listes.etapes) for (const li of listes.etapes.children) {
     const titre = 'Leçon ' + li.dataset.n + ' · ' + li.dataset.titre;
     if (li.hasAttribute('data-enonce')) enonce = [titre, ...[...li.children].map(p => p.textContent.trim())];
-    else lecons[li.dataset.n] = [titre, 'État actuel : ' + li.querySelector('.etat').textContent.trim(), 'But : ' + li.querySelector('.but').textContent.trim()];
+    else {
+      const ctx = li.querySelector('.contexte');
+      lecons[li.dataset.n] = [titre, ...(ctx ? ['Contexte : ' + ctx.textContent.trim()] : []), 'État actuel : ' + li.querySelector('.etat').textContent.trim(), 'But : ' + li.querySelector('.but').textContent.trim()];
+    }
   }
   // La largeur du code, en caractères : un commentaire y tient sans défilement de côté, sur 72 caractères au plus
   const mesurer = () => {
@@ -704,8 +707,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
   // Lire : le code coloré, chaque commentaire au-dessus de ce qu'il explique
   const enLignes = (ind, textes) => textes.flatMap(t => couper(t, place(ind))).map(t => ind + '<span class="cm">// ' + esc(t) + '</span>\n').join('');
   const lire = () => {
-    // le contexte (l'énoncé) se sépare des leçons par deux lignes vides ; deux leçons, par une seule
-    let html = enonce ? '<span class="ancre" data-lecon="0"></span>' + enLignes('', enonce) + '\n\n' : '';
+    let html = enonce ? '<span class="ancre" data-lecon="0"></span>' + enLignes('', enonce) + '\n' : '';
     lines.forEach((l, n) => {
       const ind = indent(n);
       for (const e of etapes) if (ancreLire[e] === n) html += (html && !html.endsWith('\n\n') ? '\n' : '') + '<span class="ancre" data-lecon="' + e + '"></span>' + enLignes(ind, lecons[e]);
@@ -773,7 +775,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     const ns = [];
     const blocs = {};
     let haut = null;
-    if (enonce) { const c = commentaire('', enonce); c.el.classList.add('enonce'); allume(c, true, false, 0); view.append(c.el); haut = c.el; }
+    if (enonce) { const c = commentaire('', enonce); allume(c, true, false, 0); view.append(c.el); haut = c.el; }
     lines.forEach((l, n) => {
       const ind = indent(n);
       for (const e of etapes) if (ancreEcrire[e] === n) { blocs[e] = commentaire(ind, lecons[e], true); view.append(blocs[e].el); }
@@ -1151,6 +1153,13 @@ const modeBtns = [...document.querySelectorAll('.mode:not(.outils) button')];
 const modeEl = document.querySelector('.mode:not(.outils)');
 const outilsEl = document.querySelector('.outils');
 const thumb = modeEl.querySelector('.thumb');
+// Effacer demande confirmation : au premier clic, ses lettres passent au rouge ; au second, tout s'efface.
+// Annuler retire la confirmation, tout comme un autre mode, une saisie ou un clic ailleurs
+const effacerBtn = outilsEl.querySelector('[data-outil=effacer]');
+const armer = () => { effacerBtn.classList.add('arme'); effacerBtn.setAttribute('aria-label', 'Confirmer : tout effacer'); };
+const desarmer = () => { effacerBtn.classList.remove('arme'); effacerBtn.removeAttribute('aria-label'); };
+document.addEventListener('input', desarmer, true);
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.outils')) desarmer(); }, true);
 // La pastille prend la place et la largeur du bouton choisi
 const placeThumb = () => {
   const b = modeBtns[Number(modeEl.dataset.i)];
@@ -1167,6 +1176,7 @@ const setMode = m => {
   document.body.classList.toggle('clicking', m === 'cliquer');
   for (const b of modeBtns) b.setAttribute('aria-pressed', String(b.dataset.mode === m));
   try { localStorage.setItem(MKEY, m); } catch (e) {}
+  desarmer();
   // l'étude de cas descend à la leçon en cours du mode choisi
   requestAnimationFrame(() => { for (const f of surMode) f(m); });
 };
@@ -1271,12 +1281,18 @@ outilsEl.addEventListener('mousedown', e => e.preventDefault());
 outilsEl.addEventListener('pointerdown', () => { avantOutil = document.activeElement; });
 outilsEl.addEventListener('click', e => {
   const b = e.target.closest('button');
+  if (!b) return;
+  const arme = effacerBtn.classList.contains('arme');
+  desarmer();
   const c = cible();
-  if (!b || !c) return;
+  if (!c) return;
   if (b.dataset.outil === 'annuler') {
-    // juste après Effacer, Annuler remet tout
+    // pendant la confirmation, Annuler ne fait que la retirer ; juste après Effacer, il remet tout
+    if (arme) return;
     if (c.sauve !== undefined) { c.remettre(c.sauve); delete c.sauve; }
     else if (!c.vide()) c.reculer();
+  } else if (!arme) {
+    if (!c.vide()) armer();
   } else if (!c.vide()) {
     c.sauve = c.lire();
     c.remettre(Array.isArray(c.sauve) ? [] : {});
