@@ -76,6 +76,11 @@ h1{font-weight:400;font-size:clamp(36px,5.4vw,56px);line-height:1.1;color:var(--
 .win.max .tb{position:sticky;top:0;z-index:1}
 .win.max{display:flex;flex-direction:column}
 .win.max .doc{flex:1 0 auto}
+/* Dans une fenêtre agrandie, la zone du code descend jusqu'en bas : sa barre de défilement horizontale reste au bas de la fenêtre */
+.win.max .doc.code{display:flex;flex-direction:column}
+.win.max .doc.code>pre,.win.max .doc.code>.wscroll,.win.max .doc.code>.cscroll{flex:1 0 auto}
+body.writing .win.max .doc.code>.wscroll{display:flex;flex-direction:column}
+.win.max .wscroll>.write{flex:1 0 auto}
 .win.max .doc{font-size:18px}
 .veil{position:fixed;inset:0;background:rgba(30,32,36,.38);z-index:55}
 body.locked{overflow:hidden}
