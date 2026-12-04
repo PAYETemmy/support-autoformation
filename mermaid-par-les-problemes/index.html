@@ -1801,7 +1801,8 @@ try { ms0 = localStorage.getItem(DKEY) || '700'; } catch (e) {}
 setSpeed(Math.max(0, speedBtns.findIndex(b => b.dataset.ms === ms0)));
 placeSpeed();
 window.addEventListener('resize', placeSpeed);
-for (const b of modeBtns) b.addEventListener('click', () => requestAnimationFrame(placeSpeed));
+// replacer les boutons à chaque changement de mode, qu'il vienne d'un clic, d'un glissement ou du clavier
+new MutationObserver(placeSpeed).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 if (document.fonts) document.fonts.ready.then(placeSpeed);
 
 const source = pre => {
