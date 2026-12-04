@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if(/github\.io$/.test(location.hostname))document.documentElement.classList.add('web')</script>
+<title>Pseudo-code algorithmique français, de style Pascal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* RÈGLES DE STYLE (reprises de typora.io, affichées aussi dans la section « Règles de style »)
+   Titres : Century Gothic (repli Questrial), graisse normale, 38 à 56 px, #111111
+   Texte courant : même police, 16 px, gris #7d7d7d, interligne 1,8 ; libellés 20 px #333333
+   Fenêtres : document en PT Serif 17 px #2b2b2b ; barre macOS 30 px dégradée #ececec → #d9d9d9, pastilles #ff5f57 #febc2e #28c840, nom du fichier centré + « — Modifié » en gris, coins 6 px, ombre douce
+   Code : Source Code Pro 13,5 px, fond #f8f8f8, bordure #e7eaed ; mots-clés violet, flèches orange, commentaires gris
+   Navigation : tout sur une seule page, à plat, qu'on fait défiler du début à la fin ; le plan en haut, en colonnes, fond transparent, renvoie à chaque partie ; barre du haut jamais fixe ; la pastille rouge descend à la partie suivante ; leçons en préparation en gris clair ; sous 900 px, le plan se replie derrière le bouton « Plan »
+   Fond alterné : dans les modules, un contenu sur deux (leçons et projets) en #f8f9fb ; présentation, grille et aide-mémoire en blanc
+   Couleurs : fond blanc, filets #e6e6e6, liens #4183c4 ; couleur réservée aux connecteurs : afin de #2f6fb3, au moyen de #9a6412, sauf que #c8432f, donc #22875a
+   Phrase de chaque leçon : « au moyen de », « sauf que » et « donc » commencent chacun une nouvelle ligne
+   Pastilles des fenêtres : rouge = section suivante, orange = réduire la fenêtre à sa barre, vert = agrandir la fenêtre au-dessus de la page (Échap ou clic à côté pour revenir)
+   Leçons : à gauche, le titre puis deux points (État initial, But technique : un verbe d'action et la notion visée, sans « afin de ») ; la fenêtre ne contient que le code de l'exemple de référence, qui la remplit, avec un commentaire pour chaque élément, Début et Fin compris (niveau 0)
+   Sections : deux colonnes (texte 5/11, fenêtre 6/11), alternées, écart 88 px, 120 px de marge verticale, 1160 px de large au plus ; empilées sous 1100 px
+   Barre de défilement : poignée gris clair #d4d4d4 (plus foncée au survol, #bdbdbd), fond transparent
+   Mode Écrire : interrupteur « Lire | Écrire » en verre (fond blanc à 20 %, bordure blanche fine à 30 %, ajustée au plus près des deux boutons (2 px de marge sur ordinateur, 1 px sur téléphone), agrandie sur téléphone (texte 17 px, boutons de 46 px de haut) et posée 3 px sous le bas de l’écran dans la version Claude, posée 13 px dans la zone de la barre d’accueil de l’iPhone et à 17 px du bord gauche sur le site GitHub (le site occupe tout l’écran et laisse libres les zones réservées), ajusté au plus près des deux boutons, flou léger de 2 px, halo blanc intérieur, bords entièrement arrondis), flottant en bas à gauche de l'écran sur téléphone, centré en bas sur ordinateur ; sa pastille grossit nettement (×1,65) et devient plus transparente pendant un appui prolongé, se tire d'un côté à l'autre du doigt ou de la souris en grossissant un peu moins (×1,45) et revient en place avec un petit rebond ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus, sans bouton ni compteur : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, la flèche ← se tape avec la touche < (ou <-) ; dès qu'un élément (Début, une déclaration, une instruction, Si, Sinon, FinSi, Fin…) est recopié sans faute, son commentaire s'insère au-dessus de lui en gris italique : la ligne s'ouvre, puis ses lettres apparaissent l'une après l'autre (35 ms d'écart), chacune passant du flou au net et de 1,6 fois sa taille à sa taille normale en 300 ms, après un délai de 651 ms ; une faute dans l'élément le fait disparaître ; en mode Lire, le code s'affiche avec tous ses commentaires ; tout reste en mémoire dans le navigateur
+   À éviter : toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés */
+/* VOICE calm product page, like typora.io: white, thin, airy, monochrome
+   IDEA each part of the course is a feature band: thin title and grey text on one side, a macOS editor window holding the lesson as a serif document on the other
+   PICTURE the editor windows themselves, the hero one centred and large
+   COLOUR white, near-black titles, grey text, macOS window chrome; colour only on the four connectors
+   TYPE Questrial (thin geometric sans) for the page, PT Serif inside the windows, Source Code Pro for code
+   LAYOUT centred hero; bands of text left and window right, alternating; phone: text then window */
+:root{color-scheme:light;--sans:"Century Gothic","Questrial","Avenir Next",Arial,sans-serif;--ink:#111111;--txt:#333333;--grey:#7d7d7d;--line:#e6e6e6;--code:#f8f8f8;--link:#4183c4;--but:#2f6fb3;--moy:#9a6412;--imp:#c8432f;--don:#22875a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scrollbar-color:#d4d4d4 transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#d4d4d4;border:3px solid transparent;border-radius:8px;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#bdbdbd;background-clip:padding-box}
+body{margin:0;background:#ffffff;color:var(--txt);font:16px/1.8 "Century Gothic","Questrial","Avenir Next",Arial,sans-serif;overflow-x:clip}
+html.web body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;border:1px solid rgba(0,0,0,.12)}
+.rules td:first-child{white-space:nowrap}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+nav.top{background:#ffffff}
+nav.top .in{height:60px;padding:0 20px;display:flex;align-items:center;gap:16px}
+nav.top .brand{font-size:19px;color:var(--ink);white-space:nowrap;text-decoration:none;min-width:0;overflow:hidden;text-overflow:ellipsis}
+nav.top .brand{flex:0 1 auto}
+nav.top .links{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:0 1 auto;margin-left:auto}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{flex:none;color:var(--grey);font-size:15px;white-space:nowrap;padding:6px 0}
+nav.top .links a:hover{color:var(--ink);text-decoration:none}
+.hero{text-align:center;padding:clamp(64px,10vw,120px) max(5vw,16px) clamp(56px,8vw,96px)}
+h1{font-weight:400;font-size:clamp(36px,5.4vw,56px);line-height:1.1;color:var(--ink);margin:0 0 18px;letter-spacing:.01em}
+.tag{color:var(--grey);font-size:19px;max-width:640px;margin:0 auto 10px}
+.cap{font-family:"Source Code Pro",monospace;color:#9a9a9a;font-size:14px;margin:0}
+.hero .win{max-width:880px;margin:56px auto 0;text-align:left}
+.win{background:#ffffff;border-radius:6px;overflow:hidden;box-shadow:0 22px 60px -18px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.09)}
+.tb{height:30px;display:grid;grid-template-columns:76px minmax(0,1fr) 76px;align-items:center;background:linear-gradient(#ececec,#d9d9d9);border-bottom:1px solid #c6c6c6}
+.dots{display:flex;gap:8px;padding-left:12px}
+.d{position:relative;width:12px;height:12px;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;font:700 9px/1 -apple-system,Arial,sans-serif;color:transparent}
+.d::before{content:"";position:absolute;inset:-8px}
+.d.r{background:#ff5f57}
+.d.y{background:#febc2e}
+.d.g{background:#28c840}
+.d.r::after{content:"›"}
+.d.y::after{content:"−"}
+.d.g::after{content:"+"}
+.dots:hover .d,.d:focus-visible{color:rgba(0,0,0,.55)}
+.d:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.win.min .doc{display:none}
+.win.max{position:fixed;top:max(16px,3vh);bottom:max(16px,3vh);left:max(12px,4vw);right:max(12px,4vw);max-width:1100px;margin:0 auto;z-index:60;overflow:auto;overscroll-behavior:contain}
+.win.max .tb{position:sticky;top:0;z-index:1}
+.win.max .doc{font-size:18px}
+.veil{position:fixed;inset:0;background:rgba(30,32,36,.38);z-index:55}
+body.locked{overflow:hidden}
+.hint{color:#9a9a9a;font-size:14px;text-align:center;margin:18px 0 0}
+.tb span{text-align:center;font:13px -apple-system,"Helvetica Neue",Arial,sans-serif;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb span em{font-style:normal;color:#8a8a8a}
+.doc{padding:clamp(22px,3.5vw,38px) clamp(18px,3.5vw,40px);font:17px/1.65 "PT Serif",Georgia,serif;color:#2b2b2b}
+.doc h3{font:700 28px/1.2 "PT Serif",Georgia,serif;margin:0 0 16px;color:#222}
+.doc p{margin:0 0 14px}
+.doc ul,.doc ol{margin:0 0 14px;padding-left:24px}
+.doc li{margin:4px 0}
+.doc blockquote{margin:0 0 16px;padding:2px 16px;border-left:4px solid #dfe2e5;color:#555}
+.doc code{font:13.5px "Source Code Pro",monospace;background:#f3f4f4;border:1px solid #e7eaed;border-radius:3px;padding:0 4px;overflow-wrap:anywhere}
+.c{font-weight:700}
+.c.but{color:var(--but)}
+.c.moy{color:var(--moy)}
+.c.imp{color:var(--imp)}
+.c.don{color:var(--don)}
+.formula{font-size:clamp(19px,2.3vw,23px);line-height:1.7}
+.ph{font-style:italic;color:#8a8a8a}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0;margin:20px 0 0;font:15px "Century Gothic","Questrial",sans-serif;color:var(--grey)}
+.band{padding:clamp(56px,7vw,96px) max(4vw,16px)}
+.band .in{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:start}
+.band.flip .txt{order:2}
+.txt{position:sticky;top:24px}
+.num{color:var(--grey);font-size:15px;margin:0 0 6px}
+h2{font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.15;color:var(--ink);margin:0 0 24px}
+.desc{color:var(--grey);margin:0 0 8px;line-height:1.9}
+.desc .c{font-weight:400}
+.feat .c{display:inline;font-weight:400}
+/* Chaque connecteur après « afin de » commence une nouvelle ligne */
+.desc .c.moy::before,.desc .c.imp::before,.desc .c.don::before,.formula .c.moy::before,.formula .c.imp::before,.formula .c.don::before,.doc blockquote .c.moy::before,.doc blockquote .c.imp::before,.doc blockquote .c.don::before{content:"\A";white-space:pre}
+.feat{list-style:none;padding:0;margin:30px 0 0}
+.feat li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;margin:0 0 20px}
+.feat svg{width:20px;height:20px;margin-top:5px;stroke:#333;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.feat b{display:block;font-weight:400;font-size:20px;color:var(--txt);line-height:1.4}
+.feat span{display:block;color:var(--grey);font-size:15px;line-height:1.75}
+.cb{border:1px solid #e7eaed;border-radius:4px;background:var(--code);margin:0 0 16px;overflow:hidden}
+.cb .bar{display:flex;justify-content:flex-end;gap:2px;padding:4px 6px;border-bottom:1px solid #eeeeee}
+.cb button{font:13px "Century Gothic","Questrial",sans-serif;color:var(--grey);background:none;border:0;border-radius:4px;padding:4px 10px;min-height:30px;cursor:pointer}
+.cb button:hover{color:var(--ink);background:#eeeeee}
+.cb button:focus-visible{outline:2px solid var(--link)}
+pre{margin:0;padding:12px 16px;overflow-x:auto;font:13.5px/1.6 "Source Code Pro",monospace;color:#333}
+.doc pre code{font:inherit;background:none;border:0;padding:0;border-radius:0;overflow-wrap:normal}
+.kw{color:#7a3e9d;font-weight:600}
+.ar{color:#b35c00}
+.cm{color:#999999;font-style:italic}
+.out{background:#ffffff;border-top:1px solid #eeeeee;padding:16px;overflow-x:auto;text-align:center}
+.out svg{max-width:100%;height:auto}
+.out.err{text-align:left;color:var(--imp);font:14px "Century Gothic","Questrial",sans-serif}
+details{margin:0 0 14px}
+summary{cursor:pointer;color:var(--link);font-style:italic;min-height:30px}
+.scroll{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid #dfe2e5;padding:6px 12px;text-align:left;vertical-align:top}
+th{background:#f8f8f8;font-weight:700}
+tr:nth-child(2n) td{background:#fbfbfb}
+td.n{text-align:right;white-space:nowrap}
+.check{list-style:none;padding:0;margin:0 0 10px}
+.check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:5px 0}
+.check input{width:18px;height:18px;margin-top:5px;accent-color:#28c840;flex:none}
+.check input:checked+span{color:#9a9a9a;text-decoration:line-through}
+.doc .check{padding-left:0}
+.doc h3 + .proj{margin:-10px 0 8px;font:14px var(--sans);color:var(--grey)}
+.doc .score{margin-bottom:26px}
+.score{font:15px "Century Gothic","Questrial",sans-serif;color:var(--grey)}
+.solo{max-width:900px;margin:0 auto}
+.solo h2,.solo .desc{text-align:center}
+.solo .win{margin-top:40px}
+footer{background:#fafafa}
+footer .in{padding:24px max(4vw,16px) 40px;font-size:14px;color:var(--grey)}
+footer h4{font-weight:400;font-size:15px;color:var(--txt);margin:0 0 10px}
+footer a{color:var(--link)}
+footer p{margin:0;line-height:1.8}
+.planbtn{flex:none;display:none;align-items:center;gap:8px;font:15px var(--sans);color:var(--txt);background:#ffffff;border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-height:40px;cursor:pointer}
+.planbtn svg{width:18px;height:18px;stroke:#333;fill:none;stroke-width:1.6;stroke-linecap:round}
+.where{margin-left:auto;color:var(--grey);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app{display:block}
+.plan{background:transparent;padding:18px max(4vw,16px) 22px;font-size:14px}
+.plan-in{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 28px}
+.plan .key{grid-column:1/-1}
+.plan h5{font-weight:400;font-size:14px;color:#333;margin:12px 8px 6px}
+.plan a{display:flex;gap:6px;align-items:baseline;color:var(--grey);padding:5px 8px;border-radius:5px;line-height:1.45;text-decoration:none}
+.plan a:hover{background:#eceef1;color:#111}
+.plan a.on{background:#e3e6ea;color:#111}
+.plan a .n{flex:none;width:1.7em;color:#a3a3a3}
+.plan a.todo{color:#b0b0b0}
+.plan a.todo.on{color:#555}
+.plan .key{margin:22px 8px 0;font-size:12.5px;color:#a3a3a3;line-height:1.6}
+.pveil{position:fixed;inset:0;background:rgba(30,32,36,.3);z-index:65}
+[data-view][hidden]{display:none}
+.band.tint{background:#f8f9fb}
+.hero .parcours{margin-top:28px}
+.pager{display:flex;justify-content:center;padding:32px max(4vw,16px) 40px;border-top:1px solid #eeeeee}
+.pager:empty,.prevbar:empty{display:none}
+.prevbar{padding:18px max(4vw,16px) 0;text-align:center}
+.prevbar a{display:inline-flex;flex-direction:column-reverse;align-items:center;text-align:center;color:var(--txt);font-size:17px;text-decoration:none;padding:10px 28px}
+.prevbar a:hover{color:var(--link)}
+.prevbar a span{font-size:13px;color:var(--grey)}
+.pager a{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:100%;color:var(--txt);font-size:17px;text-decoration:none;padding:10px 28px}
+.pager a:hover{color:var(--link)}
+.pager a span{font-size:13px;color:var(--grey)}
+.where{display:none}
+.mode{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:2px;border-radius:999px;border:1.5px solid hsl(0 0% 100% / 0.3);background:hsl(0 0% 100% / 0.2);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:inset 0 0 8px 1px hsl(0 0% 100% / 0.6),0 3px 10px -5px rgba(0,0,0,.25);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mode .thumb{position:absolute;z-index:0;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;border:1px solid hsl(0 0% 100% / 0.6);background:hsl(0 0% 100% / 0.2);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:inset 0 0 4px 1px hsl(0 0% 100% / 0.6),0 0 0 1px rgba(0,0,0,.07),0 2px 8px -3px rgba(0,0,0,.18);transform:translateX(0) scale(1);transition:transform .45s cubic-bezier(.3,1.45,.5,1),background .25s,box-shadow .25s;pointer-events:none}
+.mode[data-i="1"] .thumb{transform:translateX(100%) scale(1)}
+.mode.press .thumb{transform:translateX(0) scale(1.65);background:hsl(0 0% 100% / 0.12);box-shadow:inset 0 0 6px 1px hsl(0 0% 100% / 0.8),0 0 0 1px rgba(0,0,0,.06),0 10px 24px -8px rgba(0,0,0,.25)}
+.mode.press[data-i="1"] .thumb{transform:translateX(100%) scale(1.65)}
+.mode.drag .thumb{transition:background .2s,box-shadow .2s}
+.mode button{position:relative;z-index:1;font:15px var(--sans);color:#555;background:none;border:0;border-radius:999px;padding:0.4em 1.05em;min-height:36px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mode button[aria-pressed=true]{color:#111}
+.mode button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+@media(prefers-reduced-motion:reduce){.mode .thumb{transition:none}}
+/* Mode Écrire : le code à recopier ; chaque élément recopié sans faute fait apparaître son commentaire au-dessus de lui */
+.wscroll{display:none;overflow-x:auto}
+.writing pre[data-lang=algo]{display:none}
+.writing .wscroll{display:block}
+.write{position:relative;min-width:100%;width:max-content;font:13.5px/1.6 "Source Code Pro",monospace;cursor:text;--wp-delai:651ms;--wp-fondu:300ms;--wp-cascade:35ms;--wp-zoom:1.6}
+.write:focus-within{box-shadow:inset 0 0 0 2px rgba(65,131,196,.3)}
+.wview{padding:12px 16px;white-space:pre;tab-size:4;-webkit-user-select:none;user-select:none}
+.wview .ln{min-height:1.6em}
+.wview .k{color:#c2c7cd}
+.wview .k.ok{color:#222}
+.wview .k.ko{color:var(--imp);text-decoration:underline wavy;text-decoration-thickness:1px}
+.write.done .k{color:var(--don)}
+.write textarea{position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;margin:0;resize:none;overflow:hidden;pointer-events:none}
+.caret{position:relative;display:inline-block;width:0;height:1.25em;vertical-align:-.25em}
+.caret::after{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:#111;visibility:hidden}
+.write:focus-within .caret::after{visibility:visible;animation:clignote 1.1s steps(1) infinite}
+@keyframes clignote{50%{opacity:0}}
+/* Un commentaire : la ligne s'ouvre, puis ses lettres apparaissent l'une après l'autre, du flou au net */
+.cmt{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease-out}
+.cmt.on{grid-template-rows:1fr}
+.cmt .cin{min-height:0;overflow:hidden;color:#999;font-style:italic}
+.cmt.ouvert .cin{overflow:visible}
+.cmt.on .cl{display:inline-block;animation:cm-apparait var(--wp-fondu) ease-out calc(var(--wp-delai) + (var(--k0, 0) + var(--k, 0)) * var(--wp-cascade)) both}
+.cmt.calme{transition:none}
+.cmt.calme .cl{animation:none}
+@keyframes cm-apparait{from{color:transparent;text-shadow:0 0 7px rgba(110,120,130,.55);transform:scale(var(--wp-zoom))}to{color:#999;text-shadow:0 0 0 rgba(110,120,130,0);transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.cmt{transition:none}.cmt.on .cl{animation:none}}
+/* Dans les leçons, le code remplit toute la fenêtre, sans rien d'autre */
+.doc.code{padding:0;background:var(--code)}
+.doc.code pre,.doc.code .wview{padding:clamp(20px,3vw,30px) clamp(18px,3vw,32px)}
+@media(max-width:600px){.mode{padding:1px;bottom:-3px}.web .mode{left:max(17px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) - 13px)}.mode .thumb{top:1px;bottom:1px;left:1px;width:calc(50% - 1px)}.mode button{font-size:17px;min-height:46px}}
+.todo-note{font:14px var(--sans);color:var(--grey);border-top:1px solid #eeeeee;padding-top:12px;margin:18px 0 0}
+tr.mod td{background:#f8f8f8;font-weight:700}
+@media(max-width:1100px){.band .in{grid-template-columns:minmax(0,1fr)}.band.flip .txt{order:0}.txt{position:static}}
+@media(max-width:900px){nav.top{position:static;backdrop-filter:none}.app{display:block}.planbtn{display:flex}.where{display:none}.plan{display:none;padding:6px 12px 20px}.plan.open{display:block}}
+@media(max-width:900px){.band .in{grid-template-columns:minmax(0,1fr)}.band.flip .txt{order:0}.txt{position:static}}
+@media(max-width:600px){nav.top .brand{font-size:16px}.tag{font-size:17px}table{font-size:13px}th,td{padding:5px 6px}.doc{font-size:16px}.pager a{max-width:100%}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.9"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M4 20l7-7"/><path d="M14.5 4.5a4 4 0 0 0 5 5l-3 3-5-5z"/></symbol>
+</svg>
+
+<nav class="top"><div class="in">
+<button type="button" class="planbtn" id="planbtn" aria-controls="plan" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Plan</button>
+<a class="brand" href="#accueil">Pseudo-code algorithmique français, de style Pascal</a>
+<span class="where" id="where"></span>
+</div></nav>
+
+<div class="app">
+<aside class="plan" id="plan" aria-label="Plan de la formation">
+<div class="plan-in">
+<div class="grp">
+<h5>Présentation</h5>
+<a href="#accueil" data-label="Accueil"><span class="n"></span>Accueil</a>
+<a href="#style" data-label="Règles de style"><span class="n"></span>Règles de style</a>
+<a href="#modele" data-label="Le modèle"><span class="n"></span>Le modèle</a>
+<a href="#objectif" data-label="Objectif"><span class="n"></span>Objectif</a>
+<a href="#methode" data-label="Méthode"><span class="n"></span>Méthode</a>
+</div>
+<div class="grp">
+<h5>Module 1 · Les bases</h5>
+<a href="#lecon-0" data-label="Leçon 0 · Pourquoi le pseudo-code"><span class="n">0</span>Pourquoi le pseudo-code</a>
+<a href="#lecon-1" data-label="Leçon 1 · La structure d'un algorithme"><span class="n">1</span>La structure d'un algorithme</a>
+<a href="#lecon-2" data-label="Leçon 2 · Les variables"><span class="n">2</span>Les variables</a>
+<a href="#lecon-3" data-label="Leçon 3 · Lire et écrire"><span class="n">3</span>Lire et écrire</a>
+<a href="#lecon-4" data-label="Leçon 4 · Les calculs"><span class="n">4</span>Les calculs</a>
+<a href="#lecon-5" data-label="Leçon 5 · La condition"><span class="n">5</span>La condition</a>
+<a href="#lecon-6" data-label="Leçon 6 · Les conditions composées"><span class="n">6</span>Les conditions composées</a>
+<a href="#projet-1" data-label="Projet du module 1"><span class="n">P</span>Projet : le service après-vente</a>
+</div>
+<div class="grp">
+<h5>Module 2 · Les boucles</h5>
+<a href="#lecon-7" data-label="Leçon 7 · La boucle Pour"><span class="n">7</span>La boucle Pour</a>
+<a href="#lecon-8" data-label="Leçon 8 · Le cumul"><span class="n">8</span>Le cumul</a>
+<a href="#lecon-9" data-label="Leçon 9 · La boucle Tant que"><span class="n">9</span>La boucle Tant que</a>
+<a href="#lecon-10" data-label="Leçon 10 · Répéter jusqu'à"><span class="n">10</span>Répéter jusqu'à</a>
+<a href="#lecon-11" data-label="Leçon 11 · Une boucle qui s'arrête"><span class="n">11</span>Une boucle qui s'arrête</a>
+<a href="#projet-2" data-label="Projet du module 2"><span class="n">P</span>Projet : la caisse d'un magasin</a>
+</div>
+<div class="grp">
+<h5>Module 3 · Les tableaux</h5>
+<a href="#lecon-12" data-label="Leçon 12 · Le tableau"><span class="n">12</span>Le tableau</a>
+<a href="#lecon-13" data-label="Leçon 13 · Parcourir un tableau"><span class="n">13</span>Parcourir un tableau</a>
+<a href="#lecon-14" data-label="Leçon 14 · Chercher dans un tableau"><span class="n">14</span>Chercher dans un tableau</a>
+<a href="#lecon-15" data-label="Leçon 15 · Le maximum"><span class="n">15</span>Le maximum</a>
+<a href="#lecon-16" data-label="Leçon 16 · Des tableaux parallèles"><span class="n">16</span>Des tableaux parallèles</a>
+<a href="#projet-3" data-label="Projet du module 3"><span class="n">P</span>Projet : l'inventaire de l'entrepôt</a>
+</div>
+<div class="grp">
+<h5>Module 4 · Découper et vérifier</h5>
+<a href="#lecon-17" data-label="Leçon 17 · La procédure"><span class="n">17</span>La procédure</a>
+<a href="#lecon-18" data-label="Leçon 18 · Les paramètres"><span class="n">18</span>Les paramètres</a>
+<a href="#lecon-19" data-label="Leçon 19 · La fonction"><span class="n">19</span>La fonction</a>
+<a href="#lecon-20" data-label="Leçon 20 · Les variables locales"><span class="n">20</span>Les variables locales</a>
+<a href="#lecon-21" data-label="Leçon 21 · Tester un algorithme"><span class="n">21</span>Tester un algorithme</a>
+<a href="#projet-4" data-label="Projet du module 4"><span class="n">P</span>Projet : la commande complète</a>
+</div>
+<div class="grp">
+<h5>Évaluation</h5>
+<a href="#grille" data-label="Grille d'évaluation"><span class="n"></span>Grille d'évaluation</a>
+</div>
+<div class="grp">
+<h5>Référence</h5>
+<a href="#aide-memoire" data-label="Aide-mémoire"><span class="n"></span>Aide-mémoire</a>
+</div>
+</div>
+</aside>
+<div class="main">
+<nav class="prevbar" id="prevbar" aria-label="Partie précédente"></nav>
+
+<header class="hero" id="accueil" data-view="accueil" data-where="">
+<h1>Pseudo-code algorithmique français, de style Pascal</h1>
+<p class="tag">Apprentissage par exemples résolus</p>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-type.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<h3>La phrase type</h3>
+<p class="formula"><span class="c but">Afin de</span> <span class="ph">but</span>, tu <span class="ph">verbe</span> <span class="c moy">au moyen de</span> <span class="ph">moyen</span>, qui <span class="ph">critères déjà remplis</span>, <span class="c imp">sauf que</span> <span class="ph">critère non rempli</span>, <span class="c don">donc</span> <span class="ph">nouvelle notion</span>.</p>
+<blockquote><b>Leçon 5.</b> <span class="c but">Afin de</span> ne pas préparer un colis impayé, tu écris l'algorithme <span class="c moy">au moyen d</span>'instructions et de calculs, qui s'exécutent l'un après l'autre, <span class="c imp">sauf que</span> toutes les instructions s'exécutent toujours, même quand le paiement est refusé, <span class="c don">donc</span> tu places les instructions dans une condition.</blockquote>
+<ul class="legend"><li><span class="c but">afin de</span> le but</li><li><span class="c moy">au moyen de</span> le moyen</li><li><span class="c imp">sauf que</span> l'impasse</li><li><span class="c don">donc</span> l'action corrective</li></ul>
+</div>
+</div>
+<p class="hint">Les pastilles des fenêtres fonctionnent : rouge pour passer à la suite, orange pour réduire, vert pour agrandir. En bas de l'écran, « Écrire » te laisse recopier chaque algorithme par-dessus son modèle, pour l'apprendre en l'écrivant.</p>
+<div class="win parcours">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>parcours.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<h3>Le parcours</h3>
+<div class="scroll"><table>
+<thead><tr><th>Module</th><th>Leçons</th><th>Ce que tu sauras faire</th></tr></thead>
+<tbody>
+<tr><td>1 · Les bases</td><td class="n">0 à 6</td><td>écrire un algorithme qui lit, calcule, affiche et choisit</td></tr>
+<tr><td>2 · Les boucles</td><td class="n">7 à 11</td><td>répéter un traitement, cumuler et garantir l'arrêt</td></tr>
+<tr><td>3 · Les tableaux</td><td class="n">12 à 16</td><td>ranger, parcourir, chercher et comparer des listes de valeurs</td></tr>
+<tr><td>4 · Découper et vérifier</td><td class="n">17 à 21</td><td>découper en procédures et fonctions, puis tester</td></tr>
+</tbody></table></div>
+<p>Chaque module se termine par un projet et sa grille d'évaluation. <a href="#lecon-0">Commencer par la leçon 0 →</a></p>
+</div>
+</div>
+</header>
+
+<section class="band flip" id="style" data-view="style" data-where="Présentation · Règles de style"><div class="in">
+<div class="txt">
+<h2>Règles de style</h2>
+<p class="desc">Cette page reprend le style de typora.io : blanc, fin, aéré, presque sans couleur. Ces règles suffisent pour refaire une page dans le même esprit.</p>
+<ul class="feat">
+<li><svg><use href="#i-doc"/></svg><div><b>Une police fine</b><span>Century Gothic pour les titres et le texte, PT Serif à l'intérieur des fenêtres.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Presque pas de couleur</b><span>Du noir, du gris et du blanc. La couleur est réservée aux quatre connecteurs.</span></div></li>
+<li><svg><use href="#i-bolt"/></svg><div><b>De l'air partout</b><span>Des sections en deux colonnes, alternées, séparées par de grands espaces blancs.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>style.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<div class="scroll"><table class="rules">
+<thead><tr><th>Élément</th><th>Règle</th></tr></thead>
+<tbody>
+<tr><td>Titres</td><td>Century Gothic (repli : Questrial), graisse normale, 38 à 56 px, <span class="sw" style="background:#111111"></span>#111111</td></tr>
+<tr><td>Texte courant</td><td>même police, 16 px, interligne 1,8, <span class="sw" style="background:#7d7d7d"></span>#7d7d7d</td></tr>
+<tr><td>Libellés</td><td>même police, 20 px, <span class="sw" style="background:#333333"></span>#333333</td></tr>
+<tr><td>Fenêtres</td><td>document en PT Serif 17 px ; barre de 30 px dégradée de #ececec à #d9d9d9 ; pastilles <span class="sw" style="background:#ff5f57"></span><span class="sw" style="background:#febc2e"></span><span class="sw" style="background:#28c840"></span>; nom du fichier centré, suivi de «&nbsp;— Modifié&nbsp;» en gris ; coins de 6 px ; ombre douce</td></tr>
+<tr><td>Pastilles</td><td><span class="sw" style="background:#ff5f57"></span>rouge : passer à la section suivante ; <span class="sw" style="background:#febc2e"></span>orange : réduire la fenêtre à sa barre de titre ; <span class="sw" style="background:#28c840"></span>vert : agrandir la fenêtre au-dessus de la page, puis Échap ou un clic à côté pour revenir. Comme sur macOS : l'orange réduit, le vert agrandit</td></tr>
+<tr><td>Code</td><td>Source Code Pro 13,5 px, fond <span class="sw" style="background:#f8f8f8"></span>#f8f8f8, bordure #e7eaed ; mots-clés en violet, flèches en orange, commentaires en gris</td></tr>
+<tr><td>Fond et filets</td><td><span class="sw" style="background:#ffffff"></span>blanc, filets <span class="sw" style="background:#e6e6e6"></span>#e6e6e6</td></tr>
+<tr><td>Liens</td><td><span class="sw" style="background:#4183c4"></span>#4183c4</td></tr>
+<tr><td>Connecteurs</td><td>en gras : <span class="c but">afin de</span> #2f6fb3, <span class="c moy">au moyen de</span> #9a6412, <span class="c imp">sauf que</span> #c8432f, <span class="c don">donc</span> #22875a ; dans la phrase de chaque leçon, « au moyen de », « sauf que » et « donc » commencent chacun une nouvelle ligne</td></tr>
+<tr><td>Leçons</td><td>apprentissage par l'exemple : à gauche, le titre puis deux points, État initial et But (un but technique : un verbe d'action et la notion visée, sans « afin de ») ; la fenêtre ne contient que le code de l'exemple de référence, qui la remplit entièrement, sans bouton ; un commentaire pour chaque élément, Début et Fin compris, placé au-dessus de lui, pour un niveau 0</td></tr>
+<tr><td>Sections</td><td>deux colonnes (texte 5/11, fenêtre 6/11), alternées gauche et droite, écart de 88 px, 120 px de marge en haut et en bas, 1160 px de large au plus</td></tr>
+<tr><td>Listes à icônes</td><td>icône au trait de 20 px, libellé 20 px, description grise 15 px</td></tr>
+<tr><td>Navigation</td><td><b>tout sur une seule page, à plat</b>, qu'on fait défiler du début à la fin ; le plan en haut de la page, sur fond transparent, une colonne par module, renvoie à chaque partie ; la barre du haut n'est jamais fixe ; la pastille rouge d'une fenêtre descend à la partie suivante ; la grille d'évaluation et l'aide-mémoire ont chacun leur section ; leçons en préparation en gris clair</td></tr>
+<tr><td>Fond alterné</td><td>dans les modules, un contenu sur deux (leçons et projets) en <span class="sw" style="background:#f8f9fb"></span>#f8f9fb, en commençant par la leçon 0 ; la présentation, la grille d'évaluation et l'aide-mémoire restent en blanc</td></tr>
+<tr><td>Écran étroit</td><td>sous 1100 px, le texte passe au-dessus de la fenêtre ; sous 900 px (téléphone), le plan se replie : le bouton « Plan », en haut à gauche, l'ouvre en haut de la page, et il se referme dès qu'on choisit une partie, vers laquelle la page descend</td></tr>
+<tr><td>Mode Écrire</td><td>un interrupteur « Lire | Écrire » en verre dépoli, façon « Liquid Glass » d'iOS, flottant en bas à gauche de l'écran sur téléphone, centré en bas sur ordinateur ; sa pastille se tire d'un côté à l'autre du doigt ou de la souris et revient en place avec un petit rebond. En mode Écrire, chaque code devient un modèle <span class="sw" style="background:#c2c7cd"></span>gris clair à recopier par-dessus, sans bouton ni compteur : les lettres justes passent en noir, les erreurs en rouge soulignées ; « Entrée » reprend l'indentation du modèle ; la flèche ← se tape avec la touche &lt; (ou &lt;-). Dès qu'un élément est recopié sans faute, son commentaire s'insère au-dessus de lui, en gris italique : la ligne s'ouvre, puis ses lettres apparaissent l'une après l'autre (35 ms d'écart), chacune passant du flou au net et de 1,6 fois sa taille à sa taille normale en 300 ms, après un délai de 651 ms ; une faute dans l'élément le fait disparaître. En mode Lire, le code s'affiche avec tous ses commentaires. Le texte tapé et le mode choisi restent en mémoire dans le navigateur</td></tr>
+<tr><td>Barre de défilement</td><td>poignée gris clair <span class="sw" style="background:#d4d4d4"></span>#d4d4d4, arrondie, sur fond transparent ; un peu plus foncée au survol</td></tr>
+<tr><td>À éviter</td><td>toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="modele" data-view="modele" data-where="Présentation · Le modèle"><div class="in">
+<div class="txt">
+<h2>Un modèle réutilisable</h2>
+<p class="desc">Cette formation suit un modèle valable pour n'importe quel sujet. Copie-le, puis remplace chaque crochet. Les leçons qui suivent en sont un exemple rempli.</p>
+<ul class="feat">
+<li><svg><use href="#i-doc"/></svg><div><b>Une leçon, un critère</b><span>Le « sauf que » de la leçon est ce critère, encore non rempli.</span></div></li>
+<li><svg><use href="#i-bolt"/></svg><div><b>Une chaîne qui tient</b><span>Le moyen d'une leçon, c'est la notion de la leçon précédente.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>Une grille alignée</b><span>La grille d'évaluation reprend les critères du début, un par un. L'aide-mémoire compte une ligne par notion.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>modele.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<div class="cb"><div class="bar"><button type="button" class="copy" data-for="tpl">Copier</button></div>
+<pre id="tpl"><code># [Sujet] par les problèmes : une formation en [N] leçons
+
+## Objectif et critères de réussite
+
+À la fin de cette formation, tu sais [verbe d'action observable] [ce qui est produit], [dans quelles conditions], [avec quelle qualité].
+
+**Le fil rouge** : [un cas réel, repris dans toutes les leçons].
+**L'exercice d'application** : [un second cas, pour pratiquer].
+**L'outil** : [l'outil utilisé pour pratiquer].
+
+| # | Critère de réussite | Leçon |
+| --- | --- | --- |
+| 1 | [critère 1] | 0 |
+| 2 | [critère 2] | 1 |
+| … | … | … |
+
+## Comment lire chaque leçon
+
+[Reprendre tel quel : la phrase type et les sept temps.]
+
+## Leçon [n] : [titre]
+
+**État initial.** Dans l'état actuel, [l'état laissé par la leçon précédente].
+
+**But.** Afin de [but].
+
+**Moyen.** Au moyen de [notion de la leçon précédente], qui [critères déjà remplis]. Ça suffit ?
+
+**Sauf que.** [Le critère qui manque, montré sur le fil rouge.]
+
+**Donc.** [La nouvelle notion en deux ou trois règles, puis appliquée au fil rouge.]
+
+**À toi.** [La même notion sur l'exercice d'application.]
+
+Corrigé : [la solution]
+
+**Critère vérifié.** [Ce que l'apprenant doit pouvoir constater.]
+
+**En résumé.**
+
+&gt; **Afin de** [but], tu [verbe] **au moyen de** [notion de la leçon précédente], qui [critères déjà remplis], **sauf que** [critère non rempli], **donc** [nouvelle notion].
+
+## Projet final : [un cas nouveau]
+
+**L'énoncé.** [Un cas qui demande toutes les notions à la fois.]
+
+**La consigne.** [Ce qu'il faut produire.]
+
+**La grille d'évaluation**
+
+- [ ] [critère 1, formulé comme une vérification]
+- [ ] [critère 2]
+- [ ] […]
+
+**Un corrigé possible.** [Une solution, en précisant que d'autres sont justes.]
+
+## Aide-mémoire
+
+| Besoin | Comment faire | Leçon |
+| --- | --- | --- |
+| [besoin] | [syntaxe ou geste] | [n] |</code></pre></div>
+</div>
+</div>
+</div></section>
+
+<section class="band flip" id="objectif" data-view="objectif" data-where="Présentation · Objectif"><div class="in">
+<div class="txt">
+<h2>Objectif</h2>
+<p class="desc">À la fin de cette formation, tu sais écrire en pseudo-code, selon la convention française, l'algorithme d'un processus réel : il lit, calcule, choisit, répète, range ses données en tableaux, se découpe en sous-programmes et se vérifie sur un jeu d'essai.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>Le fil rouge</b><span>Le processus de commande d'une boutique en ligne : une commande arrive, on vérifie le paiement, l'entrepôt prépare le colis, le transporteur le livre.</span></div></li>
+<li><svg><use href="#i-doc"/></svg><div><b>L'exercice d'application</b><span>La demande de congé : un salarié envoie sa demande, son manager l'accepte ou la refuse, les RH l'enregistrent.</span></div></li>
+<li><svg><use href="#i-tool"/></svg><div><b>L'outil</b><span>Une feuille et un crayon, ou n'importe quel éditeur de texte. Le pseudo-code ne s'exécute sur aucune machine : on le vérifie à la main, avec une trace (leçon 21).</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>criteres.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<h3>Critères de réussite</h3>
+<p>Chaque critère est un « sauf que » à venir : la formation avance en découvrant, un par un, ce qui manque encore.</p>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Critère de réussite</th><th>Leçon</th></tr></thead>
+<tbody>
+<tr class="mod"><td colspan="3">Module 1 · Les bases</td></tr>
+<tr><td class="n">1</td><td>Le traitement ne laisse aucune question sans réponse</td><td class="n"><a href="#lecon-0">0</a></td></tr>
+<tr><td class="n">2</td><td>L'algorithme a un nom, un début et une fin</td><td class="n"><a href="#lecon-1">1</a></td></tr>
+<tr><td class="n">3</td><td>Chaque valeur utile est rangée dans une variable typée</td><td class="n"><a href="#lecon-2">2</a></td></tr>
+<tr><td class="n">4</td><td>Les valeurs viennent de l'extérieur et les résultats en sortent</td><td class="n"><a href="#lecon-3">3</a></td></tr>
+<tr><td class="n">5</td><td>Les résultats se calculent dans l'algorithme</td><td class="n"><a href="#lecon-4">4</a></td></tr>
+<tr><td class="n">6</td><td>Chaque branche ne s'exécute que lorsque sa condition le permet</td><td class="n"><a href="#lecon-5">5</a></td></tr>
+<tr><td class="n">7</td><td>Une condition peut tester plusieurs critères</td><td class="n"><a href="#lecon-6">6</a></td></tr>
+<tr class="mod"><td colspan="3">Module 2 · Les boucles</td></tr>
+<tr><td class="n">8</td><td>Les instructions répétées ne s'écrivent qu'une fois</td><td class="n"><a href="#lecon-7">7</a></td></tr>
+<tr><td class="n">9</td><td>Un cumul donne la somme de toutes les valeurs</td><td class="n"><a href="#lecon-8">8</a></td></tr>
+<tr><td class="n">10</td><td>Une boucle s'arrête quand sa condition le demande, sans nombre de tours connu</td><td class="n"><a href="#lecon-9">9</a></td></tr>
+<tr><td class="n">11</td><td>Chaque saisie contrôlée n'est écrite qu'une fois</td><td class="n"><a href="#lecon-10">10</a></td></tr>
+<tr><td class="n">12</td><td>Toute boucle s'arrête</td><td class="n"><a href="#lecon-11">11</a></td></tr>
+<tr class="mod"><td colspan="3">Module 3 · Les tableaux</td></tr>
+<tr><td class="n">13</td><td>Les valeurs de même nature tiennent dans un tableau</td><td class="n"><a href="#lecon-12">12</a></td></tr>
+<tr><td class="n">14</td><td>Chaque case remplie est traitée une fois, sans dépasser</td><td class="n"><a href="#lecon-13">13</a></td></tr>
+<tr><td class="n">15</td><td>Une recherche s'arrête dès qu'elle trouve et donne sa réponse</td><td class="n"><a href="#lecon-14">14</a></td></tr>
+<tr><td class="n">16</td><td>Le maximum est juste, où qu'il soit</td><td class="n"><a href="#lecon-15">15</a></td></tr>
+<tr><td class="n">17</td><td>Les données d'un même élément partagent le même indice</td><td class="n"><a href="#lecon-16">16</a></td></tr>
+<tr class="mod"><td colspan="3">Module 4 · Découper et vérifier</td></tr>
+<tr><td class="n">18</td><td>Chaque traitement répété est écrit une fois et appelé par son nom</td><td class="n"><a href="#lecon-17">17</a></td></tr>
+<tr><td class="n">19</td><td>Un sous-programme travaille sur les valeurs qu'on lui donne</td><td class="n"><a href="#lecon-18">18</a></td></tr>
+<tr><td class="n">20</td><td>Un calcul réutilisable renvoie son résultat</td><td class="n"><a href="#lecon-19">19</a></td></tr>
+<tr><td class="n">21</td><td>Chaque sous-programme se comprend seul</td><td class="n"><a href="#lecon-20">20</a></td></tr>
+<tr><td class="n">22</td><td>Les résultats sont vérifiés sur un jeu d'essai, cas limites compris</td><td class="n"><a href="#lecon-21">21</a></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="methode" data-view="methode" data-where="Présentation · Méthode"><div class="in">
+<div class="txt">
+<h2>Comment lire chaque leçon</h2>
+<p class="desc">Chaque leçon s'ouvre sur trois points, et se termine par le critère à vérifier puis par sa phrase complète, lue une fois la notion découverte. Le moyen d'une leçon, c'est la notion apprise juste avant. Le « sauf que » montre ce qu'elle ne suffit pas à faire, et le « donc » apporte la notion suivante.</p>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>L'état laissé par la leçon précédente, introduit par « dans l'état actuel ».</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Ce que tu cherches à obtenir, introduit par « afin de ».</span></div></li>
+<li><svg><use href="#i-tool"/></svg><div><b>Moyen</b><span>La notion apprise juste avant, introduite par « au moyen de ». Demande-toi : « ça suffit ? »</span></div></li>
+<li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Le critère de réussite qui manque, montré sur le fil rouge.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>methode.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<h3>Les sept temps</h3>
+<ol>
+<li><b>État initial</b> : le point de départ.</li>
+<li><b>But</b> : ce que tu cherches à obtenir.</li>
+<li><b>Moyen</b> : la notion de la leçon précédente, et la question « ça suffit ? ».</li>
+<li><b>Sauf que</b> : le critère qui manque.</li>
+<li><b>Donc</b> : la nouvelle notion, appliquée au fil rouge.</li>
+<li><b>À toi</b> : la même notion sur la demande de congé, puis le corrigé.</li>
+<li><b>Critère vérifié</b> : ce que tu dois constater, une fois la leçon faite.</li>
+</ol>
+<p>Le critère vérifié et la phrase de la leçon arrivent en dernier, la phrase en résumé : lus avant, ils donneraient la réponse avant que tu aies pu la chercher.</p>
+<p>Cette construction suit trois repères classiques. Merrill (2002) : on apprend en résolvant des problèmes réels de plus en plus complexes. Sweller : une seule notion nouvelle à la fois. Prédire, Observer, Expliquer : on te laisse penser « c'est bon » avant de montrer ce qui manque.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-0" data-view="lecon-0" data-where="Module 1 · Leçon 0"><div class="in">
+<div class="txt">
+<p class="num">Leçon 0</p>
+<h2>Pourquoi le pseudo-code</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, tu écris : « On reçoit la commande, on vérifie le paiement, on prépare le colis, puis on l'envoie. »</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Écrire un traitement en pseudo-code, une instruction précise par ligne.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-0.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c0" data-lang="algo"><code>Algorithme TraiterCommande
+Début
+    Écrire("Commande reçue")
+    Si paiementAccepte Alors
+        Écrire("Colis préparé")
+        Écrire("Colis expédié")
+    Sinon
+        Écrire("Paiement refusé")
+    FinSi
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Début : ici commencent les instructions</li>
+<li data-l="3">Écrire affiche le texte entre guillemets</li>
+<li data-l="4">Si le paiement est accepté, on fait ce qui suit</li>
+<li data-l="5">Affiché seulement si le paiement est accepté</li>
+<li data-l="6">Puis celui-ci, toujours dans ce cas-là</li>
+<li data-l="7">Sinon : si le paiement n'est pas accepté</li>
+<li data-l="8">Affiché seulement si le paiement est refusé</li>
+<li data-l="9">FinSi : fin du choix entre les deux cas</li>
+<li data-l="10">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lecon-1" data-view="lecon-1" data-where="Module 1 · Leçon 1"><div class="in">
+<div class="txt">
+<p class="num">Leçon 1</p>
+<h2>La structure d'un algorithme</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, tu sais qu'un pseudo-code donne une instruction par ligne.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Délimiter un algorithme : son nom, son début et sa fin.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-1.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c1" data-lang="algo"><code>Algorithme TraiterCommande
+Début
+    Écrire("Commande reçue")
+    Écrire("Paiement vérifié")
+    Écrire("Colis préparé")
+    Écrire("Colis livré")
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="1">Le nom s'écrit d'un bloc, sans espace ni accent</li>
+<li data-l="2">Début : ici commencent les instructions</li>
+<li data-l="3">Écrire affiche le texte entre guillemets</li>
+<li data-l="3">Les instructions sont décalées de 4 espaces</li>
+<li data-l="4">Puis la ligne suivante : on lit de haut en bas</li>
+<li data-l="5">Une ligne, une instruction, dans l'ordre</li>
+<li data-l="6">La dernière instruction du traitement</li>
+<li data-l="7">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-2" data-view="lecon-2" data-where="Module 1 · Leçon 2"><div class="in">
+<div class="txt">
+<p class="num">Leçon 2</p>
+<h2>Les variables</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, l'algorithme a un nom, un début, une fin, et ses instructions dans l'ordre.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Déclarer des variables typées et leur affecter une valeur.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-2.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c2" data-lang="algo"><code>Algorithme TraiterCommande
+Variables
+    montant : réel
+    client : chaîne
+    paiementAccepte : booléen
+Début
+    client ← "Lina Martin"
+    montant ← 49.90
+    paiementAccepte ← Vrai
+    Écrire(client)
+    Écrire(montant)
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="2">Cette partie se place avant Début</li>
+<li data-l="3">montant : un nombre à virgule (type réel)</li>
+<li data-l="4">client : du texte (type chaîne)</li>
+<li data-l="5">paiementAccepte : Vrai ou Faux (type booléen)</li>
+<li data-l="6">Début : ici commencent les instructions</li>
+<li data-l="7">← range une valeur : client reçoit ce texte</li>
+<li data-l="8">montant reçoit 49,90, écrit avec un point</li>
+<li data-l="9">paiementAccepte reçoit Vrai</li>
+<li data-l="10">Sans guillemets : affiche le contenu de client</li>
+<li data-l="11">Affiche 49.90, le contenu de montant</li>
+<li data-l="12">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lecon-3" data-view="lecon-3" data-where="Module 1 · Leçon 3"><div class="in">
+<div class="txt">
+<p class="num">Leçon 3</p>
+<h2>Lire et écrire</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, les valeurs sont rangées dans des variables typées.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Saisir des valeurs avec Lire et afficher des résultats avec Écrire.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-3.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c3" data-lang="algo"><code>Algorithme TraiterCommande
+Variables
+    montant : réel
+    client : chaîne
+Début
+    Écrire("Nom du client ?")
+    Lire(client)
+    Écrire("Montant de la commande ?")
+    Lire(montant)
+    Écrire("Commande de ", client, " : ", montant, " €")
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="3">montant : un nombre à virgule (type réel)</li>
+<li data-l="4">client : du texte (type chaîne)</li>
+<li data-l="5">Début : ici commencent les instructions</li>
+<li data-l="6">Écrire pose la question à la personne</li>
+<li data-l="7">Lire attend la réponse et la range dans client</li>
+<li data-l="8">Une question avant chaque Lire</li>
+<li data-l="9">La réponse va dans montant</li>
+<li data-l="10">Textes et variables, séparés par des virgules</li>
+<li data-l="11">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-4" data-view="lecon-4" data-where="Module 1 · Leçon 4"><div class="in">
+<div class="txt">
+<p class="num">Leçon 4</p>
+<h2>Les calculs</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, l'algorithme lit le montant et l'affiche.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Calculer une valeur avec une expression et ses opérateurs.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-4.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c4" data-lang="algo"><code>Algorithme TraiterCommande
+Variables
+    prix, port, total : réel
+    quantite : entier
+Début
+    Lire(prix)
+    Lire(quantite)
+    port ← 4.90
+    total ← prix * quantite + port
+    Écrire("Total à payer : ", total, " €")
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="3">Trois cases de nombres à virgule, sur une ligne</li>
+<li data-l="4">quantite : un nombre entier, sans virgule</li>
+<li data-l="5">Début : ici commencent les instructions</li>
+<li data-l="6">Lire range le prix saisi dans prix</li>
+<li data-l="7">Puis la quantité saisie dans quantite</li>
+<li data-l="8">port reçoit 4,90 : les frais de port</li>
+<li data-l="9">* multiplie, puis + ajoute le port</li>
+<li data-l="9">* passe avant +, comme en mathématiques</li>
+<li data-l="10">Affiche le total calculé</li>
+<li data-l="11">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lecon-5" data-view="lecon-5" data-where="Module 1 · Leçon 5"><div class="in">
+<div class="txt">
+<p class="num">Leçon 5</p>
+<h2>La condition</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, l'algorithme calcule le total et l'affiche.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Exécuter des instructions seulement si une condition est vraie.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-5.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c5" data-lang="algo"><code>Algorithme TraiterCommande
+Variables
+    paiementAccepte : booléen
+Début
+    Lire(paiementAccepte)
+    Si paiementAccepte = Vrai Alors
+        Écrire("Colis préparé")
+        Écrire("Colis expédié")
+    Sinon
+        Écrire("Client relancé")
+    FinSi
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="3">paiementAccepte : Vrai ou Faux (type booléen)</li>
+<li data-l="4">Début : ici commencent les instructions</li>
+<li data-l="5">Lire range la réponse, Vrai ou Faux</li>
+<li data-l="6">Si teste une condition, vraie ou fausse</li>
+<li data-l="6">= compare deux valeurs (← range une valeur)</li>
+<li data-l="6">Vraie : on fait les lignes jusqu'à Sinon</li>
+<li data-l="7">Décalée : n'a lieu que si c'est vrai</li>
+<li data-l="8">Elle aussi, seulement si c'est vrai</li>
+<li data-l="9">Sinon : les lignes suivantes, si c'est faux</li>
+<li data-l="10">N'a lieu que si le paiement est refusé</li>
+<li data-l="11">FinSi ferme le Si ; Sinon était facultatif</li>
+<li data-l="12">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-6" data-view="lecon-6" data-where="Module 1 · Leçon 6"><div class="in">
+<div class="txt">
+<p class="num">Leçon 6</p>
+<h2>Les conditions composées</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, une condition Si choisit entre deux branches.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Combiner plusieurs conditions avec ET, OU et NON.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-6.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c6" data-lang="algo"><code>Algorithme TraiterCommande
+Variables
+    total, port : réel
+    membre : booléen
+Début
+    Lire(total)
+    Lire(membre)
+    Si membre ET total &gt;= 50 Alors
+        port ← 0
+    Sinon
+        port ← 4.90
+    FinSi
+    Écrire("Total à payer : ", total + port, " €")
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="3">Deux cases de nombres à virgule</li>
+<li data-l="4">membre : Vrai ou Faux (type booléen)</li>
+<li data-l="5">Début : ici commencent les instructions</li>
+<li data-l="6">Lire range le total saisi dans total</li>
+<li data-l="7">Puis Vrai ou Faux dans membre</li>
+<li data-l="8">ET : vraie seulement si les deux sont vraies</li>
+<li data-l="8">membre seul veut dire membre = Vrai</li>
+<li data-l="8">&gt;= se lit « supérieur ou égal à »</li>
+<li data-l="9">Les deux sont vraies : port offert</li>
+<li data-l="10">Sinon : il manque au moins un des deux</li>
+<li data-l="11">Port payant : port reçoit 4,90</li>
+<li data-l="12">FinSi ferme le Si</li>
+<li data-l="12">Avec OU, un seul suffirait ; NON inverse</li>
+<li data-l="13">Le calcul total + port se fait dans Écrire</li>
+<li data-l="14">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="projet-1" data-view="projet-1" data-where="Module 1 · Projet"><div class="in">
+<div class="txt">
+<p class="num">Projet du module 1</p>
+<h2>Le service après-vente</h2>
+<p class="desc">Un client signale un problème. Le SAV lit le nombre de mois écoulés depuis l'achat. Si le produit a moins de 24 mois, il est sous garantie : l'entrepôt envoie un produit de remplacement. Sinon, le SAV lit le prix de la réparation hors taxes et l'affiche au client avec 20 % de TVA. Si le client accepte le devis, le produit est réparé ; sinon, le dossier est clos sans solution.</p>
+<ul class="feat">
+<li><svg><use href="#i-tool"/></svg><div><b>La consigne</b><span>Écris cet algorithme en pseudo-code, avec ses variables, sans le découper en leçons.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>La vérification</b><span>Coche la partie « Module 1 » de la <a href="#grille">grille d'évaluation</a> : elle reprend les critères de réussite du module.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>projet-1.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>La vérification.</b> Vérifie ton algorithme avec la partie « Module 1 » de la <a href="#grille">grille d'évaluation</a>.</p>
+<details><summary>Un corrigé possible</summary>
+<p>D'autres versions sont justes, du moment qu'elles remplissent la grille.</p>
+<div class="cb"><pre id="cp1" data-lang="algo"><code>Algorithme ServiceApresVente
+Variables
+    mois : entier
+    prixHT, prixTTC : réel
+    accepte : booléen
+Début
+    Écrire("Nombre de mois depuis l'achat ?")
+    Lire(mois)
+    Si mois &lt; 24 Alors
+        Écrire("Sous garantie : produit de remplacement envoyé")
+    Sinon
+        Écrire("Prix de la réparation hors taxes ?")
+        Lire(prixHT)
+        prixTTC ← prixHT * 1.20
+        Écrire("Devis : ", prixTTC, " € TTC")
+        Lire(accepte)
+        Si accepte Alors
+            Écrire("Produit réparé et renvoyé")
+        Sinon
+            Écrire("Dossier clos sans solution")
+        FinSi
+    FinSi
+Fin</code></pre></div>
+
+</details>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-7" data-view="lecon-7" data-where="Module 2 · Leçon 7"><div class="in">
+<div class="txt">
+<p class="num">Leçon 7</p>
+<h2>La boucle Pour</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, l'algorithme sait calculer et choisir.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Répéter des instructions un nombre de fois connu d'avance.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-7.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c7" data-lang="algo"><code>Algorithme TraiterCommande
+Variables
+    i, nbArticles : entier
+    prix : réel
+Début
+    Lire(nbArticles)
+    Pour i ← 1 à nbArticles Faire
+        Écrire("Prix de l'article ", i, " ?")
+        Lire(prix)
+        Écrire("Article ", i, " : ", prix, " €")
+    FinPour
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="3">Deux nombres entiers : i, le compteur, et nbArticles</li>
+<li data-l="4">prix : un nombre à virgule (type réel)</li>
+<li data-l="5">Début : ici commencent les instructions</li>
+<li data-l="6">Lire range le nombre d'articles</li>
+<li data-l="7">Pour répète les lignes jusqu'à FinPour</li>
+<li data-l="7">i vaut 1 au 1er tour, 2 au 2e… jusqu'à nbArticles</li>
+<li data-l="7">Le nombre de tours est connu avant de commencer</li>
+<li data-l="8">À chaque tour, demande le prix de l'article i</li>
+<li data-l="9">Range le prix saisi dans prix</li>
+<li data-l="10">Affiche l'article i et son prix</li>
+<li data-l="11">FinPour : tour suivant, ou sortie au dernier</li>
+<li data-l="12">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lecon-8" data-view="lecon-8" data-where="Module 2 · Leçon 8"><div class="in">
+<div class="txt">
+<p class="num">Leçon 8</p>
+<h2>Le cumul</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, la boucle lit le prix de chaque article.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Additionner des valeurs successives dans une variable de cumul.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-8.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c8" data-lang="algo"><code>Algorithme TraiterCommande
+Variables
+    i, nbArticles : entier
+    prix, total : réel
+Début
+    Lire(nbArticles)
+    total ← 0
+    Pour i ← 1 à nbArticles Faire
+        Lire(prix)
+        total ← total + prix
+    FinPour
+    Écrire("Total : ", total, " €")
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="3">Deux nombres entiers : i, le compteur, et nbArticles</li>
+<li data-l="4">Deux nombres à virgule : le prix et le total</li>
+<li data-l="5">Début : ici commencent les instructions</li>
+<li data-l="6">Lire range le nombre d'articles</li>
+<li data-l="7">Le total part de 0, avant la boucle</li>
+<li data-l="7">Sinon, il partirait d'une valeur inconnue</li>
+<li data-l="8">Pour répète les lignes jusqu'à FinPour</li>
+<li data-l="9">Chaque tour lit un nouveau prix</li>
+<li data-l="10">Cumul : total reçoit l'ancien total plus le prix</li>
+<li data-l="11">FinPour : tour suivant, ou sortie au dernier</li>
+<li data-l="12">Après la boucle : la somme de tous les prix</li>
+<li data-l="13">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-9" data-view="lecon-9" data-where="Module 2 · Leçon 9"><div class="in">
+<div class="txt">
+<p class="num">Leçon 9</p>
+<h2>La boucle Tant que</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, la boucle Pour répète un nombre de fois connu.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Répéter des instructions tant qu'une condition reste vraie.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-9.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c9" data-lang="algo"><code>Algorithme TraiterCommande
+Variables
+    paiementAccepte : booléen
+Début
+    Lire(paiementAccepte)
+    TantQue NON paiementAccepte Faire
+        Écrire("Paiement refusé, nouvel essai")
+        Lire(paiementAccepte)
+    FinTantQue
+    Écrire("Paiement accepté")
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="3">paiementAccepte : Vrai ou Faux (type booléen)</li>
+<li data-l="4">Début : ici commencent les instructions</li>
+<li data-l="5">Premier essai de paiement : Vrai ou Faux</li>
+<li data-l="6">TantQue répète tant que la condition est vraie</li>
+<li data-l="6">NON inverse : ici, tant que le paiement est refusé</li>
+<li data-l="6">Elle est testée avant chaque tour</li>
+<li data-l="7">Annonce un nouvel essai</li>
+<li data-l="8">Nouvel essai : peut rendre la condition fausse</li>
+<li data-l="9">FinTantQue : on remonte tester la condition</li>
+<li data-l="10">Atteint seulement une fois le paiement accepté</li>
+<li data-l="11">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lecon-10" data-view="lecon-10" data-where="Module 2 · Leçon 10"><div class="in">
+<div class="txt">
+<p class="num">Leçon 10</p>
+<h2>Répéter jusqu'à</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, la boucle Tant que répète sans connaître d'avance le nombre de tours.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Répéter une saisie jusqu'à ce que la valeur soit valide.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-10.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c10" data-lang="algo"><code>Algorithme TraiterCommande
+Variables
+    quantite : entier
+Début
+    Répéter
+        Écrire("Quantité (de 1 à 10) ?")
+        Lire(quantite)
+    Jusqu'à quantite &gt;= 1 ET quantite &lt;= 10
+    Écrire("Quantité retenue : ", quantite)
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="3">quantite : un nombre entier, sans virgule</li>
+<li data-l="4">Début : ici commencent les instructions</li>
+<li data-l="5">Répéter : les lignes qui suivent, au moins une fois</li>
+<li data-l="6">Pose la question</li>
+<li data-l="7">Range la réponse dans quantite</li>
+<li data-l="8">Testée après chaque tour : vraie, on s'arrête</li>
+<li data-l="8">Sinon, on recommence la saisie</li>
+<li data-l="9">Atteint seulement avec une quantité valide</li>
+<li data-l="10">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-11" data-view="lecon-11" data-where="Module 2 · Leçon 11"><div class="in">
+<div class="txt">
+<p class="num">Leçon 11</p>
+<h2>Une boucle qui s'arrête</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, la boucle redemande le paiement tant qu'il est refusé.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Garantir l'arrêt d'une boucle avec un compteur.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-11.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c11" data-lang="algo"><code>Algorithme TraiterCommande
+Variables
+    essais : entier
+    paiementAccepte : booléen
+Début
+    Lire(paiementAccepte)
+    essais ← 1
+    TantQue NON paiementAccepte ET essais &lt; 3 Faire
+        Lire(paiementAccepte)
+        essais ← essais + 1
+    FinTantQue
+    Si paiementAccepte Alors
+        Écrire("Paiement accepté")
+    Sinon
+        Écrire("Carte bloquée après 3 essais")
+    FinSi
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="3">essais : le nombre d'essais (type entier)</li>
+<li data-l="4">paiementAccepte : Vrai ou Faux (type booléen)</li>
+<li data-l="5">Début : ici commencent les instructions</li>
+<li data-l="6">Premier essai de paiement</li>
+<li data-l="7">On compte ce premier essai : essais reçoit 1</li>
+<li data-l="8">Continue si refusé ET si moins de 3 essais</li>
+<li data-l="8">Une seule fausse, et la boucle s'arrête</li>
+<li data-l="9">Nouvel essai de paiement</li>
+<li data-l="10">Un essai de plus : la boucle finira forcément</li>
+<li data-l="11">FinTantQue : on remonte tester la condition</li>
+<li data-l="12">Après la boucle : pourquoi s'est-elle arrêtée ?</li>
+<li data-l="13">Parce que le paiement est accepté</li>
+<li data-l="14">Sinon : parce que les 3 essais sont épuisés</li>
+<li data-l="15">La carte est bloquée</li>
+<li data-l="16">FinSi ferme le Si</li>
+<li data-l="17">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="projet-2" data-view="projet-2" data-where="Module 2 · Projet"><div class="in">
+<div class="txt">
+<p class="num">Projet du module 2</p>
+<h2>La caisse d'un magasin</h2>
+<p class="desc">Une caissière saisit le prix de chaque article ; un prix de 0 signale la fin. La caisse compte les articles et calcule le total ; à partir de 100 €, une remise de 10 % s'applique. Elle demande ensuite combien de sacs le client veut, de 0 à 5, à 0,10 € l'un, et redemande tant que la réponse n'est pas valide. Le client paie par carte : trois refus de suite bloquent la vente.</p>
+<ul class="feat">
+<li><svg><use href="#i-tool"/></svg><div><b>La consigne</b><span>Écris cet algorithme en pseudo-code, en choisissant pour chaque répétition la boucle qui convient.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>La vérification</b><span>Coche la partie « Module 2 » de la <a href="#grille">grille d'évaluation</a> : elle reprend les critères de réussite du module.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>projet-2.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>La vérification.</b> Vérifie ton algorithme avec la partie « Module 2 » de la <a href="#grille">grille d'évaluation</a>.</p>
+<details><summary>Un corrigé possible</summary>
+<p>D'autres versions sont justes, du moment qu'elles remplissent la grille.</p>
+<div class="cb"><pre id="cp2" data-lang="algo"><code>Algorithme Caisse
+Variables
+    prix, total : réel
+    nb, sacs, essais : entier
+    paye : booléen
+Début
+    total ← 0
+    nb ← 0
+    Lire(prix)
+    TantQue prix &lt;&gt; 0 Faire
+        total ← total + prix
+        nb ← nb + 1
+        Lire(prix)
+    FinTantQue
+    Si total &gt;= 100 Alors
+        total ← total * 0.90
+    FinSi
+    Répéter
+        Écrire("Nombre de sacs (de 0 à 5) ?")
+        Lire(sacs)
+    Jusqu'à sacs &gt;= 0 ET sacs &lt;= 5
+    total ← total + sacs * 0.10
+    Écrire(nb, " articles, total : ", total, " €")
+    Lire(paye)
+    essais ← 1
+    TantQue NON paye ET essais &lt; 3 Faire
+        Lire(paye)
+        essais ← essais + 1
+    FinTantQue
+    Si paye Alors
+        Écrire("Vente terminée")
+    Sinon
+        Écrire("Vente bloquée")
+    FinSi
+Fin</code></pre></div>
+
+</details>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-12" data-view="lecon-12" data-where="Module 3 · Leçon 12"><div class="in">
+<div class="txt">
+<p class="num">Leçon 12</p>
+<h2>Le tableau</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, les boucles lisent, cumulent et s'arrêtent.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Ranger des valeurs de même type dans un tableau.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-12.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c12" data-lang="algo"><code>Algorithme TraiterCommande
+Variables
+    prix : tableau[1..10] de réels
+    i, nbArticles : entier
+Début
+    Lire(nbArticles)
+    Pour i ← 1 à nbArticles Faire
+        Lire(prix[i])
+    FinPour
+    Écrire("Premier article : ", prix[1], " €")
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="3">Un tableau : 10 cases numérotées de 1 à 10</li>
+<li data-l="3">Chaque case contient un nombre à virgule</li>
+<li data-l="4">Deux nombres entiers : i, le compteur, et nbArticles</li>
+<li data-l="5">Début : ici commencent les instructions</li>
+<li data-l="6">Le nombre d'articles, 10 au plus (taille fixe)</li>
+<li data-l="7">Pour répète, i allant de 1 à nbArticles</li>
+<li data-l="8">prix[i] : la case numéro i ; i est l'indice</li>
+<li data-l="8">Au 1er tour, la case 1 ; au 2e, la case 2…</li>
+<li data-l="9">FinPour : tour suivant, ou sortie au dernier</li>
+<li data-l="10">prix[1] : le contenu de la première case</li>
+<li data-l="11">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lecon-13" data-view="lecon-13" data-where="Module 3 · Leçon 13"><div class="in">
+<div class="txt">
+<p class="num">Leçon 13</p>
+<h2>Parcourir un tableau</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, chaque prix est rangé dans sa case.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Parcourir avec une boucle les cases remplies d'un tableau.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-13.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c13" data-lang="algo"><code>Algorithme Facture
+Variables
+    prix : tableau[1..10] de réels
+    i, nbArticles : entier
+    total : réel
+Début
+    // prix et nbArticles sont remplis comme en leçon 12
+    total ← 0
+    Pour i ← 1 à nbArticles Faire
+        Écrire("Article ", i, " : ", prix[i], " €")
+        total ← total + prix[i]
+    FinPour
+    Écrire("Total : ", total, " €")
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="3">Un tableau de 10 cases, des nombres à virgule</li>
+<li data-l="4">Deux nombres entiers : i, le compteur, et nbArticles</li>
+<li data-l="5">total : un nombre à virgule (type réel)</li>
+<li data-l="6">Début : ici commencent les instructions</li>
+<li data-l="7">Ligne en // : un commentaire, il ne fait rien</li>
+<li data-l="8">Le total part de 0, avant la boucle</li>
+<li data-l="9">i va de 1 à nbArticles : les cases remplies</li>
+<li data-l="10">Affiche la case i : chaque article, une fois</li>
+<li data-l="11">Ajoute le prix de la case i au total</li>
+<li data-l="12">FinPour : case suivante, ou sortie à la dernière</li>
+<li data-l="13">Après la boucle : la somme des prix</li>
+<li data-l="14">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-14" data-view="lecon-14" data-where="Module 3 · Leçon 14"><div class="in">
+<div class="txt">
+<p class="num">Leçon 14</p>
+<h2>Chercher dans un tableau</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, tu sais parcourir toutes les cases.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Chercher une valeur dans un tableau et s'arrêter dès qu'elle est trouvée.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-14.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c14" data-lang="algo"><code>Algorithme ChercherArticle
+Variables
+    refs : tableau[1..500] de chaînes
+    nbRefs, i : entier
+    cherchee : chaîne
+    trouve : booléen
+Début
+    // refs et nbRefs sont déjà remplis
+    Lire(cherchee)
+    i ← 1
+    trouve ← Faux
+    TantQue i &lt;= nbRefs ET NON trouve Faire
+        Si refs[i] = cherchee Alors
+            trouve ← Vrai
+        Sinon
+            i ← i + 1
+        FinSi
+    FinTantQue
+    Si trouve Alors
+        Écrire("En stock, case ", i)
+    Sinon
+        Écrire("Introuvable")
+    FinSi
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="3">Un tableau de 500 cases de texte : les références</li>
+<li data-l="4">nbRefs : cases remplies ; i : la case visitée</li>
+<li data-l="5">cherchee : la référence à trouver (texte)</li>
+<li data-l="6">trouve : Vrai ou Faux, la réponse</li>
+<li data-l="7">Début : ici commencent les instructions</li>
+<li data-l="8">Ligne en // : un commentaire, il ne fait rien</li>
+<li data-l="9">Lire range la référence à chercher</li>
+<li data-l="10">On commence par la case 1</li>
+<li data-l="11">Rien n'est trouvé au départ</li>
+<li data-l="12">Tant qu'il reste des cases ET rien de trouvé</li>
+<li data-l="13">La case i contient-elle la référence ?</li>
+<li data-l="14">Oui : trouvé, i reste sur cette case</li>
+<li data-l="15">Sinon : ce n'est pas elle</li>
+<li data-l="16">On passe à la case suivante</li>
+<li data-l="17">FinSi ferme le Si</li>
+<li data-l="18">FinTantQue : la boucle s'arrête dès qu'elle trouve</li>
+<li data-l="19">Après la boucle, trouve donne la réponse</li>
+<li data-l="20">Trouvé : i dit dans quelle case</li>
+<li data-l="21">Sinon : toutes les cases vues, rien trouvé</li>
+<li data-l="22">La référence n'est pas en stock</li>
+<li data-l="23">FinSi ferme le Si</li>
+<li data-l="24">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lecon-15" data-view="lecon-15" data-where="Module 3 · Leçon 15"><div class="in">
+<div class="txt">
+<p class="num">Leçon 15</p>
+<h2>Le maximum</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, tu sais parcourir et chercher.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Trouver la plus grande valeur d'un tableau et sa position.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-15.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c15" data-lang="algo"><code>Algorithme ArticleLePlusCher
+Variables
+    prix : tableau[1..10] de réels
+    i, nbArticles, iMax : entier
+Début
+    // prix et nbArticles sont déjà remplis
+    iMax ← 1
+    Pour i ← 2 à nbArticles Faire
+        Si prix[i] &gt; prix[iMax] Alors
+            iMax ← i
+        FinSi
+    FinPour
+    Écrire("Le plus cher : article ", iMax, ", ", prix[iMax], " €")
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="3">Un tableau de 10 cases, des nombres à virgule</li>
+<li data-l="4">i : le compteur ; nbArticles : cases remplies</li>
+<li data-l="4">iMax : le numéro de la case la plus chère</li>
+<li data-l="5">Début : ici commencent les instructions</li>
+<li data-l="6">Ligne en // : un commentaire, il ne fait rien</li>
+<li data-l="7">Au départ, la case 1 est la plus chère</li>
+<li data-l="8">La case 1 est déjà vue : on part de la case 2</li>
+<li data-l="9">La case i est-elle plus chère que la meilleure ?</li>
+<li data-l="10">Oui : elle devient la plus chère</li>
+<li data-l="11">FinSi ferme le Si</li>
+<li data-l="12">FinPour : case suivante, ou sortie à la dernière</li>
+<li data-l="12">Pour un minimum, il suffirait d'inverser le &gt;</li>
+<li data-l="13">iMax dit quel article ; prix[iMax], son prix</li>
+<li data-l="14">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-16" data-view="lecon-16" data-where="Module 3 · Leçon 16"><div class="in">
+<div class="txt">
+<p class="num">Leçon 16</p>
+<h2>Des tableaux parallèles</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, un tableau garde le prix de chaque article.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Relier les données d'un même élément dans deux tableaux parallèles.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-16.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c16" data-lang="algo"><code>Algorithme Facture
+Variables
+    prix : tableau[1..10] de réels
+    qte : tableau[1..10] d'entiers
+    i, nbArticles : entier
+    total : réel
+Début
+    Lire(nbArticles)
+    total ← 0
+    Pour i ← 1 à nbArticles Faire
+        Lire(prix[i])
+        Lire(qte[i])
+        total ← total + prix[i] * qte[i]
+    FinPour
+    Écrire("Total : ", total, " €")
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Algorithme, puis le nom choisi pour ce traitement</li>
+<li data-l="2">Variables : les cases où ranger des valeurs</li>
+<li data-l="3">Le tableau des prix : 10 nombres à virgule</li>
+<li data-l="4">Le tableau des quantités : 10 nombres entiers</li>
+<li data-l="4">Même taille : prix[i] et qte[i], même article</li>
+<li data-l="5">Deux nombres entiers : i, le compteur, et nbArticles</li>
+<li data-l="6">total : un nombre à virgule (type réel)</li>
+<li data-l="7">Début : ici commencent les instructions</li>
+<li data-l="8">Lire range le nombre d'articles</li>
+<li data-l="9">Le total part de 0, avant la boucle</li>
+<li data-l="10">Une seule boucle pour les deux tableaux</li>
+<li data-l="11">Le prix de l'article i, dans la case i</li>
+<li data-l="12">Sa quantité, dans la même case i de qte</li>
+<li data-l="13">Ajoute au total le prix fois la quantité</li>
+<li data-l="14">FinPour : tour suivant, ou sortie au dernier</li>
+<li data-l="15">Après la boucle : le total de la facture</li>
+<li data-l="16">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="projet-3" data-view="projet-3" data-where="Module 3 · Projet"><div class="in">
+<div class="txt">
+<p class="num">Projet du module 3</p>
+<h2>L'inventaire de l'entrepôt</h2>
+<p class="desc">L'entrepôt saisit, pour chacun de ses produits, 100 au plus, sa référence et sa quantité en stock. L'algorithme affiche les produits en rupture, c'est-à-dire en quantité 0, puis le produit le plus stocké. Il répond enfin à une recherche : la référence saisie est-elle dans l'inventaire, et avec quelle quantité ?</p>
+<ul class="feat">
+<li><svg><use href="#i-tool"/></svg><div><b>La consigne</b><span>Écris cet algorithme en pseudo-code avec des tableaux, en réutilisant le parcours, la recherche et le maximum.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>La vérification</b><span>Coche la partie « Module 3 » de la <a href="#grille">grille d'évaluation</a> : elle reprend les critères de réussite du module.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>projet-3.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>La vérification.</b> Vérifie ton algorithme avec la partie « Module 3 » de la <a href="#grille">grille d'évaluation</a>.</p>
+<details><summary>Un corrigé possible</summary>
+<p>D'autres versions sont justes, du moment qu'elles remplissent la grille.</p>
+<div class="cb"><pre id="cp3" data-lang="algo"><code>Algorithme Inventaire
+Variables
+    refs : tableau[1..100] de chaînes
+    stock : tableau[1..100] d'entiers
+    i, nb, iMax : entier
+    cherchee : chaîne
+    trouve : booléen
+Début
+    Lire(nb)
+    Pour i ← 1 à nb Faire
+        Lire(refs[i])
+        Lire(stock[i])
+    FinPour
+    Pour i ← 1 à nb Faire
+        Si stock[i] = 0 Alors
+            Écrire("Rupture : ", refs[i])
+        FinSi
+    FinPour
+    iMax ← 1
+    Pour i ← 2 à nb Faire
+        Si stock[i] &gt; stock[iMax] Alors
+            iMax ← i
+        FinSi
+    FinPour
+    Écrire("Le plus stocké : ", refs[iMax])
+    Lire(cherchee)
+    i ← 1
+    trouve ← Faux
+    TantQue i &lt;= nb ET NON trouve Faire
+        Si refs[i] = cherchee Alors
+            trouve ← Vrai
+        Sinon
+            i ← i + 1
+        FinSi
+    FinTantQue
+    Si trouve Alors
+        Écrire(cherchee, " : ", stock[i], " en stock")
+    Sinon
+        Écrire(cherchee, " n'est pas dans l'inventaire")
+    FinSi
+Fin</code></pre></div>
+
+</details>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-17" data-view="lecon-17" data-where="Module 4 · Leçon 17"><div class="in">
+<div class="txt">
+<p class="num">Leçon 17</p>
+<h2>La procédure</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, l'algorithme complet tient dans un seul bloc, de Début à Fin.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Écrire une procédure une seule fois et l'appeler par son nom.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-17.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c17" data-lang="algo"><code>Procédure AfficherEntete()
+Début
+    Écrire("Boutique en ligne")
+    Écrire("Récapitulatif de commande")
+FinProcédure
+
+Algorithme TraiterCommande
+Début
+    AfficherEntete()
+    Écrire("Exemplaire du client")
+    AfficherEntete()
+    Écrire("Exemplaire de l'entrepôt")
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Procédure : un petit algorithme avec un nom</li>
+<li data-l="1">Les () vides : elle ne reçoit rien</li>
+<li data-l="2">Début : ici commencent ses instructions</li>
+<li data-l="3">La première ligne de l'en-tête</li>
+<li data-l="4">La seconde ligne de l'en-tête</li>
+<li data-l="5">FinProcédure : fin de la procédure, écrite une fois</li>
+<li data-l="7">L'algorithme principal : c'est lui qui démarre</li>
+<li data-l="8">Début : ici commencent les instructions</li>
+<li data-l="9">Appel : les lignes de la procédure s'exécutent</li>
+<li data-l="10">Puis on reprend ici, à la ligne suivante</li>
+<li data-l="11">Second appel : le même en-tête, sans le recopier</li>
+<li data-l="12">Puis on reprend ici</li>
+<li data-l="13">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lecon-18" data-view="lecon-18" data-where="Module 4 · Leçon 18"><div class="in">
+<div class="txt">
+<p class="num">Leçon 18</p>
+<h2>Les paramètres</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, la procédure regroupe des lignes et s'appelle par son nom.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Transmettre des valeurs à une procédure par ses paramètres.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-18.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c18" data-lang="algo"><code>Procédure AfficherRecap(nom : chaîne, montant : réel)
+Début
+    Écrire("Client : ", nom)
+    Écrire("Montant : ", montant, " €")
+FinProcédure
+
+Algorithme TraiterCommande
+Variables
+    client : chaîne
+    total : réel
+Début
+    Lire(client)
+    Lire(total)
+    AfficherRecap(client, total)
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Entre parenthèses, les paramètres et leur type</li>
+<li data-l="1">nom et montant reçoivent des valeurs à l'appel</li>
+<li data-l="2">Début : ici commencent ses instructions</li>
+<li data-l="3">Affiche la valeur reçue dans nom</li>
+<li data-l="4">Affiche la valeur reçue dans montant</li>
+<li data-l="5">FinProcédure : fin de la procédure</li>
+<li data-l="7">L'algorithme principal : c'est lui qui démarre</li>
+<li data-l="8">Variables : les cases où ranger des valeurs</li>
+<li data-l="9">client : du texte (type chaîne)</li>
+<li data-l="10">total : un nombre à virgule (type réel)</li>
+<li data-l="11">Début : ici commencent les instructions</li>
+<li data-l="12">Lire range le nom du client</li>
+<li data-l="13">Puis le montant de la commande</li>
+<li data-l="14">Appel : client va dans nom, total dans montant</li>
+<li data-l="14">Les valeurs se donnent dans le même ordre</li>
+<li data-l="15">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-19" data-view="lecon-19" data-where="Module 4 · Leçon 19"><div class="in">
+<div class="txt">
+<p class="num">Leçon 19</p>
+<h2>La fonction</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, les procédures reçoivent des valeurs et agissent.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Écrire une fonction qui calcule et renvoie un résultat.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-19.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c19" data-lang="algo"><code>Fonction FraisDePort(total : réel, membre : booléen) : réel
+Début
+    Si membre ET total &gt;= 50 Alors
+        Retourner 0
+    Sinon
+        Retourner 4.90
+    FinSi
+FinFonction
+
+Algorithme TraiterCommande
+Variables
+    total, aPayer : réel
+    membre : booléen
+Début
+    Lire(total)
+    Lire(membre)
+    aPayer ← total + FraisDePort(total, membre)
+    Écrire("À payer : ", aPayer, " €")
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Fonction : un sous-programme qui renvoie un résultat</li>
+<li data-l="1">Le dernier : réel est le type de ce résultat</li>
+<li data-l="2">Début : ici commencent ses instructions</li>
+<li data-l="3">Membre ET au moins 50 € ?</li>
+<li data-l="4">Retourner renvoie 0 et termine la fonction</li>
+<li data-l="5">Sinon : l'une des deux conditions manque</li>
+<li data-l="6">Renvoie 4,90 et termine la fonction</li>
+<li data-l="7">FinSi ferme le Si</li>
+<li data-l="8">FinFonction : fin de la fonction</li>
+<li data-l="10">L'algorithme principal : c'est lui qui démarre</li>
+<li data-l="11">Variables : les cases où ranger des valeurs</li>
+<li data-l="12">Deux nombres à virgule : total et aPayer</li>
+<li data-l="13">membre : Vrai ou Faux (type booléen)</li>
+<li data-l="14">Début : ici commencent les instructions</li>
+<li data-l="15">Lire range le total de la commande</li>
+<li data-l="16">Puis Vrai ou Faux dans membre</li>
+<li data-l="17">L'appel se remplace par la valeur renvoyée</li>
+<li data-l="17">Il s'écrit là où l'on mettrait une valeur</li>
+<li data-l="18">Affiche le total, port compris</li>
+<li data-l="19">Fin : l'algorithme s'arrête ici</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lecon-20" data-view="lecon-20" data-where="Module 4 · Leçon 20"><div class="in">
+<div class="txt">
+<p class="num">Leçon 20</p>
+<h2>Les variables locales</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, les fonctions calculent et renvoient leur résultat.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Déclarer dans un sous-programme ses propres variables, locales.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-20.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c20" data-lang="algo"><code>Fonction TotalCommande(prix : tableau de réels, qte : tableau d'entiers, n : entier) : réel
+Variables
+    i : entier
+    total : réel
+Début
+    total ← 0
+    Pour i ← 1 à n Faire
+        total ← total + prix[i] * qte[i]
+    FinPour
+    Retourner total
+FinFonction</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Fonction : reçoit deux tableaux et n, renvoie un réel</li>
+<li data-l="1">Un tableau en paramètre s'écrit sans ses bornes</li>
+<li data-l="2">Ses variables à elle : on les dit locales</li>
+<li data-l="2">Elles n'existent que pendant l'appel</li>
+<li data-l="3">Ce i n'est pas celui de l'algorithme principal</li>
+<li data-l="4">total : un nombre à virgule, local lui aussi</li>
+<li data-l="5">Début : ici commencent ses instructions</li>
+<li data-l="6">Le total part de 0, avant la boucle</li>
+<li data-l="7">Parcourt les n articles</li>
+<li data-l="8">Ajoute au total le prix fois la quantité</li>
+<li data-l="9">FinPour : tour suivant, ou sortie au dernier</li>
+<li data-l="10">Renvoie le total et termine la fonction</li>
+<li data-l="11">FinFonction : fin de la fonction</li>
+<li data-l="11">Elle n'utilise que ce qu'elle reçoit : indépendante</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band flip tint" id="lecon-21" data-view="lecon-21" data-where="Module 4 · Leçon 21"><div class="in">
+<div class="txt">
+<p class="num">Leçon 21</p>
+<h2>Tester un algorithme</h2>
+<ul class="feat">
+<li><svg><use href="#i-pin"/></svg><div><b>État initial</b><span>Dans l'état actuel, l'algorithme est découpé, et chaque partie se lit seule.</span></div></li>
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Vérifier un algorithme avec un jeu d'essai et une trace.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>lecon-21.md <em>— Modifié</em></span><div></div></div>
+<div class="doc code"><pre id="c21" data-lang="algo"><code>Algorithme TesterFraisDePort
+Début
+    Écrire(FraisDePort(49.99, Vrai))    // attendu : 4.90
+    Écrire(FraisDePort(50, Vrai))       // attendu : 0
+    Écrire(FraisDePort(80, Faux))       // attendu : 4.90
+Fin</code></pre>
+<ol class="notes" hidden>
+<li data-l="1">Un algorithme qui sert à tester FraisDePort</li>
+<li data-l="2">Début : ici commencent les instructions</li>
+<li data-l="2">Le jeu d'essai : un cas par ligne</li>
+<li data-l="3">Juste en dessous du seuil de 50 € : port payant</li>
+<li data-l="3">À droite, après //, le résultat attendu</li>
+<li data-l="4">Pile sur le seuil : le cas limite, port offert</li>
+<li data-l="5">Au-dessus du seuil, mais pas membre : payant</li>
+<li data-l="6">Fin : l'algorithme s'arrête ici</li>
+<li data-l="6">Puis la trace : chaque variable, ligne par ligne</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="projet-4" data-view="projet-4" data-where="Module 4 · Projet"><div class="in">
+<div class="txt">
+<p class="num">Projet du module 4</p>
+<h2>La commande complète</h2>
+<p class="desc">Assemble tout. L'algorithme lit le client, s'il est membre, puis les articles de sa commande, 10 au plus, avec leur prix et leur quantité. Une fonction calcule le total, FraisDePort ajoute le port, une procédure affiche le récapitulatif, puis le paiement est redemandé trois fois au plus. Fournis aussi le jeu d'essai des frais de port et la trace d'une commande de deux articles.</p>
+<ul class="feat">
+<li><svg><use href="#i-tool"/></svg><div><b>La consigne</b><span>Écris l'algorithme principal et ses sous-programmes, puis le jeu d'essai et la trace.</span></div></li>
+<li><svg><use href="#i-eye"/></svg><div><b>La vérification</b><span>Coche la partie « Module 4 » de la <a href="#grille">grille d'évaluation</a> : elle reprend les critères de réussite du module.</span></div></li>
+</ul>
+</div>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>projet-4.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<p><b>La vérification.</b> Vérifie ton algorithme avec la partie « Module 4 » de la <a href="#grille">grille d'évaluation</a>.</p>
+<details><summary>Un corrigé possible</summary>
+<p>D'autres versions sont justes, du moment qu'elles remplissent la grille.</p>
+<div class="cb"><pre id="cp4" data-lang="algo"><code>Fonction TotalCommande(prix : tableau de réels, qte : tableau d'entiers, n : entier) : réel
+Variables
+    i : entier
+    total : réel
+Début
+    total ← 0
+    Pour i ← 1 à n Faire
+        total ← total + prix[i] * qte[i]
+    FinPour
+    Retourner total
+FinFonction
+
+Fonction FraisDePort(total : réel, membre : booléen) : réel
+Début
+    Si membre ET total &gt;= 50 Alors
+        Retourner 0
+    Sinon
+        Retourner 4.90
+    FinSi
+FinFonction
+
+Procédure AfficherRecap(nom : chaîne, montant : réel)
+Début
+    Écrire("Client : ", nom)
+    Écrire("À payer : ", montant, " €")
+FinProcédure
+
+Algorithme TraiterCommande
+Variables
+    prix : tableau[1..10] de réels
+    qte : tableau[1..10] d'entiers
+    i, n, essais : entier
+    client : chaîne
+    membre, paye : booléen
+    aPayer : réel
+Début
+    Lire(client)
+    Lire(membre)
+    Répéter
+        Lire(n)
+    Jusqu'à n &gt;= 1 ET n &lt;= 10
+    Pour i ← 1 à n Faire
+        Lire(prix[i])
+        Lire(qte[i])
+    FinPour
+    aPayer ← TotalCommande(prix, qte, n)
+    aPayer ← aPayer + FraisDePort(aPayer, membre)
+    AfficherRecap(client, aPayer)
+    Lire(paye)
+    essais ← 1
+    TantQue NON paye ET essais &lt; 3 Faire
+        Lire(paye)
+        essais ← essais + 1
+    FinTantQue
+    Si paye Alors
+        Écrire("Commande validée")
+    Sinon
+        Écrire("Paiement refusé, commande annulée")
+    FinSi
+Fin</code></pre></div>
+<p>Le jeu d'essai des frais de port :</p>
+<div class="scroll"><table>
+<thead><tr><th>total</th><th>membre</th><th>Attendu</th></tr></thead>
+<tbody>
+<tr><td>49.99</td><td>Vrai</td><td>4.90</td></tr><tr><td>50</td><td>Vrai</td><td>0</td></tr><tr><td>80</td><td>Faux</td><td>4.90</td></tr>
+</tbody></table></div>
+</details>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="grille" data-view="grille" data-where="Évaluation · Grille d'évaluation"><div class="solo">
+<h2>Grille d'évaluation</h2>
+<p class="desc">Tous les critères de réussite de la formation, module par module. À la fin de chaque module, vérifie ton projet en cochant sa partie.</p>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>grille.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<h3>Module 1 · Les bases</h3>
+<p class="proj">Projet : le service après-vente</p>
+<ul class="check" id="grille-1">
+<li><label><input type="checkbox" id="g1-1"><span>L'algorithme répond à tous les cas de l'énoncé, sans phrase ambiguë.</span></label></li>
+<li><label><input type="checkbox" id="g1-2"><span>L'algorithme a un nom, un Début et une Fin.</span></label></li>
+<li><label><input type="checkbox" id="g1-3"><span>Chaque variable est déclarée avec son type avant Début.</span></label></li>
+<li><label><input type="checkbox" id="g1-4"><span>Le nombre de mois et le prix sont lus avec Lire, chacun annoncé par un Écrire.</span></label></li>
+<li><label><input type="checkbox" id="g1-5"><span>Le prix TTC est calculé dans l'algorithme.</span></label></li>
+<li><label><input type="checkbox" id="g1-6"><span>Chaque branche ne s'exécute que dans son cas, et chaque Si se ferme par FinSi.</span></label></li>
+<li><label><input type="checkbox" id="g1-7"><span>Les instructions de chaque branche sont décalées sous leur condition.</span></label></li>
+</ul>
+<p class="score"></p>
+<h3>Module 2 · Les boucles</h3>
+<p class="proj">Projet : la caisse d'un magasin</p>
+<ul class="check" data-key="pseudo-pb-grille-2">
+<li><label><input type="checkbox" id="g2-1"><span>Les instructions répétées s'écrivent une seule fois, dans une boucle.</span></label></li>
+<li><label><input type="checkbox" id="g2-2"><span>Le total et le nombre d'articles sont mis à 0 avant la boucle.</span></label></li>
+<li><label><input type="checkbox" id="g2-3"><span>La saisie des prix s'arrête sur 0, quel que soit le nombre d'articles.</span></label></li>
+<li><label><input type="checkbox" id="g2-4"><span>La saisie du nombre de sacs n'est écrite qu'une fois et se répète tant qu'elle est invalide.</span></label></li>
+<li><label><input type="checkbox" id="g2-5"><span>La boucle de paiement s'arrête toujours, au plus tard après trois essais.</span></label></li>
+</ul>
+<p class="score"></p>
+<h3>Module 3 · Les tableaux</h3>
+<p class="proj">Projet : l'inventaire de l'entrepôt</p>
+<ul class="check" data-key="pseudo-pb-grille-3">
+<li><label><input type="checkbox" id="g3-1"><span>Les références et les quantités sont rangées dans des tableaux, pas dans des variables numérotées.</span></label></li>
+<li><label><input type="checkbox" id="g3-2"><span>Chaque parcours s'arrête à la dernière case remplie.</span></label></li>
+<li><label><input type="checkbox" id="g3-3"><span>La recherche s'arrête dès qu'elle trouve et dit si elle a trouvé.</span></label></li>
+<li><label><input type="checkbox" id="g3-4"><span>Le maximum part de la première case.</span></label></li>
+<li><label><input type="checkbox" id="g3-5"><span>Pour un même indice, la référence et la quantité parlent du même produit.</span></label></li>
+</ul>
+<p class="score"></p>
+<h3>Module 4 · Découper et vérifier</h3>
+<p class="proj">Projet : la commande complète</p>
+<ul class="check" data-key="pseudo-pb-grille-4">
+<li><label><input type="checkbox" id="g4-1"><span>L'affichage du récapitulatif n'est écrit qu'une fois, dans une procédure.</span></label></li>
+<li><label><input type="checkbox" id="g4-2"><span>La procédure reçoit le client et le montant en paramètres.</span></label></li>
+<li><label><input type="checkbox" id="g4-3"><span>Le total et les frais de port sont calculés par des fonctions qui renvoient leur résultat.</span></label></li>
+<li><label><input type="checkbox" id="g4-4"><span>Chaque sous-programme n'utilise que ses paramètres et ses variables locales.</span></label></li>
+<li><label><input type="checkbox" id="g4-5"><span>Le jeu d'essai contient les cas limites, et la trace donne le résultat attendu.</span></label></li>
+</ul>
+<p class="score"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="aide-memoire" data-view="aide-memoire" data-where="Référence · Aide-mémoire"><div class="solo">
+<h2>Aide-mémoire</h2>
+<p class="desc">Toute la convention vue dans la formation, dans l'ordre des leçons.</p>
+<div class="win">
+<div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>aide-memoire.md <em>— Modifié</em></span><div></div></div>
+<div class="doc">
+<div class="scroll"><table>
+<thead><tr><th>Besoin</th><th>Écriture</th><th>Leçon</th></tr></thead>
+<tbody>
+<tr><td>Nommer l'algorithme</td><td><code>Algorithme Nom</code></td><td class="n">1</td></tr>
+<tr><td>Délimiter les instructions</td><td><code>Début … Fin</code></td><td class="n">1</td></tr>
+<tr><td>Afficher un message</td><td><code>Écrire("texte")</code></td><td class="n">1</td></tr>
+<tr><td>Écrire un commentaire</td><td><code>// texte</code></td><td class="n">1</td></tr>
+<tr><td>Déclarer une variable</td><td><code>Variables, puis nom : type</code></td><td class="n">2</td></tr>
+<tr><td>Les types</td><td><code>entier, réel, chaîne, booléen</code></td><td class="n">2</td></tr>
+<tr><td>Affecter une valeur</td><td><code>x ← 5</code></td><td class="n">2</td></tr>
+<tr><td>Saisir une valeur</td><td><code>Lire(x)</code></td><td class="n">3</td></tr>
+<tr><td>Afficher plusieurs éléments</td><td><code>Écrire("Total : ", x)</code></td><td class="n">3</td></tr>
+<tr><td>Calculer</td><td><code>+  -  *  /  div  mod  ( )</code></td><td class="n">4</td></tr>
+<tr><td>Condition</td><td><code>Si … Alors … Sinon … FinSi</code></td><td class="n">5</td></tr>
+<tr><td>Comparer</td><td><code>=  &lt;&gt;  &lt;  &lt;=  &gt;  &gt;=</code></td><td class="n">5</td></tr>
+<tr><td>Combiner des conditions</td><td><code>ET, OU, NON</code></td><td class="n">6</td></tr>
+<tr><td>Répéter n fois</td><td><code>Pour i ← 1 à n Faire … FinPour</code></td><td class="n">7</td></tr>
+<tr><td>Cumuler</td><td><code>total ← 0, puis total ← total + x</code></td><td class="n">8</td></tr>
+<tr><td>Répéter tant que</td><td><code>TantQue … Faire … FinTantQue</code></td><td class="n">9</td></tr>
+<tr><td>Répéter jusqu'à</td><td><code>Répéter … Jusqu'à …</code></td><td class="n">10</td></tr>
+<tr><td>Borner une boucle</td><td><code>NON fini ET essais &lt; 3</code></td><td class="n">11</td></tr>
+<tr><td>Déclarer un tableau</td><td><code>t : tableau[1..10] de réels</code></td><td class="n">12</td></tr>
+<tr><td>Lire une case</td><td><code>t[i]</code></td><td class="n">12</td></tr>
+<tr><td>Parcourir un tableau</td><td><code>Pour i ← 1 à n Faire … t[i] … FinPour</code></td><td class="n">13</td></tr>
+<tr><td>Chercher</td><td><code>TantQue i &lt;= n ET NON trouve Faire</code></td><td class="n">14</td></tr>
+<tr><td>Maximum</td><td><code>iMax ← 1, puis Si t[i] &gt; t[iMax] Alors iMax ← i</code></td><td class="n">15</td></tr>
+<tr><td>Tableaux parallèles</td><td><code>prix[i] * qte[i]</code></td><td class="n">16</td></tr>
+<tr><td>Procédure</td><td><code>Procédure Nom() … FinProcédure</code></td><td class="n">17</td></tr>
+<tr><td>Paramètres</td><td><code>Procédure Nom(x : réel)</code></td><td class="n">18</td></tr>
+<tr><td>Fonction</td><td><code>Fonction Nom(x : réel) : réel … Retourner … FinFonction</code></td><td class="n">19</td></tr>
+<tr><td>Variable locale</td><td><code>Variables, dans le sous-programme</code></td><td class="n">20</td></tr>
+<tr><td>Tableau en paramètre</td><td><code>t : tableau de réels</code></td><td class="n">20</td></tr>
+<tr><td>Tester</td><td><code>jeu d'essai, puis trace</code></td><td class="n">21</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div></section>
+
+<nav class="pager" id="pager" aria-label="Partie précédente et suivante"></nav>
+<footer><div class="in"><p>Formation construite sur le format « afin de, au moyen de, sauf que, donc ». Repères : Merrill, Mager, Sweller. Convention : le pseudo-code algorithmique en français.</p></div></footer>
+</div>
+</div>
+
+<div class="mode" role="group" aria-label="Mode de lecture" data-i="0"><span class="thumb" aria-hidden="true"></span><button type="button" data-mode="lire" aria-pressed="true">Lire</button><button type="button" data-mode="ecrire" aria-pressed="false">Écrire</button></div>
+
+<script>
+{
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const KW = ['FinTantQue', 'FinProcédure', 'FinFonction', 'FinPour', 'FinSi', 'TantQue', 'Algorithme', 'Variables', 'Procédure', 'Fonction', 'Retourner', 'Répéter', "Jusqu'à", 'Début', 'Sinon', 'Alors', 'Faire', 'Pour', 'Fin', 'Si', 'Lire', 'Écrire', 'ET', 'OU', 'NON', 'Vrai', 'Faux', 'div', 'mod'];
+const kwRe = new RegExp('(^|[^\\p{L}\\p{N}_])(' + KW.join('|') + ')(?=$|[^\\p{L}\\p{N}_])', 'gu');
+// Lire : le code coloré, chaque commentaire au-dessus de son élément
+const hl = (t, notes) => t.split('\n').map((line, n) => {
+  const k = line.indexOf('//');
+  const code = k >= 0 ? line.slice(0, k) : line;
+  const com = k >= 0 ? line.slice(k) : '';
+  const out = code.split(/("[^"]*")/).map((p, j) => j % 2 ? esc(p) : esc(p).replace(kwRe, '$1<span class="kw">$2</span>').replace(/←/g, '<span class="ar">←</span>')).join('');
+  const avant = notes.filter(x => x.a === n).map(x => line.match(/^ */)[0] + '<span class="cm">// ' + esc(x.txt) + '</span>\n').join('');
+  return avant + out + (com ? '<span class="cm">' + esc(com) + '</span>' : '');
+}).join('\n');
+
+const WKEY = 'pseudo-pb-ecrit';
+let typedStore = {};
+try { typedStore = JSON.parse(localStorage.getItem(WKEY) || '{}') || {}; } catch (e) { typedStore = {}; }
+const saveTyped = () => { try { localStorage.setItem(WKEY, JSON.stringify(typedStore)); } catch (e) {} };
+// La flèche ← se tape avec la touche <
+const juste = (c, e) => c === e || (e === '←' && c === '<');
+const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
+  const expected = pre.textContent;
+  const lines = expected.split('\n');
+  const starts = [];
+  lines.reduce((p, l) => { starts.push(p); return p + l.length + 1; }, 0);
+  // Les commentaires : <ol class="notes"> juste après le code, un <li data-l="première-dernière ligne"> par élément
+  const ol = pre.nextElementSibling;
+  const notes = ol && ol.matches('ol.notes') ? [...ol.children].map(li => {
+    const [a, b = a] = li.dataset.l.split('-').map(Number);
+    return { a: a - 1, b: b - 1, txt: li.textContent.trim(), on: false, el: null };
+  }) : [];
+  pre.querySelector('code').innerHTML = hl(expected, notes);
+
+  // Écrire : une ligne par ligne du modèle, une lettre par caractère, les commentaires entre les lignes
+  const wscroll = mk('div', 'wscroll');
+  const box = mk('div', 'write');
+  const view = mk('div', 'wview');
+  view.setAttribute('aria-hidden', 'true');
+  const ta = mk('textarea');
+  ta.rows = 1;
+  ta.spellcheck = false;
+  for (const [k, v] of [['autocapitalize', 'off'], ['autocomplete', 'off'], ['autocorrect', 'off'], ['wrap', 'off'], ['aria-label', 'Recopie ce code par-dessus le modèle']]) ta.setAttribute(k, v);
+  const chars = [];
+  const lineEls = [];
+  lines.forEach((l, n) => {
+    for (const nt of notes) {
+      if (nt.a !== n) continue;
+      nt.el = mk('div', 'cmt');
+      const cin = mk('div', 'cin');
+      cin.append(l.match(/^ */)[0]);
+      let k = 0;
+      for (const c of '// ' + nt.txt) {
+        if (c === ' ') { cin.append(c); continue; }
+        const s = mk('span', 'cl');
+        s.textContent = c;
+        s.style.setProperty('--k', k++);
+        cin.append(s);
+      }
+      nt.n = k;
+      nt.el.append(cin);
+      nt.el.addEventListener('transitionend', e => { if (e.target === nt.el && nt.on) nt.el.classList.add('ouvert'); });
+      view.append(nt.el);
+    }
+    const ln = mk('div', 'ln');
+    for (const c of l) { const s = mk('span', 'k'); s.textContent = c; chars.push(s); ln.append(s); }
+    if (n < lines.length - 1) { const s = mk('span', 'k nl'); chars.push(s); ln.append(s); }
+    lineEls.push(ln);
+    view.append(ln);
+  });
+  const caret = mk('span', 'caret');
+  box.append(view, ta);
+  wscroll.append(box);
+  pre.after(wscroll);
+  // Le champ de saisie, invisible, suit le curseur dessiné
+  const placeTa = () => { ta.style.top = caret.offsetTop + 'px'; ta.style.left = caret.offsetLeft + 'px'; };
+  const draw = anim => {
+    const t = ta.value;
+    let bons = 0;
+    chars.forEach((s, i) => {
+      const e = expected[i];
+      let cls = e === '\n' ? 'k nl' : 'k';
+      let txt = e === '\n' ? '' : e;
+      if (i < t.length) {
+        if (juste(t[i], e)) { cls += ' ok'; bons++; }
+        else { cls += ' ko'; txt = t[i] === '\n' ? '↵' : t[i] === ' ' ? '·' : t[i]; }
+      }
+      if (s.className !== cls) s.className = cls;
+      if (s.textContent !== txt) s.textContent = txt;
+    });
+    const apres = chars[t.length];
+    if (apres) { if (caret.nextSibling !== apres) apres.before(caret); }
+    else lineEls[lineEls.length - 1].append(caret);
+    // Un élément recopié sans faute fait apparaître son commentaire ; une faute le fait disparaître
+    // Les lignes d'un même élément s'écrivent à la suite l'une de l'autre
+    let suite = 0;
+    for (const nt of notes) {
+      const fin = starts[nt.b] + lines[nt.b].length;
+      let on = t.length >= fin;
+      for (let i = starts[nt.a]; on && i < fin; i++) on = juste(t[i], expected[i]);
+      if (on === nt.on) continue;
+      nt.on = on;
+      if (on) {
+        nt.el.style.setProperty('--k0', suite);
+        suite += nt.n;
+        nt.el.classList.add('on');
+        if (!anim) nt.el.classList.add('calme', 'ouvert');
+      } else {
+        nt.el.classList.remove('on', 'calme', 'ouvert');
+      }
+    }
+    box.classList.toggle('done', bons === chars.length && t.length === chars.length);
+    placeTa();
+  };
+  let prev = (typedStore[pre.id] || '').slice(0, expected.length);
+  ta.value = prev;
+  const auBout = () => { const n = ta.value.length; ta.setSelectionRange(n, n); };
+  ta.addEventListener('input', () => {
+    let v = ta.value;
+    // « <- » se tape aussi pour la flèche ←
+    if (v === prev + '-' && prev.endsWith('<') && expected[prev.length - 1] === '←') v = prev;
+    v = v.slice(0, expected.length);
+    if (v !== ta.value) ta.value = v;
+    prev = v;
+    if (v) typedStore[pre.id] = v; else delete typedStore[pre.id];
+    saveTyped();
+    draw(true);
+    auBout();
+  });
+  ta.addEventListener('keydown', e => {
+    // On écrit toujours au bout du texte : pas de déplacement du curseur
+    if (/^(Arrow|Home$|End$|Page)/.test(e.key)) { e.preventDefault(); return; }
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    // Entrée reprend l'indentation de la ligne suivante du modèle
+    const indent = ((lines[ta.value.split('\n').length] || '').match(/^ */) || [''])[0];
+    ta.value += '\n' + indent;
+    ta.dispatchEvent(new Event('input'));
+  });
+  ta.addEventListener('focus', auBout);
+  box.addEventListener('mousedown', e => e.preventDefault());
+  box.addEventListener('click', () => { placeTa(); ta.focus({ preventScroll: true }); auBout(); });
+  draw(false);
+}
+
+const MKEY = 'pseudo-pb-mode';
+const modeBtns = [...document.querySelectorAll('.mode button')];
+const modeEl = document.querySelector('.mode');
+const thumb = modeEl.querySelector('.thumb');
+const setMode = m => {
+  // Les commentaires déjà apparus ne rejouent pas leur animation au changement de mode
+  for (const el of document.querySelectorAll('.cmt.on')) el.classList.add('calme', 'ouvert');
+  modeEl.dataset.i = m === 'ecrire' ? '1' : '0';
+  document.body.classList.toggle('writing', m === 'ecrire');
+  for (const b of modeBtns) b.setAttribute('aria-pressed', String(b.dataset.mode === m));
+  try { localStorage.setItem(MKEY, m); } catch (e) {}
+};
+let drag = null;
+let suppressClick = false;
+let pressT = 0;
+// Un toucher simple utilise le clic natif : Safari, souris, clavier et VoiceOver.
+for (const b of modeBtns) b.addEventListener('click', e => {
+  if (suppressClick && e.detail !== 0) {
+    suppressClick = false;
+    return;
+  }
+  suppressClick = false;
+  setMode(b.dataset.mode);
+});
+modeEl.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || e.isPrimary === false || drag) return;
+  suppressClick = false;
+  const step = modeBtns[1].offsetLeft - modeBtns[0].offsetLeft;
+  drag = { id: e.pointerId, x0: e.clientX, tw: step, start: modeEl.dataset.i === '1' ? step : 0, moved: false, x: 0 };
+  clearTimeout(pressT);
+  pressT = setTimeout(() => modeEl.classList.add('press'), 140);
+});
+document.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x0;
+  if (!drag.moved && Math.abs(dx) > (e.pointerType === 'touch' ? 10 : 4)) {
+    drag.moved = true;
+    modeEl.classList.add('drag', 'press');
+    clearTimeout(pressT);
+    try { modeEl.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+  if (!drag.moved) return;
+  drag.x = Math.max(-6, Math.min(drag.tw + 6, drag.start + dx));
+  thumb.style.transform = 'translateX(' + drag.x + 'px) scale(1.45)';
+});
+const endDrag = (e, cancelled = false) => {
+  if (!drag || (e && e.pointerId !== drag.id)) return;
+  const id = drag.id;
+  if (!cancelled && drag.moved) {
+    setMode(drag.x > drag.tw / 2 ? 'ecrire' : 'lire');
+    suppressClick = true;
+  }
+  clearTimeout(pressT);
+  modeEl.classList.remove('drag', 'press');
+  thumb.style.transform = '';
+  drag = null;
+  try { if (modeEl.hasPointerCapture(id)) modeEl.releasePointerCapture(id); } catch (err) {}
+};
+// touch-action:none, déjà déclaré sur .mode, empêche le défilement sur ce contrôle.
+// Ne pas annuler touchstart : cela supprime le clic de secours sur les appareils tactiles.
+document.addEventListener('pointerup', e => endDrag(e));
+document.addEventListener('pointercancel', e => endDrag(e, true));
+modeEl.addEventListener('lostpointercapture', e => {
+  // Au début du glissement, la capture implicite du bouton est transférée à .mode.
+  // Sa perte remonte depuis le bouton : ce transfert n'est pas une annulation.
+  if (e.target === modeEl) endDrag(e, true);
+});
+window.addEventListener('blur', () => endDrag(null, true));
+let mode0 = 'lire';
+try { mode0 = localStorage.getItem(MKEY) || 'lire'; } catch (e) {}
+setMode(mode0 === 'ecrire' ? 'ecrire' : 'lire');
+
+// Sur ordinateur, « Lire | Écrire » est centré en bas de l'écran ; sur téléphone, il reste en bas à gauche
+const narrow = matchMedia('(max-width: 600px)');
+const placeMode = () => {
+  modeEl.style.left = narrow.matches ? '' : (document.documentElement.clientWidth - modeEl.getBoundingClientRect().width) / 2 + 'px';
+};
+placeMode();
+window.addEventListener('resize', placeMode);
+if (document.fonts) document.fonts.ready.then(placeMode);
+
+const copy = async btn => {
+  const pre = document.getElementById(btn.dataset.for);
+  try {
+    await navigator.clipboard.writeText(pre.textContent);
+    btn.textContent = 'Copié';
+  } catch (e) {
+    const r = document.createRange();
+    r.selectNodeContents(pre);
+    const sel = getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+    btn.textContent = 'Sélectionné';
+  }
+  setTimeout(() => { btn.textContent = 'Copier'; }, 1600);
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.classList.contains('copy')) copy(b);
+});
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let veil = null;
+const unmax = win => {
+  win.classList.remove('max');
+  win.querySelector('.d.g').setAttribute('aria-pressed', 'false');
+  win.querySelector('.d.g').title = 'Agrandir';
+  document.body.classList.remove('locked');
+  if (veil) { veil.remove(); veil = null; }
+};
+const maxi = win => {
+  for (const w of document.querySelectorAll('.win.max')) unmax(w);
+  win.classList.remove('min');
+  win.querySelector('.d.y').setAttribute('aria-pressed', 'false');
+  win.classList.add('max');
+  win.querySelector('.d.g').setAttribute('aria-pressed', 'true');
+  win.querySelector('.d.g').title = 'Rétablir';
+  document.body.classList.add('locked');
+  veil = document.createElement('div');
+  veil.className = 'veil';
+  veil.addEventListener('click', () => unmax(win));
+  document.body.appendChild(veil);
+};
+document.addEventListener('click', e => {
+  const d = e.target.closest('.d');
+  if (!d) return;
+  const win = d.closest('.win');
+  if (d.classList.contains('r')) {
+    if (win.classList.contains('max')) unmax(win);
+    goNext(win.closest('[data-view]').dataset.view);
+  } else if (d.classList.contains('y')) {
+    if (win.classList.contains('max')) unmax(win);
+    const on = win.classList.toggle('min');
+    d.setAttribute('aria-pressed', String(on));
+    d.title = on ? 'Rétablir' : 'Réduire';
+  } else if (d.classList.contains('g')) {
+    if (win.classList.contains('max')) unmax(win); else maxi(win);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const w = document.querySelector('.win.max');
+  if (w) unmax(w);
+});
+
+const plan = document.getElementById('plan');
+const planbtn = document.getElementById('planbtn');
+const links = [...plan.querySelectorAll('a[href^="#"]')];
+const order = links.map(a => a.getAttribute('href').slice(1));
+const views = new Map([...document.querySelectorAll('[data-view]')].map(v => [v.dataset.view, v]));
+const pager = document.getElementById('pager');
+const prevbar = document.getElementById('prevbar');
+const where = document.getElementById('where');
+let current = 'accueil';
+let pveil = null;
+const closePlan = () => {
+  plan.classList.remove('open');
+  planbtn.setAttribute('aria-expanded', 'false');
+  if (pveil) { pveil.remove(); pveil = null; }
+};
+const openPlan = () => {
+  plan.classList.add('open');
+  planbtn.setAttribute('aria-expanded', 'true');
+  window.scrollTo(0, 0);
+};
+planbtn.addEventListener('click', () => { if (plan.classList.contains('open')) closePlan(); else openPlan(); });
+plan.addEventListener('click', e => { if (e.target.closest('a')) closePlan(); });
+const labelOf = id => { const a = links.find(l => l.getAttribute('href') === '#' + id); return a ? a.dataset.label : ''; };
+const show = (id, atTop, instant) => {
+  if (!views.has(id)) id = 'accueil';
+  for (const w of document.querySelectorAll('.win.max')) unmax(w);
+  current = id;
+  for (const a of links) a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+  closePlan();
+  const how = instant ? 'instant' : 'auto';
+  if (atTop || id === 'accueil') { window.scrollTo({ top: 0, behavior: how }); return; }
+  window.scrollTo({ top: views.get(id).getBoundingClientRect().top + window.scrollY, behavior: how });
+};
+const go = id => { if (location.hash === '#' + id) show(id); else location.hash = id; };
+const goNext = from => {
+  const i = order.indexOf(from || current);
+  go(order[i + 1] || order[0]);
+};
+plan.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); show(location.hash.slice(1)); }
+});
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePlan(); });
+show(location.hash.slice(1) || 'accueil', !location.hash, true);
+
+for (const list of document.querySelectorAll('ul.check')) {
+  const key = list.dataset.key || 'pseudo-pb-grille';
+  const boxes = [...list.querySelectorAll('input')];
+  const score = list.nextElementSibling;
+  const total = boxes.length;
+  const showScore = () => {
+    const n = boxes.filter(b => b.checked).length;
+    score.textContent = n + (n > 1 ? ' critères' : ' critère') + ' sur ' + total + ' ' + (n > 1 ? 'remplis' : 'rempli') + '.';
+  };
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { saved = {}; }
+  for (const b of boxes) {
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', () => {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
+      showScore();
+    });
+  }
+  showScore();
+}
+}
+</script>
+</body>
+</html>
