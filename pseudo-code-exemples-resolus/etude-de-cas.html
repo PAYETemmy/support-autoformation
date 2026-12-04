@@ -249,6 +249,12 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 html{scroll-padding-top:0}
 body{background:#fff}
 .cas{background:none}
+/* Sur écran tactile, le code défile dans un seul sens à la fois, comme une page : la fenêtre de haut en bas,
+   le code de gauche à droite, chacun dans son propre cadre ; un geste en biais suit le sens où il part */
+@media (hover:none) and (pointer:coarse){
+  .cas .doc{overflow-x:hidden}
+  .cas .doc>pre,.cas .doc>.wscroll,.cas .doc>.cscroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+}
 </style>
 </head>
 <body>
@@ -787,8 +793,10 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     const s = cadre.getBoundingClientRect();
     const vv = window.visualViewport;
     const bas = Math.min(s.bottom, vv ? vv.offsetTop + vv.height : innerHeight);
+    // de côté, c'est le cadre qui défile, ou, sur écran tactile, le code à l'intérieur
+    const h = getComputedStyle(cadre).overflowX === 'hidden' ? [...cadre.children].find(c => c.getClientRects().length) || cadre : cadre;
     let top = cadre.scrollTop;
-    let left = cadre.scrollLeft;
+    let left = h.scrollLeft;
     if (enHaut) { top += r.top - s.top - (enHaut === 'tiers' ? (bas - s.top) / 3 : 16); left = 0; }
     else {
       if (r.top < s.top + 24) top += r.top - s.top - 24;
@@ -796,8 +804,10 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
       if (r.right > s.right - 24) left += r.right - s.right + 64;
       else if (r.left < s.left + 24) left = Math.max(0, left + r.left - s.left - 64);
     }
-    if (Math.abs(top - cadre.scrollTop) < 1 && Math.abs(left - cadre.scrollLeft) < 1) return;
-    cadre.scrollTo({ top, left, behavior: net || calm ? 'auto' : 'smooth' });
+    if (Math.abs(top - cadre.scrollTop) < 1 && Math.abs(left - h.scrollLeft) < 1) return;
+    const behavior = net || calm ? 'auto' : 'smooth';
+    if (h === cadre) cadre.scrollTo({ top, left, behavior });
+    else { cadre.scrollTo({ top, behavior }); h.scrollTo({ left, behavior }); }
   };
   const plusieurs = etapes.length > 1;
   // Le temps qu'un commentaire de n lettres met à s'écrire, plus un instant pour finir de le lire
@@ -876,7 +886,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     if (cadre) {
       let prevu = false;
       const suivre = () => { if (!prevu) { prevu = true; requestAnimationFrame(() => { prevu = false; placeTa(); }); } };
-      cadre.addEventListener('scroll', suivre, { passive: true });
+      cadre.addEventListener('scroll', suivre, { passive: true, capture: true });
       addEventListener('scroll', suivre, { passive: true });
       if (window.visualViewport) { visualViewport.addEventListener('resize', suivre); visualViewport.addEventListener('scroll', suivre); }
     }
