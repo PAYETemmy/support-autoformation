@@ -19,6 +19,7 @@
    Couleurs : fond blanc, filets #e6e6e6, liens #4183c4 ; couleur réservée aux connecteurs : afin de #2f6fb3, au moyen de #9a6412, sauf que #c8432f, donc #22875a
    Phrase de chaque leçon : « au moyen de », « sauf que » et « donc » commencent chacun une nouvelle ligne
    Pastilles des fenêtres : rouge = section suivante, orange = réduire la fenêtre à sa barre, vert = agrandir la fenêtre au-dessus de la page (Échap ou clic à côté pour revenir)
+   Leçons : à gauche, le titre puis quatre points (But, Où on en est, Sauf que, Critère vérifié) ; la phrase complète de la leçon arrive en résumé, à la fin de la fenêtre
    Sections : deux colonnes (texte 5/11, fenêtre 6/11), alternées, écart 88 px, 120 px de marge verticale, 1160 px de large au plus ; empilées sous 1100 px
    Barre de défilement : poignée gris clair #d4d4d4 (plus foncée au survol, #bdbdbd), fond transparent
    Mode Écrire : interrupteur « Lire | Écrire » en verre (fond blanc à 20 %, bordure blanche fine à 30 %, ajustée au plus près des deux boutons (2 px de marge sur ordinateur, 1 px sur téléphone), agrandie sur téléphone (texte 17 px, comme les cases du délai, boutons de 46 px de haut) et posée 3 px sous le bas de l’écran dans la version Claude, posée 13 px dans la zone de la barre d’accueil de l’iPhone et à 17 px du bord gauche sur le site GitHub (le site occupe tout l’écran et laisse libres les zones réservées), ajusté au plus près des deux boutons, flou léger de 2 px, halo blanc intérieur, bords entièrement arrondis), flottant en bas à gauche de l'écran sur téléphone, centré en bas sur ordinateur (avec le réglage du délai en mode Écrire, les deux ensemble) ; sa pastille grossit nettement (×1,65) et devient plus transparente pendant un appui prolongé, se tire d'un côté à l'autre du doigt ou de la souris en grossissant un peu moins (×1,45) et revient en place avec un petit rebond ; en mode Écrire, un second interrupteur identique apparaît 8 px à sa droite, avec quatre cases 500, 700, 800 et 900 ms (sur téléphone : sans « ms », texte 17 px, et il s'étire jusqu'à laisser au bord droit la marge mesurée à gauche de « Lire | Écrire »), qui règlent le délai avant l'apparition du mot suivant (700 ms par défaut, gardé en mémoire) ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus : lettres justes en noir, erreurs en rouge soulignées, retour à la ligne avec l'indentation du modèle, compteur et « Recommencer » sous le code, la flèche ← se tape avec la touche < ; les explications « Donc » aussi, tapées directement sur le texte sans changer la mise en page, avec seulement le mot suivant affiché en gris, dont les lettres apparaissent l'une après l'autre (35 ms d'écart), chacune passant du flou au net et de 1,6 fois sa taille à sa taille normale en 300 ms, après un délai réglable de 500 à 900 ms (700 ms par défaut) (le reste du texte est caché à sa place), la ponctuation et les espaces se remplissent tout seuls ; tout reste en mémoire dans le navigateur
@@ -100,6 +101,7 @@ body.locked{overflow:hidden}
 h2{font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.15;color:var(--ink);margin:0 0 24px}
 .desc{color:var(--grey);margin:0 0 8px;line-height:1.9}
 .desc .c{font-weight:400}
+.feat .c{display:inline;font-weight:400}
 /* Chaque connecteur après « afin de » commence une nouvelle ligne */
 .desc .c.moy::before,.desc .c.imp::before,.desc .c.don::before,.formula .c.moy::before,.formula .c.imp::before,.formula .c.don::before,.doc blockquote .c.moy::before,.doc blockquote .c.imp::before,.doc blockquote .c.don::before{content:"\A";white-space:pre}
 .feat{list-style:none;padding:0;margin:30px 0 0}
@@ -245,6 +247,7 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
 <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></symbol>
 <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.9"/></symbol>
 <symbol id="i-tool" viewBox="0 0 24 24"><path d="M4 20l7-7"/><path d="M14.5 4.5a4 4 0 0 0 5 5l-3 3-5-5z"/></symbol>
 </svg>
 
@@ -372,6 +375,7 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 <tr><td>Fond et filets</td><td><span class="sw" style="background:#ffffff"></span>blanc, filets <span class="sw" style="background:#e6e6e6"></span>#e6e6e6</td></tr>
 <tr><td>Liens</td><td><span class="sw" style="background:#4183c4"></span>#4183c4</td></tr>
 <tr><td>Connecteurs</td><td>en gras : <span class="c but">afin de</span> #2f6fb3, <span class="c moy">au moyen de</span> #9a6412, <span class="c imp">sauf que</span> #c8432f, <span class="c don">donc</span> #22875a ; dans la phrase de chaque leçon, « au moyen de », « sauf que » et « donc » commencent chacun une nouvelle ligne</td></tr>
+<tr><td>Leçons</td><td>à gauche, le titre puis quatre points : But, Où on en est, Sauf que, Critère vérifié ; la phrase complète de la leçon (afin de, au moyen de, sauf que, donc) arrive en résumé, à la fin de la fenêtre, pour ne pas donner la réponse avant qu'on l'ait cherchée</td></tr>
 <tr><td>Sections</td><td>deux colonnes (texte 5/11, fenêtre 6/11), alternées gauche et droite, écart de 88 px, 120 px de marge en haut et en bas, 1160 px de large au plus</td></tr>
 <tr><td>Listes à icônes</td><td>icône au trait de 20 px, libellé 20 px, description grise 15 px</td></tr>
 <tr><td>Navigation</td><td><b>tout sur une seule page, à plat</b>, qu'on fait défiler du début à la fin ; le plan en haut de la page, sur fond <span class="sw" style="background:#f7f7f7"></span>#f7f7f7, une colonne par module, renvoie à chaque partie ; la barre du haut n'est jamais fixe ; la pastille rouge d'une fenêtre descend à la partie suivante ; la grille d'évaluation et l'aide-mémoire ont chacun leur section ; leçons en préparation en gris clair</td></tr>
@@ -421,7 +425,7 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 
 ## Leçon [n] : [titre]
 
-&gt; **Afin de** [but], tu [verbe] **au moyen de** [notion de la leçon précédente], qui [critères déjà remplis], **sauf que** [critère non rempli], **donc** [nouvelle notion].
+**But.** Afin de [but].
 
 **Où on en est.** [L'état laissé par la leçon précédente.] Ça suffit ?
 
@@ -434,6 +438,10 @@ tr.mod td{background:#f8f8f8;font-weight:700}
 Corrigé : [la solution]
 
 **Critère vérifié.** [Ce que l'apprenant doit pouvoir constater.]
+
+**En résumé.**
+
+&gt; **Afin de** [but], tu [verbe] **au moyen de** [notion de la leçon précédente], qui [critères déjà remplis], **sauf que** [critère non rempli], **donc** [nouvelle notion].
 
 ## Projet final : [un cas nouveau]
 
@@ -510,8 +518,9 @@ Corrigé : [la solution]
 <section class="band" id="methode" data-view="methode" data-where="Présentation · Méthode"><div class="in">
 <div class="txt">
 <h2>Comment lire chaque leçon</h2>
-<p class="desc">Chaque leçon tient en une phrase. Le moyen d'une leçon, c'est la notion apprise juste avant. Le « sauf que » montre ce qu'elle ne suffit pas à faire, et le « donc » apporte la notion suivante.</p>
+<p class="desc">Chaque leçon tient en une phrase, que tu lis en entier à la fin, une fois la notion découverte. Le moyen d'une leçon, c'est la notion apprise juste avant. Le « sauf que » montre ce qu'elle ne suffit pas à faire, et le « donc » apporte la notion suivante.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span>Ce que tu cherches à obtenir, introduit par « afin de ».</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Le code de la leçon précédente. Demande-toi : « ça suffit ? »</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Le critère de réussite qui manque, montré sur le fil rouge.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Ce que tu dois pouvoir constater à la fin.</span></div></li>
@@ -520,14 +529,16 @@ Corrigé : [la solution]
 <div class="win">
 <div class="tb"><div class="dots"><button type="button" class="d r" title="Passer à la suite" aria-label="Passer à la section suivante"></button><button type="button" class="d y" title="Réduire" aria-label="Réduire la fenêtre" aria-pressed="false"></button><button type="button" class="d g" title="Agrandir" aria-label="Agrandir la fenêtre" aria-pressed="false"></button></div><span>methode.md <em>— Modifié</em></span><div></div></div>
 <div class="doc">
-<h3>Les cinq temps</h3>
+<h3>Les six temps</h3>
 <ol>
+<li><b>But</b> : ce que tu cherches à obtenir.</li>
 <li><b>Où on en est</b> : le point de départ, et la question « ça suffit ? ».</li>
 <li><b>Sauf que</b> : le critère qui manque.</li>
 <li><b>Donc</b> : la nouvelle notion, appliquée au fil rouge.</li>
 <li><b>À toi</b> : la même notion sur la demande de congé, puis le corrigé.</li>
 <li><b>Critère vérifié</b> : ce que tu dois constater.</li>
 </ol>
+<p>La phrase de la leçon arrive en dernier, en résumé : lue avant, elle donnerait la réponse avant que tu aies pu la chercher.</p>
 <p>Cette construction suit trois repères classiques. Merrill (2002) : on apprend en résolvant des problèmes réels de plus en plus complexes. Sweller : une seule notion nouvelle à la fois. Prédire, Observer, Expliquer : on te laisse penser « c'est bon » avant de montrer ce qui manque.</p>
 </div>
 </div>
@@ -537,8 +548,8 @@ Corrigé : [la solution]
 <div class="txt">
 <p class="num">Leçon 0</p>
 <h2>Pourquoi le pseudo-code</h2>
-<p class="desc"><span class="c but">Afin de</span> décrire comment traiter une commande, tu l'expliques <span class="c moy">au moyen d</span>'un texte en français, qui raconte toutes les étapes, <span class="c imp">sauf que</span> le texte laisse des questions sans réponse : dans quel ordre, et que faire si le paiement est refusé ? <span class="c don">donc</span> tu l'écris en pseudo-code, une instruction précise par ligne.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin de</span> décrire comment traiter une commande.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Tu écris : « On reçoit la commande, on vérifie le paiement, on prépare le colis, puis on l'envoie. » Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Un développeur demande : « Et si le paiement est refusé, on prépare quand même ? » Le texte ne le dit pas, et chacun le comprend à sa façon.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Tu sais dire en quoi un pseudo-code diffère d'un texte libre : une instruction par ligne, des mots réservés, aucune ambiguïté.</span></div></li>
@@ -563,6 +574,7 @@ Fin</code></pre></div>
 <details><summary>Corrigé</summary>
 <p>Que fait-on si le paiement est refusé ? Le pseudo-code répond : on écrit « Paiement refusé » et on ne prépare rien. Prépare-t-on le colis avant ou après le paiement ? Il répond : seulement après, et seulement s'il est accepté.</p>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin de</span> décrire comment traiter une commande, tu l'expliques <span class="c moy">au moyen d</span>'un texte en français, qui raconte toutes les étapes, <span class="c imp">sauf que</span> le texte laisse des questions sans réponse : dans quel ordre, et que faire si le paiement est refusé ? <span class="c don">donc</span> tu l'écris en pseudo-code, une instruction précise par ligne.</blockquote>
 </div>
 </div>
 </div></section>
@@ -571,8 +583,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 1</p>
 <h2>La structure d'un algorithme</h2>
-<p class="desc"><span class="c but">Afin d</span>'écrire le traitement d'une commande sans ambiguïté, tu le décris <span class="c moy">au moyen du</span> pseudo-code, qui donne une instruction par ligne, <span class="c imp">sauf que</span> tu ne sais pas encore où un algorithme commence ni où il se termine, <span class="c don">donc</span> tu poses son nom, puis ses instructions entre Début et Fin.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin d</span>'écrire le traitement d'une commande sans ambiguïté.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Tu sais qu'un pseudo-code donne une instruction par ligne. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Une page contient plusieurs algorithmes et des notes. Rien n'indique quelles lignes forment le traitement de la commande, ni où il s'arrête.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>L'algorithme a un nom, un début et une fin, et ses instructions s'exécutent dans l'ordre, de haut en bas.</span></div></li>
@@ -607,6 +619,7 @@ Début
     Écrire("Salarié informé")
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin d</span>'écrire le traitement d'une commande sans ambiguïté, tu le décris <span class="c moy">au moyen du</span> pseudo-code, qui donne une instruction par ligne, <span class="c imp">sauf que</span> tu ne sais pas encore où un algorithme commence ni où il se termine, <span class="c don">donc</span> tu poses son nom, puis ses instructions entre Début et Fin.</blockquote>
 </div>
 </div>
 </div></section>
@@ -615,8 +628,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 2</p>
 <h2>Les variables</h2>
-<p class="desc"><span class="c but">Afin de</span> retenir le montant de la commande, tu écris l'algorithme <span class="c moy">au moyen d</span>'instructions entre Début et Fin, qui s'exécutent dans l'ordre, <span class="c imp">sauf qu</span>'aucune instruction ne garde une valeur pour plus tard, <span class="c don">donc</span> tu déclares des variables et tu leur affectes une valeur.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin de</span> retenir le montant de la commande.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>L'algorithme a un nom, un début, une fin, et ses instructions dans l'ordre. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Pour calculer les frais de port, il faut se souvenir du montant de la commande. Écrire("49,90 €") l'affiche, mais ne le garde nulle part.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Chaque valeur utile est rangée dans une variable déclarée avec son type.</span></div></li>
@@ -659,6 +672,7 @@ Début
     Écrire(nbJours)
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin de</span> retenir le montant de la commande, tu écris l'algorithme <span class="c moy">au moyen d</span>'instructions entre Début et Fin, qui s'exécutent dans l'ordre, <span class="c imp">sauf qu</span>'aucune instruction ne garde une valeur pour plus tard, <span class="c don">donc</span> tu déclares des variables et tu leur affectes une valeur.</blockquote>
 </div>
 </div>
 </div></section>
@@ -667,8 +681,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 3</p>
 <h2>Lire et écrire</h2>
-<p class="desc"><span class="c but">Afin de</span> traiter n'importe quelle commande, tu écris l'algorithme <span class="c moy">au moyen de</span> variables, qui gardent les valeurs utiles, <span class="c imp">sauf que</span> les valeurs sont inscrites dans l'algorithme, qui traite donc toujours la même commande de 49,90 €, <span class="c don">donc</span> tu lis les valeurs au moment de l'exécution et tu écris les résultats.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin de</span> traiter n'importe quelle commande.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Les valeurs sont rangées dans des variables typées. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Le client suivant commande pour 120 €. Il faudrait réécrire l'algorithme pour chaque commande.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Les valeurs entrent avec Lire, les résultats sortent avec Écrire.</span></div></li>
@@ -704,6 +718,7 @@ Début
     Écrire(salarie, " demande ", nbJours, " jours")
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin de</span> traiter n'importe quelle commande, tu écris l'algorithme <span class="c moy">au moyen de</span> variables, qui gardent les valeurs utiles, <span class="c imp">sauf que</span> les valeurs sont inscrites dans l'algorithme, qui traite donc toujours la même commande de 49,90 €, <span class="c don">donc</span> tu lis les valeurs au moment de l'exécution et tu écris les résultats.</blockquote>
 </div>
 </div>
 </div></section>
@@ -712,8 +727,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 4</p>
 <h2>Les calculs</h2>
-<p class="desc"><span class="c but">Afin d</span>'afficher le total à payer, tu écris l'algorithme <span class="c moy">au moyen de</span> Lire et Écrire, qui font entrer et sortir les valeurs, <span class="c imp">sauf que</span> personne ne saisit le total : il se calcule à partir du prix, de la quantité et des frais de port, <span class="c don">donc</span> tu écris des expressions de calcul.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin d</span>'afficher le total à payer.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>L'algorithme lit le montant et l'affiche. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Le client commande 3 articles à 12,50 €, avec 4,90 € de port. Personne ne saisit le total : il faut le calculer.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Le total est calculé dans l'algorithme, avec les bonnes priorités.</span></div></li>
@@ -747,6 +762,7 @@ Début
     Écrire(semaines, " semaine(s) et ", reste, " jour(s)")
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin d</span>'afficher le total à payer, tu écris l'algorithme <span class="c moy">au moyen de</span> Lire et Écrire, qui font entrer et sortir les valeurs, <span class="c imp">sauf que</span> personne ne saisit le total : il se calcule à partir du prix, de la quantité et des frais de port, <span class="c don">donc</span> tu écris des expressions de calcul.</blockquote>
 </div>
 </div>
 </div></section>
@@ -755,8 +771,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 5</p>
 <h2>La condition</h2>
-<p class="desc"><span class="c but">Afin de</span> ne pas préparer un colis impayé, tu écris l'algorithme <span class="c moy">au moyen d</span>'instructions et de calculs, qui s'exécutent l'un après l'autre, <span class="c imp">sauf que</span> toutes les instructions s'exécutent toujours, même quand le paiement est refusé, <span class="c don">donc</span> tu places les instructions dans une condition.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin de</span> ne pas préparer un colis impayé.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>L'algorithme calcule le total et l'affiche. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Le paiement est refusé, mais l'algorithme écrit quand même « Colis préparé » : rien ne lui permet de choisir.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Chaque branche ne s'exécute que lorsque sa condition le permet, et chaque Si se ferme par FinSi.</span></div></li>
@@ -793,6 +809,7 @@ Début
     FinSi
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin de</span> ne pas préparer un colis impayé, tu écris l'algorithme <span class="c moy">au moyen d</span>'instructions et de calculs, qui s'exécutent l'un après l'autre, <span class="c imp">sauf que</span> toutes les instructions s'exécutent toujours, même quand le paiement est refusé, <span class="c don">donc</span> tu places les instructions dans une condition.</blockquote>
 </div>
 </div>
 </div></section>
@@ -801,8 +818,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 6</p>
 <h2>Les conditions composées</h2>
-<p class="desc"><span class="c but">Afin d</span>'offrir le port aux clients fidèles, tu écris l'algorithme <span class="c moy">au moyen d</span>'une condition Si, qui choisit entre deux branches, <span class="c imp">sauf que</span> la décision dépend de deux critères à la fois : être membre et commander au moins 50 €, <span class="c don">donc</span> tu combines les conditions avec ET, OU et NON.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin d</span>'offrir le port aux clients fidèles.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Une condition Si choisit entre deux branches. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Le port est offert seulement aux membres qui commandent au moins 50 €. Une condition simple ne teste qu'un critère.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Une seule condition teste plusieurs critères, et tu sais dire quand elle est vraie.</span></div></li>
@@ -842,6 +859,7 @@ Début
     FinSi
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin d</span>'offrir le port aux clients fidèles, tu écris l'algorithme <span class="c moy">au moyen d</span>'une condition Si, qui choisit entre deux branches, <span class="c imp">sauf que</span> la décision dépend de deux critères à la fois : être membre et commander au moins 50 €, <span class="c don">donc</span> tu combines les conditions avec ET, OU et NON.</blockquote>
 </div>
 </div>
 </div></section>
@@ -895,8 +913,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 7</p>
 <h2>La boucle Pour</h2>
-<p class="desc"><span class="c but">Afin de</span> traiter chaque article d'une commande, tu écris l'algorithme <span class="c moy">au moyen de</span> conditions et d'instructions en séquence, qui s'exécutent chacune une fois, <span class="c imp">sauf qu</span>'une commande de trois articles oblige à recopier trois fois les mêmes lignes, et une de dix articles, dix fois, <span class="c don">donc</span> tu répètes les instructions avec une boucle Pour.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin de</span> traiter chaque article d'une commande.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>L'algorithme sait calculer et choisir. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Pour 3 articles, tu copies trois fois les lignes qui lisent et affichent un prix. Le client suivant en commande 10 : il faudrait réécrire l'algorithme.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Les instructions répétées ne s'écrivent qu'une fois, quel que soit le nombre d'articles.</span></div></li>
@@ -933,6 +951,7 @@ Début
     FinPour
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin de</span> traiter chaque article d'une commande, tu écris l'algorithme <span class="c moy">au moyen de</span> conditions et d'instructions en séquence, qui s'exécutent chacune une fois, <span class="c imp">sauf qu</span>'une commande de trois articles oblige à recopier trois fois les mêmes lignes, et une de dix articles, dix fois, <span class="c don">donc</span> tu répètes les instructions avec une boucle Pour.</blockquote>
 </div>
 </div>
 </div></section>
@@ -941,8 +960,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 8</p>
 <h2>Le cumul</h2>
-<p class="desc"><span class="c but">Afin de</span> calculer le total de la commande, tu écris l'algorithme <span class="c moy">au moyen d</span>'une boucle Pour, qui lit le prix de chaque article, <span class="c imp">sauf qu</span>'à chaque tour le nouveau prix remplace le précédent, et qu'à la fin il ne reste que le dernier, <span class="c don">donc</span> tu additionnes chaque prix dans une variable de cumul.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin de</span> calculer le total de la commande.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>La boucle lit le prix de chaque article. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Après la boucle, la variable prix ne contient que le prix du dernier article. Le total de la commande est perdu.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Le total vaut la somme de tous les prix, même pour une commande vide.</span></div></li>
@@ -982,6 +1001,7 @@ Début
     Écrire("Total : ", totalHeures, " heures")
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin de</span> calculer le total de la commande, tu écris l'algorithme <span class="c moy">au moyen d</span>'une boucle Pour, qui lit le prix de chaque article, <span class="c imp">sauf qu</span>'à chaque tour le nouveau prix remplace le précédent, et qu'à la fin il ne reste que le dernier, <span class="c don">donc</span> tu additionnes chaque prix dans une variable de cumul.</blockquote>
 </div>
 </div>
 </div></section>
@@ -990,8 +1010,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 9</p>
 <h2>La boucle Tant que</h2>
-<p class="desc"><span class="c but">Afin de</span> redemander le paiement tant qu'il est refusé, tu écris l'algorithme <span class="c moy">au moyen d</span>'une boucle Pour, qui répète des instructions un nombre de fois connu, <span class="c imp">sauf qu</span>'on ne sait pas d'avance combien d'essais il faudra, <span class="c don">donc</span> tu répètes avec une boucle Tant que, qui s'arrête quand sa condition devient fausse.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin de</span> redemander le paiement tant qu'il est refusé.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>La boucle Pour répète un nombre de fois connu. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Un client peut payer du premier coup ou au troisième essai. Avant de commencer, personne ne sait combien de tours fera la boucle.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>La boucle s'arrête dès que le paiement est accepté, quel que soit le nombre d'essais.</span></div></li>
@@ -1026,6 +1046,7 @@ Début
     Écrire("Demande transmise au manager")
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin de</span> redemander le paiement tant qu'il est refusé, tu écris l'algorithme <span class="c moy">au moyen d</span>'une boucle Pour, qui répète des instructions un nombre de fois connu, <span class="c imp">sauf qu</span>'on ne sait pas d'avance combien d'essais il faudra, <span class="c don">donc</span> tu répètes avec une boucle Tant que, qui s'arrête quand sa condition devient fausse.</blockquote>
 </div>
 </div>
 </div></section>
@@ -1034,8 +1055,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 10</p>
 <h2>Répéter jusqu'à</h2>
-<p class="desc"><span class="c but">Afin de</span> n'accepter qu'une quantité valide, tu écris la saisie <span class="c moy">au moyen d</span>'une boucle Tant que, qui répète tant qu'une condition est vraie, <span class="c imp">sauf qu</span>'il faut lire la quantité une première fois avant la boucle, puis la relire dedans : la même saisie est écrite deux fois, <span class="c don">donc</span> tu utilises Répéter jusqu'à, qui teste la condition après chaque tour.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin de</span> n'accepter qu'une quantité valide.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Tant que répète sans connaître d'avance le nombre de tours. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Pour contrôler la quantité, Lire(quantite) apparaît avant la boucle et encore dedans. Si l'on change la question, il faut la changer à deux endroits.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>La saisie est écrite une seule fois et se répète jusqu'à ce que la valeur soit valide.</span></div></li>
@@ -1068,6 +1089,7 @@ Début
     Écrire("Demande de ", nbJours, " jours")
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin de</span> n'accepter qu'une quantité valide, tu écris la saisie <span class="c moy">au moyen d</span>'une boucle Tant que, qui répète tant qu'une condition est vraie, <span class="c imp">sauf qu</span>'il faut lire la quantité une première fois avant la boucle, puis la relire dedans : la même saisie est écrite deux fois, <span class="c don">donc</span> tu utilises Répéter jusqu'à, qui teste la condition après chaque tour.</blockquote>
 </div>
 </div>
 </div></section>
@@ -1076,8 +1098,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 11</p>
 <h2>Une boucle qui s'arrête</h2>
-<p class="desc"><span class="c but">Afin de</span> bloquer une carte après trois paiements refusés, tu écris l'algorithme <span class="c moy">au moyen d</span>'une boucle Tant que, qui redemande le paiement tant qu'il est refusé, <span class="c imp">sauf qu</span>'avec une carte toujours refusée, la boucle tourne sans fin, <span class="c don">donc</span> tu ajoutes un compteur d'essais dans la condition.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin de</span> bloquer une carte après trois paiements refusés.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>La boucle redemande le paiement tant qu'il est refusé. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>La carte du client est expirée : chaque essai est refusé, et la boucle ne s'arrête jamais.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>La boucle s'arrête toujours, et après elle l'algorithme sait pourquoi elle s'est arrêtée.</span></div></li>
@@ -1124,6 +1146,7 @@ Début
     FinSi
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin de</span> bloquer une carte après trois paiements refusés, tu écris l'algorithme <span class="c moy">au moyen d</span>'une boucle Tant que, qui redemande le paiement tant qu'il est refusé, <span class="c imp">sauf qu</span>'avec une carte toujours refusée, la boucle tourne sans fin, <span class="c don">donc</span> tu ajoutes un compteur d'essais dans la condition.</blockquote>
 </div>
 </div>
 </div></section>
@@ -1189,8 +1212,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 12</p>
 <h2>Le tableau</h2>
-<p class="desc"><span class="c but">Afin de</span> garder le prix de chaque article, tu écris l'algorithme <span class="c moy">au moyen d</span>'une boucle et d'une variable prix, qui lit les articles un par un, <span class="c imp">sauf qu</span>'à la fin de la boucle seul le dernier prix reste, alors que la facture doit tous les réafficher, <span class="c don">donc</span> tu ranges les prix dans un tableau.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin de</span> garder le prix de chaque article.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Les boucles lisent, cumulent et s'arrêtent. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>La facture doit lister chaque article après le paiement. Avec une seule variable, les premiers prix sont perdus ; avec prix1, prix2, prix3…, il faudrait une variable par article.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Toutes les valeurs de même nature tiennent dans une seule variable, et chacune se retrouve par son numéro.</span></div></li>
@@ -1226,6 +1249,7 @@ Début
     Écrire("Premier jour : ", dates[1])
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin de</span> garder le prix de chaque article, tu écris l'algorithme <span class="c moy">au moyen d</span>'une boucle et d'une variable prix, qui lit les articles un par un, <span class="c imp">sauf qu</span>'à la fin de la boucle seul le dernier prix reste, alors que la facture doit tous les réafficher, <span class="c don">donc</span> tu ranges les prix dans un tableau.</blockquote>
 </div>
 </div>
 </div></section>
@@ -1234,8 +1258,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 13</p>
 <h2>Parcourir un tableau</h2>
-<p class="desc"><span class="c but">Afin d</span>'imprimer la facture, tu écris l'algorithme <span class="c moy">au moyen d</span>'un tableau, qui garde le prix de chaque article, <span class="c imp">sauf qu</span>'afficher prix[1], puis prix[2], puis prix[3] revient à recopier une ligne par case, <span class="c don">donc</span> tu parcours le tableau avec une boucle, de la première case à la dernière remplie.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin d</span>'imprimer la facture.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Chaque prix est rangé dans sa case. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Pour la facture, tu écris Écrire(prix[1]), puis Écrire(prix[2])… Le nombre de lignes dépend de la commande.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Chaque case remplie est traitée une fois, sans dépasser la dernière.</span></div></li>
@@ -1272,6 +1296,7 @@ Début
     FinPour
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin d</span>'imprimer la facture, tu écris l'algorithme <span class="c moy">au moyen d</span>'un tableau, qui garde le prix de chaque article, <span class="c imp">sauf qu</span>'afficher prix[1], puis prix[2], puis prix[3] revient à recopier une ligne par case, <span class="c don">donc</span> tu parcours le tableau avec une boucle, de la première case à la dernière remplie.</blockquote>
 </div>
 </div>
 </div></section>
@@ -1280,8 +1305,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 14</p>
 <h2>Chercher dans un tableau</h2>
-<p class="desc"><span class="c but">Afin de</span> savoir si un article est en stock, tu écris l'algorithme <span class="c moy">au moyen d</span>'un parcours du tableau des références, qui visite chaque case, <span class="c imp">sauf que</span> le parcours continue après avoir trouvé la référence, et qu'à la fin rien ne dit s'il l'a trouvée, <span class="c don">donc</span> tu fais une recherche séquentielle, qui s'arrête dès qu'elle trouve.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin de</span> savoir si un article est en stock.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Tu sais parcourir toutes les cases. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>La référence cherchée est dans la case 2 sur 500 : la boucle Pour visite quand même les 498 suivantes, et ne dit pas, à la fin, si elle l'a trouvée.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>La recherche s'arrête à la première case qui convient et répond oui ou non.</span></div></li>
@@ -1342,6 +1367,7 @@ Début
     FinSi
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin de</span> savoir si un article est en stock, tu écris l'algorithme <span class="c moy">au moyen d</span>'un parcours du tableau des références, qui visite chaque case, <span class="c imp">sauf que</span> le parcours continue après avoir trouvé la référence, et qu'à la fin rien ne dit s'il l'a trouvée, <span class="c don">donc</span> tu fais une recherche séquentielle, qui s'arrête dès qu'elle trouve.</blockquote>
 </div>
 </div>
 </div></section>
@@ -1350,8 +1376,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 15</p>
 <h2>Le maximum</h2>
-<p class="desc"><span class="c but">Afin de</span> repérer l'article le plus cher, tu écris l'algorithme <span class="c moy">au moyen d</span>'un parcours, qui visite chaque prix, <span class="c imp">sauf que</span> pour garder le plus grand, il faut le comparer à quelque chose dès la première case, <span class="c don">donc</span> tu gardes le plus grand prix vu jusqu'ici, en partant du premier.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin de</span> repérer l'article le plus cher.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Tu sais parcourir et chercher. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Pour offrir le port sur l'article le plus cher, il faut le trouver. Partir d'une valeur choisie au hasard peut fausser le résultat.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Le maximum est juste quelle que soit la place du plus grand prix, même en première case.</span></div></li>
@@ -1392,6 +1418,7 @@ Début
     Écrire("La plus courte : ", demandes[iMin], " jours")
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin de</span> repérer l'article le plus cher, tu écris l'algorithme <span class="c moy">au moyen d</span>'un parcours, qui visite chaque prix, <span class="c imp">sauf que</span> pour garder le plus grand, il faut le comparer à quelque chose dès la première case, <span class="c don">donc</span> tu gardes le plus grand prix vu jusqu'ici, en partant du premier.</blockquote>
 </div>
 </div>
 </div></section>
@@ -1400,8 +1427,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 16</p>
 <h2>Des tableaux parallèles</h2>
-<p class="desc"><span class="c but">Afin de</span> calculer le montant de chaque ligne de la facture, tu écris l'algorithme <span class="c moy">au moyen d</span>'un tableau de prix, qui garde le prix de chaque article, <span class="c imp">sauf que</span> chaque article a aussi une quantité, et qu'un tableau ne range qu'une sorte de valeur, <span class="c don">donc</span> tu utilises deux tableaux parallèles, liés par le même indice.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin de</span> calculer le montant de chaque ligne de la facture.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Un tableau garde le prix de chaque article. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Le client prend 3 fois l'article 1 et 1 fois l'article 2. Le tableau des prix ne dit rien des quantités.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Pour un même indice, les deux tableaux parlent du même article.</span></div></li>
@@ -1447,6 +1474,7 @@ Début
     FinPour
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin de</span> calculer le montant de chaque ligne de la facture, tu écris l'algorithme <span class="c moy">au moyen d</span>'un tableau de prix, qui garde le prix de chaque article, <span class="c imp">sauf que</span> chaque article a aussi une quantité, et qu'un tableau ne range qu'une sorte de valeur, <span class="c don">donc</span> tu utilises deux tableaux parallèles, liés par le même indice.</blockquote>
 </div>
 </div>
 </div></section>
@@ -1518,8 +1546,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 17</p>
 <h2>La procédure</h2>
-<p class="desc"><span class="c but">Afin d</span>'afficher l'en-tête du récapitulatif pour le client puis pour l'entrepôt, tu écris l'algorithme <span class="c moy">au moyen d</span>'instructions et de boucles, qui font tout le traitement d'un seul bloc, <span class="c imp">sauf que</span> les mêmes lignes sont recopiées à deux endroits, et qu'une correction oublie souvent l'un des deux, <span class="c don">donc</span> tu les regroupes dans une procédure, que tu appelles par son nom.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin d</span>'afficher l'en-tête du récapitulatif pour le client puis pour l'entrepôt.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>L'algorithme complet tient dans un seul bloc, de Début à Fin. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>L'en-tête s'affiche pour le client, puis pour l'entrepôt : les mêmes lignes copiées deux fois. On corrige une coquille dans la première copie, et la seconde reste fausse.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Chaque traitement répété n'est écrit qu'une fois, et on l'appelle par son nom.</span></div></li>
@@ -1559,6 +1587,7 @@ Début
     RappelRegles()
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin d</span>'afficher l'en-tête du récapitulatif pour le client puis pour l'entrepôt, tu écris l'algorithme <span class="c moy">au moyen d</span>'instructions et de boucles, qui font tout le traitement d'un seul bloc, <span class="c imp">sauf que</span> les mêmes lignes sont recopiées à deux endroits, et qu'une correction oublie souvent l'un des deux, <span class="c don">donc</span> tu les regroupes dans une procédure, que tu appelles par son nom.</blockquote>
 </div>
 </div>
 </div></section>
@@ -1567,8 +1596,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 18</p>
 <h2>Les paramètres</h2>
-<p class="desc"><span class="c but">Afin d</span>'afficher le récapitulatif de n'importe quelle commande, tu l'écris <span class="c moy">au moyen d</span>'une procédure, qui regroupe les lignes sous un nom, <span class="c imp">sauf qu</span>'elle affiche toujours la même chose, quels que soient le client et le montant, <span class="c don">donc</span> tu lui passes des paramètres.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin d</span>'afficher le récapitulatif de n'importe quelle commande.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>La procédure regroupe des lignes et s'appelle par son nom. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>L'en-tête est le même pour tous, mais le récapitulatif doit donner le nom du client et son montant, qui changent à chaque commande.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Le même sous-programme travaille sur les valeurs qu'on lui donne à l'appel.</span></div></li>
@@ -1606,6 +1635,7 @@ Début
     AfficherDemande("Lina Martin", 3)
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin d</span>'afficher le récapitulatif de n'importe quelle commande, tu l'écris <span class="c moy">au moyen d</span>'une procédure, qui regroupe les lignes sous un nom, <span class="c imp">sauf qu</span>'elle affiche toujours la même chose, quels que soient le client et le montant, <span class="c don">donc</span> tu lui passes des paramètres.</blockquote>
 </div>
 </div>
 </div></section>
@@ -1614,8 +1644,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 19</p>
 <h2>La fonction</h2>
-<p class="desc"><span class="c but">Afin de</span> calculer les frais de port à plusieurs endroits, tu écris le calcul <span class="c moy">au moyen d</span>'une procédure avec paramètres, qui travaille sur les valeurs reçues, <span class="c imp">sauf qu</span>'une procédure agit mais ne rend aucun résultat à l'algorithme qui l'appelle, <span class="c don">donc</span> tu écris une fonction, qui renvoie une valeur avec Retourner.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin de</span> calculer les frais de port à plusieurs endroits.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Les procédures reçoivent des valeurs et agissent. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>Les frais de port servent au total, puis à la facture. Une procédure peut les afficher, mais l'algorithme ne peut pas les récupérer pour calculer.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Le calcul est écrit une fois, et son résultat s'utilise comme une valeur.</span></div></li>
@@ -1660,6 +1690,7 @@ Début
     Écrire("Il restera ", JoursRestants(solde, nbJours), " jours")
 Fin</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin de</span> calculer les frais de port à plusieurs endroits, tu écris le calcul <span class="c moy">au moyen d</span>'une procédure avec paramètres, qui travaille sur les valeurs reçues, <span class="c imp">sauf qu</span>'une procédure agit mais ne rend aucun résultat à l'algorithme qui l'appelle, <span class="c don">donc</span> tu écris une fonction, qui renvoie une valeur avec Retourner.</blockquote>
 </div>
 </div>
 </div></section>
@@ -1668,8 +1699,8 @@ Fin</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 20</p>
 <h2>Les variables locales</h2>
-<p class="desc"><span class="c but">Afin que</span> chaque sous-programme reste indépendant, tu écris l'algorithme <span class="c moy">au moyen de</span> fonctions, qui calculent et renvoient un résultat, <span class="c imp">sauf qu</span>'une fonction qui utilise les variables de l'algorithme principal peut les modifier sans qu'on s'en aperçoive, <span class="c don">donc</span> tu déclares dans chaque fonction ses propres variables, locales.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin que</span> chaque sous-programme reste indépendant.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>Les fonctions calculent et renvoient leur résultat. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>La fonction qui calcule le total utilise la variable i de l'algorithme principal. Appelée au milieu d'une boucle sur i, elle fausse le compteur de cette boucle.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Chaque sous-programme n'utilise que ses paramètres et ses variables locales.</span></div></li>
@@ -1706,6 +1737,7 @@ Début
     Retourner compte
 FinFonction</code></pre></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin que</span> chaque sous-programme reste indépendant, tu écris l'algorithme <span class="c moy">au moyen de</span> fonctions, qui calculent et renvoient un résultat, <span class="c imp">sauf qu</span>'une fonction qui utilise les variables de l'algorithme principal peut les modifier sans qu'on s'en aperçoive, <span class="c don">donc</span> tu déclares dans chaque fonction ses propres variables, locales.</blockquote>
 </div>
 </div>
 </div></section>
@@ -1714,8 +1746,8 @@ FinFonction</code></pre></div>
 <div class="txt">
 <p class="num">Leçon 21</p>
 <h2>Tester un algorithme</h2>
-<p class="desc"><span class="c but">Afin d</span>'être sûr que l'algorithme donne le bon résultat, tu le relis <span class="c moy">au moyen de</span> sous-programmes indépendants, qui se comprennent chacun seul, <span class="c imp">sauf qu</span>'un algorithme qui semble juste à la lecture peut se tromper sur un cas limite, <span class="c don">donc</span> tu le testes à la main, avec un jeu d'essai et une trace.</p>
 <ul class="feat">
+<li><svg><use href="#i-target"/></svg><div><b>But</b><span><span class="c but">Afin d</span>'être sûr que l'algorithme donne le bon résultat.</span></div></li>
 <li><svg><use href="#i-pin"/></svg><div><b>Où on en est</b><span>L'algorithme est découpé, et chaque partie se lit seule. Ça suffit ?</span></div></li>
 <li><svg><use href="#i-alert"/></svg><div><b>Sauf que</b><span>FraisDePort semble juste. Mais pour un membre qui commande exactement 50 €, le port est-il offert ? Seule l'exécution le dit.</span></div></li>
 <li><svg><use href="#i-eye"/></svg><div><b>Critère vérifié</b><span>Pour chaque cas du jeu d'essai, la trace donne le résultat attendu.</span></div></li>
@@ -1746,6 +1778,7 @@ Fin</code></pre></div>
 <tr><td>5</td><td>25</td><td>acceptée</td><td>cas normal</td></tr><tr><td>20</td><td>20</td><td>acceptée</td><td>pile sur les deux limites</td></tr><tr><td>21</td><td>30</td><td>refusée</td><td>juste au-dessus de 20 jours</td></tr><tr><td>8</td><td>7</td><td>refusée</td><td>solde trop court d'un jour</td></tr>
 </tbody></table></div>
 </details>
+<blockquote class="resume"><b>En résumé.</b> <span class="c but">Afin d</span>'être sûr que l'algorithme donne le bon résultat, tu le relis <span class="c moy">au moyen de</span> sous-programmes indépendants, qui se comprennent chacun seul, <span class="c imp">sauf qu</span>'un algorithme qui semble juste à la lecture peut se tromper sur un cas limite, <span class="c don">donc</span> tu le testes à la main, avec un jeu d'essai et une trace.</blockquote>
 </div>
 </div>
 </div></section>
