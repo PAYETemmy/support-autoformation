@@ -1,6 +1,6 @@
-# Règles de fond de l'étude de cas
+# Règles de fond génériques des études de cas
 
-Ces règles décrivent le **fond** de l'étude de cas : ce qu'elle enseigne, comment le code est construit et comment les étiquettes le lisent. Elles servent à **changer de sujet** sans rien perdre : un autre sujet, ce sont les mêmes 21 leçons, les mêmes règles, et d'autres paramètres.
+Ces règles décrivent le **fond** d'une étude de cas, quel qu'en soit le sujet : ce qu'elle enseigne, comment le code est construit et comment les étiquettes le lisent. Un nouveau sujet suit les mêmes règles ; seuls changent les paramètres listés à la section 5.
 
 La mise en page (modes, couleurs, tailles…) relève des règles de style, qui sont ailleurs : en tête des pages et dans la section « Règles de style » du cours.
 
@@ -12,59 +12,60 @@ La mise en page (modes, couleurs, tailles…) relève des règles de style, qui 
 - **Le programme grandit leçon après leçon.** Chaque leçon ajoute ses lignes au même programme, à leur place définitive. Les lignes d'une leçon peuvent être dispersées : la leçon 1 pose `Algorithme`, `Début` et `Fin`, puis chaque leçon vient s'insérer entre eux.
 - **Une leçon, une notion.** Chaque leçon introduit une seule notion nouvelle et ne s'appuie que sur les leçons précédentes.
 - **On voit où l'on va.** Le programme entier est visible dès le début ; seules les lignes de la leçon en cours sont à faire.
+- **Chaque notion a un rôle naturel dans la situation** : on ne la place pas pour la placer, elle répond à un besoin du programme.
 
 ## 2. Les 21 leçons
 
-Elles sont à garder telles quelles, dans cet ordre, quel que soit le sujet. La dernière colonne montre comment le sujet actuel (une commande en ligne) les illustre.
+Elles sont les mêmes pour tous les sujets, dans cet ordre.
 
-| Leçon | Notion | Ce que la leçon ajoute | Dans le sujet actuel |
-|---|---|---|---|
-| 1 | Structure d'un algorithme | `Algorithme Nom`, `Début`, `Fin` | `Algorithme TraiterCommande` |
-| 2 | Variables et affectation | `Variables`, trois déclarations (une `chaîne`, un `booléen`, un `réel`), une première affectation d'une valeur fixe | `client`, `membre`, `port ← 4.90` |
-| 3 | Entrées et sorties | `Écrire` d'un texte, `Lire`, `Écrire` d'un texte suivi d'une variable, `Lire` d'un booléen | le nom du client, « Bonjour », membre ou non |
-| 4 | Calculs | deux réels, une affectation par une expression | `aPayer ← total + port` |
-| 5 | Si… Sinon | un booléen lu au clavier, `Si … = Vrai Alors … Sinon … FinSi` | paiement accepté ou refusé |
-| 6 | Condition composée | `Si … ET … Alors … FinSi`, sans `Sinon` | port offert aux membres dès 50 € |
-| 7 | Boucle Pour | un nombre lu au clavier, `Pour i ← 1 à n Faire … FinPour` avec des saisies dedans | prix et quantité de chaque article |
-| 8 | Accumulateur | une variable mise à 0, puis augmentée à chaque tour | `total ← total + montant * quantite` |
-| 9 | TantQue : contrôle de saisie | `TantQue … OU … Faire` qui redemande une saisie hors bornes | nombre d'articles de 1 à 10 |
-| 10 | Répéter… Jusqu'à | un choix redemandé tant qu'il n'est pas valide, puis affiché plus loin | livraison à domicile (1) ou en point relais (2) |
-| 11 | Boucle à compteur limité | `TantQue NON … ET compteur < max`, compteur augmenté de 1 | trois essais de paiement au plus |
-| 12 | Tableau | `tableau[1..10] de réels`, une case remplie dans la boucle Pour | `prix[i] ← montant` |
-| 13 | Parcours d'un tableau | une boucle Pour qui affiche chaque case | le récapitulatif des articles |
-| 14 | Recherche d'un élément | `TantQue i <= n ET NON trouve`, avec `Si … Sinon i ← i + 1`, puis `Si trouve Alors` | un article de plus de 100 € : livraison contre signature |
-| 15 | Recherche du maximum | `iMax ← 1`, puis `Pour i ← 2 à n` et `Si … > …[iMax]` | l'article le plus cher : assurance transport |
-| 16 | Deuxième tableau, parallèle au premier | `tableau[1..10] d'entiers`, rempli dans la même boucle, utilisé avec le premier | `qte[i]`, et `prix[i] * qte[i]` |
-| 17 | Procédure sans paramètre | `Procédure Nom()` … `FinProcédure`, appelée deux fois | `AfficherEntete()` |
-| 18 | Procédure avec paramètres | `Procédure Nom(p1 : type, p2 : type)`, appelée avec deux valeurs | `AfficherRecap(client, aPayer)` |
-| 19 | Fonction | `Fonction Nom(p : type) : type`, `Retourner` dans un `Si … Sinon`, appelée dans une expression | `Remise(total)` : 10 % dès 100 € |
-| 20 | Fonction avec tableau et variables locales | un tableau en paramètre, ses propres `Variables`, une boucle, `Retourner` | `QuantiteTotale(qte, n)` |
-| 21 | Tests | `Algorithme Tester…` qui appelle la fonction de la leçon 19 avec des valeurs autour de son seuil, et `// attendu : …` | 99.99 → 0, 100 → 10, 150 → 15 |
+| Leçon | Notion | Ce que la leçon ajoute |
+|---|---|---|
+| 1 | Structure d'un algorithme | `Algorithme Nom`, `Début`, `Fin` |
+| 2 | Variables et affectation | `Variables`, trois déclarations, une de chaque type (`chaîne`, `booléen`, `réel`), et une première affectation d'une valeur fixe |
+| 3 | Entrées et sorties | `Écrire` d'un texte, `Lire` d'une chaîne, `Écrire` d'un texte suivi d'une variable, puis une question et `Lire` d'un booléen |
+| 4 | Calculs | deux réels, et une affectation par une expression (`x ← a + b`) |
+| 5 | Si… Sinon | un booléen lu au clavier, puis `Si b = Vrai Alors … Sinon … FinSi`, avec un message dans chaque cas |
+| 6 | Condition composée | `Si a ET b Alors … FinSi`, sans `Sinon`, qui change une valeur |
+| 7 | Boucle Pour | un entier `n` lu au clavier, puis `Pour i ← 1 à n Faire … FinPour`, avec des saisies dedans |
+| 8 | Accumulateur | une variable mise à 0 avant la boucle, puis augmentée à chaque tour (`s ← s + …`) |
+| 9 | TantQue : contrôle de saisie | `TantQue n < min OU n > max Faire`, qui redemande la saisie de la leçon 7 tant qu'elle sort des bornes |
+| 10 | Répéter… Jusqu'à | un choix entre quelques options numérotées, redemandé jusqu'à ce qu'il soit valide, puis affiché plus loin |
+| 11 | Boucle à compteur limité | `TantQue NON b ET compteur < max Faire`, avec un compteur augmenté de 1 à chaque tour |
+| 12 | Tableau | `tableau[1..N] de réels`, rempli case par case dans la boucle de la leçon 7 |
+| 13 | Parcours d'un tableau | une boucle Pour qui affiche chaque case |
+| 14 | Recherche d'un élément | `TantQue i <= n ET NON trouve`, avec `Si … Alors trouve ← Vrai Sinon i ← i + 1`, puis `Si trouve Alors` |
+| 15 | Recherche du maximum | `iMax ← 1`, puis `Pour i ← 2 à n` et `Si t[i] > t[iMax] Alors iMax ← i` |
+| 16 | Deuxième tableau, parallèle au premier | `tableau[1..N] d'entiers`, rempli dans la même boucle, puis utilisé avec le premier (`t[i] * u[i]`) |
+| 17 | Procédure sans paramètre | `Procédure Nom()` … `FinProcédure`, appelée deux fois |
+| 18 | Procédure avec paramètres | `Procédure Nom(p1 : type, p2 : type)`, appelée avec deux valeurs |
+| 19 | Fonction | `Fonction Nom(p : type) : type`, avec `Retourner` dans un `Si … Sinon`, appelée dans une expression |
+| 20 | Fonction avec tableau et variables locales | un tableau et sa taille en paramètres, ses propres `Variables`, une boucle, `Retourner` |
+| 21 | Tests | `Algorithme TesterNom`, qui appelle la fonction de la leçon 19 et indique chaque fois le résultat attendu (`// attendu : …`) |
 
 ## 3. Règles du code
 
 **Déroulement**
 - Chaque variable, procédure ou fonction est **déclarée dans la leçon qui l'utilise la première fois**, jamais après.
-- Chaque variable **reçoit une valeur avant d'être utilisée**, dans sa leçon ou avant. *(Exception à corriger dans le sujet actuel : `total` sert dès les leçons 4 et 6, mais ne reçoit 0 qu'en leçon 8.)*
+- Chaque variable **reçoit une valeur avant d'être utilisée**, dans sa leçon ou avant.
 - À la fin de chaque leçon, le programme reste lisible et cohérent.
 
 **Langage** : pseudo-code algorithmique français, de style Pascal.
 - Mots-clés : `Algorithme`, `Variables`, `Début`, `Fin`, `Écrire`, `Lire`, `Si … Alors … Sinon … FinSi`, `TantQue … Faire … FinTantQue`, `Pour … ← … à … Faire … FinPour`, `Répéter … Jusqu'à`, `Procédure … FinProcédure`, `Fonction … FinFonction`, `Retourner`, `ET`, `OU`, `NON`, `Vrai`, `Faux`.
-- Types : `chaîne`, `booléen`, `entier`, `réel`, `tableau[1..10] de réels`, `tableau[1..10] d'entiers` ; en paramètre, `tableau d'entiers`, sans bornes.
+- Types : `chaîne`, `booléen`, `entier`, `réel`, `tableau[1..N] de réels`, `tableau[1..N] d'entiers`, où N est le maximum accepté à la leçon 9 ; en paramètre, `tableau d'entiers`, sans bornes.
 - `←` pour ranger une valeur, `=` pour comparer, et aussi `<`, `>`, `<=`, `>=`, `<>`.
 - Un point dans les nombres (`4.90`), une virgule entre les éléments d'un `Écrire`, des guillemets droits pour les textes.
 - `//` uniquement dans l'algorithme de test, pour le résultat attendu.
 
 **Écriture**
-- Noms de variables en un seul mot, sans accent, la première lettre en minuscule (`client`, `aPayer`, `quantite`, `iMax`) ; noms de procédures et de fonctions avec une majuscule (`AfficherEntete`, `Remise`, `QuantiteTotale`).
+- Noms de variables en un seul mot, sans accent, la première lettre en minuscule (`valeurMax`, `iMax`) ; noms d'algorithmes, de procédures et de fonctions avec une majuscule (`CalculerSomme`).
 - Indentation de 4 espaces par niveau.
 - Ordre du fichier : l'algorithme principal, puis les procédures, puis les fonctions, puis l'algorithme de test, séparés par une ligne vide.
-- Pas de ligne de code trop longue : 72 caractères au plus.
+- 72 caractères au plus par ligne de code.
 
 **Choix pédagogiques à garder**
-- Un `Si paye = Vrai` explicite, à côté d'un `Si trouve` sans `= Vrai`, pour opposer `=` et `←`.
+- Une condition sur un booléen écrite une fois avec `= Vrai` (leçon 5), une autre fois sans (leçon 14), pour opposer `=` et `←`.
 - Des tests aux limites : juste sous le seuil, pile au seuil, au-dessus.
-- Un même nom peut servir de paramètre et de variable (`total`, `montant`, `i`) : la fonction a les siens.
+- Un paramètre peut porter le même nom qu'une variable de l'algorithme principal : la fonction a les siens.
 
 ## 4. Règles des étiquettes
 
@@ -102,38 +103,39 @@ Elles sont à garder telles quelles, dans cet ordre, quel que soit le sujet. La 
 | `Fin` | Ici l'algorithme s'arrête |
 
 - **Explications de la première fois** à reprendre telles quelles : « Dans un nombre, le point remplace la virgule », « La virgule sépare les éléments affichés, l'un après l'autre », « La multiplication, notée *, se calcule avant l'addition », « le signe = compare deux valeurs, sans rien ranger, à la différence de ← », « Ses parenthèses vides : on ne lui donne aucune valeur », « L'appel est remplacé par le résultat qu'elle renvoie », « Elles n'existent que dans la fonction : on les dit locales », « Après //, un commentaire : le résultat attendu ».
-- Pour les conditions avec `ET` et `OU`, dire lequel compte : « l'un des deux suffit », « il faut les deux ».
+- Pour les conditions avec `ET` et `OU`, dire lequel compte : « il faut les deux », « l'un des deux suffit ».
 
-## 5. Les paramètres du sujet
+## 5. Les paramètres d'un sujet
 
-Pour changer de sujet, **c'est ce tableau qu'on remplace** ; tout le reste se garde.
+Ce sont les seules choses à choisir pour un nouveau sujet.
 
-| Paramètre | Sujet actuel |
-|---|---|
-| Situation | traiter une commande dans une boutique en ligne |
-| Algorithme principal | `TraiterCommande` |
-| Personne qui utilise le programme | un client (`client`, son nom), membre ou non (`membre`) |
-| Valeur fixe de départ | frais de port : `port ← 4.90` |
-| Nombre d'éléments saisis | `n` articles, de 1 à 10 |
-| Ce qu'on saisit pour chaque élément | son prix (`montant`, réel) et sa quantité (`quantite`, entier) |
-| Ce qu'on accumule | le total, `total ← total + montant * quantite` |
-| Condition composée | membre ET total ≥ 50 € : port offert |
-| Choix à redemander | livraison : 1 à domicile, 2 en point relais |
-| Essais limités | paiement : 3 essais au plus (`paye`, `essais`) |
-| Élément recherché | un article de plus de 100 € : livraison contre signature |
-| Maximum cherché | l'article le plus cher : assurance transport |
-| Tableaux | `prix` (réels) et `qte` (entiers), 10 cases |
-| Procédure sans paramètre | `AfficherEntete` : « Boutique en ligne », « Service des commandes » |
-| Procédure avec paramètres | `AfficherRecap(nom, montant)` : client et somme à payer |
-| Fonction | `Remise(total)` : 10 % dès 100 €, sinon 0 |
-| Fonction avec tableau | `QuantiteTotale(qte, n)` : le nombre d'objets à préparer |
-| Algorithme de test | `TesterRemise` : 99.99 → 0, 100 → 10, 150 → 15 |
-| Textes affichés | les questions et messages de la boutique (« Nom du client ? », « Commande validée »…) |
+| Paramètre | Ce qu'il faut choisir | Leçons |
+|---|---|---|
+| Situation | une situation de la vie courante où le programme rend un service concret | toutes |
+| Nom de l'algorithme | un verbe et un nom, en un seul mot | 1 |
+| Utilisateur | qui se sert du programme : son nom (une chaîne) et une qualité qu'il a ou non (un booléen) | 2, 3 |
+| Valeur fixe | un réel fixé au départ, que la condition composée peut changer | 2, 6 |
+| Calcul | la somme obtenue à partir d'un total et de la valeur fixe | 4 |
+| Décision | une confirmation oui ou non tapée par l'utilisateur, et un message pour chaque cas | 5 |
+| Condition composée | la qualité de l'utilisateur ET un seuil sur le total | 6 |
+| Éléments saisis | ce que l'on compte, de 1 à N, et pour chaque élément, un réel et un entier | 7, 9 |
+| Accumulation | ce qu'on additionne à chaque tour | 8 |
+| Choix à redemander | deux options ou plus, numérotées | 10 |
+| Essais limités | ce qu'on retente, et combien de fois au plus | 11 |
+| Tableaux | les deux listes gardées en mémoire, l'une de réels, l'autre d'entiers, de N cases | 12, 16 |
+| Élément recherché | le critère, et ce qu'il entraîne pour le premier élément qui le remplit | 14 |
+| Maximum | ce qu'entraîne l'élément le plus grand | 15 |
+| Procédure sans paramètre | un en-tête fixe | 17 |
+| Procédure avec paramètres | un récapitulatif de deux valeurs | 18 |
+| Fonction | un calcul à seuil, qui renvoie une valeur au-dessus du seuil et une autre en dessous | 19, 21 |
+| Fonction avec tableau | une synthèse du tableau d'entiers | 20 |
+| Valeurs de test | une juste sous le seuil, une pile au seuil, une au-dessus | 21 |
+| Textes affichés | les questions et les messages, courts et polis | toutes |
 
 ## 6. Changer de sujet, étape par étape
 
-1. Choisir une situation de la vie courante où toutes les notions des 21 leçons ont un rôle **naturel** : une saisie à contrôler, un choix, un nombre d'essais limité, une liste d'éléments, une recherche, un maximum, un calcul avec un seuil.
-2. Remplir à nouveau le tableau des paramètres (section 5), ligne par ligne.
-3. Réécrire le code en gardant **les mêmes leçons, dans le même ordre**, et les règles du code (section 3).
-4. Réécrire les étiquettes avec les modèles (section 4).
+1. Choisir une situation où chaque paramètre de la section 5 trouve un rôle **naturel**.
+2. Fixer chaque paramètre.
+3. Écrire le code en suivant **les 21 leçons, dans l'ordre**, et les règles du code (section 3).
+4. Écrire les étiquettes avec les modèles (section 4).
 5. Vérifier qu'à la fin de chaque leçon, rien n'est utilisé avant d'être déclaré et d'avoir reçu une valeur.
