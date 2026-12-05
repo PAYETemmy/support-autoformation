@@ -160,6 +160,8 @@ Les leçons sont les mêmes pour tous les sujets, dans cet ordre, groupées en q
   *Exemple* : « On affiche le texte « Bonjour », puis la valeur de client » (l. 24) ; plus loin : « On affiche le texte entre guillemets, puis la valeur de i » (l. 66).
 - **La première fois qu'une notion apparaît, dans l'ordre des leçons, la lecture est complète et une explication s'ajoute ; ensuite, la lecture est courte.**
   *Exemple* : le premier `Pour` a trois étiquettes (l. 34), le suivant une seule : « Pour i allant de 1 à n, on exécute les lignes suivantes, jusqu'à FinPour » (l. 52).
+- **Les mots de la notion sont mis en avant, là où chacun paraît pour la première fois** dans l'ordre des leçons : algorithme, instruction, variable, type, chaîne, booléen, réel, entier, condition, boucle, tableau, procédure, appel, paramètre, fonction, locale, commentaire. Ils tremblent dans la page.
+  *Exemple* : « variables » dans « Ici commence la liste des variables, jusqu'à Début » (l. 2), « condition » dans « Sinon, si la condition est fausse, on exécute les lignes suivantes » (l. 89).
 - **Une condition simple se lit en une phrase ; une condition avec `ET`, `OU` ou `NON` en trois temps** : l'annonce, la condition en mots, ce qu'on exécute. La première fois, on dit si les deux comptent.
   *Exemple* : « Si trouve vaut Vrai, alors on exécute la ligne suivante » (l. 65) ; mais l. 47 : « Si la condition qui suit est vraie : » / « membre vaut Vrai et total est supérieur ou égal à 50 : il faut les deux, » / « alors on exécute les lignes suivantes, jusqu'à FinSi ».
 
