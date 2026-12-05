@@ -22,12 +22,11 @@
    Leçons : une seule étude de cas, sur une page à part, ultra minimaliste : rien que la fenêtre, au premier plan, qui remplit l'écran, et la barre des modes ; son contenu défile, la page reste en place ; chaque ligne du code appartient à une leçon : lignes des leçons finies écrites, lignes de la leçon en cours déverrouillées sur un fond bleuté très pâle, lignes des leçons suivantes verrouillées, pâlies (#e3e6ea) ; dans la fenêtre, ni titre ni bloc de leçon : seulement des commentaires qui lisent le code comme on le lirait dans sa tête, élément par élément, dans l'ordre (« La suite du code est un algorithme, dont le nom suit », « port reçoit la valeur 4.90 »), Début et Fin compris (niveau 0), sur un ton neutre, sans mise en récit ; la leçon finie, la suivante se déverrouille, et la fenêtre y passe une fois écrit le commentaire de la dernière ligne (tout de suite si l'on continue) ; de même, chaque fois qu'on passe à une autre ligne (une ligne finie en mode Cliquer, Entrée en mode Écrire), la fenêtre glisse jusqu'à la ligne en cours et la place, commentaire en tête, au tiers de sa hauteur : on est toujours sur la ligne qu'on écrit, même quand la suivante est loin ; si la ligne qu'on vient de finir devait alors sortir de la fenêtre, on attend d'abord que son commentaire soit écrit (tout de suite si l'on continue) ; au changement de mode, la fenêtre se place aussi sur la ligne en cours ; à droite du titre, une petite jauge et son pourcentage disent la part des leçons finies
    Sections : deux colonnes (texte 5/11, fenêtre 6/11), alternées, écart 88 px, 120 px de marge verticale, 1160 px de large au plus ; empilées sous 1100 px ; l'étude de cas, elle, n'a qu'une fenêtre, sans texte à côté
    Barre de défilement : poignée gris clair #d4d4d4 (plus foncée au survol, #bdbdbd), fond transparent
-   Mode Écrire : interrupteur « Lire | Écrire | Cliquer | Dévoiler », « Lire » et « Cliquer » de même largeur de part et d'autre d'« Écrire », « Dévoiler » accroché au bout, à la place qu'occupait Annuler, une demi-lettre de marge autour de chaque mot, en verre (fond blanc à 20 %, bordure blanche fine à 30 %, ajustée au plus près des quatre boutons (2 px de marge sur ordinateur, 1 px sur téléphone), agrandie sur téléphone (texte 17 px, boutons de 46 px de haut ; sous 390 px de large, la marge autour des mots passe à 0,3 em, et sous 360 px le texte à 15 px, pour que la barre tienne) et posée 3 px sous le bas de l’écran dans la version Claude, posée 13 px dans la zone de la barre d’accueil de l’iPhone et à 17 px du bord gauche sur le site GitHub (le site occupe tout l’écran et laisse libres les zones réservées), ajusté au plus près des quatre boutons, flou léger de 2 px, halo blanc intérieur, bords entièrement arrondis), flottant en bas à gauche de l'écran sur téléphone, d'où il s'allonge vers la droite, centré en bas sur ordinateur ; sa pastille grossit nettement (×1,65) et devient plus transparente pendant un appui prolongé, se tire d'un côté à l'autre du doigt ou de la souris en grossissant un peu moins (×1,45) et revient en place avec un petit rebond ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus, sans bouton ni compteur dans la fenêtre : lettres justes en noir, erreurs en rouge soulignées, Entrée passe à la ligne suivante de la leçon, avec son indentation, et un retour arrière au début d'une leçon revient dans la précédente ; la flèche ← se tape avec la touche < (ou <-) ; dès qu'un élément (Début, une déclaration, une instruction, Si, Sinon, FinSi, Fin…) est recopié sans faute, son commentaire s'insère au-dessus de lui en gris italique : la ligne s'ouvre, puis ses lettres apparaissent l'une après l'autre (35 ms d'écart), chacune passant du flou au net et de 1,6 fois sa taille à sa taille normale en 300 ms, après un délai de 651 ms ; une faute dans l'élément le fait disparaître ; en mode Lire, le code s'affiche avec tous ses commentaires ; tout reste en mémoire dans le navigateur
+   Mode Écrire : interrupteur « Lire | Écrire | Cliquer | Dévoiler », « Lire » et « Cliquer » de même largeur de part et d'autre d'« Écrire », « Dévoiler » accroché au bout, à la place qu'occupait Annuler, une demi-lettre de marge autour de chaque mot, en verre (fond blanc à 20 %, bordure blanche fine à 30 %, ajustée au plus près des quatre boutons (2 px de marge sur ordinateur, 1 px sur téléphone), agrandie sur téléphone (texte 17 px, boutons de 46 px de haut ; sous 390 px de large, la marge autour des mots passe à 0,3 em, et sous 360 px le texte à 15 px, pour que la barre tienne) et posée 3 px sous le bas de l’écran dans la version Claude, posée 13 px dans la zone de la barre d’accueil de l’iPhone et à 17 px du bord gauche sur le site GitHub (le site occupe tout l’écran et laisse libres les zones réservées), ajusté au plus près des quatre boutons, flou léger de 2 px, halo blanc intérieur, bords entièrement arrondis), flottant en bas à gauche de l'écran sur téléphone, d'où il s'allonge vers la droite, centré en bas sur ordinateur ; sa pastille grossit nettement (×1,65) et devient plus transparente pendant un appui prolongé, se tire d'un côté à l'autre du doigt ou de la souris en grossissant un peu moins (×1,45) et revient en place avec un petit rebond ; en mode Écrire, chaque code devient un modèle gris clair (#c2c7cd) à recopier par-dessus, sans bouton ni compteur dans la fenêtre : lettres justes en noir, erreurs en rouge soulignées, Entrée passe à la ligne suivante de la leçon, avec son indentation, et un retour arrière au début d'une leçon revient dans la précédente ; la flèche ← se tape avec la touche < (ou <-) ; dès qu'un élément (Début, une déclaration, une instruction, Si, Sinon, FinSi, Fin…) est recopié sans faute, son commentaire s'insère au-dessus de lui en gris italique : la ligne s'ouvre, puis ses lettres apparaissent l'une après l'autre (60 ms d'écart dans l'étude de cas, 35 ms ailleurs), chacune passant du flou au net et de 1,6 fois sa taille à sa taille normale en 300 ms, après un délai de 651 ms ; une faute dans l'élément le fait disparaître ; en mode Lire, le code s'affiche avec tous ses commentaires ; tout reste en mémoire dans le navigateur
    Effacer : en modes Écrire, Cliquer et Dévoiler, un seul bouton dans le même verre que l'interrupteur, 8 px à sa droite (ensemble au centre sur ordinateur) ; il demande confirmation : au premier clic, ses lettres passent au rouge, au second il remet à zéro toute la progression, commune aux trois modes (dans l'étude de cas, toutes les leçons), sans retour possible ; un clic ailleurs, une saisie ou un changement de mode retire la confirmation ; il agit sur le code qu'on vient d'utiliser s'il est à l'écran, sinon sur le plus visible
    Mode Cliquer : le code en modèle gris clair, comme en mode Écrire ; un clic ou un toucher sur un mot ou sur un signe (parenthèse, guillemet, virgule, flèche, opérateur) de la leçon en cours l'écrit, seuls les espaces s'écrivant tout seuls, et la zone de clic couvre toute la hauteur de la ligne, lettre après lettre (35 ms d'écart), chacune passant du flou au net et de 1,6 fois sa taille à sa taille normale en 300 ms ; au survol, le mot ou le signe à écrire se surligne en gris très clair ; un second clic l'efface ; le commentaire d'une ligne de la leçon en cours se lit avant qu'on l'écrive, avec la même animation qu'en mode Écrire : il s'affiche dès que le pointeur s'arrête sur la ligne ou sur son commentaire (160 ms, pour qu'un simple passage n'ouvre rien ; au toucher, sur la dernière ligne touchée, même hors de ses mots), et il reste affiché dès qu'un de ses mots ou signes est écrit ; quand le pointeur s'en va, il se referme en 300 ms, pendant que s'ouvre celui de la ligne suivante, pour que les lignes ne sautent pas ; les mots écrits restent en mémoire dans le navigateur
    Mode Dévoiler : on progresse instruction élémentaire par instruction élémentaire (une ligne : Début, une déclaration, une affectation, Si, Sinon, FinSi, Fin…) ; dans la leçon en cours, chaque instruction est cachée sous une bande adhésive bleu clair (#e4ecf4, une bande par ligne, séparée de la suivante par 2 px, de toute la largeur visible de la fenêtre, et au moins jusqu'au bout du texte), mais son commentaire est déjà là, au-dessus : on lit l'étiquette d'abord, puis on dévoile ; au début de chaque bande, à gauche, un coin plié (#c3d3e4, une légère ombre) : on le prend à la souris ou au doigt et on tire vers la droite pour décoller la bande, à la vitesse qu'on veut ; le texte apparaît à mesure, et la bande reste où on la lâche ; c'est à l'utilisateur de la tirer lui-même jusqu'au bout : rien ne la décolle à sa place, ni un clic, ni le clavier, ni l'arrivée au bout du texte ; quand le coin atteint le bout de la bande, elle s'en va et l'instruction compte comme dévoilée ; sur téléphone, c'est l'utilisateur qui décide en levant le doigt : lâchée au-delà de 50 % de la bande (sans avoir à aller au-delà du bord de l'écran), elle se détache toute seule en 250 ms ; lâchée en deçà, elle reste où on l'a laissée ; tant que le doigt est posé, on peut revenir sous le seuil, et au-delà, le coin grossit davantage (×1,8) pour le signaler ; et sur téléphone, rien ne glisse de côté pendant qu'on tire, ni le code, ni la page : la zone de prise du coin ne déborde pas vers le bord de l'écran, d'où partent les gestes du navigateur, une bande cachée ne fait pas défiler le code de côté sous le doigt, et le code ne rebondit pas ; au survol, le coin grossit un peu ; ↑, ← ou le retour arrière recollent la dernière ligne finie, dans quelque mode qu'elle l'ait été ; les commentaires d'une leçon qui se déverrouille s'écrivent tous en même temps, ligne par ligne, avec l'animation du mode Écrire ; comme en mode Cliquer, la fenêtre se place ensuite sur la prochaine bande (sur téléphone, à portée du pouce droit : la bande à 66 % de la hauteur de la fenêtre, aux deux tiers, sans descendre trop bas, chaque fois que le défilement le permet ; au début et à la fin du code, elle reste plus haut ou plus bas), et si elle est loin, elle laisse d'abord un instant (1,2 s) pour lire l'instruction dévoilée ; elle ne bouge jamais pendant qu'on tire une bande ; la leçon finie, la suivante se déverrouille ; les lignes des leçons suivantes restent pâlies, comme dans les autres modes ; le bouton « Dévoiler » de l'interrupteur ne fait qu'afficher ce mode, comme les autres ; les instructions dévoilées restent en mémoire dans le navigateur
    Progression : une seule, commune aux modes Écrire, Cliquer et Dévoiler : une ligne finie dans l'un (recopiée sans faute, tous ses mots écrits, sa bande décollée) l'est aussi dans les deux autres, et une ligne défaite dans l'un (faute, mot effacé, bande recollée) l'est aussi ailleurs ; la jauge est la même dans tous les modes, Lire compris ; en mode Écrire, les lignes déjà finies ailleurs s'écrivent toutes seules quand on y arrive avec Entrée ; ce qu'on a commencé dans une ligne pas encore finie reste propre à chaque mode ; tout reste en mémoire dans le navigateur, et les progressions des anciennes versions, propres à chaque mode, sont réunies à la première visite
-   Lecture à voix haute : dans l'étude de cas, en modes Écrire et Cliquer, chaque commentaire est lu à voix haute, en français, au moment où il s'écrit, et ses lettres paraissent au rythme de la voix (l'écart entre deux lettres, 65 ms au départ au lieu de 35 ms, s'ajuste à la voix après chaque commentaire lu) ; ceux qui s'écrivent ensemble se lisent l'un après l'autre, et un commentaire qui se referme se tait ; en mode Dévoiler, la voix lit le commentaire de la prochaine bande quand la fenêtre s'y place, avant qu'on la décolle ; en mode Lire, rien n'est lu, et un changement de mode fait taire la voix ; les signes se disent en mots (← « la flèche », = « égal », * « étoile », // « deux barres obliques », 4.90 « 4 point 90 »), et les noms collés en deux mots (aPayer : « a Payer ») ; sans voix française, rien n'est lu et les lettres gardent leur rythme ; il n'y a ni bouton ni réglage
    Mots de la notion : dans les commentaires, les mots qui nomment une notion (algorithme, instruction, variable, type, chaîne, booléen, réel, entier, condition, boucle, tableau, procédure, paramètre, fonction, locale, commentaire, appel) tremblent sans fin, comme les apps d'iOS qu'on s'apprête à supprimer (±2°, 0,28 s par aller-retour, chacun à son rythme), là où chacun paraît pour la première fois dans l'ordre des leçons ; ils se mettent à trembler une fois écrits, et en mode Lire dès l'affichage ; rien ne tremble si l'appareil demande de réduire les animations
    À éviter : toute autre couleur, les capitales, le gras dans les titres, les encadrés colorés */
 /* VOICE calm product page, like typora.io: white, thin, airy, monochrome
@@ -189,7 +188,7 @@ body.writing .outils,body.clicking .outils,body.revealing .outils{display:grid}
 .wscroll{display:none;overflow-x:auto}
 .writing pre[data-lang=algo]{display:none}
 .writing .wscroll{display:block}
-.write{position:relative;min-width:100%;width:max-content;font:13.5px/1.6 "Source Code Pro",monospace;cursor:text;--wp-delai:651ms;--wp-fondu:300ms;--wp-cascade:35ms;--wp-zoom:1.6}
+.write{position:relative;min-width:100%;width:max-content;font:13.5px/1.6 "Source Code Pro",monospace;cursor:text;--wp-delai:651ms;--wp-fondu:300ms;--wp-cascade:60ms;--wp-zoom:1.6}
 .write:focus-within{box-shadow:inset 0 0 0 2px rgba(65,131,196,.3)}
 .wview{padding:12px 16px;white-space:pre;tab-size:4;-webkit-user-select:none;user-select:none}
 .wview .ln{min-height:1.6em}
@@ -232,6 +231,8 @@ body.writing .outils,body.clicking .outils,body.revealing .outils{display:grid}
 /* En Cliquer, un commentaire se referme aussi en douceur : quand le pointeur passe d'une ligne à l'autre,
    l'un se ferme pendant que l'autre s'ouvre, et les lignes restent en place */
 .clic .cmt:not(.calme),.devoile .cmt:not(.calme){transition:grid-template-rows .3s ease-out}
+/* les commentaires s'écrivent plus lentement que les mots qu'on clique */
+.clic .cmt:not(.bloc){--wp-cascade:60ms}
 .clic .k.ecrit{display:inline-block;animation:mot-ecrit var(--wp-fondu) ease-out calc(var(--k, 0) * var(--wp-cascade)) both}
 .clic.done .k{color:var(--don)}
 @keyframes mot-ecrit{0%{color:#c2c7cd;text-shadow:none;transform:scale(1)}1%{color:transparent;text-shadow:0 0 7px rgba(110,120,130,.55);transform:scale(var(--wp-zoom))}100%{color:#222;text-shadow:0 0 0 rgba(110,120,130,0);transform:scale(1)}}
@@ -241,7 +242,7 @@ body.writing .outils,body.clicking .outils,body.revealing .outils{display:grid}
 .dscroll{display:none;overflow-x:auto}
 .revealing pre[data-lang=algo]{display:none}
 .revealing .dscroll{display:block}
-.devoile{position:relative;min-width:100%;width:max-content;font:13.5px/1.6 "Source Code Pro",monospace;-webkit-tap-highlight-color:transparent;--wp-delai:651ms;--wp-fondu:300ms;--wp-cascade:35ms;--wp-zoom:1.6}
+.devoile{position:relative;min-width:100%;width:max-content;font:13.5px/1.6 "Source Code Pro",monospace;-webkit-tap-highlight-color:transparent;--wp-delai:651ms;--wp-fondu:300ms;--wp-cascade:60ms;--wp-zoom:1.6}
 .devoile .ln{position:relative}
 .devoile .bande,.devoile .pli{display:none}
 .devoile .ln[data-cache]>.bande,.devoile .ln[data-cache]>.pli{display:block}
@@ -641,115 +642,6 @@ const NOTIONS = ['algorithmes?', 'instructions?', 'variables?', 'types?', 'chaî
   .map(f => new RegExp('(?<![\\p{L}\\p{N}_])(?:' + f + ')(?![\\p{L}\\p{N}_])', 'iu'));
 // chacun tremble à son rythme
 const phase = () => Math.round(Math.random() * 280);
-// La lecture à voix haute, dans l'étude de cas : chaque commentaire se lit au moment où il s'écrit, et ses lettres
-// paraissent au rythme de la voix ; en Dévoiler, la voix lit le commentaire de la prochaine bande
-const voix = (() => {
-  const ss = window.speechSynthesis;
-  if (!ss || typeof SpeechSynthesisUtterance !== 'function' || !document.querySelector('.cas')) return null;
-  // le temps d'une lettre, en millisecondes : il s'ajuste à la voix, commentaire après commentaire
-  let ms = 65;
-  // tant qu'aucune voix française n'est connue, rien n'est lu et les lettres gardent leur rythme
-  let actif = false;
-  const boites = [];
-  const appliquer = () => {
-    for (const b of boites) {
-      if (actif) b.style.setProperty('--wp-cascade', Math.round(ms) + 'ms');
-      else b.style.removeProperty('--wp-cascade');
-    }
-  };
-  // une voix française, de France si possible, et installée sur l'appareil plutôt qu'en ligne ; sans voix
-  // française, rien n'est lu et les lettres gardent leur rythme
-  let choisie = null;
-  const choisir = () => {
-    const vs = ss.getVoices();
-    if (!vs.length) return;
-    const fr = vs.filter(v => /^fr([-_]|$)/i.test(v.lang));
-    const ff = fr.filter(v => /^fr[-_]fr$/i.test(v.lang));
-    choisie = ff.find(v => v.localService) || ff[0] || fr.find(v => v.localService) || fr[0] || null;
-    const avant = actif;
-    actif = !!choisie;
-    if (actif !== avant) { if (!actif) toutTaire(); appliquer(); }
-  };
-  // les signes se disent en mots, et les noms collés en deux mots
-  const prononcer = t => t
-    .replace(/(\d)\.(\d)/g, '$1 point $2')
-    .replace(/←/g, 'la flèche')
-    .replace(/\/\//g, 'deux barres obliques')
-    .replace(/(^|\s)=(?=\s|$)/g, '$1égal')
-    .replace(/\*/g, 'étoile')
-    .replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2');
-  // Les commentaires à lire, dans l'ordre où ils s'écrivent : chacun à l'heure où paraît sa première lettre
-  const file = [];
-  let enCours = null;
-  let minuteur = 0;
-  // juste après qu'on l'a fait taire, la voix attend un instant avant de reprendre : sinon certains navigateurs
-  // n'entendent pas la suite
-  let repos = 0;
-  const interrompre = () => { ss.cancel(); repos = performance.now() + 100; };
-  const parler = () => {
-    clearTimeout(minuteur);
-    if (enCours || !file.length || !actif) return;
-    const d = Math.max(file[0].t, repos) - performance.now();
-    if (d > 15) { minuteur = setTimeout(parler, d); return; }
-    const it = enCours = file.shift();
-    const u = new SpeechSynthesisUtterance(prononcer(it.c.parle));
-    u.lang = 'fr-FR';
-    if (choisie) u.voice = choisie;
-    it.u = u;
-    let t0 = 0;
-    const fini = ok => {
-      if (enCours !== it) return;
-      clearTimeout(it.garde);
-      enCours = null;
-      // le temps d'une lettre, mesuré sur ce qu'on vient d'entendre ; il s'applique quand plus rien n'attend d'être lu
-      if (ok && t0 && it.c.n) {
-        const m = (performance.now() - t0) / it.c.n;
-        if (m > 25 && m < 250) { ms = Math.max(40, Math.min(140, ms * 0.6 + m * 0.4)); if (!file.length) appliquer(); }
-      }
-      parler();
-    };
-    u.onstart = () => { t0 = performance.now(); };
-    u.onend = () => fini(true);
-    u.onerror = () => fini(false);
-    // si la voix ne dit jamais qu'elle a fini, on passe quand même à la suite
-    it.garde = setTimeout(() => fini(false), 3000 + it.c.n * 250);
-    ss.speak(u);
-  };
-  const dire = (c, t) => {
-    if (!c.parle || (enCours && enCours.c === c) || file.some(it => it.c === c)) return;
-    file.push({ c, t: t || 0 });
-    file.sort((a, b) => a.t - b.t);
-    parler();
-  };
-  // un commentaire qui se referme se tait
-  const taire = c => {
-    const i = file.findIndex(it => it.c === c);
-    if (i >= 0) file.splice(i, 1);
-    if (enCours && enCours.c === c) { clearTimeout(enCours.garde); enCours = null; interrompre(); parler(); }
-  };
-  const toutTaire = () => {
-    file.length = 0;
-    clearTimeout(minuteur);
-    if (enCours) { clearTimeout(enCours.garde); enCours = null; interrompre(); }
-  };
-  choisir();
-  if (ss.addEventListener) ss.addEventListener('voiceschanged', choisir); else ss.onvoiceschanged = choisir;
-  // certains navigateurs donnent leurs voix un peu plus tard, sans le signaler
-  for (const t of [300, 1000, 3000]) setTimeout(() => { if (!choisie) choisir(); }, t);
-  // sur iPhone, la voix ne parle qu'après un premier geste : on la réveille en silence au premier toucher
-  const GESTES = ['pointerup', 'touchend', 'keydown'];
-  const reveiller = () => {
-    for (const g of GESTES) removeEventListener(g, reveiller, true);
-    if (enCours || ss.speaking) return;
-    const u = new SpeechSynthesisUtterance(' ');
-    u.volume = 0;
-    ss.speak(u);
-  };
-  for (const g of GESTES) addEventListener(g, reveiller, true);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) toutTaire(); });
-  addEventListener('pagehide', toutTaire);
-  return { dire, taire, toutTaire, boites, appliquer };
-})();
 const WKEY = 'pseudo-cas-ecrit';
 const CKEY = 'pseudo-cas-clic';
 const lireStore = k => { try { const v = JSON.parse(localStorage.getItem(k) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
@@ -996,8 +888,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     const el = mk('div', bloc ? 'cmt bloc' : 'cmt');
     const cin = mk('div', 'cin');
     el.append(cin);
-    // le texte que lit la voix
-    const c = { el, n: 0, on: false, parle: bloc ? '' : textes.join(' ') };
+    const c = { el, n: 0, on: false };
     c.remplir = () => {
       cin.textContent = '';
       let k = 0;
@@ -1043,26 +934,19 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
   });
   // Les commentaires qui apparaissent ensemble s'écrivent à la suite l'un de l'autre
   // Chacun retient l'heure où il aura fini de s'écrire, et d'être lu
-  // En Écrire et en Cliquer, la voix lit chaque commentaire à l'heure où paraît sa première lettre
   const allume = (c, on, anim, suite) => {
     if (on === c.on) return suite;
     c.on = on;
     c.fin = 0;
-    c.debut = 0;
-    if (!on) { c.el.classList.remove('on', 'calme', 'ouvert'); if (voix) voix.taire(c); return suite; }
+    if (!on) { c.el.classList.remove('on', 'calme', 'ouvert'); return suite; }
     c.el.style.setProperty('--k0', suite);
     c.el.classList.add('on');
     if (!anim) c.el.classList.add('calme', 'ouvert');
-    else {
-      const t = performance.now();
-      c.fin = t + pause(c.el, suite + c.n);
-      c.debut = calm ? t : t + premiere(c.el, suite);
-      if (voix && c.dit) voix.dire(c, c.debut);
-    }
+    else c.fin = performance.now() + pause(c.el, suite + c.n);
     return suite + c.n;
   };
   // Le modèle, pour Écrire comme pour Cliquer : une ligne par ligne, une lettre par caractère, les commentaires entre les lignes
-  const vue = dit => {
+  const vue = () => {
     const view = mk('div', 'wview');
     const chars = [];
     const lignesEl = [];
@@ -1077,7 +961,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     lines.forEach((l, n) => {
       const ind = indent(n);
       for (const e of etapes) if (ancreEcrire[e] === n) { blocs[e] = commentaire(ind, lecons[e], true, view); view.append(blocs[e].el); }
-      for (const nt of notes) if (nt.n === n) { const c = commentaire(ind, [nt.txt], false, view, nt.mots); c.ligne = n; c.dit = dit; ns.push(c); lieu.set(c.el, n); if (!premiers[n]) premiers[n] = c.el; view.append(c.el); }
+      for (const nt of notes) if (nt.n === n) { const c = commentaire(ind, [nt.txt], false, view, nt.mots); c.ligne = n; ns.push(c); lieu.set(c.el, n); if (!premiers[n]) premiers[n] = c.el; view.append(c.el); }
       const ln = mk('div', 'ln');
       lieu.set(ln, n);
       for (let c = 0; c < l.length; c++) { const s = mk('span', 'k'); s.textContent = l[c]; chars[starts[n] + c] = s; ln.append(s); }
@@ -1116,7 +1000,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
       return Math.max(0, ...liste.map(c => c.on && c.fin ? c.fin - t : 0));
     };
     const tete = n => premiers[n] || lignesEl[n];
-    return { view, chars, lignesEl, blocs, ns, peindre, haut, lieu, reste, tete };
+    return { view, chars, lignesEl, blocs, peindre, haut, lieu, reste, tete };
   };
 
   // Le cadre de l'étude de cas défile seul, la page reste en place
@@ -1187,21 +1071,14 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     const v = p => parseFloat(cs.getPropertyValue(p)) || 0;
     return v('--wp-delai') + n * v('--wp-cascade') + v('--wp-fondu') + 400;
   };
-  // Le temps avant que paraisse la lettre n d'un commentaire
-  const premiere = (el, n) => {
-    const cs = getComputedStyle(el);
-    const v = p => parseFloat(cs.getPropertyValue(p)) || 0;
-    return v('--wp-delai') + n * v('--wp-cascade');
-  };
 
   // Écrire : on recopie le code par-dessus son modèle, étape par étape
-  const vEcrire = vue(true);
+  const vEcrire = vue();
   {
     const { view, chars, lignesEl, blocs, peindre, tete } = vEcrire;
     view.setAttribute('aria-hidden', 'true');
     const wscroll = mk('div', 'wscroll');
     const box = mk('div', 'write' + (plusieurs ? ' etapes' : ''));
-    if (voix && cadre) { voix.boites.push(box); voix.appliquer(); }
     const ta = mk('textarea');
     ta.rows = 1;
     ta.spellcheck = false;
@@ -1423,12 +1300,11 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
   }
 
   // Cliquer : un clic sur un mot ou sur un signe de l'étape en cours l'écrit
-  const vCliquer = vue(true);
+  const vCliquer = vue();
   {
     const { view, chars, lignesEl, blocs, peindre, lieu, reste, tete } = vCliquer;
     const cscroll = mk('div', 'cscroll');
     const box = mk('div', 'clic' + (plusieurs ? ' etapes' : ''));
-    if (voix && cadre) { voix.boites.push(box); voix.appliquer(); }
     const grp = jetons.map((j, i) => {
       const g = mk('span', 'grp');
       g.dataset.g = i;
@@ -1581,12 +1457,11 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
 
   // Dévoiler : chaque instruction élémentaire (une ligne) de la leçon en cours est cachée sous une bande adhésive ;
   // son commentaire se lit avant ; on décolle la bande en tirant son coin plié, à gauche, à la vitesse qu'on veut
-  const vDevoiler = vue(false);
+  const vDevoiler = vue();
   {
-    const { view, chars, lignesEl, blocs, ns, peindre, lieu, tete } = vDevoiler;
+    const { view, chars, lignesEl, blocs, peindre, lieu, tete } = vDevoiler;
     const dscroll = mk('div', 'dscroll');
     const box = mk('div', 'devoile' + (plusieurs ? ' etapes' : ''));
-    if (voix && cadre) { voix.boites.push(box); voix.appliquer(); }
     // sur téléphone, la prochaine bande se place à portée du pouce droit : à 66 % de la hauteur de la fenêtre
     const telephone = matchMedia('(max-width: 600px)');
     const POUCE = 0.66;
@@ -1662,19 +1537,6 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
       if (blocs[cur] && n === lignesDe[cur][0]) montrer(blocs[cur].el, true, net);
       else if (telephone.matches) suivre(lignesEl[n], net, POUCE);
       else suivre(tete(n), net);
-      annoncer();
-    };
-    // La voix lit le commentaire de la prochaine bande quand la fenêtre s'y place, avant qu'on la décolle ;
-    // s'il s'écrit encore, au rythme de ses lettres
-    let annonce = null;
-    const annoncer = () => {
-      if (!voix || !cadre) return;
-      const n = ligneCourante();
-      if (n === annonce) return;
-      annonce = n;
-      voix.toutTaire();
-      if (n == null) return;
-      for (const c of ns) if (c.ligne === n && c.on) voix.dire(c, c.debut);
     };
     let tir = null;
     // Une instruction dévoilée : la fenêtre passe à la prochaine bande ; si elle est loin, ou dans la leçon suivante,
@@ -1815,7 +1677,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     largeur();
     draw(false);
     // en revenant au mode Dévoiler, on relit la progression commune
-    surMode.push(m => { annonce = null; if (m === 'devoiler') { draw(false); montrerEtape(true); } else if (attente !== null) { clearTimeout(attente); attente = null; } });
+    surMode.push(m => { if (m === 'devoiler') { draw(false); montrerEtape(true); } else if (attente !== null) { clearTimeout(attente); attente = null; } });
   }
 
   // Une fois les modèles en place, chaque commentaire se coupe à la taille du texte de son mode
@@ -1852,9 +1714,8 @@ const placeThumb = () => {
 };
 const setMode = m => {
   if (!MODES.includes(m)) m = 'lire';
-  // Les commentaires déjà apparus ne rejouent pas leur animation au changement de mode, et la voix se tait
+  // Les commentaires déjà apparus ne rejouent pas leur animation au changement de mode
   for (const el of document.querySelectorAll('.cmt.on')) el.classList.add('calme', 'ouvert');
-  if (voix) voix.toutTaire();
   modeEl.dataset.i = String(MODES.indexOf(m));
   placeThumb();
   document.body.classList.toggle('writing', m === 'ecrire');
