@@ -13,7 +13,7 @@
    Titres : Century Gothic (repli Questrial), graisse normale, 38 à 56 px, #111111
    Texte courant : même police, 16 px, gris #7d7d7d, interligne 1,8 ; libellés 20 px #333333
    Fenêtres : document en PT Serif 17 px #2b2b2b ; barre macOS 30 px dégradée #ececec → #d9d9d9, pastilles #ff5f57 #febc2e #28c840, nom du fichier centré + « — Modifié » en gris, coins 6 px, ombre douce
-   Code : Source Code Pro 13,5 px (11,5 px sur téléphone, dans l'étude de cas sur téléphone, 14 px en modes Lire, Écrire et Dévoiler, pour en voir davantage, et 16 px en mode Cliquer, pour viser les mots du doigt ; les commentaires se coupent à la largeur de la fenêtre pour la taille de chaque mode), fond #f8f8f8, bordure #e7eaed ; mots-clés violet, flèches orange, commentaires gris, coupés à la largeur de la fenêtre (72 caractères au plus) en lignes de longueur voisine
+   Code : Source Code Pro 13,5 px (11,5 px sur téléphone, dans l'étude de cas sur téléphone, 13 px en modes Lire, Écrire et Dévoiler, pour en voir davantage, et 16 px en mode Cliquer, pour viser les mots du doigt ; les commentaires se coupent à la largeur de la fenêtre pour la taille de chaque mode), fond #f8f8f8, bordure #e7eaed ; mots-clés violet, flèches orange, commentaires gris, coupés à la largeur de la fenêtre (72 caractères au plus) en lignes de longueur voisine
    Navigation : tout sur une seule page, à plat, qu'on fait défiler du début à la fin ; le plan en haut, en colonnes, fond transparent, renvoie à chaque partie, et chaque leçon descend à sa place dans l'étude de cas ; barre du haut jamais fixe ; leçons en préparation en gris clair ; sous 900 px, le plan se replie derrière le bouton « Plan »
    Fond alterné : dans les modules, l'étude de cas en #f8f9fb, puis les projets en alternance ; présentation, grille et aide-mémoire en blanc
    Couleurs : fond blanc, filets #e6e6e6, liens #4183c4 ; couleur réservée aux connecteurs : afin de #2f6fb3, au moyen de #9a6412, sauf que #c8432f, donc #22875a
@@ -268,7 +268,7 @@ body.revealing .cas .doc>.dscroll{display:flex;flex-direction:column}
 /* Dans l'étude de cas, le code remplit toute la fenêtre, sans rien d'autre */
 .doc.code{padding:0;background:var(--code)}
 .doc.code pre,.doc.code .wview{padding:clamp(20px,3vw,30px) clamp(18px,3vw,32px)}
-@media(max-width:600px){pre[data-lang=algo],.write,.clic,.devoile{font-size:11.5px}.cas pre[data-lang=algo],.cas .write,.cas .devoile{font-size:14px}.cas .clic{font-size:16px}.cas{padding:12px 12px 0}.cas .win{height:calc(100vh - 74px);height:calc(100dvh - 74px - env(safe-area-inset-bottom))}.mode{padding:1px;bottom:-3px}.web .mode{left:max(17px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) - 13px)}.mode .thumb{top:1px;bottom:1px}.mode button{font-size:17px;min-height:46px}}
+@media(max-width:600px){pre[data-lang=algo],.write,.clic,.devoile{font-size:11.5px}.cas pre[data-lang=algo],.cas .write,.cas .devoile{font-size:13px}.cas .clic{font-size:16px}.cas{padding:12px 12px 0}.cas .win{height:calc(100vh - 74px);height:calc(100dvh - 74px - env(safe-area-inset-bottom))}.mode{padding:1px;bottom:-3px}.web .mode{left:max(17px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) - 13px)}.mode .thumb{top:1px;bottom:1px}.mode button{font-size:17px;min-height:46px}}
 /* Sur les téléphones étroits, la barre (quatre modes et Effacer) tient dans la largeur : les mots se resserrent */
 @media(max-width:389px){.mode button{padding:0.4em 0.3em}}
 @media(max-width:359px){.mode button{font-size:15px}}
