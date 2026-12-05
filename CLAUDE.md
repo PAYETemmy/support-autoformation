@@ -22,6 +22,10 @@ Toujours en français : les réponses, les commentaires dans le code, les messag
    - Étude de cas : https://payetemmy.github.io/support-autoformation/pseudo-code-exemples-resolus/etude-de-cas.html
    - Cours : https://payetemmy.github.io/support-autoformation/pseudo-code-exemples-resolus/
 
+## Fond de l'étude de cas
+
+Le fond de l'étude de cas suit `pseudo-code-exemples-resolus/REGLES-DE-FOND.md` : ce qu'elle enseigne (les 21 leçons), les règles du code et des étiquettes, et les paramètres du sujet. Pour changer de sujet, on garde les leçons et les règles, et on ne remplace que les paramètres du sujet. Tout changement de fond se reporte aussi dans ce fichier.
+
 ## Comprendre les demandes
 
 - **Téléphone ou ordinateur.** Tmy teste souvent sur son iPhone 17 Pro. Quand il parle d'un réglage vu sur téléphone, on ne change que la version téléphone (sous 600 px de large). On n'étend jamais à l'ordinateur sans le dire.
