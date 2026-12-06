@@ -309,14 +309,15 @@ body{background:#fff}
   .cas .doc>pre,.cas .doc>.wscroll,.cas .doc>.cscroll,.cas .doc>.dscroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:none}
 }
 /* CETTE ÉTUDE DE CAS : une dissertation, en document, d'après la « Méthode de la dissertation philosophique » de Baptiste Mélès (22 avril 2025)
-   Texte : PT Serif 17 px #2b2b2b (16 px sur téléphone, dans tous les modes), fond blanc, colonne de 44 em au plus, centrée dans la fenêtre
+   Texte : PT Serif 17 px #2b2b2b (16 px sur téléphone, dans tous les modes), fond blanc (sur téléphone, thème sombre : voir plus bas), colonne de 44 em au plus, centrée dans la fenêtre
    Chaque phrase ou chaque élément du plan est une ligne, coupée à la largeur de la colonne, avec un retrait suspendu de 1,15 em
    Étiquettes : gris #999, italique, 15,5 px (14,5 px sur téléphone), au-dessus de la ligne qu'elles lisent, coupées à la largeur de la colonne
    Mode Lire : les connecteurs logiques (pourtant, mais, donc, car, or, si, alors, ainsi, puisque, au contraire, dans la mesure où) en violet
    Mode Écrire : ' vaut pour ’, " pour « et », - pour —, une espace pour l'espace insécable, une capitale sans accent pour une capitale accentuée
    Mémoire du navigateur : propre à cette étude de cas (clés probleme-cas-…), le mode choisi restant commun aux études de cas
    Sur téléphone (sous 600 px) : pas de fenêtre macOS (ni barre de titre, ni pastilles, ni jauge, ni coins arrondis, ni ombre) ; le texte occupe toute la hauteur de l'écran, du haut au bas : il défile derrière l'heure et la batterie, en haut, et derrière la barre des modes, en bas ; en haut du texte, la zone réservée du haut et 20 px de marge, pour que la première ligne commence sous l'heure ; en bas, 84 px de marge et la zone réservée du bas, pour que la dernière ligne passe au-dessus de la barre ; la fenêtre place les lignes dans la partie visible, sous la zone réservée du haut ; en mode Dévoiler, la prochaine bande reste à portée du pouce, à la hauteur où la plaçait la fenêtre macOS : à 66 % de son ancien cadre, qui commençait sous sa barre de titre de 30 px et finissait avec elle ; cette fenêtre commençait 12 px sous la zone réservée du haut (sous le haut de l'écran, hors de GitHub) et mesurait 100dvh − 74 px − la zone réservée du bas
-   En haut, sur téléphone : un fondu du blanc de la page au noir, fixe, haut de la zone réservée du haut + 16 px ; noir plein sur les 70 premiers % de la zone (derrière l'heure et la batterie), puis de plus en plus transparent ; le texte y disparaît en défilant ; il ne touche pas la première ligne au repos
+   Sur téléphone, thème sombre, à 100 % : fond noir #000, texte #e6e6e6, connecteurs violet clair #c39be3, étiquettes #999 ; en Écrire, Cliquer et Dévoiler, le modèle en gris sombre #4f5359, les leçons verrouillées #1e2023, la leçon en cours sur un bleu sombre translucide, le curseur clair ; fautes en rouge clair #ef6a55, fin en vert clair #46c38a ; bande adhésive bleu nuit #1f2a37, son coin replié montrant le noir du fond et son rabat #3b4d63 ; barre des modes en verre sombre, mots gris #9a9a9a, le mode choisi #f2f2f2 ; le navigateur en couleurs sombres (color-scheme: dark)
+   En haut, sur téléphone : un fondu vers le noir, fixe, haut de la zone réservée du haut + 16 px ; noir plein sur les 70 premiers % de la zone (derrière l'heure et la batterie), puis de plus en plus transparent ; le texte y disparaît en défilant ; il ne touche pas la première ligne au repos
    L'heure et la batterie en blanc : la page demande à iOS une barre d'état noire translucide (apple-mobile-web-app-status-bar-style, pour la page installée sur l'écran d'accueil, iPhone comme iPad) et une couleur de thème noire sous 600 px ; iOS ne relit ces réglages qu'en réinstallant l'icône */
 .cas .doc.code{background:#ffffff}
 .cas pre[data-lang=algo],.cas .write,.cas .clic,.cas .devoile{font:17px/1.65 "PT Serif",Georgia,serif;color:#2b2b2b}
@@ -340,6 +341,31 @@ body{background:#fff}
 .repere-haut{top:0;height:env(safe-area-inset-top)}
 .repere-pouce{top:12px;height:calc(100vh - 74px);height:calc(100dvh - 74px - env(safe-area-inset-bottom))}
 html.web .repere-pouce{top:calc(12px + env(safe-area-inset-top))}
+/* Sur téléphone : thème sombre, à 100 % : fond noir, texte clair, dans tous les modes */
+@media(max-width:600px){
+:root{color-scheme:dark;--imp:#ef6a55;--don:#46c38a}
+body,.cas .win,.cas .doc.code{background:#000}
+.cas pre[data-lang=algo],.cas .write,.cas .clic,.cas .devoile{color:#e6e6e6}
+.cas .kw{color:#c39be3}
+.wview .k{color:#4f5359}
+.wview .k.ok,.devoile .ln[data-cache] .k{color:#e6e6e6}
+.wview .ln.verrou .k,.wview .ln.verrou .k.ok{color:#1e2023}
+.caret::after{background:#eeeeee}
+.etapes .ln.cour{background:rgba(65,131,196,.16)}
+.clic .k.ecrit{animation-name:mot-ecrit-nuit}
+.devoile .bande{background:#1f2a37;box-shadow:inset 0 -1px 0 rgba(120,170,230,.18)}
+.devoile .ln[data-pele] .bande{box-shadow:inset 0 -1px 0 rgba(120,170,230,.18),inset 7px 0 6px -6px rgba(0,0,0,.6)}
+.devoile .pli{background:linear-gradient(135deg,#000 50%,transparent 50%)}
+.devoile .pli::after{background:linear-gradient(135deg,transparent 50%,#3b4d63 50%);filter:drop-shadow(1px 1px 1px rgba(0,0,0,.6))}
+.mode{border-color:hsl(0 0% 100% / .16);background:hsl(0 0% 100% / .08);box-shadow:inset 0 0 8px 1px hsl(0 0% 100% / .12),0 3px 10px -5px rgba(0,0,0,.6)}
+.mode .thumb{border-color:hsl(0 0% 100% / .3);background:hsl(0 0% 100% / .14);box-shadow:inset 0 0 4px 1px hsl(0 0% 100% / .2),0 0 0 1px rgba(0,0,0,.3),0 2px 8px -3px rgba(0,0,0,.6)}
+.mode.press .thumb{background:hsl(0 0% 100% / .1);box-shadow:inset 0 0 6px 1px hsl(0 0% 100% / .3),0 0 0 1px rgba(0,0,0,.3),0 10px 24px -8px rgba(0,0,0,.6)}
+.mode button{color:#9a9a9a}
+.mode button[aria-pressed=true]{color:#f2f2f2}
+.outils button:active{background:hsl(0 0% 100% / .2)}
+::-webkit-scrollbar-thumb,::-webkit-scrollbar-thumb:hover{background:#3a3a3a;background-clip:padding-box}
+}
+@keyframes mot-ecrit-nuit{0%{color:#4f5359;text-shadow:none;transform:scale(1)}1%{color:transparent;text-shadow:0 0 7px rgba(170,180,190,.55);transform:scale(var(--wp-zoom))}100%{color:#e6e6e6;text-shadow:0 0 0 rgba(170,180,190,0);transform:scale(1)}}
 /* Sur téléphone, en haut : un fondu du blanc de la page au noir, derrière l'heure et la batterie, qui s'affichent en blanc */
 @media(max-width:600px){.cas::before{--z:env(safe-area-inset-top);--f:calc(var(--z) * .3 + 16px);content:"";position:fixed;z-index:30;top:0;left:0;right:0;height:calc(var(--z) + 16px);pointer-events:none;background:linear-gradient(to bottom,#000 0,#000 calc(var(--z) * .7),rgba(0,0,0,.85) calc(var(--z) * .7 + var(--f) * .25),rgba(0,0,0,.55) calc(var(--z) * .7 + var(--f) * .5),rgba(0,0,0,.25) calc(var(--z) * .7 + var(--f) * .75),rgba(0,0,0,.07) calc(var(--z) * .7 + var(--f) * .92),rgba(0,0,0,0) 100%)}}
 </style>
