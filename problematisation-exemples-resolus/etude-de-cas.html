@@ -311,7 +311,7 @@ body{background:#fff}
    Mode Lire : les connecteurs logiques (pourtant, mais, donc, car, or, si, alors, ainsi, puisque, au contraire, dans la mesure où) en violet
    Mode Écrire : ' vaut pour ’, " pour « et », - pour —, une espace pour l'espace insécable, une capitale sans accent pour une capitale accentuée
    Mémoire du navigateur : propre à cette étude de cas (clés probleme-cas-…), le mode choisi restant commun aux études de cas
-   Sur téléphone (sous 600 px) : pas de fenêtre macOS (ni barre de titre, ni pastilles, ni jauge, ni coins arrondis, ni ombre) ; le texte occupe toute la hauteur de l'écran, sous la zone réservée du haut, et défile derrière la barre des modes, avec 84 px de marge en bas pour que la dernière ligne passe au-dessus ; en mode Dévoiler, la prochaine bande reste à portée du pouce, à la hauteur où la plaçait la fenêtre : à 66 % de son ancien cadre, qui allait de 42 px sous le haut de l'écran (12 px de marge, 30 px de barre de titre) au bas de l'ancienne fenêtre (100dvh − 62 px − la zone réservée du bas) */
+   Sur téléphone (sous 600 px) : pas de fenêtre macOS (ni barre de titre, ni pastilles, ni jauge, ni coins arrondis, ni ombre) ; le texte occupe toute la hauteur de l'écran, du haut au bas : il défile derrière l'heure et la batterie, en haut, et derrière la barre des modes, en bas ; en haut du texte, la zone réservée du haut et 20 px de marge, pour que la première ligne commence sous l'heure ; en bas, 84 px de marge et la zone réservée du bas, pour que la dernière ligne passe au-dessus de la barre ; la fenêtre place les lignes dans la partie visible, sous la zone réservée du haut ; en mode Dévoiler, la prochaine bande reste à portée du pouce, à la hauteur où la plaçait la fenêtre macOS : à 66 % de son ancien cadre, qui commençait sous sa barre de titre de 30 px et finissait avec elle ; cette fenêtre commençait 12 px sous la zone réservée du haut (sous le haut de l'écran, hors de GitHub) et mesurait 100dvh − 74 px − la zone réservée du bas */
 .cas .doc.code{background:#ffffff}
 .cas pre[data-lang=algo],.cas .write,.cas .clic,.cas .devoile{font:17px/1.65 "PT Serif",Georgia,serif;color:#2b2b2b}
 .cas pre[data-lang=algo]{white-space:pre-wrap}
@@ -326,10 +326,14 @@ body{background:#fff}
 .cas pre .lc.vide{min-height:1.65em}
 .cas pre .lcm,.cas .cmt .cin{color:#999;font-style:italic;font-size:15.5px}
 @media(max-width:600px){.cas pre[data-lang=algo],.cas .write,.cas .clic,.cas .devoile{font-size:16px}.cas pre .lcm,.cas .cmt .cin{font-size:14.5px}}
-/* Sur téléphone : pas de fenêtre macOS, le texte prend toute la hauteur de l'écran */
-@media(max-width:600px){.cas{padding:0}html:not(.web) .cas{padding-top:env(safe-area-inset-top)}.cas .win{max-width:none;height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));border-radius:0;box-shadow:none}.cas .tb{display:none}.cas .doc.code pre,.cas .doc.code .wview{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
-/* Un repère invisible, de la hauteur qu'avait la fenêtre sur téléphone : la bande du mode Dévoiler revient où elle la plaçait */
-.repere-pouce{position:fixed;top:0;left:0;width:0;height:calc(100vh - 74px);height:calc(100dvh - 74px - env(safe-area-inset-bottom));visibility:hidden;pointer-events:none}
+/* Sur téléphone : pas de fenêtre macOS, le texte prend toute la hauteur de l'écran, et défile derrière l'heure et la batterie */
+@media(max-width:600px){html.web body{padding-top:0}.cas{padding:0}.cas .win{max-width:none;height:100vh;height:100dvh;border-radius:0;box-shadow:none}.cas .tb{display:none}.cas .doc.code pre,.cas .doc.code .wview{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
+/* Deux repères invisibles : la zone réservée du haut, sous laquelle commence la partie visible du texte ;
+   et l'ancienne fenêtre macOS du téléphone, pour que la bande du mode Dévoiler revienne où elle la plaçait */
+.repere-haut,.repere-pouce{position:fixed;left:0;width:0;visibility:hidden;pointer-events:none}
+.repere-haut{top:0;height:env(safe-area-inset-top)}
+.repere-pouce{top:12px;height:calc(100vh - 74px);height:calc(100dvh - 74px - env(safe-area-inset-bottom))}
+html.web .repere-pouce{top:calc(12px + env(safe-area-inset-top))}
 </style>
 </head>
 <body>
@@ -810,6 +814,15 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
 
   // Le cadre de l'étude de cas défile seul, la page reste en place
   const cadre = pre.closest('.cas') ? pre.closest('.doc') : null;
+  // Sur téléphone, le cadre monte jusqu'en haut de l'écran, derrière l'heure et la batterie : sa partie visible,
+  // où la fenêtre place les lignes, commence sous la zone réservée du haut, que mesure un repère invisible
+  const repereHaut = mk('div', 'repere-haut');
+  repereHaut.setAttribute('aria-hidden', 'true');
+  document.body.append(repereHaut);
+  const zoneVisible = () => {
+    const r = cadre.getBoundingClientRect();
+    return { top: Math.max(r.top, repereHaut.getBoundingClientRect().height), bottom: r.bottom, left: r.left, right: r.right };
+  };
   // la fenêtre est en train de glisser jusqu'à la ligne en cours (voir suivre)
   let glisse = 0;
   const arreter = () => { cancelAnimationFrame(glisse); glisse = 0; };
@@ -819,7 +832,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     if (glisse && !enHaut) return;
     arreter();
     const r = el.getBoundingClientRect();
-    const s = cadre.getBoundingClientRect();
+    const s = zoneVisible();
     const vv = window.visualViewport;
     const bas = Math.min(s.bottom, vv ? vv.offsetTop + vv.height : innerHeight);
     // de côté, c'est le cadre qui défile, ou, sur écran tactile, le code à l'intérieur
@@ -847,7 +860,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     arreter();
     const h = getComputedStyle(cadre).overflowX === 'hidden' ? [...cadre.children].find(c => c.getClientRects().length) || cadre : cadre;
     const but = () => {
-      const s = cadre.getBoundingClientRect();
+      const s = zoneVisible();
       const vv = window.visualViewport;
       const bas = Math.min(s.bottom, vv ? vv.offsetTop + vv.height : innerHeight);
       const max = cadre.scrollHeight - cadre.clientHeight;
@@ -942,7 +955,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
       let left = caret.offsetLeft;
       if (cadre) {
         const b = box.getBoundingClientRect();
-        const d = cadre.getBoundingClientRect();
+        const d = zoneVisible();
         const vv = window.visualViewport;
         const marge = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
         const haut = Math.max(d.top, marge, vv ? vv.offsetTop : 0);
@@ -1272,19 +1285,20 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     const POUCE = 0.66;
     const hauteur = () => telephone.matches ? POUCE : 1 / 3;
     // Sans la fenêtre macOS, la bande revient à la hauteur où la fenêtre la plaçait : à 66 % de son ancien cadre,
-    // qui commençait 42 px sous le haut de l'écran (12 px de marge et 30 px de barre de titre) et finissait avec
-    // elle ; un repère invisible, de la hauteur qu'avait la fenêtre, la mesure
+    // qui commençait sous sa barre de titre de 30 px et finissait avec elle ; un repère invisible, placé et
+    // dimensionné comme l'était la fenêtre, la mesure
     const repere = mk('div', 'repere-pouce');
     repere.setAttribute('aria-hidden', 'true');
     document.body.append(repere);
     const pouce = () => {
       if (!cadre) return POUCE;
-      const s = cadre.getBoundingClientRect();
+      const s = zoneVisible();
       const vv = window.visualViewport;
       const ecran = vv ? vv.offsetTop + vv.height : innerHeight;
       const bas = Math.min(s.bottom, ecran);
-      const haut0 = 42;
-      const bas0 = Math.min(12 + repere.getBoundingClientRect().height, ecran);
+      const f = repere.getBoundingClientRect();
+      const haut0 = f.top + 30;
+      const bas0 = Math.min(f.bottom, ecran);
       const y = haut0 + (bas0 - haut0) * POUCE;
       return bas > s.top ? (y - s.top) / (bas - s.top) : POUCE;
     };
