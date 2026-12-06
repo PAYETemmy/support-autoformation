@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- L'heure et la batterie en blanc, sur le noir du haut : barre d'état noire translucide pour la page installée
+     sur l'écran d'accueil, couleur de thème noire sur téléphone ; iOS ne les relit qu'en réinstallant l'icône -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000" media="(max-width: 600px)">
 <script>if(/github\.io$/.test(location.hostname))document.documentElement.classList.add('web')</script>
 <title>Apprentissage par étude de cas résolus et étiquetés · Problématiser</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -311,7 +315,9 @@ body{background:#fff}
    Mode Lire : les connecteurs logiques (pourtant, mais, donc, car, or, si, alors, ainsi, puisque, au contraire, dans la mesure où) en violet
    Mode Écrire : ' vaut pour ’, " pour « et », - pour —, une espace pour l'espace insécable, une capitale sans accent pour une capitale accentuée
    Mémoire du navigateur : propre à cette étude de cas (clés probleme-cas-…), le mode choisi restant commun aux études de cas
-   Sur téléphone (sous 600 px) : pas de fenêtre macOS (ni barre de titre, ni pastilles, ni jauge, ni coins arrondis, ni ombre) ; le texte occupe toute la hauteur de l'écran, du haut au bas : il défile derrière l'heure et la batterie, en haut, et derrière la barre des modes, en bas ; en haut du texte, la zone réservée du haut et 20 px de marge, pour que la première ligne commence sous l'heure ; en bas, 84 px de marge et la zone réservée du bas, pour que la dernière ligne passe au-dessus de la barre ; la fenêtre place les lignes dans la partie visible, sous la zone réservée du haut ; en mode Dévoiler, la prochaine bande reste à portée du pouce, à la hauteur où la plaçait la fenêtre macOS : à 66 % de son ancien cadre, qui commençait sous sa barre de titre de 30 px et finissait avec elle ; cette fenêtre commençait 12 px sous la zone réservée du haut (sous le haut de l'écran, hors de GitHub) et mesurait 100dvh − 74 px − la zone réservée du bas */
+   Sur téléphone (sous 600 px) : pas de fenêtre macOS (ni barre de titre, ni pastilles, ni jauge, ni coins arrondis, ni ombre) ; le texte occupe toute la hauteur de l'écran, du haut au bas : il défile derrière l'heure et la batterie, en haut, et derrière la barre des modes, en bas ; en haut du texte, la zone réservée du haut et 20 px de marge, pour que la première ligne commence sous l'heure ; en bas, 84 px de marge et la zone réservée du bas, pour que la dernière ligne passe au-dessus de la barre ; la fenêtre place les lignes dans la partie visible, sous la zone réservée du haut ; en mode Dévoiler, la prochaine bande reste à portée du pouce, à la hauteur où la plaçait la fenêtre macOS : à 66 % de son ancien cadre, qui commençait sous sa barre de titre de 30 px et finissait avec elle ; cette fenêtre commençait 12 px sous la zone réservée du haut (sous le haut de l'écran, hors de GitHub) et mesurait 100dvh − 74 px − la zone réservée du bas
+   En haut, sur téléphone : un fondu du blanc de la page au noir, fixe, haut de la zone réservée du haut + 16 px ; noir plein sur les 70 premiers % de la zone (derrière l'heure et la batterie), puis de plus en plus transparent ; le texte y disparaît en défilant ; il ne touche pas la première ligne au repos
+   L'heure et la batterie en blanc : la page demande à iOS une barre d'état noire translucide (apple-mobile-web-app-status-bar-style, pour la page installée sur l'écran d'accueil, iPhone comme iPad) et une couleur de thème noire sous 600 px ; iOS ne relit ces réglages qu'en réinstallant l'icône */
 .cas .doc.code{background:#ffffff}
 .cas pre[data-lang=algo],.cas .write,.cas .clic,.cas .devoile{font:17px/1.65 "PT Serif",Georgia,serif;color:#2b2b2b}
 .cas pre[data-lang=algo]{white-space:pre-wrap}
@@ -334,6 +340,8 @@ body{background:#fff}
 .repere-haut{top:0;height:env(safe-area-inset-top)}
 .repere-pouce{top:12px;height:calc(100vh - 74px);height:calc(100dvh - 74px - env(safe-area-inset-bottom))}
 html.web .repere-pouce{top:calc(12px + env(safe-area-inset-top))}
+/* Sur téléphone, en haut : un fondu du blanc de la page au noir, derrière l'heure et la batterie, qui s'affichent en blanc */
+@media(max-width:600px){.cas::before{--z:env(safe-area-inset-top);--f:calc(var(--z) * .3 + 16px);content:"";position:fixed;z-index:30;top:0;left:0;right:0;height:calc(var(--z) + 16px);pointer-events:none;background:linear-gradient(to bottom,#000 0,#000 calc(var(--z) * .7),rgba(0,0,0,.85) calc(var(--z) * .7 + var(--f) * .25),rgba(0,0,0,.55) calc(var(--z) * .7 + var(--f) * .5),rgba(0,0,0,.25) calc(var(--z) * .7 + var(--f) * .75),rgba(0,0,0,.07) calc(var(--z) * .7 + var(--f) * .92),rgba(0,0,0,0) 100%)}}
 </style>
 </head>
 <body>
