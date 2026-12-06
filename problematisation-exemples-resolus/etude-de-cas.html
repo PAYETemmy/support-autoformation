@@ -309,6 +309,7 @@ body{background:#fff}
    Chaque phrase ou chaque élément du plan est une ligne, coupée à la largeur de la colonne, avec un retrait suspendu de 1,15 em
    Étiquettes : gris #999, italique, 15,5 px (14,5 px sur téléphone), au-dessus de la ligne qu'elles lisent, coupées à la largeur de la colonne
    Mode Lire : les connecteurs logiques (pourtant, mais, donc, car, or, si, alors, ainsi, puisque, au contraire, dans la mesure où) en violet
+   Étiquettes qui s'affichent d'elles-mêmes (Écrire, Cliquer, Dévoiler), sur ordinateur comme sur téléphone : deux fois plus lentes que dans le modèle, pour que le lecteur reçoive l'information peu à peu ; 120 ms d'une lettre à la suivante (au lieu de 60), 600 ms pour qu'une lettre passe du flou au net (au lieu de 300), la ligne s'ouvre en 0,6 s (au lieu de 0,3) ; les mots cliqués en Cliquer gardent leur vitesse
    Mode Écrire : ' vaut pour ’, " pour « et », - pour —, une espace pour l'espace insécable, une capitale sans accent pour une capitale accentuée
    Mémoire du navigateur : propre à cette étude de cas (clés probleme-cas-…), le mode choisi restant commun aux études de cas
    Sur téléphone (sous 600 px) : pas de fenêtre macOS (ni barre de titre, ni pastilles, ni jauge, ni coins arrondis, ni ombre) ; le texte occupe toute la hauteur de l'écran, du haut au bas : il défile derrière l'heure et la batterie, en haut, et derrière la barre des modes, en bas ; en haut du texte, la zone réservée du haut et 184 px de marge, sous le fondu, pour que la première ligne commence sous l'heure ; en bas, 84 px de marge et la zone réservée du bas, pour que la dernière ligne passe au-dessus de la barre ; la fenêtre place les lignes dans la partie visible, sous la zone réservée du haut ; en mode Dévoiler, la prochaine bande reste à portée du pouce, 40 px au-dessus de la hauteur où la plaçait la fenêtre macOS, à 66 % de son ancien cadre, qui commençait sous sa barre de titre de 30 px et finissait avec elle ; cette fenêtre commençait 12 px sous la zone réservée du haut (sous le haut de l'écran, hors de GitHub) et mesurait 100dvh − 74 px − la zone réservée du bas
@@ -343,6 +344,9 @@ html.web .repere-pouce{top:calc(12px + env(safe-area-inset-top))}
 }
 /* Sur téléphone, en haut : un fondu vers le blanc de la page, derrière l'heure et la batterie */
 @media(max-width:600px){.cas::before{--z:env(safe-area-inset-top);--f:calc(var(--z) * .3 + 180px);content:"";position:fixed;z-index:30;top:0;left:0;right:0;height:calc(var(--z) + 180px);pointer-events:none;background:linear-gradient(to bottom,#fff 0,#fff calc(var(--z) * .7),rgba(255,255,255,.85) calc(var(--z) * .7 + var(--f) * .25),rgba(255,255,255,.55) calc(var(--z) * .7 + var(--f) * .5),rgba(255,255,255,.25) calc(var(--z) * .7 + var(--f) * .75),rgba(255,255,255,.07) calc(var(--z) * .7 + var(--f) * .92),rgba(255,255,255,0) 100%)}}
+/* Les étiquettes s'affichent deux fois plus lentement : le lecteur reçoit l'information peu à peu */
+.cas .cmt:not(.bloc){--wp-cascade:120ms;--wp-fondu:600ms}
+.cas .cmt.on,.cas .clic .cmt:not(.calme),.cas .devoile .cmt:not(.calme){transition-duration:.6s}
 </style>
 </head>
 <body>
