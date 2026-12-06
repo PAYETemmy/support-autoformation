@@ -15,13 +15,13 @@ La mise en page (modes, couleurs, tailles…) relève des règles de style, en t
 - **Le programme grandit leçon après leçon.** Chaque ligne appartient à une seule leçon et se trouve d'emblée à sa place définitive ; les leçons suivantes s'insèrent autour.
   *Exemple* : la leçon 1 pose `Algorithme TraiterCommande`, `Début` et `Fin` (l. 1, 19, 92) ; la leçon 2 glisse `Variables` entre le nom et `Début` (l. 2), et `port ← 4.90` juste après `Début` (l. 21).
 - **Une leçon, une notion, un critère de réussite.** Chaque leçon apporte une seule notion nouvelle et remplit un seul critère.
-  *Exemple* : leçon 8, le cumul ; critère : « Un cumul donne la somme de toutes les valeurs » ; lignes : `total ← 0` et `total ← total + montant * quantite`.
+  *Exemple* : leçon 8, le cumul ; critère : « Un cumul donne la somme de toutes les valeurs » ; ligne : `total ← total + montant * quantite`.
 - **Une leçon ne s'appuie que sur les précédentes.**
   *Exemple* : la leçon 13 affiche le tableau `prix`, rempli à la leçon 12.
 - **Chaque notion répond à un besoin du cas**, qu'on peut dire avec la phrase type : « Afin de [but], tu [verbe] au moyen de [moyen], qui [critères déjà remplis], sauf que [critère non rempli], donc [nouvelle notion] ».
   *Exemple*, leçon 5 : « Afin de ne pas préparer un colis impayé, tu écris l'algorithme au moyen d'instructions et de calculs, qui s'exécutent l'un après l'autre, sauf que toutes les instructions s'exécutent toujours, même quand le paiement est refusé, donc tu places les instructions dans une condition. »
-- **Des leçons courtes**, de 2 à 13 lignes.
-  *Exemple* : la leçon 8 en compte 2, la leçon 14 en compte 13.
+- **Des leçons courtes**, de 1 à 13 lignes.
+  *Exemple* : la leçon 8 en compte 1, la leçon 14 en compte 13.
 
 ## 2. Les modules et les 21 leçons
 
@@ -41,7 +41,7 @@ Les leçons sont les mêmes pour tous les sujets, dans cet ordre, groupées en q
 | 1 · La structure d'un algorithme | L'algorithme a un nom, un début et une fin | `Algorithme Nom`, `Début`, `Fin` | `Algorithme TraiterCommande` (l. 1, 19, 92) |
 | 2 · Les variables | Chaque valeur utile est rangée dans une variable typée | `Variables`, une déclaration par type simple (`chaîne`, `booléen`, `réel`), une affectation d'une valeur fixe | `client : chaîne`, `membre : booléen`, `port : réel`, `port ← 4.90` (l. 2 à 5, 21) |
 | 3 · Lire et écrire | Les valeurs viennent de l'extérieur et les résultats en sortent | une question et sa réponse (`Écrire`, `Lire`), un `Écrire` d'un texte et d'une variable, une question et un `Lire` d'un booléen | `Écrire("Nom du client ?")`, `Lire(client)`, `Écrire("Bonjour ", client)` (l. 22 à 26) |
-| 4 · Les calculs | Les résultats se calculent dans l'algorithme | deux réels, une affectation par une expression | `aPayer ← total + port` (l. 6, 7, 50) |
+| 4 · Les calculs | Les résultats se calculent dans l'algorithme | deux réels, l'un mis à 0, une affectation par une expression | `total ← 0`, `aPayer ← total + port` (l. 6, 7, 33, 50) |
 | 5 · La condition | Chaque branche ne s'exécute que lorsque sa condition le permet | un booléen lu au clavier, `Si b = Vrai Alors … Sinon … FinSi`, un message par branche | `Si paye = Vrai Alors` … `Écrire("Commande validée")` … `Sinon` … `Écrire("Paiement refusé : commande annulée")` (l. 8, 76, 77, 84, 85, 89 à 91) |
 | 6 · Les conditions composées | Une condition peut tester plusieurs critères | `Si a ET b Alors … FinSi`, sans `Sinon`, qui change une valeur | `Si membre ET total >= 50 Alors`, `port ← 0` (l. 47 à 49) |
 
@@ -50,7 +50,7 @@ Les leçons sont les mêmes pour tous les sujets, dans cet ordre, groupées en q
 | Leçon | Critère de réussite | Ce que la leçon ajoute | Exemple dans le cas |
 |---|---|---|---|
 | 7 · La boucle Pour | Les instructions répétées ne s'écrivent qu'une fois | un entier `n` lu au clavier, `Pour i ← 1 à n Faire … FinPour` avec des saisies dedans | `Pour i ← 1 à n Faire`, `Lire(montant)`, `Lire(quantite)` (l. 9 à 12, 27, 28, 34 à 38, 42) |
-| 8 · Le cumul | Un cumul donne la somme de toutes les valeurs | une variable mise à 0 avant la boucle, augmentée à chaque tour | `total ← 0`, `total ← total + montant * quantite` (l. 33, 39) |
+| 8 · Le cumul | Un cumul donne la somme de toutes les valeurs | dans la boucle, une variable déjà mise à 0 avant elle (leçon 4), augmentée à chaque tour | `total ← total + montant * quantite` (l. 39) |
 | 9 · La boucle Tant que | Une boucle s'arrête quand sa condition le demande, sans nombre de tours connu | `TantQue n < min OU n > max Faire`, qui redemande la saisie de la leçon 7 | `TantQue n < 1 OU n > 10 Faire` (l. 29 à 32) |
 | 10 · Répéter jusqu'à | Chaque saisie contrôlée n'est écrite qu'une fois | un choix numéroté, redemandé jusqu'à ce qu'il soit valide, puis affiché plus loin | `Jusqu'à livraison = 1 OU livraison = 2`, `Écrire("Livraison : ", livraison)` (l. 13, 43 à 46, 87) |
 | 11 · Une boucle qui s'arrête | Toute boucle s'arrête | un compteur mis à 1, `TantQue NON b ET compteur < max Faire`, le compteur augmenté de 1 | `essais ← 1`, `TantQue NON paye ET essais < 3 Faire` (l. 14, 78 à 83) |
@@ -84,7 +84,7 @@ Les leçons sont les mêmes pour tous les sujets, dans cet ordre, groupées en q
 - **Chaque variable est déclarée dans la leçon qui l'utilise la première fois**, et les déclarations suivent l'ordre des leçons.
   *Exemple* : `client`, `membre`, `port` (leçon 2), puis `total`, `aPayer` (leçon 4), puis `paye` (leçon 5)… jusqu'à `qte` (leçon 16).
 - **À la fin de chaque leçon, toute variable utilisée a déjà reçu une valeur**, dans cette leçon ou avant.
-  *Exemple* : `trouve ← Faux` (l. 57) précède `TantQue i <= n ET NON trouve` (l. 58), dans la même leçon.
+  *Exemple* : `trouve ← Faux` (l. 57) précède `TantQue i <= n ET NON trouve` (l. 58), dans la même leçon ; `total ← 0` (l. 33) est de la leçon 4, car `total` y sert déjà (l. 50).
 - **L'appel d'un sous-programme appartient à la leçon du sous-programme.**
   *Exemple* : `AfficherEntete()` (l. 20 et 86) est de la leçon 17, comme la procédure elle-même.
 - **Chaque `Lire` est annoncé par un `Écrire` qui pose la question.**

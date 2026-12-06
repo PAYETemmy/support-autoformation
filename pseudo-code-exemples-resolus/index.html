@@ -36,7 +36,7 @@
    LAYOUT centred hero; bands of text left and window right, alternating; phone: text then window */
 :root{color-scheme:light;--sans:"Century Gothic","Questrial","Avenir Next",Arial,sans-serif;--ink:#111111;--txt:#333333;--grey:#7d7d7d;--line:#e6e6e6;--code:#f8f8f8;--link:#4183c4;--but:#2f6fb3;--moy:#9a6412;--imp:#c8432f;--don:#22875a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scrollbar-color:#d4d4d4 transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{scroll-padding-top:80px;overscroll-behavior-x:none;scrollbar-color:#d4d4d4 transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 ::-webkit-scrollbar{width:12px;height:12px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:#d4d4d4;border:3px solid transparent;border-radius:8px;background-clip:padding-box}
@@ -167,7 +167,7 @@ footer p{margin:0;line-height:1.8}
 .pager a:hover{color:var(--link)}
 .pager a span{font-size:13px;color:var(--grey)}
 .where{display:none}
-.mode{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:1fr auto 1fr;gap:0;padding:2px;border-radius:999px;border:1.5px solid hsl(0 0% 100% / 0.3);background:hsl(0 0% 100% / 0.2);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:inset 0 0 8px 1px hsl(0 0% 100% / 0.6),0 3px 10px -5px rgba(0,0,0,.25);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mode{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:1fr auto 1fr auto;gap:0;padding:2px;border-radius:999px;border:1.5px solid hsl(0 0% 100% / 0.3);background:hsl(0 0% 100% / 0.2);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:inset 0 0 8px 1px hsl(0 0% 100% / 0.6),0 3px 10px -5px rgba(0,0,0,.25);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .mode .thumb{position:absolute;z-index:0;top:2px;bottom:2px;left:0;width:var(--w,0);border-radius:999px;border:1px solid hsl(0 0% 100% / 0.6);background:hsl(0 0% 100% / 0.2);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:inset 0 0 4px 1px hsl(0 0% 100% / 0.6),0 0 0 1px rgba(0,0,0,.07),0 2px 8px -3px rgba(0,0,0,.18);transform:translateX(var(--x,0)) scale(1);transition:none;pointer-events:none}
 .mode.prete .thumb{transition:transform .45s cubic-bezier(.3,1.45,.5,1),width .45s cubic-bezier(.3,1.45,.5,1),background .25s,box-shadow .25s}
 .mode.press .thumb{transform:translateX(var(--x,0)) scale(1.65);background:hsl(0 0% 100% / 0.12);box-shadow:inset 0 0 6px 1px hsl(0 0% 100% / 0.8),0 0 0 1px rgba(0,0,0,.06),0 10px 24px -8px rgba(0,0,0,.25)}
@@ -176,9 +176,9 @@ footer p{margin:0;line-height:1.8}
 .mode button[aria-pressed=true]{color:#111}
 .mode button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
 @media(prefers-reduced-motion:reduce){.mode.prete .thumb{transition:none}}
-/* Annuler et Effacer : même verre que l'interrupteur, à sa droite, seulement en modes Écrire et Cliquer */
-.outils{display:none;grid-template-columns:auto auto}
-body.writing .outils,body.clicking .outils{display:grid}
+/* Effacer : même verre que l'interrupteur, à sa droite, seulement en modes Écrire et Cliquer */
+.outils{display:none;grid-template-columns:auto}
+body.writing .outils,body.clicking .outils,body.revealing .outils{display:grid}
 .outils button{transition:background .15s}
 .outils button:active{background:hsl(0 0% 100% / 0.6)}
 /* Effacer attend sa confirmation : ses lettres passent au rouge */
@@ -187,7 +187,7 @@ body.writing .outils,body.clicking .outils{display:grid}
 .wscroll{display:none;overflow-x:auto}
 .writing pre[data-lang=algo]{display:none}
 .writing .wscroll{display:block}
-.write{position:relative;min-width:100%;width:max-content;font:13.5px/1.6 "Source Code Pro",monospace;cursor:text;--wp-delai:651ms;--wp-fondu:300ms;--wp-cascade:35ms;--wp-zoom:1.6}
+.write{position:relative;min-width:100%;width:max-content;font:13.5px/1.6 "Source Code Pro",monospace;cursor:text;--wp-delai:651ms;--wp-fondu:300ms;--wp-cascade:60ms;--wp-zoom:1.6}
 .write:focus-within{box-shadow:inset 0 0 0 2px rgba(65,131,196,.3)}
 .wview{padding:12px 16px;white-space:pre;tab-size:4;-webkit-user-select:none;user-select:none}
 .wview .ln{min-height:1.6em}
@@ -220,26 +220,67 @@ body.writing .outils,body.clicking .outils{display:grid}
 .clic .grp.actif{cursor:pointer}
 .clic .grp::after{content:"";position:absolute;inset:-.2em 0}
 @media(hover:hover){.clic .grp.actif:not(.fait):hover{background:#e9edf2}}
+/* En Cliquer, un commentaire se referme aussi en douceur : quand le pointeur passe d'une ligne à l'autre,
+   l'un se ferme pendant que l'autre s'ouvre, et les lignes restent en place */
+.clic .cmt:not(.calme),.devoile .cmt:not(.calme){transition:grid-template-rows .3s ease-out}
+/* les commentaires s'écrivent plus lentement que les mots qu'on clique */
+.clic .cmt:not(.bloc){--wp-cascade:60ms}
 .clic .k.ecrit{display:inline-block;animation:mot-ecrit var(--wp-fondu) ease-out calc(var(--k, 0) * var(--wp-cascade)) both}
 .clic.done .k{color:var(--don)}
 @keyframes mot-ecrit{0%{color:#c2c7cd;text-shadow:none;transform:scale(1)}1%{color:transparent;text-shadow:0 0 7px rgba(110,120,130,.55);transform:scale(var(--wp-zoom))}100%{color:#222;text-shadow:0 0 0 rgba(110,120,130,0);transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.clic .k.ecrit{animation:none}}
+@media(prefers-reduced-motion:reduce){.clic .k.ecrit{animation:none}.clic .cmt:not(.calme){transition:none}}
+/* Mode Dévoiler : chaque instruction de la leçon en cours est cachée sous une bande adhésive ; on la décolle en tirant
+   le coin plié à gauche, à la vitesse qu'on veut ; son commentaire se lit avant */
+.dscroll{display:none;overflow-x:auto}
+.revealing pre[data-lang=algo]{display:none}
+.revealing .dscroll{display:block}
+.devoile{position:relative;min-width:100%;width:max-content;font:13.5px/1.6 "Source Code Pro",monospace;-webkit-tap-highlight-color:transparent;--wp-delai:651ms;--wp-fondu:300ms;--wp-cascade:60ms;--wp-zoom:1.6}
+.devoile .ln{position:relative}
+.devoile .bande,.devoile .pli{display:none}
+.devoile .ln[data-cache]>.bande,.devoile .ln[data-cache]>.pli{display:block}
+.etapes .ln.cour[data-cache]{background:none}
+.devoile .ln[data-cache] .k{color:#222}
+/* la bande : du bord décollé jusqu'à son bout (la largeur visible de la fenêtre, au moins jusqu'au bout du texte) */
+.devoile .bande{position:absolute;z-index:1;top:0;bottom:2px;left:calc(var(--x, 0) * var(--cw, 1ch));right:var(--reste, 0px);background:#e4ecf4;box-shadow:inset 0 -1px 0 rgba(65,131,196,.12)}
+/* le bord déjà décollé se soulève un peu */
+.devoile .ln[data-pele] .bande{box-shadow:inset 0 -1px 0 rgba(65,131,196,.12),inset 7px 0 6px -6px rgba(40,60,90,.22)}
+/* le coin plié : on le prend pour tirer ; le coin replié laisse voir le fond, sans rien montrer du texte dessous,
+   et le rabat, de l'autre côté du pli, porte une légère ombre ; sa zone de prise déborde, pour le doigt */
+.devoile .pli{position:absolute;z-index:2;top:0;left:calc(var(--x, 0) * var(--cw, 1ch));width:11px;height:11px;background:linear-gradient(135deg,#f8f8f8 50%,transparent 50%);cursor:grab;touch-action:none;transform-origin:0 0;transition:transform .15s}
+.devoile .pli::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 50%,#c3d3e4 50%);filter:drop-shadow(1px 1px 1px rgba(40,60,90,.22))}
+.devoile .pli::before{content:"";position:absolute;left:-12px;top:-6px;width:38px;height:calc(1.6em + 10px)}
+/* Sur téléphone, la zone de prise du coin ne déborde pas vers le bord de l'écran, d'où partent les gestes du navigateur ;
+   une bande cachée ne fait pas défiler le code de côté sous le doigt ; la bande qui atteint son seuil se détache */
+@media(max-width:600px){.devoile .pli::before{left:-2px;width:46px}.devoile .ln[data-cache]{touch-action:pan-y}}
+.devoile .ln[data-part] .bande{left:100%;opacity:0;transition:left .25s ease-in,opacity .25s ease-in}
+.devoile .ln[data-part] .pli{display:none}
+@media(hover:hover){.devoile .pli:hover{transform:scale(1.3)}}
+.devoile .ln[data-pele] .pli{transform:scale(1.2)}
+.devoile .ln[data-tire] .pli{transform:scale(1.45);cursor:grabbing}
+/* sur téléphone, au-delà du seuil, le coin grossit davantage : en levant le doigt, la bande se détachera */
+.devoile .ln[data-tire][data-seuil] .pli{transform:scale(1.8)}
+.devoile.done .k{color:var(--don)}
+@media(prefers-reduced-motion:reduce){.devoile .cmt:not(.calme){transition:none}.devoile .pli{transition:none}.devoile .ln[data-part] .bande{transition:none}}
 /* L'étude de cas : une seule fenêtre au premier plan, qui remplit l'écran ; son contenu défile, la page reste en place */
 /* La page ne s'ancre pas sur le contenu du cadre : quand il change, elle ne bouge pas */
 .cas{background:#f8f9fb;padding:16px max(4vw,16px) 0;overflow-anchor:none}
 .cas .win{max-width:1100px;margin:0 auto;height:calc(100vh - 88px);height:calc(100dvh - 88px);display:flex;flex-direction:column}
 .cas .doc{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
-.cas .doc>pre,.cas .doc>.wscroll,.cas .doc>.cscroll{flex:1 0 auto;overflow:visible}
+.cas .doc>pre,.cas .doc>.wscroll,.cas .doc>.cscroll,.cas .doc>.dscroll{flex:1 0 auto;overflow:visible}
 body.writing .cas .doc>.wscroll{display:flex;flex-direction:column}
 body.clicking .cas .doc>.cscroll{display:flex;flex-direction:column}
-.cas .wscroll>.write,.cas .cscroll>.clic{flex:1 0 auto}
+body.revealing .cas .doc>.dscroll{display:flex;flex-direction:column}
+.cas .wscroll>.write,.cas .cscroll>.clic,.cas .dscroll>.devoile{flex:1 0 auto}
 /* Les lignes de la leçon en cours sur un fond bleuté très pâle ; celles des leçons suivantes, verrouillées, pâlies */
 .etapes .ln.cour{background:rgba(65,131,196,.07)}
 .wview .ln.verrou .k,.wview .ln.verrou .k.ok{color:#e3e6ea}
 /* Dans l'étude de cas, le code remplit toute la fenêtre, sans rien d'autre */
 .doc.code{padding:0;background:var(--code)}
 .doc.code pre,.doc.code .wview{padding:clamp(20px,3vw,30px) clamp(18px,3vw,32px)}
-@media(max-width:600px){pre[data-lang=algo],.write,.clic{font-size:11.5px}.cas pre[data-lang=algo],.cas .write,.cas .clic{font-size:16px}.cas{padding:12px 12px 0}.cas .win{height:calc(100vh - 74px);height:calc(100dvh - 74px - env(safe-area-inset-bottom))}.mode{padding:1px;bottom:-3px}.web .mode{left:max(17px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) - 13px)}.mode .thumb{top:1px;bottom:1px}.mode button{font-size:17px;min-height:46px}}
+@media(max-width:600px){pre[data-lang=algo],.write,.clic,.devoile{font-size:11.5px}.cas pre[data-lang=algo],.cas .write,.cas .devoile{font-size:12px}.cas .clic{font-size:16px}.cas{padding:12px 12px 0}.cas .win{height:calc(100vh - 74px);height:calc(100dvh - 74px - env(safe-area-inset-bottom))}.mode{padding:1px;bottom:-3px}.web .mode{left:max(17px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) - 13px)}.mode .thumb{top:1px;bottom:1px}.mode button{font-size:17px;min-height:46px}}
+/* Sur les téléphones étroits, la barre (quatre modes et Effacer) tient dans la largeur : les mots se resserrent */
+@media(max-width:389px){.mode button{padding:0.4em 0.3em}}
+@media(max-width:359px){.mode button{font-size:15px}}
 .todo-note{font:14px var(--sans);color:var(--grey);border-top:1px solid #eeeeee;padding-top:12px;margin:18px 0 0}
 tr.mod td{background:#f8f8f8;font-weight:700}
 @media(max-width:1100px){.band .in{grid-template-columns:minmax(0,1fr)}.band.flip .txt{order:0}.txt{position:static}}
@@ -894,8 +935,8 @@ Fin</code></pre></div>
 </div>
 </div>
 
-<div class="mode" role="group" aria-label="Mode de lecture" data-i="0"><span class="thumb" aria-hidden="true"></span><button type="button" data-mode="lire" aria-pressed="true">Lire</button><button type="button" data-mode="ecrire" aria-pressed="false">Écrire</button><button type="button" data-mode="cliquer" aria-pressed="false">Cliquer</button></div>
-<div class="mode outils" role="group" aria-label="Annuler ou effacer"><button type="button" data-outil="annuler" title="Revenir en arrière d'un mot ou d'un signe ; juste après Effacer, tout remettre">Annuler</button><button type="button" data-outil="effacer" title="Tout effacer dans ce code : un premier clic demande confirmation, le second efface ; Annuler retire la confirmation">Effacer</button></div>
+<div class="mode" role="group" aria-label="Mode de lecture" data-i="0"><span class="thumb" aria-hidden="true"></span><button type="button" data-mode="lire" aria-pressed="true">Lire</button><button type="button" data-mode="ecrire" aria-pressed="false">Écrire</button><button type="button" data-mode="cliquer" aria-pressed="false">Cliquer</button><button type="button" data-mode="devoiler" aria-pressed="false">Dévoiler</button></div>
+<div class="mode outils" role="group" aria-label="Effacer"><button type="button" data-outil="effacer" title="Tout effacer dans ce code : un premier clic demande confirmation, le second efface ; un clic ailleurs retire la confirmation">Effacer</button></div>
 
 <script>
 {
@@ -913,6 +954,13 @@ const typedStore = lireStore(WKEY);
 const clicStore = lireStore(CKEY);
 const saveTyped = () => { try { localStorage.setItem(WKEY, JSON.stringify(typedStore)); } catch (e) {} };
 const saveClic = () => { try { localStorage.setItem(CKEY, JSON.stringify(clicStore)); } catch (e) {} };
+// Dévoiler : les instructions dévoilées dans chaque code (ancienne mémoire, relue une fois pour la progression commune)
+const DKEY = 'pseudo-cas-devoile';
+const devoileStore = lireStore(DKEY);
+// La progression commune aux modes Écrire, Cliquer et Dévoiler : les lignes finies de chaque code
+const PKEY = 'pseudo-cas-progression';
+const progStore = lireStore(PKEY);
+const saveProg = () => { try { localStorage.setItem(PKEY, JSON.stringify(progStore)); } catch (e) {} };
 // La flèche ← se tape avec la touche <
 const juste = (c, e) => c === e || (e === '←' && c === '<');
 const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
@@ -964,11 +1012,20 @@ const colore = line => {
   const out = code.split(/("[^"]*")/).map((p, j) => j % 2 ? esc(p) : esc(p).replace(kwRe, '$1<span class="kw">$2</span>').replace(/←/g, '<span class="ar">←</span>')).join('');
   return out + (com ? '<span class="cm">' + esc(com) + '</span>' : '');
 };
-// Annuler et Effacer agissent sur le code en cours : chaque code y inscrit son Écrire et son Cliquer
-const codes = { ecrire: [], cliquer: [] };
+// Effacer agit sur le code en cours : chaque code y inscrit son Écrire et son Cliquer
+const codes = { ecrire: [], cliquer: [], devoiler: [] };
 let actif = null;
-// Au changement de mode, l'étude de cas descend à la leçon en cours
+// Au changement de mode, l'étude de cas descend à la ligne en cours
 const surMode = [];
+// La jauge de l'étude de cas : la part des leçons finies, la même dans tous les modes
+const jaugeEl = document.querySelector('.cas .jauge');
+const avance = (fait, total) => {
+  if (!jaugeEl) return;
+  const p = Math.round(fait / total * 100);
+  jaugeEl.firstElementChild.textContent = p + ' %';
+  jaugeEl.querySelector('i').style.width = p + '%';
+  jaugeEl.setAttribute('aria-valuenow', p);
+};
 // Le plan mène à une leçon de l'étude de cas
 let allerLecon = null;
 
@@ -996,6 +1053,50 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
   // Les mots et les signes de chaque ligne
   const jetons = [];
   lines.forEach((l, n) => { for (const m of l.matchAll(jetonRe)) jetons.push({ n, c0: m.index, c1: m.index + m[0].length, e: etapeDe[n] }); });
+  // La progression, commune aux modes Écrire, Cliquer et Dévoiler : les lignes finies, dans l'ordre où elles l'ont
+  // été. Chaque mode y inscrit ce qu'on y finit ou y défait, et la relit quand on y revient ; Effacer la remet à zéro
+  // partout
+  const prog = { liste: [], remises: [] };
+  {
+    const g = progStore[pre.id];
+    if (Array.isArray(g)) prog.liste = [...new Set(g.filter(n => Number.isInteger(n) && etapeDe[n] != null))];
+    else {
+      // à la première visite, on réunit ce qui avait déjà été fait dans chaque mode
+      const vu = new Set();
+      const t = typedStore[pre.id];
+      if (t && typeof t === 'object' && !Array.isArray(t)) for (const e of etapes) {
+        const x = typeof t[e] === 'string' ? t[e] : '';
+        for (const n of lignesDe[e]) {
+          const d = debutDans[n];
+          if (x.length >= d + lines[n].length && [...lines[n]].every((ch, c) => juste(x[d + c], ch))) vu.add(n);
+        }
+      }
+      const c = clicStore[pre.id];
+      if (Array.isArray(c)) {
+        const f = new Set(c);
+        const parL = {};
+        jetons.forEach((j, i) => { (parL[j.n] = parL[j.n] || []).push(i); });
+        for (const n in parL) if (etapeDe[n] != null && parL[n].every(i => f.has(i))) vu.add(Number(n));
+      }
+      const d = devoileStore[pre.id];
+      if (Array.isArray(d)) for (const n of d) if (Number.isInteger(n) && etapeDe[n] != null) vu.add(n);
+      prog.liste = etapes.flatMap(e => lignesDe[e]).filter(n => vu.has(n));
+    }
+  }
+  const garderProg = () => { if (prog.liste.length) progStore[pre.id] = prog.liste.slice(); else delete progStore[pre.id]; saveProg(); };
+  if (!Array.isArray(progStore[pre.id]) && prog.liste.length) garderProg();
+  const finieLigne = n => prog.liste.includes(n);
+  const mettre = (n, oui) => {
+    const i = prog.liste.indexOf(n);
+    if (oui && i < 0) prog.liste.push(n);
+    else if (!oui && i >= 0) prog.liste.splice(i, 1);
+    else return;
+    garderProg();
+  };
+  // la leçon en cours : la première qui a encore une ligne à finir
+  const leconCommune = () => { const e = etapes.find(x => !lignesDe[x].every(finieLigne)); return e === undefined ? null : e; };
+  // Effacer : toute la progression revient à zéro, dans les trois modes
+  const toutEffacer = () => { prog.liste.length = 0; garderProg(); for (const f of prog.remises) f(); };
   // Les commentaires : chacun lit un élément du code, comme on le lirait dans sa tête ; si la page en donne, le titre, l'état actuel et le but de chaque leçon
   const listes = {};
   for (let s = pre.nextElementSibling; s && s.tagName === 'OL'; s = s.nextElementSibling) listes[s.className] = s;
@@ -1007,24 +1108,28 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     if (li.hasAttribute('data-enonce')) enonce = [titre, ...[...li.children].map(p => p.textContent.trim())];
     else lecons[li.dataset.n] = [titre, 'État actuel : ' + li.querySelector('.etat').textContent.trim(), 'But : ' + li.querySelector('.but').textContent.trim()];
   }
-  // La largeur du code, en caractères : un commentaire y tient sans défilement de côté, sur 72 caractères au plus
+  // La largeur du code, en pixels ; un commentaire y tient sans défilement de côté, sur 72 caractères au plus,
+  // à la taille du texte du mode où il s'affiche (en Cliquer, sur téléphone, le texte est plus grand)
   const mesurer = () => {
     const parent = pre.parentElement;
     if (!parent || !parent.clientWidth) return 0;
     const px = v => parseFloat(v) || 0;
     const d = getComputedStyle(parent);
     const s = getComputedStyle(pre);
-    const largeur = parent.clientWidth - px(d.paddingLeft) - px(d.paddingRight) - px(s.paddingLeft) - px(s.paddingRight) - px(s.borderLeftWidth) - px(s.borderRightWidth);
-    return Math.floor(largeur / (0.6 * px(s.fontSize))) - 1;
+    return parent.clientWidth - px(d.paddingLeft) - px(d.paddingRight) - px(s.paddingLeft) - px(s.paddingRight) - px(s.borderLeftWidth) - px(s.borderRightWidth);
   };
   let colonnes = mesurer();
-  const place = ind => Math.max(20, Math.min(72, (colonnes || 999) - ind.length - 3));
+  const place = (ind, el) => {
+    const fs = parseFloat(getComputedStyle(el && el.isConnected ? el : pre).fontSize) || 13.5;
+    const col = colonnes ? Math.floor(colonnes / (0.6 * fs)) - 1 : 999;
+    return Math.max(20, Math.min(72, col - ind.length - 3));
+  };
   // Où s'affiche chaque leçon : en Écrire et Cliquer, au-dessus de sa première ligne ;
   // en Lire, au-dessus de sa première instruction, après ses déclarations
   const ancreEcrire = {};
   const ancreLire = {};
-  for (const e of etapes) if (lecons[e]) {
-    ancreEcrire[e] = lignesDe[e][0];
+  for (const e of etapes) {
+    if (lecons[e]) ancreEcrire[e] = lignesDe[e][0];
     const a = lignesDe[e].find(n => !declRe.test(lines[n]));
     ancreLire[e] = a === undefined ? lignesDe[e][0] : a;
   }
@@ -1035,7 +1140,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     let html = enonce ? '<span class="ancre" data-lecon="0"></span>' + enLignes('', enonce) + '\n' : '';
     lines.forEach((l, n) => {
       const ind = indent(n);
-      for (const e of etapes) if (ancreLire[e] === n) html += (html && !html.endsWith('\n\n') ? '\n' : '') + '<span class="ancre" data-lecon="' + e + '"></span>' + enLignes(ind, lecons[e]);
+      for (const e of etapes) if (ancreLire[e] === n) html += lecons[e] ? (html && !html.endsWith('\n\n') ? '\n' : '') + '<span class="ancre" data-lecon="' + e + '"></span>' + enLignes(ind, lecons[e]) : '<span class="ancre" data-lecon="' + e + '"></span>';
       for (const nt of notes) if (nt.n === n) html += enLignes(ind, [nt.txt]);
       html += colore(l) + (n < lines.length - 1 ? '\n' : '');
     });
@@ -1045,7 +1150,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
 
   // Un commentaire dans le modèle : sa ligne s'ouvre, puis ses lettres apparaissent l'une après l'autre
   const tous = [];
-  const commentaire = (ind, textes, bloc) => {
+  const commentaire = (ind, textes, bloc, vueEl) => {
     const el = mk('div', bloc ? 'cmt bloc' : 'cmt');
     const cin = mk('div', 'cin');
     el.append(cin);
@@ -1054,7 +1159,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
       cin.textContent = '';
       let k = 0;
       if (bloc) cin.append('\n');
-      textes.flatMap(t => couper(t, place(ind))).forEach((t, j) => {
+      textes.flatMap(t => couper(t, place(ind, vueEl))).forEach((t, j) => {
         if (j) cin.append('\n');
         cin.append(ind);
         for (const ch of '// ' + t) {
@@ -1074,22 +1179,28 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
   };
   // À une autre largeur, les commentaires se recoupent ; ceux qui sont affichés ne se réécrivent pas
   const apresMiseEnPage = [];
+  let taillePre = getComputedStyle(pre).fontSize;
   miseEnPage.push(() => {
     const c = mesurer();
-    if (!c || c === colonnes) return;
+    const t = getComputedStyle(pre).fontSize;
+    if (!c || (c === colonnes && t === taillePre)) return;
     colonnes = c;
+    taillePre = t;
     lire();
     for (const x of tous) { if (x.on) x.el.classList.add('calme', 'ouvert'); x.remplir(); }
     for (const f of apresMiseEnPage) f();
   });
   // Les commentaires qui apparaissent ensemble s'écrivent à la suite l'un de l'autre
+  // Chacun retient l'heure où il aura fini de s'écrire, et d'être lu
   const allume = (c, on, anim, suite) => {
     if (on === c.on) return suite;
     c.on = on;
+    c.fin = 0;
     if (!on) { c.el.classList.remove('on', 'calme', 'ouvert'); return suite; }
     c.el.style.setProperty('--k0', suite);
     c.el.classList.add('on');
     if (!anim) c.el.classList.add('calme', 'ouvert');
+    else c.fin = performance.now() + pause(c.el, suite + c.n);
     return suite + c.n;
   };
   // Le modèle, pour Écrire comme pour Cliquer : une ligne par ligne, une lettre par caractère, les commentaires entre les lignes
@@ -1099,57 +1210,117 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     const lignesEl = [];
     const ns = [];
     const blocs = {};
+    // la ligne de chaque élément du modèle : une ligne de code, ou l'un de ses commentaires
+    const lieu = new Map();
+    // le premier commentaire de chaque ligne : la tête de la ligne, là où la fenêtre se place
+    const premiers = {};
     let haut = null;
-    if (enonce) { const c = commentaire('', enonce); allume(c, true, false, 0); view.append(c.el); haut = c.el; }
+    if (enonce) { const c = commentaire('', enonce, false, view); allume(c, true, false, 0); view.append(c.el); haut = c.el; }
     lines.forEach((l, n) => {
       const ind = indent(n);
-      for (const e of etapes) if (ancreEcrire[e] === n) { blocs[e] = commentaire(ind, lecons[e], true); view.append(blocs[e].el); }
-      for (const nt of notes) if (nt.n === n) { const c = commentaire(ind, [nt.txt]); c.ligne = n; ns.push(c); view.append(c.el); }
+      for (const e of etapes) if (ancreEcrire[e] === n) { blocs[e] = commentaire(ind, lecons[e], true, view); view.append(blocs[e].el); }
+      for (const nt of notes) if (nt.n === n) { const c = commentaire(ind, [nt.txt], false, view); c.ligne = n; ns.push(c); lieu.set(c.el, n); if (!premiers[n]) premiers[n] = c.el; view.append(c.el); }
       const ln = mk('div', 'ln');
+      lieu.set(ln, n);
       for (let c = 0; c < l.length; c++) { const s = mk('span', 'k'); s.textContent = l[c]; chars[starts[n] + c] = s; ln.append(s); }
       if (n < lines.length - 1) { const s = mk('span', 'k nl'); chars[starts[n] + l.length] = s; ln.append(s); }
       lignesEl.push(ln);
       view.append(ln);
     });
-    // Chaque ligne est faite, en cours ou verrouillée ; chaque ligne finie affiche son commentaire,
-    // et la leçon en cours son titre, son état actuel et son but. Avec attendre, le bloc de la leçon
-    // qui commence reste fermé tant qu'un commentaire s'écrit : on le lit d'abord
-    const peindre = (cur, ligneFaite, anim, attendre) => {
+    // Chaque ligne est faite, en cours ou verrouillée ; les lignes des leçons finies affichent leur commentaire,
+    // celles de la leçon en cours quand montree(n) le dit (en Écrire, une fois recopiées sans faute ; en Cliquer,
+    // sous le pointeur ou dès qu'un de leurs mots est écrit), et la leçon en cours son titre, son état actuel
+    // et son but. Avec attendre, le bloc de la leçon qui commence reste fermé tant qu'un commentaire s'écrit :
+    // on le lit d'abord
+    // Avec ensemble, les commentaires qui apparaissent s'écrivent en même temps, chaque ligne pour elle-même
+    const peindre = (cur, montree, anim, attendre, ensemble) => {
       lignesEl.forEach((ln, n) => {
         const e = etapeDe[n];
         const cls = e === null ? 'ln' : cur === null || e < cur ? 'ln fait' : e === cur ? 'ln cour' : 'ln verrou';
         if (ln.className !== cls) ln.className = cls;
       });
       let suite = 0;
+      const parLigne = {};
       for (const c of ns) {
         const e = etapeDe[c.ligne];
-        suite = allume(c, e !== null && (cur === null || e < cur || (e === cur && ligneFaite(c.ligne))), anim, suite);
+        const on = e !== null && (cur === null || e < cur || (e === cur && montree(c.ligne)));
+        if (!ensemble) { suite = allume(c, on, anim, suite); continue; }
+        parLigne[c.ligne] = allume(c, on, anim, parLigne[c.ligne] || 0);
+        suite = Math.max(suite, parLigne[c.ligne]);
       }
       for (const e of etapes) if (blocs[e] && !(attendre && suite && e === cur)) allume(blocs[e], e === cur, anim, 0);
       return suite;
     };
-    return { view, chars, lignesEl, blocs, peindre, haut };
+    // Le temps qu'il faut encore aux commentaires affichés pour finir de s'écrire : tous, ou ceux de la ligne n
+    const reste = n => {
+      const t = performance.now();
+      const liste = n === undefined ? [...ns, ...Object.values(blocs)] : ns.filter(c => c.ligne === n);
+      return Math.max(0, ...liste.map(c => c.on && c.fin ? c.fin - t : 0));
+    };
+    const tete = n => premiers[n] || lignesEl[n];
+    return { view, chars, lignesEl, blocs, peindre, haut, lieu, reste, tete };
   };
 
   // Le cadre de l'étude de cas défile seul, la page reste en place
   const cadre = pre.closest('.cas') ? pre.closest('.doc') : null;
+  // la fenêtre est en train de glisser jusqu'à la ligne en cours (voir suivre)
+  let glisse = 0;
+  const arreter = () => { cancelAnimationFrame(glisse); glisse = 0; };
   const montrer = (el, enHaut, net) => {
     if (!cadre || !el || !el.getClientRects().length) return;
+    // pendant que la fenêtre glisse jusqu'à la ligne en cours, elle la garde déjà en vue
+    if (glisse && !enHaut) return;
+    arreter();
     const r = el.getBoundingClientRect();
     const s = cadre.getBoundingClientRect();
     const vv = window.visualViewport;
     const bas = Math.min(s.bottom, vv ? vv.offsetTop + vv.height : innerHeight);
+    // de côté, c'est le cadre qui défile, ou, sur écran tactile, le code à l'intérieur
+    const h = getComputedStyle(cadre).overflowX === 'hidden' ? [...cadre.children].find(c => c.getClientRects().length) || cadre : cadre;
     let top = cadre.scrollTop;
-    let left = cadre.scrollLeft;
-    if (enHaut) { top += r.top - s.top - 16; left = 0; }
+    let left = h.scrollLeft;
+    if (enHaut) { top += r.top - s.top - (enHaut === 'tiers' ? (bas - s.top) / 3 : 16); left = 0; }
     else {
       if (r.top < s.top + 24) top += r.top - s.top - 24;
       else if (r.bottom > bas - 24) top += r.bottom - bas + (bas - s.top) / 3;
       if (r.right > s.right - 24) left += r.right - s.right + 64;
       else if (r.left < s.left + 24) left = Math.max(0, left + r.left - s.left - 64);
     }
-    if (Math.abs(top - cadre.scrollTop) < 1 && Math.abs(left - cadre.scrollLeft) < 1) return;
-    cadre.scrollTo({ top, left, behavior: net || calm ? 'auto' : 'smooth' });
+    if (Math.abs(top - cadre.scrollTop) < 1 && Math.abs(left - h.scrollLeft) < 1) return;
+    const behavior = net || calm ? 'auto' : 'smooth';
+    if (h === cadre) cadre.scrollTo({ top, left, behavior });
+    else { cadre.scrollTo({ top, behavior }); h.scrollTo({ left, behavior }); }
+  };
+  // La fenêtre glisse jusqu'à placer el au tiers de sa hauteur, puis le suit tant que les commentaires
+  // au-dessus finissent de s'ouvrir ou de se fermer (300 ms) : la ligne en cours arrive toujours au même endroit.
+  // Un défilement à la main (molette, doigt) l'arrête
+  if (cadre) for (const ev of ['wheel', 'touchmove']) cadre.addEventListener(ev, arreter, { passive: true });
+  const suivre = (el, net, part = 1 / 3) => {
+    if (!cadre || !el || !el.getClientRects().length) return;
+    arreter();
+    const h = getComputedStyle(cadre).overflowX === 'hidden' ? [...cadre.children].find(c => c.getClientRects().length) || cadre : cadre;
+    const but = () => {
+      const s = cadre.getBoundingClientRect();
+      const vv = window.visualViewport;
+      const bas = Math.min(s.bottom, vv ? vv.offsetTop + vv.height : innerHeight);
+      const max = cadre.scrollHeight - cadre.clientHeight;
+      return Math.round(Math.max(0, Math.min(max, cadre.scrollTop + el.getBoundingClientRect().top - s.top - (bas - s.top) * part)));
+    };
+    const avancer = (d, k) => Math.sign(d) * Math.min(Math.abs(d), Math.max(1, Math.abs(d) * k));
+    const t0 = performance.now();
+    const pas = () => {
+      const dy = but() - cadre.scrollTop;
+      const dx = -h.scrollLeft;
+      const arrive = Math.abs(dy) < 1 && Math.abs(dx) < 1;
+      // chaque image, un cinquième du chemin qui reste : la fenêtre ralentit en arrivant
+      const k = net || calm || arrive ? 1 : 0.2;
+      if (dy) cadre.scrollTop += avancer(dy, k);
+      if (dx) h.scrollLeft += avancer(dx, k);
+      const t = performance.now() - t0;
+      if ((arrive || k === 1) && t > 400 || t > 2500) { glisse = 0; return; }
+      glisse = requestAnimationFrame(pas);
+    };
+    pas();
   };
   const plusieurs = etapes.length > 1;
   // Le temps qu'un commentaire de n lettres met à s'écrire, plus un instant pour finir de le lire
@@ -1162,7 +1333,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
   // Écrire : on recopie le code par-dessus son modèle, étape par étape
   const vEcrire = vue();
   {
-    const { view, chars, lignesEl, blocs, peindre } = vEcrire;
+    const { view, chars, lignesEl, blocs, peindre, tete } = vEcrire;
     view.setAttribute('aria-hidden', 'true');
     const wscroll = mk('div', 'wscroll');
     const box = mk('div', 'write' + (plusieurs ? ' etapes' : ''));
@@ -1176,19 +1347,23 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     pre.after(wscroll);
     const garde = typedStore[pre.id];
     let typed = garde && typeof garde === 'object' && !Array.isArray(garde) ? Object.assign({}, garde) : {};
-    const fini = e => {
-      const t = typed[e];
-      const a = attendu[e];
-      if (!t || t.length !== a.length) return false;
-      for (let i = 0; i < a.length; i++) if (!juste(t[i], a[i])) return false;
-      return true;
-    };
-    const courante = () => { const e = etapes.find(x => !fini(x)); return e === undefined ? null : e; };
-    let cur = courante();
+    let cur = leconCommune();
     let prev = '';
-    // Au début d'une étape, l'indentation de sa première ligne est déjà là
-    const charge = () => {
-      if (cur !== null && !typed[cur]) typed[cur] = indent(lignesDe[cur][0]);
+    // Le texte tapé suit la progression commune : les leçons finies sont écrites en entier ; dans la leçon en cours,
+    // il va jusqu'à la première ligne pas encore finie, avec son indentation, et garde ce qu'on y avait commencé
+    const relire = () => {
+      cur = leconCommune();
+      for (const e of etapes) {
+        if (cur === null || e < cur) { typed[e] = attendu[e]; continue; }
+        if (e > cur) { delete typed[e]; continue; }
+        const L = lignesDe[e];
+        let k = 0;
+        while (k < L.length - 1 && finieLigne(L[k])) k++;
+        const debut = k ? L.slice(0, k).map(n => lines[n]).join('\n') + '\n' : '';
+        const avant = typed[e] || '';
+        const commence = avant.startsWith(debut) ? avant.slice(debut.length) : '';
+        typed[e] = debut + (commence && !commence.includes('\n') && commence.length < lines[L[k]].length ? commence : indent(L[k]));
+      }
       ta.value = cur === null ? '' : typed[cur];
       prev = ta.value;
     };
@@ -1205,6 +1380,13 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
       if (t.length < d + lines[n].length) return false;
       for (let c = 0; c < lines[n].length; c++) if (!juste(t[d + c], attendu[e][d + c])) return false;
       return true;
+    };
+    // Les lignes de la leçon, jusqu'à celle du curseur, s'inscrivent dans la progression commune selon qu'elles sont
+    // recopiées sans faute ou non ; les suivantes gardent ce qu'on y a fait dans les autres modes
+    const inscrire = () => {
+      if (cur === null) return;
+      const c = ligneCurseur();
+      for (const n of lignesDe[cur]) { if (n > c) break; mettre(n, ligneFaite(n)); }
     };
     // Le champ de saisie, invisible, suit le curseur dessiné. Dans l'étude de cas, il reste dans la partie visible
     // du cadre, sous la marge haute de la page : le navigateur n'a alors ni le cadre ni la page à faire défiler
@@ -1228,7 +1410,7 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     if (cadre) {
       let prevu = false;
       const suivre = () => { if (!prevu) { prevu = true; requestAnimationFrame(() => { prevu = false; placeTa(); }); } };
-      cadre.addEventListener('scroll', suivre, { passive: true });
+      cadre.addEventListener('scroll', suivre, { passive: true, capture: true });
       addEventListener('scroll', suivre, { passive: true });
       if (window.visualViewport) { visualViewport.addEventListener('resize', suivre); visualViewport.addEventListener('scroll', suivre); }
     }
@@ -1255,6 +1437,8 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
               if (juste(t[p], attendu[e][p])) cls += ' ok';
               else { cls += ' ko'; txt = t[p] === '\n' ? '↵' : t[p] === ' ' ? '·' : t[p]; }
             }
+            // une ligne finie dans un autre mode, plus loin que le texte tapé
+            else if (!nl && finieLigne(n)) cls += ' ok';
           }
           if (s.className !== cls) s.className = cls;
           if (s.textContent !== txt) s.textContent = txt;
@@ -1263,52 +1447,49 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
       if (cur === null) caret.remove();
       else {
         const p = t.length;
-        const L = lignesDe[cur];
-        const f = L.find(m => p <= debutDans[m] + lines[m].length);
-        const ligne = f === undefined ? L[L.length - 1] : f;
+        const ligne = ligneCurseur();
         const s = chars[starts[ligne] + Math.min(p - debutDans[ligne], lines[ligne].length)];
         if (s) { if (caret.nextSibling !== s) s.before(caret); }
         else if (caret.parentNode !== lignesEl[ligne] || caret.nextSibling) lignesEl[ligne].append(caret);
       }
-      const suite = peindre(cur, ligneFaite, anim, attendre);
+      const suite = peindre(cur, finieLigne, anim, attendre);
       box.classList.toggle('done', cur === null);
+      if (cadre) avance(cur === null ? etapes.length : etapes.indexOf(cur), etapes.length);
       placeTa();
       return suite;
     };
-    const montrerEtape = net => { if (cur !== null) montrer(blocs[cur] ? blocs[cur].el : caret, true, net); };
+    // La ligne du curseur : celle où l'on écrit
+    const ligneCurseur = () => {
+      if (cur === null) return null;
+      const p = (typed[cur] || '').length;
+      const L = lignesDe[cur];
+      const f = L.find(m => p <= debutDans[m] + lines[m].length);
+      return f === undefined ? L[L.length - 1] : f;
+    };
+    // La fenêtre se place sur la ligne du curseur, commentaire en tête, au tiers de sa hauteur ;
+    // au début d'une leçon qui a un bloc, sur ce bloc
+    const montrerEtape = net => {
+      if (cur === null) return;
+      const n = ligneCurseur();
+      if (blocs[cur] && n === lignesDe[cur][0]) montrer(blocs[cur].el, true, net);
+      else suivre(tete(n), net);
+    };
     const suivante = suite => {
       if (!suite || cur === null) { montrerEtape(); return; }
-      attente = setTimeout(() => { attente = null; peindre(cur, ligneFaite, true); montrerEtape(); }, pause(box, suite));
+      attente = setTimeout(() => { attente = null; peindre(cur, finieLigne, true); montrerEtape(); }, pause(box, suite));
     };
     const ctrl = {
       box,
-      vide: () => !etapes.some(e => typed[e] && typed[e].trim()),
-      lire: () => Object.assign({}, typed),
-      remettre: v => { typed = Object.assign({}, v); cur = courante(); charge(); garder(); draw(false); montrerEtape(true); },
-      // Annuler revient au début du dernier mot ou signe tapé, au besoin dans l'étape précédente
-      reculer: () => {
-        let i = cur === null ? etapes.length : etapes.indexOf(cur);
-        if (cur === null || !(typed[cur] || '').trim()) { if (cur !== null) delete typed[cur]; i--; }
-        if (i < 0) { cur = courante(); charge(); draw(false); return; }
-        const e = etapes[i];
-        const t = typed[e] || '';
-        let n = t.length;
-        while (n && /\s/.test(t[n - 1])) n--;
-        const j = jetons.find(x => x.e === e && debutDans[x.n] + x.c0 < n && n <= debutDans[x.n] + x.c1);
-        typed[e] = t.slice(0, j ? debutDans[j.n] + j.c0 : Math.max(0, n - 1));
-        cur = courante();
-        charge();
-        garder();
-        draw(true);
-        montrer(caret);
-      },
+      vide: () => !prog.liste.length && !etapes.some(e => typed[e] && typed[e].trim()),
+      vider: () => { toutEffacer(); relire(); draw(false); montrerEtape(true); },
     };
     codes.ecrire.push(ctrl);
+    prog.remises.push(() => { typed = {}; garder(); });
     const auBout = () => { const n = ta.value.length; ta.setSelectionRange(n, n); };
     ta.addEventListener('input', () => {
       actif = ctrl;
-      delete ctrl.sauve;
       if (cur === null) { ta.value = ''; prev = ''; return; }
+      const avantLigne = ligneCurseur();
       let v = ta.value;
       // « <- » se tape aussi pour la flèche ←
       if (v === prev + '-' && prev.endsWith('<') && attendu[cur][prev.length - 1] === '←') v = prev;
@@ -1318,12 +1499,14 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
       prev = v;
       const avant = cur;
       const enAttente = attente !== null;
-      // l'étape est finie : la suivante se déverrouille, et la fenêtre y passe une fois le dernier commentaire lu ;
-      // si l'on tape avant, elle y passe tout de suite
-      if (fini(cur)) { cur = courante(); charge(); }
+      // les lignes recopiées sans faute s'inscrivent dans la progression commune ; l'étape finie, la suivante se
+      // déverrouille, et la fenêtre y passe une fois le dernier commentaire lu ; si l'on tape avant, elle y passe tout de suite
+      inscrire();
+      if (leconCommune() !== cur) relire();
       garder();
       const suite = draw(true, cur !== avant);
-      if (cur !== avant) suivante(suite); else if (enAttente) montrerEtape(); else montrer(caret);
+      // on passe à une autre ligne (Entrée) : la fenêtre s'y place, et l'on reste toujours sur la ligne qu'on écrit
+      if (cur !== avant) suivante(suite); else if (enAttente || ligneCurseur() !== avantLigne) montrerEtape(); else montrer(caret);
       auBout();
     });
     ta.addEventListener('keydown', e => {
@@ -1332,11 +1515,20 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
       if (e.isComposing) return;
       if (e.key === 'Enter') {
         e.preventDefault();
-        // Entrée passe à la ligne suivante de l'étape, avec son indentation
+        // Entrée passe à la ligne suivante de l'étape, avec son indentation ; celles déjà finies dans un autre mode
+        // s'écrivent toutes seules, et l'on passe à la suivante
         if (cur === null || !ta.value.trim()) return;
-        const n = lignesDe[cur][ta.value.split('\n').length];
-        if (n === undefined) return;
-        ta.value += '\n' + indent(n);
+        const L = lignesDe[cur];
+        let i = ta.value.split('\n').length;
+        if (L[i] === undefined) return;
+        let v = ta.value + '\n' + indent(L[i]);
+        while (finieLigne(L[i])) {
+          v += lines[L[i]].slice(indent(L[i]).length);
+          if (L[i + 1] === undefined) break;
+          v += '\n' + indent(L[i + 1]);
+          i++;
+        }
+        ta.value = v;
         ta.dispatchEvent(new Event('input'));
       } else if (e.key === 'Backspace' && !ta.value.trim()) {
         // Au début d'une étape, le retour arrière revient dans la précédente
@@ -1344,29 +1536,31 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
         if (i <= 0) return;
         e.preventDefault();
         actif = ctrl;
-        delete ctrl.sauve;
         if (cur !== null) delete typed[cur];
         cur = etapes[i - 1];
-        typed[cur] = typed[cur].slice(0, -1);
-        charge();
+        typed[cur] = (typed[cur] || attendu[cur]).slice(0, -1);
+        ta.value = typed[cur];
+        prev = ta.value;
+        inscrire();
         garder();
         draw(false);
-        montrer(caret);
+        montrerEtape();
         auBout();
       }
     });
     ta.addEventListener('focus', () => { actif = ctrl; auBout(); });
     box.addEventListener('mousedown', e => e.preventDefault());
     box.addEventListener('click', () => { placeTa(); ta.focus({ preventScroll: true }); auBout(); });
-    charge();
+    relire();
     draw(false);
-    if (cadre) surMode.push(m => { if (attente !== null) draw(false); if (m === 'ecrire') montrerEtape(true); });
+    // en revenant au mode Écrire, on relit la progression commune
+    surMode.push(m => { if (m === 'ecrire') { relire(); draw(false); montrerEtape(true); } else if (attente !== null) draw(false); });
   }
 
   // Cliquer : un clic sur un mot ou sur un signe de l'étape en cours l'écrit
   const vCliquer = vue();
   {
-    const { view, chars, lignesEl, blocs, peindre } = vCliquer;
+    const { view, chars, lignesEl, blocs, peindre, lieu, reste, tete } = vCliquer;
     const cscroll = mk('div', 'cscroll');
     const box = mk('div', 'clic' + (plusieurs ? ' etapes' : ''));
     const grp = jetons.map((j, i) => {
@@ -1386,34 +1580,90 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     for (const e of etapes) parEtape[e] = [];
     const parLigne = lines.map(() => []);
     jetons.forEach((j, i) => { if (j.e !== null) parEtape[j.e].push(i); parLigne[j.n].push(i); });
-    const fini = e => parEtape[e].every(i => faits.has(i));
-    const courante = () => { const e = etapes.find(x => !fini(x)); return e === undefined ? null : e; };
-    let cur = courante();
+    let cur = leconCommune();
     const garder = () => {
       if (faits.size) clicStore[pre.id] = [...faits]; else delete clicStore[pre.id];
       saveClic();
+    };
+    // Les mots écrits suivent la progression commune : une ligne finie dans un autre mode est écrite en entier ;
+    // une ligne entièrement écrite ici, mais défaite ailleurs, repart de zéro
+    const relire = () => {
+      lines.forEach((l, n) => {
+        if (etapeDe[n] === null || !parLigne[n].length) return;
+        if (finieLigne(n)) for (const i of parLigne[n]) faits.add(i);
+        else if (parLigne[n].every(i => faits.has(i))) for (const i of parLigne[n]) faits.delete(i);
+      });
+      garder();
     };
     let attente = null;
     const draw = (anim, attendre) => {
       clearTimeout(attente);
       attente = null;
       const avant = cur;
-      cur = courante();
+      cur = leconCommune();
       jetons.forEach((j, i) => {
         const fait = faits.has(i);
         grp[i].classList.toggle('fait', fait);
         grp[i].classList.toggle('actif', j.e === cur);
         for (let c = j.c0; c < j.c1; c++) chars[starts[j.n] + c].classList.toggle('ok', fait);
       });
-      const suite = peindre(cur, ligneFaite, anim, attendre && cur !== avant);
+      const suite = peindre(cur, ligneVue, anim, attendre && cur !== avant);
       box.classList.toggle('done', cur === null);
+      if (cadre) avance(cur === null ? etapes.length : etapes.indexOf(cur), etapes.length);
       return suite;
     };
-    const ligneFaite = n => parLigne[n].every(i => faits.has(i));
-    const montrerEtape = net => { if (cur !== null) montrer(blocs[cur] ? blocs[cur].el : lignesEl[lignesDe[cur][0]], true, net); };
-    const suivante = suite => {
-      if (!suite || cur === null) { montrerEtape(); return; }
-      attente = setTimeout(() => { attente = null; peindre(cur, ligneFaite, true); montrerEtape(); }, pause(box, suite));
+    // Le commentaire d'une ligne de la leçon en cours se lit avant qu'on l'écrive : il s'affiche quand le
+    // pointeur s'arrête sur la ligne ou sur son commentaire, ou, au toucher, sur la dernière ligne touchée ;
+    // il reste affiché dès qu'un de ses mots ou signes est écrit
+    let visee = null;
+    let vers = null;
+    let viseT = 0;
+    const ligneVue = n => n === visee || parLigne[n].some(i => faits.has(i));
+    const viser = (n, net) => {
+      if (n === vers && !net) return;
+      vers = n;
+      clearTimeout(viseT);
+      const go = () => { if (n !== visee) { visee = n; peindre(cur, ligneVue, true); } };
+      // un simple passage du pointeur n'ouvre rien : il faut s'arrêter un instant sur la ligne
+      if (net) go(); else viseT = setTimeout(go, 160);
+    };
+    const ligneSous = t => {
+      const el = t instanceof Element ? t.closest('.ln, .cmt') : null;
+      return el && lieu.has(el) ? lieu.get(el) : null;
+    };
+    box.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') viser(ligneSous(e.target)); });
+    box.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') viser(null); });
+    // La ligne en cours : la première de la leçon qui n'est pas entièrement écrite
+    const ligneCourante = () => {
+      if (cur === null) return null;
+      const L = lignesDe[cur];
+      const f = L.find(n => !parLigne[n].every(i => faits.has(i)));
+      return f === undefined ? L[0] : f;
+    };
+    // La fenêtre se place sur la ligne en cours, commentaire en tête, au tiers de sa hauteur ;
+    // au début d'une leçon qui a un bloc, sur ce bloc
+    const montrerEtape = net => {
+      if (cur === null) return;
+      const n = ligneCourante();
+      if (blocs[cur] && n === lignesDe[cur][0]) montrer(blocs[cur].el, true, net);
+      else suivre(tete(n), net);
+    };
+    // La leçon finie, la fenêtre passe à la suivante une fois écrits les commentaires affichés
+    const suivante = () => {
+      const r = reste();
+      if (!r || cur === null) { montrerEtape(); return; }
+      attente = setTimeout(() => { attente = null; peindre(cur, ligneVue, true); montrerEtape(); }, r);
+    };
+    // Une ligne finie, la fenêtre passe à la ligne en cours, même loin : on reste toujours sur la ligne qu'on écrit.
+    // Si la ligne qu'on vient de finir devait sortir de la fenêtre, on attend d'abord que son commentaire soit écrit,
+    // comme à la fin d'une leçon ; un nouveau clic y passe tout de suite
+    const guider = avantLigne => {
+      if (!cadre) return;
+      const a = tete(avantLigne).getBoundingClientRect().top;
+      const b = tete(ligneCourante()).getBoundingClientRect().top;
+      const r = b - a > cadre.clientHeight / 3 - 16 ? reste(avantLigne) : 0;
+      if (!r) { montrerEtape(); return; }
+      attente = setTimeout(() => { attente = null; montrerEtape(); }, r);
     };
     // Le mot s'écrit lettre après lettre : chacune passe du flou au net
     const lettres = i => { const j = jetons[i]; const out = []; for (let c = j.c0; c < j.c1; c++) out.push(chars[starts[j.n] + c]); return out; };
@@ -1426,46 +1676,275 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
     box.addEventListener('animationend', e => { if (e.target.classList.contains('ecrit')) e.target.classList.remove('ecrit'); });
     const ctrl = {
       box,
-      vide: () => !faits.size,
-      lire: () => [...faits],
-      remettre: v => { faits.clear(); for (const i of v) faits.add(i); chars.forEach(s => s && s.classList.remove('ecrit')); garder(); draw(false); montrerEtape(true); },
-      // Annuler efface le dernier mot ou signe écrit, au besoin dans l'étape précédente
-      reculer: () => {
-        const i = [...faits].pop();
-        lettres(i).forEach(s => s.classList.remove('ecrit'));
-        faits.delete(i);
-        garder();
-        const avant = cur;
-        draw(true);
-        if (cur !== avant) montrerEtape(); else montrer(grp[i]);
-      },
+      vide: () => !prog.liste.length && !faits.size,
+      vider: () => { toutEffacer(); draw(false); montrerEtape(true); },
     };
     codes.cliquer.push(ctrl);
+    prog.remises.push(() => { faits.clear(); chars.forEach(s => s && s.classList.remove('ecrit')); garder(); });
     box.addEventListener('click', e => {
+      // toucher une ligne, même hors de ses mots, y pose le curseur : son commentaire s'affiche
+      viser(ligneSous(e.target), true);
       const g = e.target.closest('.grp');
       if (!g) return;
       const i = Number(g.dataset.g);
       // seuls les mots et signes de l'étape en cours se cliquent
       if (jetons[i].e !== cur) return;
       actif = ctrl;
-      delete ctrl.sauve;
       const avant = cur;
+      const avantLigne = ligneCourante();
       const enAttente = attente !== null;
       // un second clic efface le mot
       if (faits.has(i)) { faits.delete(i); lettres(i).forEach(s => s.classList.remove('ecrit')); }
       else { faits.add(i); ecrire(i); }
       garder();
-      // la leçon est finie : la fenêtre passe à la suivante une fois le dernier commentaire lu
-      const suite = draw(true, true);
-      if (cur !== avant) suivante(suite); else if (enAttente) montrerEtape();
+      // la ligne entièrement écrite s'inscrit dans la progression commune ; un mot effacé l'en retire
+      const n = jetons[i].n;
+      mettre(n, parLigne[n].every(k => faits.has(k)));
+      // la leçon est finie : la fenêtre passe à la suivante une fois le dernier commentaire lu ;
+      // une ligne est finie : la fenêtre passe à la ligne en cours
+      draw(true, true);
+      if (cur !== avant) suivante(); else if (enAttente) montrerEtape(); else if (ligneCourante() !== avantLigne) guider(avantLigne);
     });
+    relire();
     draw(false);
-    if (cadre) surMode.push(m => { if (attente !== null) draw(false); if (m === 'cliquer') montrerEtape(true); });
+    // En changeant de mode, le curseur quitte le code
+    surMode.push(() => { clearTimeout(viseT); if (vers === null && visee === null) return; vers = visee = null; peindre(cur, ligneVue, false); });
+    // en revenant au mode Cliquer, on relit la progression commune
+    surMode.push(m => { if (m === 'cliquer') { relire(); draw(false); montrerEtape(true); } else if (attente !== null) draw(false); });
   }
 
-  // Le plan mène à une leçon : en Lire, à son titre ; en Écrire et Cliquer, à sa première ligne
+  // Dévoiler : chaque instruction élémentaire (une ligne) de la leçon en cours est cachée sous une bande adhésive ;
+  // son commentaire se lit avant ; on décolle la bande en tirant son coin plié, à gauche, à la vitesse qu'on veut
+  const vDevoiler = vue();
+  {
+    const { view, chars, lignesEl, blocs, peindre, lieu, tete } = vDevoiler;
+    const dscroll = mk('div', 'dscroll');
+    const box = mk('div', 'devoile' + (plusieurs ? ' etapes' : ''));
+    // sur téléphone, la prochaine bande se place à portée du pouce droit : à 66 % de la hauteur de la fenêtre
+    const telephone = matchMedia('(max-width: 600px)');
+    const POUCE = 0.66;
+    const hauteur = () => telephone.matches ? POUCE : 1 / 3;
+    box.append(view);
+    dscroll.append(box);
+    pre.after(dscroll);
+    // une bande et son coin plié sur chaque ligne d'une leçon ; on ne les voit que sur les lignes cachées
+    lines.forEach((l, n) => { if (etapeDe[n] !== null) lignesEl[n].append(mk('span', 'bande'), mk('span', 'pli')); });
+    // les instructions dévoilées sont les lignes finies de la progression commune ; pour les autres, où en est leur bande
+    const pele = {};
+    const ouverte = finieLigne;
+    let cur = leconCommune();
+    // la ligne en cours : la première de la leçon encore cachée
+    const ligneCourante = () => cur === null ? null : lignesDe[cur].find(n => !ouverte(n));
+    const lettres = n => { const out = []; for (let c = 0; c < lines[n].length; c++) out.push(chars[starts[n] + c]); return out; };
+    // la largeur d'une lettre : la bande se mesure en lettres, et suit la taille du texte
+    const largeur = () => { const s = chars[starts[0]]; const w = s ? s.getBoundingClientRect().width : 0; if (w) box.style.setProperty('--cw', w + 'px'); return w || 8; };
+    apresMiseEnPage.push(largeur);
+    // le défilement de côté du code : le cadre, ou, sur écran tactile, le code lui-même
+    const cote = () => cadre && getComputedStyle(cadre).overflowX === 'hidden' ? dscroll : cadre || dscroll;
+    // le bout de la bande d'une ligne, en lettres depuis le début de la ligne : la largeur visible de la fenêtre,
+    // et au moins un peu au-delà du bout du texte ; il ne dépend pas du défilement de côté
+    const boutBande = n => {
+      const ln = lignesEl[n];
+      const cw = largeur();
+      const r = ln.getBoundingClientRect();
+      const h = cote();
+      const l = lines[n].length;
+      const texte = l ? (chars[starts[n] + l - 1].getBoundingClientRect().right - r.left) / cw + 1 : 0;
+      const gauche = r.left - h.getBoundingClientRect().left + h.scrollLeft;
+      const visible = (h.clientWidth - gauche - 6) / cw;
+      return Math.min(r.width / cw, Math.max(texte, visible));
+    };
+    // chaque bande cachée s'arrête à son bout
+    const mesurer = () => {
+      if (!box.getClientRects().length) return;
+      const cw = largeur();
+      lines.forEach((l, n) => {
+        const ln = lignesEl[n];
+        if (!ln.hasAttribute('data-cache')) return;
+        ln.style.setProperty('--reste', Math.max(0, ln.getBoundingClientRect().width - boutBande(n) * cw) + 'px');
+      });
+    };
+    {
+      let t = 0;
+      addEventListener('resize', () => { clearTimeout(t); t = setTimeout(mesurer, 150); });
+    }
+    const poser = n => { const x = pele[n] || 0; lignesEl[n].style.setProperty('--x', x); lignesEl[n].toggleAttribute('data-pele', x > 0); };
+    let attente = null;
+    const draw = anim => {
+      cur = leconCommune();
+      lines.forEach((l, n) => {
+        if (etapeDe[n] === null) return;
+        const ok = ouverte(n);
+        for (const s of lettres(n)) s.classList.toggle('ok', ok);
+        const cache = cur !== null && etapeDe[n] === cur && !ok;
+        lignesEl[n].toggleAttribute('data-cache', cache);
+        lignesEl[n].toggleAttribute('aria-hidden', cache);
+        poser(n);
+      });
+      mesurer();
+      // les commentaires de la leçon en cours sont tous là, avant qu'on dévoile
+      peindre(cur, () => true, anim, false, true);
+      box.classList.toggle('done', cur === null);
+      if (cadre) avance(cur === null ? etapes.length : etapes.indexOf(cur), etapes.length);
+    };
+    // La fenêtre se place sur la prochaine bande : au tiers de sa hauteur, commentaire en tête ; sur téléphone, la
+    // bande elle-même à portée du pouce droit, un peu sous le milieu ; au début d'une leçon qui a un bloc, sur ce bloc
+    const montrerEtape = net => {
+      if (cur === null) return;
+      const n = ligneCourante();
+      if (blocs[cur] && n === lignesDe[cur][0]) montrer(blocs[cur].el, true, net);
+      else if (telephone.matches) suivre(lignesEl[n], net, POUCE);
+      else suivre(tete(n), net);
+    };
+    let tir = null;
+    // Une instruction dévoilée : la fenêtre passe à la prochaine bande ; si elle est loin, ou dans la leçon suivante,
+    // elle laisse d'abord un instant pour lire l'instruction ; elle ne bouge pas pendant qu'on tire une bande
+    const LIRE = 1200;
+    const apres = (n, avant, avantLigne, enAttente) => {
+      if (!cadre || tir) return;
+      if (cur === avant && ligneCourante() === avantLigne) { if (enAttente) montrerEtape(); return; }
+      if (enAttente || cur === null) { montrerEtape(); return; }
+      const loin = cur !== avant || tete(ligneCourante()).getBoundingClientRect().top - tete(n).getBoundingClientRect().top > cadre.clientHeight * hauteur() - 16;
+      if (!loin) { montrerEtape(); return; }
+      attente = setTimeout(() => { attente = null; if (!tir) montrerEtape(); }, LIRE);
+    };
+    const devoiler = n => {
+      if (cur === null || etapeDe[n] !== cur || ouverte(n)) return;
+      const avant = cur;
+      const avantLigne = ligneCourante();
+      const enAttente = attente !== null;
+      clearTimeout(attente);
+      attente = null;
+      mettre(n, true);
+      delete pele[n];
+      draw(true);
+      apres(n, avant, avantLigne, enAttente);
+    };
+    // Recoller la dernière ligne finie, dans quelque mode qu'elle l'ait été
+    const recoller = () => {
+      if (!prog.liste.length) return;
+      clearTimeout(attente);
+      attente = null;
+      const n = prog.liste[prog.liste.length - 1];
+      mettre(n, false);
+      pele[n] = 0;
+      draw(true);
+      montrerEtape();
+    };
+    // Sur téléphone, c'est en levant le doigt qu'on décide : lâchée au-delà de la moitié de la bande (sans avoir à
+    // dépasser le bord de l'écran), elle se détache toute seule ; lâchée en deçà, elle reste ; et rien ne glisse de
+    // côté pendant qu'on tire
+    const SEUIL = 0.5;
+    // Le seuil atteint, la bande se détache : elle file vers la droite et s'efface, puis l'instruction est dévoilée
+    const finir = n => {
+      const ln = lignesEl[n];
+      if (ln.hasAttribute('data-part')) return;
+      ln.setAttribute('data-part', '');
+      setTimeout(() => { ln.removeAttribute('data-part'); devoiler(n); }, calm ? 0 : 250);
+    };
+    // Tirer le coin plié : la bande se décolle à mesure, et reste où on la lâche ; c'est à l'utilisateur de la tirer
+    // jusqu'au bout (sur téléphone, jusqu'à son seuil) : alors seulement elle s'en va, et l'instruction est dévoilée
+    box.addEventListener('pointerdown', e => {
+      const pli = e.target.closest('.pli');
+      if (!pli || tir || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      const ln = pli.parentElement;
+      const n = lieu.get(ln);
+      if (n === undefined || !ln.hasAttribute('data-cache') || ln.hasAttribute('data-part')) return;
+      e.preventDefault();
+      // la fenêtre ne bouge plus sous le doigt
+      arreter();
+      clearTimeout(attente);
+      attente = null;
+      try { pli.setPointerCapture(e.pointerId); } catch (err) {}
+      const cw = largeur();
+      // l'écart entre le doigt et le coin : le coin suit le doigt sans sauter
+      const prise = e.clientX - (ln.getBoundingClientRect().left + (pele[n] || 0) * cw);
+      const fin = boutBande(n);
+      tir = { id: e.pointerId, n, pli, cw, prise, fin, seuil: fin - 0.15, x: e.clientX, defile: 0 };
+      if (telephone.matches) {
+        // le seuil : la moitié de la bande, et jamais au-delà du bord de l'écran
+        const h = cote();
+        const bord = (h.getBoundingClientRect().right - ln.getBoundingClientRect().left - 24) / cw;
+        tir.seuil = Math.min(fin * SEUIL, bord);
+        tir.tel = true;
+        // le code reste où il est, de côté, tant qu'on tire
+        const gauche = h.scrollLeft;
+        tir.h = h;
+        tir.verrou = () => { if (h.scrollLeft !== gauche) h.scrollLeft = gauche; };
+        h.addEventListener('scroll', tir.verrou, { passive: true });
+      }
+      ln.setAttribute('data-tire', '');
+      actif = ctrl;
+      desarmer();
+    });
+    const lacher = () => {
+      if (!tir) return;
+      cancelAnimationFrame(tir.defile);
+      if (tir.verrou) tir.h.removeEventListener('scroll', tir.verrou);
+      lignesEl[tir.n].removeAttribute('data-tire');
+      lignesEl[tir.n].removeAttribute('data-seuil');
+      try { tir.pli.releasePointerCapture(tir.id); } catch (err) {}
+      tir = null;
+    };
+    // le coin suit le doigt ; sur ordinateur, au bout de la bande, elle s'en va ; sur téléphone, rien ne se décide
+    // avant qu'on lève le doigt : au-delà du seuil, le coin grossit pour le signaler
+    const suivreDoigt = () => {
+      const n = tir.n;
+      const x = (tir.x - tir.prise - lignesEl[n].getBoundingClientRect().left) / tir.cw;
+      pele[n] = Math.max(0, Math.min(tir.fin, x));
+      poser(n);
+      if (tir.tel) { lignesEl[n].toggleAttribute('data-seuil', pele[n] >= tir.seuil); return false; }
+      if (pele[n] >= tir.seuil) { lacher(); devoiler(n); return true; }
+      return false;
+    };
+    // sur ordinateur, près du bord de la fenêtre, le code défile de côté pour qu'on puisse tirer jusqu'au bout
+    const defiler = () => {
+      if (!tir) return;
+      const h = cote();
+      const r = h.getBoundingClientRect();
+      const v = tir.x > r.right - 36 ? Math.min(14, (tir.x - (r.right - 36)) / 2) : tir.x < r.left + 36 ? -Math.min(14, ((r.left + 36) - tir.x) / 2) : 0;
+      const avant = h.scrollLeft;
+      if (v) h.scrollLeft += v;
+      if (h.scrollLeft === avant) { tir.defile = 0; return; }
+      if (suivreDoigt()) return;
+      tir.defile = requestAnimationFrame(defiler);
+    };
+    box.addEventListener('pointermove', e => {
+      if (!tir || e.pointerId !== tir.id) return;
+      tir.x = e.clientX;
+      if (suivreDoigt()) return;
+      if (!tir.verrou && !tir.defile) tir.defile = requestAnimationFrame(defiler);
+    });
+    box.addEventListener('pointerup', e => {
+      if (!tir || e.pointerId !== tir.id) return;
+      const { n, tel, seuil } = tir;
+      lacher();
+      // sur téléphone, c'est en levant le doigt qu'on décide : au-delà du seuil, la bande se détache ; en deçà, elle reste
+      if (tel && (pele[n] || 0) >= seuil) finir(n);
+    });
+    box.addEventListener('pointercancel', e => { if (tir && e.pointerId === tir.id) lacher(); });
+    const ctrl = {
+      box,
+      vide: () => !prog.liste.length && !Object.keys(pele).some(n => pele[n] > 0),
+      vider: () => { toutEffacer(); draw(false); montrerEtape(true); },
+      // au clavier, seulement en arrière : recoller la dernière bande ; pour dévoiler, il faut tirer soi-même
+      devoiler: sens => { if (sens < 0) recoller(); },
+    };
+    codes.devoiler.push(ctrl);
+    prog.remises.push(() => { for (const n in pele) delete pele[n]; });
+    largeur();
+    draw(false);
+    // en revenant au mode Dévoiler, on relit la progression commune
+    surMode.push(m => { if (m === 'devoiler') { draw(false); montrerEtape(true); } else if (attente !== null) { clearTimeout(attente); attente = null; } });
+  }
+
+  // Une fois les modèles en place, chaque commentaire se coupe à la taille du texte de son mode
+  for (const x of tous) x.remplir();
+
+  // Le plan mène à une leçon : en Lire, à son titre ; en Écrire, Cliquer et Dévoiler, à sa première ligne
   if (cadre) allerLecon = n => {
-    const v = document.body.classList.contains('writing') ? vEcrire : document.body.classList.contains('clicking') ? vCliquer : null;
+    const corps = document.body.classList;
+    const v = corps.contains('writing') ? vEcrire : corps.contains('clicking') ? vCliquer : corps.contains('revealing') ? vDevoiler : null;
     if (n === 0 || !lignesDe[n]) { cadre.scrollTo({ top: 0, left: 0 }); return; }
     const cible = !v ? pre.querySelector('.ancre[data-lecon="' + n + '"]') : v.blocs[n] && v.blocs[n].on ? v.blocs[n].el : v.lignesEl[lignesDe[n][0]];
     montrer(cible, true, true);
@@ -1473,13 +1952,13 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
 }
 
 const MKEY = 'pseudo-pb-mode';
-const MODES = ['lire', 'ecrire', 'cliquer'];
+const MODES = ['lire', 'ecrire', 'cliquer', 'devoiler'];
 const modeBtns = [...document.querySelectorAll('.mode:not(.outils) button')];
 const modeEl = document.querySelector('.mode:not(.outils)');
 const outilsEl = document.querySelector('.outils');
 const thumb = modeEl.querySelector('.thumb');
 // Effacer demande confirmation : au premier clic, ses lettres passent au rouge ; au second, tout s'efface.
-// Annuler retire la confirmation, tout comme un autre mode, une saisie ou un clic ailleurs
+// Un autre mode, une saisie ou un clic ailleurs retire la confirmation
 const effacerBtn = outilsEl.querySelector('[data-outil=effacer]');
 const armer = () => { effacerBtn.classList.add('arme'); effacerBtn.setAttribute('aria-label', 'Confirmer : tout effacer'); };
 const desarmer = () => { effacerBtn.classList.remove('arme'); effacerBtn.removeAttribute('aria-label'); };
@@ -1499,10 +1978,13 @@ const setMode = m => {
   placeThumb();
   document.body.classList.toggle('writing', m === 'ecrire');
   document.body.classList.toggle('clicking', m === 'cliquer');
+  document.body.classList.toggle('revealing', m === 'devoiler');
+  // hors du mode Écrire, le champ de saisie caché lâche le clavier
+  if (m !== 'ecrire' && document.activeElement && document.activeElement.tagName === 'TEXTAREA') document.activeElement.blur();
   for (const b of modeBtns) b.setAttribute('aria-pressed', String(b.dataset.mode === m));
   try { localStorage.setItem(MKEY, m); } catch (e) {}
   desarmer();
-  // l'étude de cas descend à la leçon en cours du mode choisi
+  // l'étude de cas descend à la ligne en cours du mode choisi
   requestAnimationFrame(() => { for (const f of surMode) f(m); });
 };
 let drag = null;
@@ -1515,7 +1997,24 @@ for (const b of modeBtns) b.addEventListener('click', e => {
     return;
   }
   suppressClick = false;
+  // à la souris ou au doigt, le bouton ne garde pas le clavier : Espace et Entrée servent au code
+  if (e.detail) b.blur();
   setMode(b.dataset.mode);
+});
+// Dévoiler, au clavier : ↑, ← ou le retour arrière recollent la dernière ligne finie ; pour dévoiler, il faut tirer soi-même
+const pasDevoiler = sens => {
+  const c = cible();
+  if (!c) return;
+  desarmer();
+  actif = c;
+  c.devoiler(sens);
+};
+document.addEventListener('keydown', e => {
+  if (!document.body.classList.contains('revealing') || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  if (e.target.closest && e.target.closest('textarea, input, select')) return;
+  if (!['ArrowUp', 'ArrowLeft', 'Backspace'].includes(e.key)) return;
+  e.preventDefault();
+  pasDevoiler(-1);
 });
 modeEl.addEventListener('pointerdown', e => {
   if (e.button !== 0 || e.isPrimary === false || drag) return;
@@ -1569,11 +2068,11 @@ let mode0 = 'lire';
 try { mode0 = localStorage.getItem(MKEY) || 'lire'; } catch (e) {}
 setMode(mode0);
 
-// Sur ordinateur, « Lire | Écrire | Cliquer » est centré en bas de l'écran, avec Annuler et Effacer en modes Écrire et Cliquer ;
-// sur téléphone, il reste en bas à gauche et s'allonge vers la droite, Annuler et Effacer 8 px à sa droite
+// Sur ordinateur, « Lire | Écrire | Cliquer » est centré en bas de l'écran, avec Effacer en modes Écrire et Cliquer ;
+// sur téléphone, il reste en bas à gauche et s'allonge vers la droite, Effacer 8 px à sa droite
 const narrow = matchMedia('(max-width: 600px)');
 const placeMode = () => {
-  const avecOutils = document.body.classList.contains('writing') || document.body.classList.contains('clicking');
+  const avecOutils = ['writing', 'clicking', 'revealing'].some(c => document.body.classList.contains(c));
   const mw = modeEl.getBoundingClientRect().width;
   if (narrow.matches) {
     modeEl.style.left = '';
@@ -1591,10 +2090,11 @@ if (document.fonts) document.fonts.ready.then(() => { placeThumb(); placeMode();
 // la police peut arriver après coup et changer la largeur des boutons : la pastille et le centrage suivent
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => { placeThumb(); placeMode(); }); ro.observe(modeEl); ro.observe(outilsEl); }
 
-// Annuler et Effacer : sur le code qu'on vient d'utiliser s'il est à l'écran, sinon sur le plus visible
+// Effacer : sur le code qu'on vient d'utiliser s'il est à l'écran, sinon sur le plus visible
 const visible = el => { const r = el.getBoundingClientRect(); return r.width ? Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) : 0; };
 const cible = () => {
-  const liste = document.body.classList.contains('writing') ? codes.ecrire : document.body.classList.contains('clicking') ? codes.cliquer : [];
+  const corps = document.body.classList;
+  const liste = corps.contains('writing') ? codes.ecrire : corps.contains('clicking') ? codes.cliquer : corps.contains('revealing') ? codes.devoiler : [];
   if (actif && liste.includes(actif) && visible(actif.box)) return actif;
   let best = null;
   for (const c of liste) if (visible(c.box) > (best ? visible(best.box) : 0)) best = c;
@@ -1611,23 +2111,24 @@ outilsEl.addEventListener('click', e => {
   desarmer();
   const c = cible();
   if (!c) return;
-  if (b.dataset.outil === 'annuler') {
-    // pendant la confirmation, Annuler ne fait que la retirer ; juste après Effacer, il remet tout
-    if (arme) return;
-    if (c.sauve !== undefined) { c.remettre(c.sauve); delete c.sauve; }
-    else if (!c.vide()) c.reculer();
-  } else if (!arme) {
-    if (!c.vide()) armer();
-  } else if (!c.vide()) {
-    c.sauve = c.lire();
-    c.remettre(Array.isArray(c.sauve) ? [] : {});
-  }
+  // premier clic : la confirmation ; second clic : tout s'efface
+  if (!arme) { if (!c.vide()) armer(); }
+  else if (!c.vide()) c.vider();
   actif = c;
   if (avantOutil && avantOutil.tagName === 'TEXTAREA' && c.box.contains(avantOutil)) avantOutil.focus({ preventScroll: true });
 });
 // la pastille ne s'anime qu'une fois en place, pas au chargement
 requestAnimationFrame(() => requestAnimationFrame(() => modeEl.classList.add('prete')));
 
+// Une adresse en #lecon-n ouvre la leçon n dans la fenêtre, une fois le mode en place
+const aller = () => {
+  const m = /^#lecon-(\d+)$/.exec(location.hash);
+  if (m && allerLecon) allerLecon(Number(m[1]));
+};
+addEventListener('hashchange', aller);
+requestAnimationFrame(() => requestAnimationFrame(aller));
+
+// ===== Propre au cours : copier un code, le plan, les grilles =====
 const copy = async btn => {
   const pre = document.getElementById(btn.dataset.for);
   try {
