@@ -310,7 +310,8 @@ body{background:#fff}
    Étiquettes : gris #999, italique, 15,5 px (14,5 px sur téléphone), au-dessus de la ligne qu'elles lisent, coupées à la largeur de la colonne
    Mode Lire : les connecteurs logiques (pourtant, mais, donc, car, or, si, alors, ainsi, puisque, au contraire, dans la mesure où) en violet
    Mode Écrire : ' vaut pour ’, " pour « et », - pour —, une espace pour l'espace insécable, une capitale sans accent pour une capitale accentuée
-   Mémoire du navigateur : propre à cette étude de cas (clés probleme-cas-…), le mode choisi restant commun aux études de cas */
+   Mémoire du navigateur : propre à cette étude de cas (clés probleme-cas-…), le mode choisi restant commun aux études de cas
+   Sur téléphone (sous 600 px) : pas de fenêtre macOS (ni barre de titre, ni pastilles, ni jauge, ni coins arrondis, ni ombre) ; le texte occupe toute la hauteur de l'écran, sous la zone réservée du haut, et défile derrière la barre des modes, avec 84 px de marge en bas pour que la dernière ligne passe au-dessus */
 .cas .doc.code{background:#ffffff}
 .cas pre[data-lang=algo],.cas .write,.cas .clic,.cas .devoile{font:17px/1.65 "PT Serif",Georgia,serif;color:#2b2b2b}
 .cas pre[data-lang=algo]{white-space:pre-wrap}
@@ -325,6 +326,8 @@ body{background:#fff}
 .cas pre .lc.vide{min-height:1.65em}
 .cas pre .lcm,.cas .cmt .cin{color:#999;font-style:italic;font-size:15.5px}
 @media(max-width:600px){.cas pre[data-lang=algo],.cas .write,.cas .clic,.cas .devoile{font-size:16px}.cas pre .lcm,.cas .cmt .cin{font-size:14.5px}}
+/* Sur téléphone : pas de fenêtre macOS, le texte prend toute la hauteur de l'écran */
+@media(max-width:600px){.cas{padding:0}html:not(.web) .cas{padding-top:env(safe-area-inset-top)}.cas .win{max-width:none;height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));border-radius:0;box-shadow:none}.cas .tb{display:none}.cas .doc.code pre,.cas .doc.code .wview{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
