@@ -311,7 +311,7 @@ body{background:#fff}
    Mode Lire : les connecteurs logiques (pourtant, mais, donc, car, or, si, alors, ainsi, puisque, au contraire, dans la mesure où) en violet
    Mode Écrire : ' vaut pour ’, " pour « et », - pour —, une espace pour l'espace insécable, une capitale sans accent pour une capitale accentuée
    Mémoire du navigateur : propre à cette étude de cas (clés probleme-cas-…), le mode choisi restant commun aux études de cas
-   Sur téléphone (sous 600 px) : pas de fenêtre macOS (ni barre de titre, ni pastilles, ni jauge, ni coins arrondis, ni ombre) ; le texte occupe toute la hauteur de l'écran, du haut au bas : il défile derrière l'heure et la batterie, en haut, et derrière la barre des modes, en bas ; en haut du texte, la zone réservée du haut et 184 px de marge, sous le fondu, pour que la première ligne commence sous l'heure ; en bas, 84 px de marge et la zone réservée du bas, pour que la dernière ligne passe au-dessus de la barre ; la fenêtre place les lignes dans la partie visible, sous la zone réservée du haut ; en mode Dévoiler, la prochaine bande reste à portée du pouce, à la hauteur où la plaçait la fenêtre macOS : à 66 % de son ancien cadre, qui commençait sous sa barre de titre de 30 px et finissait avec elle ; cette fenêtre commençait 12 px sous la zone réservée du haut (sous le haut de l'écran, hors de GitHub) et mesurait 100dvh − 74 px − la zone réservée du bas
+   Sur téléphone (sous 600 px) : pas de fenêtre macOS (ni barre de titre, ni pastilles, ni jauge, ni coins arrondis, ni ombre) ; le texte occupe toute la hauteur de l'écran, du haut au bas : il défile derrière l'heure et la batterie, en haut, et derrière la barre des modes, en bas ; en haut du texte, la zone réservée du haut et 184 px de marge, sous le fondu, pour que la première ligne commence sous l'heure ; en bas, 84 px de marge et la zone réservée du bas, pour que la dernière ligne passe au-dessus de la barre ; la fenêtre place les lignes dans la partie visible, sous la zone réservée du haut ; en mode Dévoiler, la prochaine bande reste à portée du pouce, 20 px au-dessus de la hauteur où la plaçait la fenêtre macOS, à 66 % de son ancien cadre, qui commençait sous sa barre de titre de 30 px et finissait avec elle ; cette fenêtre commençait 12 px sous la zone réservée du haut (sous le haut de l'écran, hors de GitHub) et mesurait 100dvh − 74 px − la zone réservée du bas
    En haut, sur téléphone : un fondu vers le blanc de la page, fixe, haut de la zone réservée du haut + 180 px ; blanc plein sur les 70 premiers % de la zone (derrière l'heure et la batterie), puis de plus en plus transparent ; le texte y disparaît en défilant ; il ne touche pas la première ligne au repos */
 .cas .doc.code{background:#ffffff}
 .cas pre[data-lang=algo],.cas .write,.cas .clic,.cas .devoile{font:17px/1.65 "PT Serif",Georgia,serif;color:#2b2b2b}
@@ -1308,7 +1308,8 @@ for (const pre of document.querySelectorAll('pre[data-lang=algo]')) {
       const f = repere.getBoundingClientRect();
       const haut0 = f.top + 30;
       const bas0 = Math.min(f.bottom, ecran);
-      const y = haut0 + (bas0 - haut0) * POUCE;
+      // puis 20 px plus haut, un peu plus près du pouce
+      const y = haut0 + (bas0 - haut0) * POUCE - 20;
       return bas > s.top ? (y - s.top) / (bas - s.top) : POUCE;
     };
     box.append(view);
