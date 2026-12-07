@@ -10,7 +10,7 @@
 <style>
 /* VOICE everyday, playful but precise
    IDEA a code listing covered with paper price labels you peel off one by one
-   PICTURE the hello.cpp editor, every token hidden under a handwritten sticker
+   PICTURE a bare code block (no file tab, no line numbers), every token hidden under a handwritten sticker
    COLOUR white or night ground, OLED black editor (#000), label yellow / pink / mint / sky, flat: no fold, shadow or sheen, each label slightly tilted
    TYPE JetBrains Mono for code and title, Kalam for the handwritten problems, Inter for text
    LAYOUT editor full width, the two buttons just below it, terminal and log side by side below; stacked on phone */
@@ -40,12 +40,8 @@ h1{font:700 clamp(28px,4.4vw,46px)/1.05 "JetBrains Mono",ui-monospace,monospace;
 <div class="wrap">
 <style>
 .ed{background:var(--ed);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.2),0 18px 40px -18px rgba(0,0,0,.45)}
-.tab{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#101217;color:#c9ccd6;font:400 14px "JetBrains Mono",monospace;border-bottom:1px solid #23262e}
-.tab span{background:var(--ed);padding:5px 12px;border-radius:7px 7px 0 0;margin-bottom:-11px;border:1px solid #23262e;border-bottom:0}
-.hint{margin-left:auto;font:400 13px Inter,sans-serif;color:#8a8fa0}
 .code{padding:clamp(16px,3vw,30px) clamp(10px,3vw,30px) clamp(20px,3vw,34px);font:400 clamp(15px,1.8vw,19px)/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea}
-.ln{display:grid;grid-template-columns:2.5ch minmax(0,1fr);gap:clamp(10px,2vw,20px);align-items:start;padding:4px 0;min-height:2.2em}
-.no{color:#555a68;text-align:right;user-select:none;padding-top:.35em}
+.ln{padding:4px 0;min-height:2.2em}
 .tk{display:flex;flex-wrap:wrap;align-items:center;row-gap:10px}
 .tk.in{padding-left:4ch}
 .sp{white-space:pre}
@@ -60,10 +56,9 @@ h1{font:700 clamp(28px,4.4vw,46px)/1.05 "JetBrains Mono",ui-monospace,monospace;
 .lbl{position:relative;max-width:min(232px,72vw);padding:7px 14px 9px 12px;border:0;border-radius:3px;background:var(--c);color:#17181c;font:400 16px/1.2 Kalam,"Comic Sans MS",cursive;text-align:left;cursor:grab;transform:rotate(var(--r));touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .lbl.lift{cursor:grabbing;z-index:4}
 .lbl.fly{position:absolute;left:0;top:0;z-index:6;pointer-events:none}
-@media(max-width:600px){.hint{display:none}.tk.in{padding-left:2ch}.lbl{font-size:15px}}
+@media(max-width:600px){.tk.in{padding-left:2ch}.lbl{font-size:15px}}
 </style>
   <div class="ed">
-    <div class="tab"><span>hello.cpp</span><em class="hint">Cliquez sur une étiquette ou faites-la glisser pour la décoller</em></div>
     <div class="code" id="code" aria-live="polite"></div>
   </div>
   <div class="top">
@@ -147,7 +142,7 @@ let done=0;
 
 function render(){
   let n=0;
-  code.innerHTML=L.map((l,li)=>`<div class="ln"><span class="no">${li+1}</span><div class="tk${l.i?" in":""}">${l.k.map(t=>{
+  code.innerHTML=L.map(l=>`<div class="ln"><div class="tk${l.i?" in":""}">${l.k.map(t=>{
     if(typeof t==="string")return `<span class="sp">${t}</span>`;
     const i=n++,r=(((i*37)%7)-3)*0.7;
     return `<span class="slot"><code class="t ${t.s}">${esc(t.c)}</code><button type="button" class="lbl" data-i="${i}" style="--r:${r}deg;--c:${COL[i%COL.length]}" aria-label="Décoller l'étiquette : ${esc(t.q)}">${esc(t.q)}</button></span>`;
