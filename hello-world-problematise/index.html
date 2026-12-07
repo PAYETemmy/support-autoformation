@@ -11,10 +11,10 @@
 /* VOICE everyday, playful but precise
    IDEA a code listing covered with paper price labels you peel off one by one
    PICTURE the hello.cpp editor, every token hidden under a handwritten sticker
-   COLOUR white or night ground, charcoal editor, label yellow / pink / mint / sky
+   COLOUR white or night ground, OLED black editor (#000), label yellow / pink / mint / sky, flat: no fold, tilt, shadow or sheen
    TYPE JetBrains Mono for code and title, Kalam for the handwritten problems, Inter for text
    LAYOUT editor full width, the two buttons just below it, terminal and log side by side below; stacked on phone */
-:root{color-scheme:dark;--bg:#000000;--ink:#ececef;--mut:#9a9eab;--line:#26282f;--ed:#17191f;--yl:#ffd84a}
+:root{color-scheme:dark;--bg:#000000;--ink:#ececef;--mut:#9a9eab;--line:#26282f;--ed:#000000;--yl:#ffd84a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -57,12 +57,8 @@ h1{font:700 clamp(28px,4.4vw,46px)/1.05 "JetBrains Mono",ui-monospace,monospace;
 .open .t{animation:shine 1.2s ease}
 @keyframes shine{0%{background:rgba(255,216,74,.45)}100%{background:transparent}}
 .pp{color:#ff7a90}.kw{color:#7aa2ff}.st{color:#9ee493}.nu{color:#ffb86b}.op{color:#e6e6ea}.pu{color:#b9bcc7}.fn{color:#ffd84a}.ns{color:#8fd3ff}
-.lbl{position:relative;max-width:min(232px,72vw);padding:7px 14px 9px 12px;border:0;border-radius:3px;background:var(--c);color:#17181c;font:400 16px/1.2 Kalam,"Comic Sans MS",cursive;text-align:left;cursor:grab;transform:rotate(var(--r));touch-action:pan-y;user-select:none;-webkit-user-select:none;
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 1px 0 rgba(0,0,0,.25),0 4px 10px -2px rgba(0,0,0,.4);
-  background-image:linear-gradient(170deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%);transition:box-shadow .2s ease}
-.lbl::after{content:"";position:absolute;right:0;bottom:0;width:15px;height:15px;background:linear-gradient(to top left,var(--ed) 50%,rgba(255,255,255,.78) 50%);border-radius:0 0 3px 0;filter:drop-shadow(-1px -1px 1px rgba(0,0,0,.25));transition:width .2s ease,height .2s ease}
-.lbl:hover::after,.lbl.lift::after{width:24px;height:24px}
-.lbl.lift{cursor:grabbing;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 14px 22px -6px rgba(0,0,0,.55);z-index:4}
+.lbl{position:relative;max-width:min(232px,72vw);padding:7px 14px 9px 12px;border:0;border-radius:3px;background:var(--c);color:#17181c;font:400 16px/1.2 Kalam,"Comic Sans MS",cursive;text-align:left;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lbl.lift{cursor:grabbing;z-index:4}
 .lbl.fly{position:absolute;left:0;top:0;z-index:6;pointer-events:none}
 @media(max-width:600px){.hint{display:none}.tk.in{padding-left:2ch}.lbl{font-size:15px}}
 </style>
@@ -89,7 +85,7 @@ h2{font:700 21px/1.2 "JetBrains Mono",monospace;margin:0 0 12px}
 .log{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .log li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
 .log .q{font:400 17px/1.25 Kalam,cursive}
-.log code{font:700 15px "JetBrains Mono",monospace;background:var(--ed);color:#ffd84a;padding:2px 7px;border-radius:5px;white-space:pre}
+.log code{font:700 15px "JetBrains Mono",monospace;background:#17191f;color:#ffd84a;padding:2px 7px;border-radius:5px;white-space:pre}
 .log .e{display:block;color:var(--mut);font-size:15px;margin-top:4px}
 .log .empty{display:block;color:var(--mut);font-size:15px}
 @media(max-width:760px){.low{grid-template-columns:minmax(0,1fr)}}
@@ -153,8 +149,8 @@ function render(){
   let n=0;
   code.innerHTML=L.map((l,li)=>`<div class="ln"><span class="no">${li+1}</span><div class="tk${l.i?" in":""}">${l.k.map(t=>{
     if(typeof t==="string")return `<span class="sp">${t}</span>`;
-    const i=n++,r=(((i*37)%7)-3)*0.7;
-    return `<span class="slot"><code class="t ${t.s}">${esc(t.c)}</code><button type="button" class="lbl" data-i="${i}" style="--r:${r}deg;--c:${COL[i%COL.length]}" aria-label="Décoller l'étiquette : ${esc(t.q)}">${esc(t.q)}</button></span>`;
+    const i=n++;
+    return `<span class="slot"><code class="t ${t.s}">${esc(t.c)}</code><button type="button" class="lbl" data-i="${i}" style="--c:${COL[i%COL.length]}" aria-label="Décoller l'étiquette : ${esc(t.q)}">${esc(t.q)}</button></span>`;
   }).join("")}</div></div>`).join("");
   done=0;
   log.innerHTML=`<li><span class="empty">Aucun pour l'instant. Chaque étiquette décollée vient s'inscrire ici, avec sa réponse.</span></li>`;
@@ -194,9 +190,9 @@ function peel(s,dir){
   slot.addEventListener("transitionend",clear,{once:true});setTimeout(clear,700);
   const start=from==="none"?"rotate(0deg)":from;
   s.animate([
-    {transform:start,opacity:1,boxShadow:"0 4px 10px -2px rgba(0,0,0,.4)"},
-    {transform:`${start} translate(${dir*14}px,-18px) rotate(${dir*-6}deg) scale(1.04)`,opacity:1,boxShadow:"0 22px 28px -8px rgba(0,0,0,.6)",offset:.35},
-    {transform:`translate(${dir*150}px,-90px) rotate(${dir*32}deg) scale(.8)`,opacity:0,boxShadow:"0 30px 30px -10px rgba(0,0,0,0)"}
+    {transform:start,opacity:1},
+    {transform:`${start} translate(${dir*14}px,-18px) rotate(${dir*-6}deg) scale(1.04)`,opacity:1,offset:.35},
+    {transform:`translate(${dir*150}px,-90px) rotate(${dir*32}deg) scale(.8)`,opacity:0}
   ],{duration:620,easing:"cubic-bezier(.35,0,.6,1)",fill:"forwards"}).onfinish=()=>s.remove();
 }
 
@@ -211,7 +207,7 @@ code.addEventListener("pointermove",e=>{
   if(!drag||e.pointerId!==drag.id)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y,d=Math.hypot(dx,dy);
   drag.m=Math.max(drag.m,d);
-  drag.s.style.transform=`translate(${dx*.45}px,${dy*.45}px) rotate(calc(var(--r) + ${dx*.08}deg))`;
+  drag.s.style.transform=`translate(${dx*.45}px,${dy*.45}px) rotate(${dx*.08}deg)`;
   if(d>80){const s=drag.s;drag=null;peel(s,Math.sign(dx)||1)}
 });
 const end=e=>{
