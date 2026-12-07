@@ -13,7 +13,7 @@
    PICTURE a bare code block (no file tab, no line numbers), every token hidden under a handwritten sticker
    COLOUR white or night ground, OLED black editor (#000) with a soft yellow / pink / mint / sky glow around the labels (repeated down the editor; on phone one glow per label, gone once it is peeled), fading out before the edges, label yellow / pink / mint / sky, flat: no fold, shadow or sheen, each label slightly tilted; scrollbar OLED black track, dark grey thumb
    TYPE JetBrains Mono for code and title, Kalam for the handwritten problems, Inter for text
-   LAYOUT editor full width, labels as one block centred in it (lines keep their left alignment), the two buttons just below it, centred, terminal and log side by side below; stacked on phone */
+   LAYOUT editor full width, labels as one block centred in it (lines keep their left alignment), the two buttons just below it, centred */
 :root{color-scheme:dark;--bg:#000000;--ink:#ececef;--mut:#9a9eab;--line:#26282f;--ed:#000000;--yl:#ffd84a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -96,32 +96,6 @@ h1{font:700 clamp(28px,4.4vw,46px)/1.05 "JetBrains Mono",ui-monospace,monospace;
 </div>
 </section>
 
-<style>
-.low{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(16px,3vw,32px);padding-top:0}
-.term{background:#0b0c0f;color:#d8dee9;border-radius:12px;padding:18px 20px;font:400 15px/1.7 "JetBrains Mono",monospace;align-self:start;min-height:150px}
-.term .p{color:var(--yl)}.term .err{color:#ff7a90}.term .ok{color:#9ee493}
-.term .out{display:block;font-size:22px;font-weight:700;color:#fff;margin-top:4px;animation:rise .5s ease}
-@keyframes rise{from{opacity:0;transform:translateY(6px)}}
-h2{font:700 21px/1.2 "JetBrains Mono",monospace;margin:0 0 12px}
-.log{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.log li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
-.log .q{font:400 17px/1.25 Kalam,cursive}
-.log code{font:700 15px "JetBrains Mono",monospace;background:#17191f;color:#ffd84a;padding:2px 7px;border-radius:5px;white-space:pre}
-.log .e{display:block;color:var(--mut);font-size:15px;margin-top:4px}
-.log .empty{display:block;color:var(--mut);font-size:15px}
-@media(max-width:760px){.low{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.log li{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band low wrap">
-  <div>
-    <h2>Compilation</h2>
-    <div class="term" id="term"></div>
-  </div>
-  <div>
-    <h2>Problèmes résolus</h2>
-    <ol class="log" id="log"></ol>
-  </div>
-</section>
 
 <script>
 {
@@ -160,11 +134,8 @@ const L=[
 ];
 const COL=["#ffd84a","#ff9ec7","#9be7c4","#a9c8ff"];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const T=[];L.forEach(l=>l.k.forEach(t=>{if(typeof t==="object")T.push(t)}));
-const total=T.length;
-const code=document.getElementById("code"),log=document.getElementById("log"),term=document.getElementById("term");
+const code=document.getElementById("code");
 const still=matchMedia("(prefers-reduced-motion: reduce)");
-let done=0;
 
 function render(){
   let n=0;
@@ -174,9 +145,6 @@ function render(){
     return `<span class="slot" style="--c:${COL[i%COL.length]}"><code class="t ${t.s}">${esc(t.c)}</code><button type="button" class="lbl" data-i="${i}" style="--r:${r}deg;--c:${COL[i%COL.length]}" aria-label="Décoller l'étiquette : ${esc(t.q)}">${esc(t.q)}</button></span>`;
   }).join("")}</div></div>`).join("")+`</div>`;
   centre();
-  done=0;
-  log.innerHTML=`<li><span class="empty">Aucun pour l'instant. Chaque étiquette décollée vient s'inscrire ici, avec sa réponse.</span></li>`;
-  upd();
 }
 
 // Centre le bloc d'étiquettes : on mesure la ligne la plus large, on fige cette largeur, puis on centre ce qui se voit.
@@ -203,28 +171,11 @@ let rz=0;
 addEventListener("resize",()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(centre)});
 if(document.fonts)document.fonts.ready.then(centre);
 
-function upd(){
-  const left=total-done;
-  if(left>0){
-    term.innerHTML=`<span class="p">$</span> g++ hello.cpp -o hello<br><span class="err">hello.cpp : ${left} problème${left>1?"s":""} non résolu${left>1?"s":""}</span>`;
-  }else{
-    term.innerHTML=`<span class="p">$</span> g++ hello.cpp -o hello<br><span class="p">$</span> ./hello<span class="out">Hello, World!</span><span class="ok">Plus aucun problème : il ne reste que du code.</span>`;
-  }
-}
-
-function addLog(t){
-  if(done===1)log.innerHTML="";
-  const li=document.createElement("li");
-  li.innerHTML=`<span class="q">${esc(t.q)}</span><span><code>${esc(t.c)}</code><span class="e">${esc(t.e)}</span></span>`;
-  log.prepend(li);
-}
-
 function peel(s,dir){
   if(s.dataset.off)return;
   s.dataset.off="1";
-  const slot=s.parentElement,tok=slot.firstElementChild,t=T[+s.dataset.i];
+  const slot=s.parentElement,tok=slot.firstElementChild;
   const from=getComputedStyle(s).transform;
-  done++;addLog(t);upd();
   if(still.matches){s.remove();slot.classList.add("open");return}
   slot.style.width=slot.offsetWidth+"px";slot.style.height=slot.offsetHeight+"px";
   s.style.width=s.offsetWidth+"px";
