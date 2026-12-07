@@ -13,7 +13,7 @@
    PICTURE a bare code block (no file tab, no line numbers), every token hidden under a handwritten sticker
    COLOUR white or night ground, OLED black editor (#000) with a soft yellow / pink / mint / sky glow around the labels (repeated down the editor; on phone one glow per label, gone once it is peeled), fading out before the edges, label yellow / pink / mint / sky, flat: no fold, shadow or sheen, each label slightly tilted; scrollbar OLED black track, dark grey thumb
    TYPE JetBrains Mono for code and title, Kalam for the handwritten problems, Inter for text
-   LAYOUT editor full width, labels as one block centred in it (lines keep their left alignment), the two buttons just below it, terminal and log side by side below; stacked on phone */
+   LAYOUT editor full width, labels as one block centred in it (lines keep their left alignment), the two buttons just below it, centred, terminal and log side by side below; stacked on phone */
 :root{color-scheme:dark;--bg:#000000;--ink:#ececef;--mut:#9a9eab;--line:#26282f;--ed:#000000;--yl:#ffd84a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -31,10 +31,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-s
 <body>
 
 <style>
-.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px;margin-top:22px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:18px 32px;margin-top:22px}
 h1{font:700 clamp(28px,4.4vw,46px)/1.05 "JetBrains Mono",ui-monospace,monospace;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
 .intro{margin:0;max-width:60ch;color:var(--mut)}
-.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
 .btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
 .btn.pri{background:var(--yl);border-color:var(--yl);color:#121316}
 .btn:hover{filter:brightness(1.06)}
