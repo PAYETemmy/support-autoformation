@@ -47,10 +47,10 @@ h1{font:700 clamp(28px,4.4vw,46px)/1.05 "JetBrains Mono",ui-monospace,monospace;
 /* Halo : lueurs aux couleurs des étiquettes, en motif répété tous les 560 px de hauteur, fondu vers les quatre bords */
 .ed::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(ellipse 46% 210px at 20% 160px,rgba(255,216,74,.133),rgba(255,216,74,.047) 45%,transparent 75%),
-    radial-gradient(ellipse 46% 210px at 80% 170px,rgba(255,158,199,.125),rgba(255,158,199,.043) 45%,transparent 75%),
-    radial-gradient(ellipse 46% 210px at 24% 395px,rgba(155,231,196,.109),rgba(155,231,196,.039) 45%,transparent 75%),
-    radial-gradient(ellipse 46% 210px at 78% 400px,rgba(169,200,255,.125),rgba(169,200,255,.043) 45%,transparent 75%);
+    radial-gradient(ellipse 46% 210px at 20% 160px,rgba(255,216,74,.106),rgba(255,216,74,.038) 45%,transparent 75%),
+    radial-gradient(ellipse 46% 210px at 80% 170px,rgba(255,158,199,.1),rgba(255,158,199,.034) 45%,transparent 75%),
+    radial-gradient(ellipse 46% 210px at 24% 395px,rgba(155,231,196,.087),rgba(155,231,196,.031) 45%,transparent 75%),
+    radial-gradient(ellipse 46% 210px at 78% 400px,rgba(169,200,255,.1),rgba(169,200,255,.034) 45%,transparent 75%);
   background-size:100% 560px;background-repeat:repeat-y;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 60px,#000 calc(100% - 60px),transparent);
   -webkit-mask-composite:source-in;
@@ -59,10 +59,10 @@ h1{font:700 clamp(28px,4.4vw,46px)/1.05 "JetBrains Mono",ui-monospace,monospace;
 /* Téléphone : les étiquettes forment une colonne qui cache le centre, donc les lueurs viennent des marges */
 @media(max-width:600px){.ed::before{
   background:
-    radial-gradient(ellipse 55% 200px at 6% 150px,rgba(255,216,74,.164),rgba(255,216,74,.058) 45%,transparent 75%),
-    radial-gradient(ellipse 55% 200px at 94% 160px,rgba(255,158,199,.156),rgba(255,158,199,.055) 45%,transparent 75%),
-    radial-gradient(ellipse 55% 200px at 8% 405px,rgba(155,231,196,.14),rgba(155,231,196,.051) 45%,transparent 75%),
-    radial-gradient(ellipse 55% 200px at 92% 410px,rgba(169,200,255,.156),rgba(169,200,255,.055) 45%,transparent 75%);
+    radial-gradient(ellipse 55% 200px at 6% 150px,rgba(255,216,74,.131),rgba(255,216,74,.046) 45%,transparent 75%),
+    radial-gradient(ellipse 55% 200px at 94% 160px,rgba(255,158,199,.125),rgba(255,158,199,.044) 45%,transparent 75%),
+    radial-gradient(ellipse 55% 200px at 8% 405px,rgba(155,231,196,.112),rgba(155,231,196,.041) 45%,transparent 75%),
+    radial-gradient(ellipse 55% 200px at 92% 410px,rgba(169,200,255,.125),rgba(169,200,255,.044) 45%,transparent 75%);
   background-size:100% 560px;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 60px,#000 calc(100% - 60px),transparent);
   mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 60px,#000 calc(100% - 60px),transparent)}}
