@@ -11,7 +11,7 @@
 /* VOICE everyday, playful but precise
    IDEA a code listing covered with paper price labels you peel off one by one
    PICTURE a bare code block (no file tab, no line numbers), every token hidden under a handwritten sticker
-   COLOUR white or night ground, OLED black editor (#000) with a faint yellow / pink / mint / sky glow behind the labels, fading out before the edges, label yellow / pink / mint / sky, flat: no fold, shadow or sheen, each label slightly tilted; scrollbar OLED black track, dark grey thumb
+   COLOUR white or night ground, OLED black editor (#000) with a soft yellow / pink / mint / sky glow around the labels (repeated down the editor, from the margins on phone), fading out before the edges, label yellow / pink / mint / sky, flat: no fold, shadow or sheen, each label slightly tilted; scrollbar OLED black track, dark grey thumb
    TYPE JetBrains Mono for code and title, Kalam for the handwritten problems, Inter for text
    LAYOUT editor full width, labels as one block centred in it (lines keep their left alignment), the two buttons just below it, terminal and log side by side below; stacked on phone */
 :root{color-scheme:dark;--bg:#000000;--ink:#ececef;--mut:#9a9eab;--line:#26282f;--ed:#000000;--yl:#ffd84a}
@@ -43,12 +43,29 @@ h1{font:700 clamp(28px,4.4vw,46px)/1.05 "JetBrains Mono",ui-monospace,monospace;
 <section class="band">
 <div class="wrap">
 <style>
-.ed{background:
-  radial-gradient(ellipse 32% 38% at 24% 28%,rgba(255,216,74,.2),rgba(255,216,74,.075) 45%,transparent 75%),
-  radial-gradient(ellipse 32% 38% at 76% 30%,rgba(255,158,199,.19),rgba(255,158,199,.07) 45%,transparent 75%),
-  radial-gradient(ellipse 32% 38% at 28% 72%,rgba(155,231,196,.17),rgba(155,231,196,.065) 45%,transparent 75%),
-  radial-gradient(ellipse 32% 38% at 74% 70%,rgba(169,200,255,.19),rgba(169,200,255,.07) 45%,transparent 75%),
-  var(--ed);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.2),0 18px 40px -18px rgba(0,0,0,.45)}
+.ed{position:relative;isolation:isolate;background:var(--ed);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.2),0 18px 40px -18px rgba(0,0,0,.45)}
+/* Halo : lueurs aux couleurs des étiquettes, en motif répété tous les 560 px de hauteur, fondu vers les quatre bords */
+.ed::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 46% 210px at 20% 160px,rgba(255,216,74,.34),rgba(255,216,74,.12) 45%,transparent 75%),
+    radial-gradient(ellipse 46% 210px at 80% 170px,rgba(255,158,199,.32),rgba(255,158,199,.11) 45%,transparent 75%),
+    radial-gradient(ellipse 46% 210px at 24% 395px,rgba(155,231,196,.28),rgba(155,231,196,.10) 45%,transparent 75%),
+    radial-gradient(ellipse 46% 210px at 78% 400px,rgba(169,200,255,.32),rgba(169,200,255,.11) 45%,transparent 75%);
+  background-size:100% 560px;background-repeat:repeat-y;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 60px,#000 calc(100% - 60px),transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 60px,#000 calc(100% - 60px),transparent);
+  mask-composite:intersect}
+/* Téléphone : les étiquettes forment une colonne qui cache le centre, donc les lueurs viennent des marges */
+@media(max-width:600px){.ed::before{
+  background:
+    radial-gradient(ellipse 55% 200px at 6% 150px,rgba(255,216,74,.42),rgba(255,216,74,.15) 45%,transparent 75%),
+    radial-gradient(ellipse 55% 200px at 94% 160px,rgba(255,158,199,.40),rgba(255,158,199,.14) 45%,transparent 75%),
+    radial-gradient(ellipse 55% 200px at 8% 405px,rgba(155,231,196,.36),rgba(155,231,196,.13) 45%,transparent 75%),
+    radial-gradient(ellipse 55% 200px at 92% 410px,rgba(169,200,255,.40),rgba(169,200,255,.14) 45%,transparent 75%);
+  background-size:100% 560px;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 60px,#000 calc(100% - 60px),transparent);
+  mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 60px,#000 calc(100% - 60px),transparent)}}
 .code{padding:clamp(16px,3vw,30px) clamp(10px,3vw,30px) clamp(20px,3vw,34px);font:400 clamp(15px,1.8vw,19px)/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea}
 .ln{padding:4px 0;min-height:2.2em}
 .blk{margin:0 auto;max-width:100%}
