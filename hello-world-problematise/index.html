@@ -11,7 +11,7 @@
 /* VOICE everyday, playful but precise
    IDEA a code listing covered with paper price labels you peel off one by one
    PICTURE the hello.cpp editor, every token hidden under a handwritten sticker
-   COLOUR white or night ground, OLED black editor (#000), label yellow / pink / mint / sky, flat: no fold, tilt, shadow or sheen
+   COLOUR white or night ground, OLED black editor (#000), label yellow / pink / mint / sky, flat: no fold, shadow or sheen, each label slightly tilted
    TYPE JetBrains Mono for code and title, Kalam for the handwritten problems, Inter for text
    LAYOUT editor full width, the two buttons just below it, terminal and log side by side below; stacked on phone */
 :root{color-scheme:dark;--bg:#000000;--ink:#ececef;--mut:#9a9eab;--line:#26282f;--ed:#000000;--yl:#ffd84a}
@@ -57,7 +57,7 @@ h1{font:700 clamp(28px,4.4vw,46px)/1.05 "JetBrains Mono",ui-monospace,monospace;
 .open .t{animation:shine 1.2s ease}
 @keyframes shine{0%{background:rgba(255,216,74,.45)}100%{background:transparent}}
 .pp{color:#ff7a90}.kw{color:#7aa2ff}.st{color:#9ee493}.nu{color:#ffb86b}.op{color:#e6e6ea}.pu{color:#b9bcc7}.fn{color:#ffd84a}.ns{color:#8fd3ff}
-.lbl{position:relative;max-width:min(232px,72vw);padding:7px 14px 9px 12px;border:0;border-radius:3px;background:var(--c);color:#17181c;font:400 16px/1.2 Kalam,"Comic Sans MS",cursive;text-align:left;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lbl{position:relative;max-width:min(232px,72vw);padding:7px 14px 9px 12px;border:0;border-radius:3px;background:var(--c);color:#17181c;font:400 16px/1.2 Kalam,"Comic Sans MS",cursive;text-align:left;cursor:grab;transform:rotate(var(--r));touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .lbl.lift{cursor:grabbing;z-index:4}
 .lbl.fly{position:absolute;left:0;top:0;z-index:6;pointer-events:none}
 @media(max-width:600px){.hint{display:none}.tk.in{padding-left:2ch}.lbl{font-size:15px}}
@@ -149,8 +149,8 @@ function render(){
   let n=0;
   code.innerHTML=L.map((l,li)=>`<div class="ln"><span class="no">${li+1}</span><div class="tk${l.i?" in":""}">${l.k.map(t=>{
     if(typeof t==="string")return `<span class="sp">${t}</span>`;
-    const i=n++;
-    return `<span class="slot"><code class="t ${t.s}">${esc(t.c)}</code><button type="button" class="lbl" data-i="${i}" style="--c:${COL[i%COL.length]}" aria-label="Décoller l'étiquette : ${esc(t.q)}">${esc(t.q)}</button></span>`;
+    const i=n++,r=(((i*37)%7)-3)*0.7;
+    return `<span class="slot"><code class="t ${t.s}">${esc(t.c)}</code><button type="button" class="lbl" data-i="${i}" style="--r:${r}deg;--c:${COL[i%COL.length]}" aria-label="Décoller l'étiquette : ${esc(t.q)}">${esc(t.q)}</button></span>`;
   }).join("")}</div></div>`).join("");
   done=0;
   log.innerHTML=`<li><span class="empty">Aucun pour l'instant. Chaque étiquette décollée vient s'inscrire ici, avec sa réponse.</span></li>`;
@@ -207,7 +207,7 @@ code.addEventListener("pointermove",e=>{
   if(!drag||e.pointerId!==drag.id)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y,d=Math.hypot(dx,dy);
   drag.m=Math.max(drag.m,d);
-  drag.s.style.transform=`translate(${dx*.45}px,${dy*.45}px) rotate(${dx*.08}deg)`;
+  drag.s.style.transform=`translate(${dx*.45}px,${dy*.45}px) rotate(calc(var(--r) + ${dx*.08}deg))`;
   if(d>80){const s=drag.s;drag=null;peel(s,Math.sign(dx)||1)}
 });
 const end=e=>{
