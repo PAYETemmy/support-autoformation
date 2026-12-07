@@ -11,13 +11,17 @@
 /* VOICE everyday, playful but precise
    IDEA a code listing covered with paper price labels you peel off one by one
    PICTURE a bare code block (no file tab, no line numbers), every token hidden under a handwritten sticker
-   COLOUR white or night ground, OLED black editor (#000), label yellow / pink / mint / sky, flat: no fold, shadow or sheen, each label slightly tilted
+   COLOUR white or night ground, OLED black editor (#000), label yellow / pink / mint / sky, flat: no fold, shadow or sheen, each label slightly tilted; scrollbar OLED black track, dark grey thumb
    TYPE JetBrains Mono for code and title, Kalam for the handwritten problems, Inter for text
    LAYOUT editor full width, labels as one block centred in it (lines keep their left alignment), the two buttons just below it, terminal and log side by side below; stacked on phone */
 :root{color-scheme:dark;--bg:#000000;--ink:#ececef;--mut:#9a9eab;--line:#26282f;--ed:#000000;--yl:#ffd84a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{scrollbar-color:#44474f #000}
+::-webkit-scrollbar{width:12px;height:12px;background:#000}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:#44474f;border:3px solid #000;border-radius:6px}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1120px;margin:0 auto}
