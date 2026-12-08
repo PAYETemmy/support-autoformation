@@ -77,7 +77,7 @@ const TOK = [
 // rangées de la plus simple à la plus abstraite : [type, texte]
 const DEF = {
   inc: [
-    ["genre et critères discriminants", "Une directive du préprocesseur, qui se distingue des autres par son effet : recopier ici, avant la compilation, le contenu d'un autre fichier."],
+    ["genre prochain et différence spécifique", "Une directive du préprocesseur, qui se distingue des autres par son effet : recopier ici, avant la compilation, le contenu d'un autre fichier."],
     ["équivalence", "Revient à un copier-coller du fichier nommé, fait automatiquement juste avant la compilation."],
     ["exemple", "#include <string> donnerait accès au type std::string ; #include <cmath>, aux fonctions mathématiques comme sqrt."],
     ["caractéristiques observables", "Elle commence par un dièse, tient sur une seule ligne et ne se termine pas par un point-virgule."],
@@ -89,7 +89,7 @@ const DEF = {
     ["mécanisme explicatif", "Le compilateur doit connaître chaque nom avant de le rencontrer : l'inclusion lui apporte les déclarations écrites ailleurs."]
   ],
   ios: [
-    ["genre et critères discriminants", "Un en-tête de la bibliothèque standard : celui qui déclare les flux d'entrée et de sortie."],
+    ["genre prochain et différence spécifique", "Un en-tête de la bibliothèque standard : celui qui déclare les flux d'entrée et de sortie."],
     ["énumération", "Il apporte notamment cin (l'entrée), cout (la sortie), cerr et clog (les messages d'erreur et de suivi)."],
     ["exemple", "C'est lui qui rend possible la ligne std::cout << \"Hello, World!\" de ce programme."],
     ["propriétés accidentelles", "Son contenu exact varie d'un compilateur à l'autre ; seul ce qu'il doit déclarer est fixé par la norme."],
@@ -101,7 +101,7 @@ const DEF = {
     ["contexte d'utilisation", "On l'inclut dès qu'un programme doit afficher du texte ou en lire au clavier : c'est l'en-tête du tout premier programme."]
   ],
   int: [
-    ["genre et critères discriminants", "Un type : celui des nombres entiers, sans virgule, positifs ou négatifs."],
+    ["genre prochain et différence spécifique", "Un type entier, le plus courant : celui des nombres sans virgule, positifs ou négatifs, à la taille naturelle de la machine."],
     ["synonymie", "Synonyme de signed int : sans autre précision, un int peut être négatif."],
     ["exemple", "0, 42 et -7 sont des int ; 3.5 n'en est pas un."],
     ["propriétés accidentelles", "Il occupe le plus souvent 4 octets, soit environ ±2,1 milliards ; la norme ne garantit qu'au moins 16 bits."],
@@ -113,7 +113,7 @@ const DEF = {
     ["mesure", "Sa taille se mesure avec sizeof(int), et ses limites avec std::numeric_limits<int>::min() et max()."]
   ],
   main: [
-    ["genre et critères discriminants", "Une fonction qui se distingue de toutes les autres par un seul trait : c'est elle que le système appelle pour lancer le programme."],
+    ["genre prochain et différence spécifique", "Une fonction qui se distingue de toutes les autres par un seul trait : c'est elle que le système appelle pour lancer le programme."],
     ["synonymie", "On l'appelle aussi la fonction principale, ou le point d'entrée du programme."],
     ["exemple", "Ici, main contient les deux ordres du programme : afficher le salut, puis rendre 0."],
     ["fonction", "Servir de point d'entrée : tout ce que fait le programme part d'elle, directement ou par les fonctions qu'elle appelle."],
@@ -125,7 +125,7 @@ const DEF = {
     ["position dans un système", "Elle est la porte entre le système d'exploitation et le code : le système y entre au démarrage et reçoit, à la sortie, le nombre qu'elle rend."]
   ],
   par: [
-    ["genre et critères discriminants", "Une liste de paramètres, celle de main, ici vide : elle dit ce que la fonction reçoit en entrant."],
+    ["genre prochain et différence spécifique", "Une liste de paramètres, celle de main, ici vide : elle dit ce que la fonction reçoit en entrant."],
     ["équivalence", "En C++, () revient exactement à (void) : les deux disent que main ne prend aucun paramètre."],
     ["exemple", "Avec (int argc, char* argv[]), main recevrait les mots tapés après le nom du programme, au lancement."],
     ["illustration", "Comme une liste d'ingrédients vide sur une recette : la recette existe, mais ne demande rien pour commencer."],
@@ -137,7 +137,7 @@ const DEF = {
     ["règles", "Elles sont obligatoires, même vides ; en C++, des parenthèses vides veulent dire « aucun paramètre »."]
   ],
   acc1: [
-    ["genre et critères discriminants", "Un signe de ponctuation, l'accolade ouvrante, qui marque le début d'un bloc d'instructions."],
+    ["genre prochain et différence spécifique", "Un délimiteur de bloc, l'accolade ouvrante : il marque où commence un groupe d'instructions."],
     ["synonymie", "On dit aussi accolade d'ouverture ; en anglais, opening brace."],
     ["antonymie", "Son contraire est }, l'accolade fermante : l'une ouvre le bloc, l'autre le ferme, et elles vont toujours par paire."],
     ["illustration", "Comme l'ouverture d'un paragraphe : ce qui suit forme un tout, jusqu'à ce qu'on le referme."],
@@ -149,7 +149,7 @@ const DEF = {
     ["règles", "Chaque { doit avoir sa } ; une accolade orpheline empêche la compilation."]
   ],
   std1: [
-    ["genre et critères discriminants", "Un préfixe d'espace de noms : il dit que le nom qui suit appartient à la bibliothèque standard."],
+    ["genre prochain et différence spécifique", "Un préfixe d'espace de noms : il dit que le nom qui suit appartient à la bibliothèque standard."],
     ["exemple", "std::string, std::vector et std::sqrt portent le même préfixe : tous viennent de la bibliothèque standard."],
     ["illustration", "Comme un nom de famille : cout seul pourrait désigner n'importe qui ; std::cout désigne celui de la famille standard."],
     ["finalité", "Éviter les conflits de noms : deux bibliothèques peuvent chacune avoir un cout sans se gêner."],
@@ -161,7 +161,7 @@ const DEF = {
     ["mécanisme explicatif", "Le compilateur cherche le nom qui suit uniquement dans l'espace std, sans regarder les noms déclarés ailleurs dans le programme."]
   ],
   cout: [
-    ["genre et critères discriminants", "Un objet de la bibliothèque standard, le flux de sortie standard : ce qu'on y envoie part vers le terminal."],
+    ["genre prochain et différence spécifique", "Un flux de sortie : celui de la sortie standard, dont le texte part en général vers le terminal."],
     ["antonymie", "Son contraire est cin, le flux d'entrée standard, qui lit ce qu'on tape au clavier."],
     ["caractéristiques observables", "Ce qu'on y envoie apparaît dans le terminal, dans l'ordre où on l'a envoyé."],
     ["composition", "Son nom se lit c-out : character output, « sortie de caractères »."],
@@ -173,7 +173,7 @@ const DEF = {
     ["position dans un système", "Il relie le programme à la sortie standard du système, que l'on peut aussi rediriger vers un fichier."]
   ],
   op1: [
-    ["genre et critères discriminants", "Un opérateur qui, placé après un flux de sortie, y insère la valeur écrite à sa droite."],
+    ["genre prochain et différence spécifique", "Un opérateur qui, placé après un flux de sortie, y insère la valeur écrite à sa droite."],
     ["synonymie", "On l'appelle opérateur d'insertion ; son créateur, Bjarne Stroustrup, le lisait « put to »."],
     ["antonymie", "Son contraire est >>, l'opérateur d'extraction, qui retire une valeur d'un flux d'entrée comme cin."],
     ["exemple", "cout << 42 affiche 42 ; cout << 'A' affiche A ; cout << 3.5 affiche 3.5."],
@@ -185,7 +185,7 @@ const DEF = {
     ["règles", "La valeur à sa droite doit avoir un type que le flux sait écrire : nombres, caractères, chaînes, ou types qui l'ont appris."]
   ],
   str: [
-    ["genre et critères discriminants", "Un littéral de chaîne : du texte écrit tel quel dans le code, entre guillemets doubles."],
+    ["genre prochain et différence spécifique", "Un littéral de chaîne : du texte écrit tel quel dans le code, entre guillemets doubles."],
     ["description", "Treize caractères (lettres, virgule, espace et point d'exclamation) que le programme affichera tels quels."],
     ["exemple", "\"Bonjour\" ou \"42\" sont aussi des littéraux de chaîne : entre guillemets, même un nombre devient du texte."],
     ["propriétés essentielles", "Il est constant : le programme peut le lire et l'afficher, mais pas le modifier."],
@@ -197,7 +197,7 @@ const DEF = {
     ["mesure", "Il occupe 14 octets en mémoire : 13 caractères et le zéro final."]
   ],
   op2: [
-    ["genre et critères discriminants", "Le même opérateur d'insertion que le premier : il insère dans le flux la valeur écrite à sa droite, ici std::endl."],
+    ["genre prochain et différence spécifique", "Le même opérateur d'insertion que le premier : il insère dans le flux la valeur écrite à sa droite, ici std::endl."],
     ["équivalence", "La ligne revient à deux instructions : std::cout << \"Hello, World!\"; puis std::cout << std::endl;."],
     ["exemple", "On pourrait en enchaîner davantage : cout << \"a\" << \"b\" << \"c\" affiche abc."],
     ["illustration", "Comme des wagons attachés l'un derrière l'autre : chaque << accroche une valeur de plus au même train."],
@@ -209,7 +209,7 @@ const DEF = {
     ["résultat attendu", "Une fois les deux insertions faites, le terminal affiche Hello, World! puis passe à la ligne."]
   ],
   endl: [
-    ["genre et critères discriminants", "Un manipulateur de flux de la bibliothèque standard : inséré dans un flux, il agit sur lui au lieu d'y écrire une valeur."],
+    ["genre prochain et différence spécifique", "Un manipulateur de flux de la bibliothèque standard : inséré dans un flux, il agit sur lui au lieu d'y écrire une valeur."],
     ["équivalence", "Revient à insérer '\\n', le saut de ligne, puis à vider le tampon (std::flush)."],
     ["exemple", "Avec deux std::endl de suite, on obtient une ligne vide entre deux textes."],
     ["composition", "Il se lit en deux : std::, la bibliothèque standard, et endl, pour end line, « fin de ligne »."],
@@ -221,7 +221,7 @@ const DEF = {
     ["conditions d'application", "À réserver aux moments où l'affichage immédiat compte : dans une grosse boucle, vider le tampon à chaque ligne ralentit le programme."]
   ],
   pv1: [
-    ["genre et critères discriminants", "Un signe de ponctuation du langage, dont le seul rôle est de terminer une instruction."],
+    ["genre prochain et différence spécifique", "Un terminateur d'instruction : contrairement à un séparateur, il se place après chaque instruction, même la dernière d'un bloc."],
     ["exemple", "Ici, il clôt l'ordre d'afficher le salut ; la ligne suivante a le sien, après return 0."],
     ["illustration", "Comme le point à la fin d'une phrase : il dit au compilateur que l'ordre est complet."],
     ["propriétés essentielles", "Il ne fait rien par lui-même : il marque seulement où l'instruction s'arrête."],
@@ -233,7 +233,7 @@ const DEF = {
     ["règles", "Chaque déclaration et chaque instruction simple s'achève par un point-virgule ; un bloc entre accolades, lui, n'en prend pas."]
   ],
   ret: [
-    ["genre et critères discriminants", "Un mot-clé, celui de l'instruction de retour : il termine la fonction en cours et rend une valeur à qui l'a appelée."],
+    ["genre prochain et différence spécifique", "Une instruction de saut, comme break ou continue : celle qui termine la fonction en cours et rend une valeur à qui l'a appelée."],
     ["synonymie", "On parle d'instruction de retour : la fonction « retourne » ou « renvoie » une valeur."],
     ["exemple", "Dans une fonction carre, return x * x; rendrait le carré de x à qui l'a appelée."],
     ["comportement", "Dès qu'il s'exécute, la fonction s'arrête : ce qui viendrait après lui ne serait jamais exécuté."],
@@ -245,7 +245,7 @@ const DEF = {
     ["résultat attendu", "Ici, il met fin à main, donc au programme, et transmet 0 au système."]
   ],
   zero: [
-    ["genre et critères discriminants", "Un littéral entier, le nombre zéro, utilisé ici comme code de sortie du programme."],
+    ["genre prochain et différence spécifique", "Un littéral entier, le nombre zéro, utilisé ici comme code de sortie du programme."],
     ["antonymie", "Son contraire est toute valeur différente de 0, souvent 1 : le programme signale alors un échec."],
     ["équivalence", "Il a le même sens qu'EXIT_SUCCESS, la constante de <cstdlib> qui dit « réussite » avec un nom."],
     ["exemple", "Dans un terminal Linux ou macOS, echo $? affiche 0 juste après l'exécution de ce programme."],
@@ -257,7 +257,7 @@ const DEF = {
     ["mesure", "Sur Linux et macOS, seuls 8 bits du code sont transmis : il va donc de 0 à 255."]
   ],
   pv2: [
-    ["genre et critères discriminants", "Le même point-virgule, qui termine cette fois l'instruction return 0."],
+    ["genre prochain et différence spécifique", "Le même terminateur d'instruction, qui achève cette fois l'instruction return 0."],
     ["équivalence", "Il joue exactement le même rôle que celui de la ligne précédente : un point-virgule vaut un point-virgule, où qu'il soit."],
     ["exemple", "return 0; pourrait s'écrire sur deux lignes, return puis 0; : seul le point-virgule marque la fin de l'instruction."],
     ["caractéristiques observables", "C'est le dernier point-virgule du programme : après lui, il ne reste que l'accolade fermante."],
@@ -269,7 +269,7 @@ const DEF = {
     ["règles", "Une instruction return se termine elle aussi par un point-virgule, comme toute instruction simple."]
   ],
   acc2: [
-    ["genre et critères discriminants", "L'accolade fermante, qui marque la fin du bloc ouvert par {."],
+    ["genre prochain et différence spécifique", "Un délimiteur de bloc, l'accolade fermante : il marque où finit le groupe d'instructions ouvert par {."],
     ["synonymie", "On dit aussi accolade de fermeture ; en anglais, closing brace."],
     ["antonymie", "Son contraire est {, l'accolade ouvrante, à laquelle elle répond."],
     ["illustration", "Comme le point final d'un chapitre : tout ce qui était ouvert dans main s'achève ici."],

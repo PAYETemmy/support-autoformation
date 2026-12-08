@@ -81,7 +81,7 @@ const TOK = [
 // rangées de la plus simple à la plus abstraite : [type, texte]
 const DEF = {
   fc: [
-    ["genre et critères discriminants", "Le mot-clé qui ouvre un organigramme Mermaid : il annonce que tout ce qui suit décrit des nœuds reliés par des liens."],
+    ["genre prochain et différence spécifique", "La déclaration du type de diagramme : celle qui annonce un organigramme, fait de nœuds reliés par des liens."],
     ["synonymie", "On peut aussi écrire graph, l'ancien nom du même type de diagramme ; flowchart est le plus récent et le plus complet."],
     ["exemple", "flowchart TD suivi de A --> B suffit à dessiner deux boîtes reliées par une flèche, de haut en bas."],
     ["caractéristiques observables", "Il occupe la première ligne du code, suivi d'une direction comme LR ou TD."],
@@ -93,7 +93,7 @@ const DEF = {
     ["algorithmique", "Mermaid lit le texte ligne par ligne, construit le graphe, puis calcule la place de chaque boîte avec un algorithme de mise en page (dagre par défaut)."]
   ],
   lr: [
-    ["genre et critères discriminants", "Une valeur de direction : elle dit dans quel sens s'enchaînent les éléments de tout le diagramme, ici de gauche à droite."],
+    ["genre prochain et différence spécifique", "Une valeur de direction : elle dit dans quel sens s'enchaînent les éléments de tout le diagramme, ici de gauche à droite."],
     ["antonymie", "Son contraire est RL : même axe, sens inverse, de droite à gauche."],
     ["énumération", "Les autres valeurs possibles sont RL (droite à gauche), TB ou TD (haut en bas) et BT (bas en haut)."],
     ["illustration", "Comme une ligne de texte en français : on part de la gauche et on avance vers la droite."],
@@ -105,19 +105,19 @@ const DEF = {
     ["résultat attendu", "Ici, le groupe Site web se place à gauche, Serveur à droite, et la flèche envoie va de l'un à l'autre."]
   ],
   sg: [
-    ["genre et critères discriminants", "Un mot-clé de Mermaid qui ouvre un sous-graphe : un groupe de nœuds dessinés ensemble, dans un même cadre."],
+    ["genre prochain et différence spécifique", "Un bloc, de type sous-graphe : il commence par subgraph, finit par end, et regroupe dans un même cadre les nœuds écrits entre les deux."],
     ["synonymie", "On parle aussi de groupe, de cadre ou, en anglais, de cluster."],
-    ["antonymie", "Son contraire est end, qui ferme le sous-graphe : tout ce qui est écrit entre les deux lui appartient."],
-    ["exemple", "Ici, il apparaît deux fois : une fois pour le Site web, une fois pour le Serveur."],
+    ["antonymie", "Son contraire est end, qui ferme le bloc : tout ce qui est écrit entre les deux lui appartient."],
     ["caractéristiques observables", "Sur le dessin, chaque sous-graphe devient un rectangle encadré, avec son titre en haut."],
     ["fonction", "Regrouper des nœuds qui vont ensemble, pour que le lecteur voie d'un coup d'œil les grandes parties du système."],
     ["composition", "La ligne qui l'ouvre se compose de trois éléments : le mot subgraph, un identifiant et, entre crochets, un titre."],
+    ["appartenance à une catégorie", "Il fait partie des blocs de Mermaid, qui s'ouvrent par un mot-clé et se ferment par end, comme loop ou alt dans les diagrammes de séquence."],
     ["relation hiérarchique", "Un sous-graphe peut en contenir d'autres : il suffit d'ouvrir un subgraph à l'intérieur d'un autre."],
     ["règles", "Chaque subgraph doit être fermé par son end ; sinon, Mermaid signale une erreur et ne dessine rien."],
     ["système de relations", "Un sous-graphe est à la fois un groupe et un élément : on peut le relier à d'autres, comme web -->|envoie| srv."]
   ],
   sid: [
-    ["genre et critères discriminants", "Un identifiant de sous-graphe : le nom court par lequel le code désigne un groupe, ici web ou srv."],
+    ["genre prochain et différence spécifique", "Un identifiant de sous-graphe : le nom court par lequel le code désigne un groupe, ici web ou srv."],
     ["synonymie", "On parle aussi d'id du sous-graphe, de l'anglais identifier."],
     ["exemple", "web désigne le groupe Site web, srv le groupe Serveur ; on les retrouve à la dernière ligne, de part et d'autre de la flèche."],
     ["propriétés essentielles", "Il est unique dans le diagramme : deux sous-graphes, ou un sous-graphe et un nœud, ne peuvent pas porter le même."],
@@ -129,7 +129,7 @@ const DEF = {
     ["règles", "Il ne contient ni espace ni caractère spécial ; pour un nom lisible, on ajoute un titre entre crochets."]
   ],
   stt: [
-    ["genre et critères discriminants", "Le titre d'un sous-graphe : le texte, écrit entre crochets, qui s'affiche en haut de son cadre."],
+    ["genre prochain et différence spécifique", "Le titre d'un sous-graphe : le texte, écrit entre crochets, qui s'affiche en haut de son cadre."],
     ["synonymie", "On l'appelle aussi libellé ou étiquette du sous-graphe."],
     ["exemple", "Ici, [Site web] titre le premier groupe et [Serveur] le second."],
     ["illustration", "Comme le titre d'un chapitre : il ne change rien au contenu, mais il aide à s'y retrouver."],
@@ -141,7 +141,7 @@ const DEF = {
     ["règles", "S'il contient des caractères spéciaux, comme des parenthèses, on entoure le texte de guillemets : [\"Serveur (v2)\"]."]
   ],
   dir: [
-    ["genre et critères discriminants", "Un mot-clé, utilisé à l'intérieur d'un sous-graphe, qui fixe le sens dans lequel ses nœuds s'enchaînent."],
+    ["genre prochain et différence spécifique", "Une instruction de mise en page, propre à un sous-graphe : elle fixe le sens dans lequel ses nœuds s'enchaînent."],
     ["exemple", "Ici, direction TB empile Page et Formulaire de haut en bas, alors que le reste du diagramme va de gauche à droite."],
     ["caractéristiques observables", "Il ne se dessine pas : seul son effet se voit, dans la disposition des nœuds du groupe."],
     ["fonction", "Donner à un groupe un sens différent de celui du diagramme, pour gagner de la place ou mieux montrer une suite d'étapes."],
@@ -153,7 +153,7 @@ const DEF = {
     ["critères de validation", "Pour vérifier qu'il agit, on regarde le dessin : si les nœuds du groupe restent alignés comme ailleurs, il a été ignoré."]
   ],
   tb: [
-    ["genre et critères discriminants", "Une valeur de direction : de haut en bas, ici pour l'intérieur du sous-graphe web."],
+    ["genre prochain et différence spécifique", "Une valeur de direction : de haut en bas, ici pour l'intérieur du sous-graphe web."],
     ["synonymie", "TD veut dire la même chose : top-down, de haut en bas."],
     ["antonymie", "Son contraire est BT : de bas en haut."],
     ["énumération", "Elle fait partie des quatre sens possibles : TB, BT, LR et RL."],
@@ -165,7 +165,7 @@ const DEF = {
     ["résultat attendu", "Page en haut, Formulaire en dessous, dans un cadre plus haut que large."]
   ],
   nid: [
-    ["genre et critères discriminants", "Un identifiant de nœud : le nom court par lequel le code désigne une boîte, ici page, form ou bdd."],
+    ["genre prochain et différence spécifique", "Un identifiant de nœud : le nom court par lequel le code désigne une boîte, ici page, form ou bdd."],
     ["synonymie", "On parle aussi d'id du nœud ; en anglais, node id."],
     ["exemple", "page et form sont reliés par une flèche ; bdd est seul dans son groupe."],
     ["propriétés essentielles", "Il est unique : écrire deux fois le même identifiant désigne deux fois la même boîte, pas deux boîtes."],
@@ -177,7 +177,7 @@ const DEF = {
     ["règles", "Certains mots sont à éviter comme identifiants, comme end en minuscules, qui casserait le diagramme."]
   ],
   rect: [
-    ["genre et critères discriminants", "Le texte d'un nœud, entre crochets : il dit ce qu'affiche la boîte, et les crochets lui donnent la forme d'un rectangle."],
+    ["genre prochain et différence spécifique", "Le texte d'un nœud, entre crochets : il dit ce qu'affiche la boîte, et les crochets lui donnent la forme d'un rectangle."],
     ["énumération", "D'autres signes donnent d'autres formes : (texte) aux coins arrondis, ([texte]) en pilule, {texte} en losange, [(texte)] en cylindre."],
     ["exemple", "page[Page] dessine un rectangle où l'on lit Page ; form[Formulaire], un rectangle où l'on lit Formulaire."],
     ["illustration", "Comme une étiquette collée sur un carton : le carton, c'est le nœud ; l'étiquette, c'est le texte."],
@@ -189,7 +189,7 @@ const DEF = {
     ["règles", "Des parenthèses ou des accolades dans le texte doivent être protégées par des guillemets, sinon Mermaid y voit une autre forme."]
   ],
   cyl: [
-    ["genre et critères discriminants", "Le texte d'un nœud en forme de cylindre : les signes [( et )] dessinent la boîte, Données est ce qu'on y lit."],
+    ["genre prochain et différence spécifique", "Le texte d'un nœud en forme de cylindre : les signes [( et )] dessinent la boîte, Données est ce qu'on y lit."],
     ["description", "Une boîte arrondie en haut et en bas, comme un tambour posé debout."],
     ["exemple", "Ici, bdd[(Données)] montre que le serveur garde des informations."],
     ["finalité", "Faire reconnaître d'un coup d'œil le genre de chose représentée, sans avoir à lire le texte."],
@@ -201,7 +201,7 @@ const DEF = {
     ["règles", "L'ordre des signes compte : [( ouvre et )] ferme ; dans l'autre sens, ([ … ]), on obtient une pilule."]
   ],
   lk: [
-    ["genre et critères discriminants", "Un lien fléché : il relie deux éléments du diagramme et indique, par sa pointe, le sens du passage."],
+    ["genre prochain et différence spécifique", "Un lien fléché : il relie deux éléments du diagramme et indique, par sa pointe, le sens du passage."],
     ["synonymie", "On parle aussi d'arête ou de flèche ; en anglais, edge ou link."],
     ["énumération", "Il existe d'autres liens : --- sans pointe, -.-> en pointillés, ==> épais, <--> à double pointe."],
     ["exemple", "page --> form relie deux nœuds ; web -->|envoie| srv relie deux sous-graphes entiers."],
@@ -213,7 +213,7 @@ const DEF = {
     ["mathématique", "En mathématiques, c'est un arc : un couple ordonné (départ, arrivée) dans un graphe orienté."]
   ],
   end: [
-    ["genre et critères discriminants", "Un mot-clé qui ferme le sous-graphe ouvert juste avant : tout ce qui suit n'en fait plus partie."],
+    ["genre prochain et différence spécifique", "Le délimiteur de fin d'un bloc sous-graphe : ce qui suit n'appartient plus au groupe."],
     ["antonymie", "Son contraire est subgraph, qui ouvre le groupe ; les deux vont toujours par paire."],
     ["exemple", "Le premier end ferme Site web, le second ferme Serveur."],
     ["illustration", "Comme la parenthèse fermante d'une phrase : sans elle, on ne sait plus où s'arrête l'aparté."],
@@ -225,7 +225,7 @@ const DEF = {
     ["règles", "Il s'écrit en minuscules, seul sur sa ligne."]
   ],
   llb: [
-    ["genre et critères discriminants", "Le texte d'un lien, entre barres verticales : il s'écrit sur la flèche pour dire ce qu'elle représente."],
+    ["genre prochain et différence spécifique", "Le texte d'un lien, entre barres verticales : il s'écrit sur la flèche pour dire ce qu'elle représente."],
     ["synonymie", "On parle aussi de libellé ou d'étiquette du lien."],
     ["équivalence", "web -->|envoie| srv revient à écrire web -- envoie --> srv : les deux syntaxes donnent la même flèche."],
     ["exemple", "Ici, envoie précise que le site web transmet quelque chose au serveur."],
