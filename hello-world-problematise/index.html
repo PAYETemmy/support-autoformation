@@ -107,38 +107,39 @@ h1{font:700 clamp(28px,4.4vw,46px)/1.05 "JetBrains Mono",ui-monospace,monospace;
 
 <script>
 {
+// Les questions (q) et les explications (e) suivent REGLES-ETIQUETTES.md, dans ce dossier.
 const L=[
  {i:0,k:[
-  {c:"#include",s:"pp",q:"Comment utiliser ce que d'autres ont déjà écrit ?",e:"Directive du préprocesseur : elle recopie ici le contenu d'un fichier d'en-tête écrit ailleurs."},
+  {c:"#include",s:"pp",q:"Quel mot recopie ici un fichier écrit par d'autres ?",e:"Directive du préprocesseur : elle recopie ici le contenu d'un fichier d'en-tête écrit ailleurs."},
   " ",
-  {c:"<iostream>",s:"pp",q:"Comment échanger du texte avec l'extérieur ?",e:"L'en-tête de la bibliothèque standard pour les flux d'entrée et de sortie : cin, cout, cerr."}]},
+  {c:"<iostream>",s:"pp",q:"Quel fichier tout prêt donne de quoi lire et écrire du texte ?",e:"L'en-tête de la bibliothèque standard pour les flux d'entrée et de sortie : cin, cout, cerr."}]},
  {i:0,k:[]},
  {i:0,k:[
-  {c:"int",s:"kw",q:"Sous quelle forme le programme dira-t-il comment il s'est terminé ?",e:"Le type de ce que main rend au système : un entier, le code de sortie."},
+  {c:"int",s:"kw",q:"Quel mot dit que le programme, en finissant, rendra un nombre entier ?",e:"Le type de ce que main rend au système : un entier, le code de sortie."},
   " ",
-  {c:"main",s:"fn",q:"Par où la machine doit-elle commencer ?",e:"Le point d'entrée imposé par la norme : l'exécution commence toujours ici."},
-  {c:"()",s:"pu",q:"De quoi a-t-on besoin pour démarrer ?",e:"La liste des paramètres, vide : ce programme ne reçoit rien. On peut aussi écrire (int argc, char* argv[])."}]},
+  {c:"main",s:"fn",q:"Quel nom la machine cherche-t-elle pour savoir par où commencer ?",e:"Le point d'entrée imposé par la norme : l'exécution commence toujours ici."},
+  {c:"()",s:"pu",q:"Quels signes, vides ici, montrent que le programme démarre sans rien recevoir ?",e:"La liste des paramètres, vide : ce programme ne reçoit rien. On peut aussi écrire (int argc, char* argv[])."}]},
  {i:0,k:[
-  {c:"{",s:"pu",q:"Où commence ce qu'il faut faire ?",e:"L'accolade ouvre le bloc, le corps de la fonction."}]},
+  {c:"{",s:"pu",q:"Quel signe ouvre la liste de ce qu'il faut faire ?",e:"L'accolade ouvre le bloc, le corps de la fonction."}]},
  {i:1,k:[
-  {c:"std::",s:"ns",q:"Comment éviter que nos noms se confondent avec ceux des autres ?",e:"L'espace de noms de la bibliothèque standard ; :: est l'opérateur de résolution de portée."},
-  {c:"cout",s:"ns",q:"Où envoyer du texte pour qu'un humain le lise ?",e:"Le flux de sortie standard, relié en général au terminal."},
+  {c:"std::",s:"ns",q:"Quel préfixe évite de confondre nos noms avec ceux des outils standard ?",e:"L'espace de noms de la bibliothèque standard ; :: est l'opérateur de résolution de portée."},
+  {c:"cout",s:"ns",q:"Quel nom porte la sortie normale du texte, celle qu'on lit à l'écran ?",e:"Le flux de sortie standard, relié en général au terminal."},
   " ",
-  {c:"<<",s:"op",q:"Comment l'y faire passer ?",e:"L'opérateur d'insertion : il pousse une valeur dans le flux."},
+  {c:"<<",s:"op",q:"Quel signe pousse le texte dans cette sortie ?",e:"L'opérateur d'insertion : il pousse une valeur dans le flux."},
   " ",
-  {c:"\"Hello, World!\"",s:"st",q:"Que dire ? Et comment des lettres tiennent-elles dans une mémoire faite de nombres ?",e:"Un littéral de chaîne : 13 caractères codés en nombres, suivis d'un zéro final qui marque la fin."},
+  {c:"\"Hello, World!\"",s:"st",q:"Quel texte, entre guillemets, salue le monde, comme le veut la tradition ?",e:"Un littéral de chaîne, le salut traditionnel du premier programme : 13 caractères codés en nombres, suivis d'un zéro final qui marque la fin."},
   " ",
-  {c:"<<",s:"op",q:"Comment enchaîner un autre envoi ?",e:"L'insertion renvoie le flux lui-même, ce qui permet d'en enchaîner une autre."},
+  {c:"<<",s:"op",q:"Quel signe, encore, enchaîne un second envoi dans la même sortie ?",e:"Le même opérateur d'insertion : il renvoie le flux lui-même, ce qui permet d'enchaîner un autre envoi."},
   " ",
-  {c:"std::endl",s:"ns",q:"Comment finir la ligne, et être sûr qu'elle s'affiche vraiment ?",e:"Insère un saut de ligne puis vide le tampon, pour que le texte apparaisse aussitôt."},
-  {c:";",s:"pu",q:"Où s'arrête une instruction ?",e:"Le point-virgule termine l'instruction."}]},
+  {c:"std::endl",s:"ns",q:"Quel nom termine la ligne, et force le texte à s'afficher aussitôt ?",e:"Insère un saut de ligne puis vide le tampon, pour que le texte apparaisse aussitôt."},
+  {c:";",s:"pu",q:"Quel signe marque la fin d'un ordre donné à la machine ?",e:"Le point-virgule termine l'instruction."}]},
  {i:1,k:[
-  {c:"return",s:"kw",q:"Comment rendre la main au système ?",e:"Quitte la fonction et renvoie une valeur à qui l'a appelée, ici le système."},
+  {c:"return",s:"kw",q:"Quel mot rend la main au système, en lui donnant une valeur ?",e:"Quitte la fonction et renvoie une valeur à qui l'a appelée, ici le système."},
   " ",
-  {c:"0",s:"nu",q:"Comment dire que tout s'est bien passé ?",e:"Par convention, 0 signifie succès. Dans main, l'omettre revient d'ailleurs au même."},
-  {c:";",s:"pu",q:"Et celle-ci, où s'arrête-t-elle ?",e:"Le même point-virgule, qui termine cette fois l'instruction return."}]},
+  {c:"0",s:"nu",q:"Quel nombre veut dire, par convention, que tout s'est bien passé ?",e:"Par convention, 0 signifie succès. Dans main, l'omettre revient d'ailleurs au même."},
+  {c:";",s:"pu",q:"Et quel signe, de nouveau, marque la fin de cet ordre-là ?",e:"Le même point-virgule, qui termine cette fois l'instruction return."}]},
  {i:0,k:[
-  {c:"}",s:"pu",q:"Où finit ce qu'il faut faire ?",e:"L'accolade ferme le bloc : fin de main, fin du programme."}]}
+  {c:"}",s:"pu",q:"Quel signe ferme la liste de ce qu'il faut faire ?",e:"L'accolade ferme le bloc : fin de main, fin du programme."}]}
 ];
 const COL=["#ffd84a","#ff9ec7","#9be7c4","#a9c8ff"];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
