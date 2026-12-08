@@ -11,7 +11,8 @@
 /* VOICE everyday, playful but precise
    IDEA a code listing covered with paper price labels you peel off one by one
    PICTURE a bare code block (no file tab, no line numbers), every token hidden under a handwritten sticker
-   COLOUR white or night ground, OLED black editor (#000) with a soft yellow / pink / mint / sky glow around the labels (repeated down the editor; on phone one glow per label, gone once it is peeled), fading out before the edges, label yellow / pink / mint / sky, flat: no fold, shadow or sheen, each label slightly tilted; scrollbar OLED black track, dark grey thumb
+   COLOUR white or night ground, OLED black editor (#000) with a soft yellow / pink / mint / sky glow around the labels (repeated down the editor; on phone one glow per label, gone once it is peeled), fading out before the edges, label yellow / pink / mint / sky, flat at rest: no fold, shadow or sheen, each label slightly tilted; scrollbar OLED black track, dark grey thumb
+   PEEL like a real sticker: drag a label sideways (or tap it) and a corner lifts first, folding back along a straight crease that follows the finger; the folded part shows the paler back, the print faintly mirrored through, with a soft shade along the crease; the code shows underneath as the label lifts; let go before a quarter and it sticks back, past it (or past three fifths while dragging) it finishes peeling by itself, then drops away and the code closes up
    TYPE JetBrains Mono for code and title, Kalam for the handwritten problems, Inter for text
    LAYOUT editor full width, labels as one block centred in it (lines keep their left alignment), the two buttons just below it, centred */
 :root{color-scheme:dark;--bg:#000000;--ink:#ececef;--mut:#9a9eab;--line:#26282f;--ed:#000000;--yl:#ffd84a}
@@ -79,9 +80,16 @@ h1{font:700 clamp(28px,4.4vw,46px)/1.05 "JetBrains Mono",ui-monospace,monospace;
 .open .t{animation:shine 1.2s ease}
 @keyframes shine{0%{background:rgba(255,216,74,.45)}100%{background:transparent}}
 .pp{color:#ff7a90}.kw{color:#7aa2ff}.st{color:#9ee493}.nu{color:#ffb86b}.op{color:#e6e6ea}.pu{color:#b9bcc7}.fn{color:#ffd84a}.ns{color:#8fd3ff}
-.lbl{position:relative;max-width:min(232px,72vw);padding:7px 14px 9px 12px;border:0;border-radius:3px;background:var(--c);color:#17181c;font:400 16px/1.2 Kalam,"Comic Sans MS",cursive;text-align:left;cursor:grab;transform:rotate(var(--r));touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.lbl.lift{cursor:grabbing;z-index:4}
+.lbl{position:relative;max-width:min(232px,72vw);padding:0;border:0;border-radius:3px;background:none;color:#17181c;font:400 16px/1.2 Kalam,"Comic Sans MS",cursive;text-align:left;cursor:grab;transform:rotate(var(--r));touch-action:pan-y;user-select:none;-webkit-user-select:none}
+/* Recto et verso : le recto est la partie encore collée, le verso la partie soulevée, repliée le long du pli */
+.face,.back{display:block;padding:7px 14px 9px 12px;border-radius:3px}
+.face{background:var(--c)}
+.back{position:absolute;inset:0;transform-origin:0 0;visibility:hidden;color:rgba(23,24,28,.1);background-color:color-mix(in srgb,var(--c) 34%,#fbf8ef)}
+.lbl.peel .back{visibility:visible}
+.lbl.lift,.lbl.peel{z-index:5}
+.lbl.lift{cursor:grabbing}
 .lbl.fly{position:absolute;left:0;top:0;z-index:6;pointer-events:none}
+.slot.peel .t{visibility:visible}
 @media(max-width:600px){.tk.in{padding-left:2ch}.lbl{font-size:15px}}
 </style>
   <div class="ed">
@@ -142,7 +150,7 @@ function render(){
   code.innerHTML=`<div class="blk">`+L.map(l=>`<div class="ln"><div class="tk${l.i?" in":""}">${l.k.map(t=>{
     if(typeof t==="string")return `<span class="sp">${t}</span>`;
     const i=n++,r=(((i*37)%7)-3)*0.7;
-    return `<span class="slot" style="--c:${COL[i%COL.length]}"><code class="t ${t.s}">${esc(t.c)}</code><button type="button" class="lbl" data-i="${i}" style="--r:${r}deg;--c:${COL[i%COL.length]}" aria-label="Décoller l'étiquette : ${esc(t.q)}">${esc(t.q)}</button></span>`;
+    return `<span class="slot" style="--c:${COL[i%COL.length]}"><code class="t ${t.s}">${esc(t.c)}</code><button type="button" class="lbl" data-i="${i}" data-r="${r}" style="--r:${r}deg;--c:${COL[i%COL.length]}" aria-label="Décoller l'étiquette : ${esc(t.q)}"><span class="face">${esc(t.q)}</span><span class="back" aria-hidden="true">${esc(t.q)}</span></button></span>`;
   }).join("")}</div></div>`).join("")+`</div>`;
   centre();
 }
@@ -171,59 +179,185 @@ let rz=0;
 addEventListener("resize",()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(centre)});
 if(document.fonts)document.fonts.ready.then(centre);
 
-function peel(s,dir){
-  if(s.dataset.off)return;
-  s.dataset.off="1";
-  const slot=s.parentElement,tok=slot.firstElementChild;
-  const from=getComputedStyle(s).transform;
-  if(still.matches){s.remove();slot.classList.add("open");return}
+// ——— Le décollage, comme une vraie étiquette ———
+// Tout se calcule dans le repère de l'étiquette, avant sa légère rotation.
+// On tire un coin K d'un déplacement D : le papier se replie le long de la médiatrice de [K, K+D].
+// La partie restée collée garde le recto ; la partie soulevée montre le verso, retourné par symétrie autour du pli.
+const RAD=Math.PI/180,BIAS=.8; // BIAS incline le pli au départ : un coin part avant le reste du bord, puis le pli se redresse
+const norm=v=>{const l=Math.hypot(v[0],v[1]);return l?[v[0]/l,v[1]/l]:[0,0]};
+const toLocal=(r,dx,dy)=>{const c=Math.cos(r*RAD),s=Math.sin(r*RAD);return[dx*c+dy*s,-dx*s+dy*c]};
+const easeOut=k=>1-(1-k)**3,easeInOut=k=>k<.5?2*k*k:1-(-2*k+2)**2/2;
+
+// Garde la partie du polygone P située d'un côté de la droite (M, n) : side 1 pour le collé, -1 pour le soulevé
+function cut(P,M,n,side){
+  const out=[],f=X=>side*((X[0]-M[0])*n[0]+(X[1]-M[1])*n[1]);
+  P.forEach((A,i)=>{
+    const B=P[(i+1)%P.length],fa=f(A),fb=f(B);
+    if(fa>=0)out.push(A);
+    if((fa>=0)!==(fb>=0)){const t=fa/(fa-fb);out.push([A[0]+t*(B[0]-A[0]),A[1]+t*(B[1]-A[1])])}
+  });
+  return out;
+}
+const poly=P=>P.length>2?`polygon(${P.map(p=>`${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(",")})`:"polygon(0 0,0 0,0 0)";
+
+// Dessine l'étiquette pliée : recto découpé, verso découpé puis retourné autour du pli
+function draw(st){
+  const {W,H,K,D,face,back}=st,L=Math.hypot(D[0],D[1]);
+  if(L<.5){face.style.clipPath="";back.style.clipPath=poly([]);return}
+  const n=[D[0]/L,D[1]/L],M=[K[0]+D[0]/2,K[1]+D[1]/2],R=[[0,0],[W,0],[W,H],[0,H]],m=2*(M[0]*n[0]+M[1]*n[1]);
+  face.style.clipPath=poly(cut(R,M,n,1));
+  back.style.clipPath=poly(cut(R,M,n,-1));
+  back.style.transform=`matrix(${1-2*n[0]*n[0]},${-2*n[0]*n[1]},${-2*n[0]*n[1]},${1-2*n[1]*n[1]},${m*n[0]},${m*n[1]})`;
+  // Ombre douce contre le pli, qui s'éclaircit vers le coin : le papier s'arrondit en se repliant
+  const g=[-n[0],-n[1]],Lg=Math.abs(W*g[0])+Math.abs(H*g[1]),s=(M[0]-W/2)*g[0]+(M[1]-H/2)*g[1]+Lg/2;
+  back.style.backgroundImage=`linear-gradient(${Math.atan2(g[0],-g[1]).toFixed(4)}rad,rgba(0,0,0,.2) ${s.toFixed(1)}px,rgba(0,0,0,0) ${(s+24).toFixed(1)}px)`;
+}
+
+// Jusqu'où le coin doit aller, dans la direction u, pour que toute l'étiquette soit soulevée
+function reach(st,u){
+  let e=0;
+  [[0,0],[st.W,0],[st.W,st.H],[0,st.H]].forEach(C=>{e=Math.max(e,(C[0]-st.K[0])*u[0]+(C[1]-st.K[1])*u[1])});
+  return 2*e;
+}
+const progress=st=>{const L=Math.hypot(st.D[0],st.D[1]);return L<.5?0:L/reach(st,norm(st.D))};
+
+// Où l'on a saisi l'étiquette, de 0 à 1 dans chaque sens
+function grab(s,x,y){
+  const b=s.getBoundingClientRect(),p=toLocal(+s.dataset.r||0,x-(b.left+b.width/2),y-(b.top+b.height/2));
+  return[.5+p[0]/s.offsetWidth,.5+p[1]/s.offsetHeight];
+}
+
+// Choisit le coin à soulever : celui qu'on tire à travers l'étiquette, du côté où l'on a saisi
+function begin(s,v,g){
+  const W=s.offsetWidth,H=s.offsetHeight,h=Math.abs(v[0])>=Math.abs(v[1]);
+  const sg=h?[v[0]>=0?1:-1,g[1]<.5?1:-1]:[g[0]<.5?1:-1,v[1]>=0?1:-1];
+  const st={s,W,H,r:+s.dataset.r||0,i:h?0:1,sg,K:[sg[0]>0?0:W,sg[1]>0?0:H],D:[0,0],l:[0,0],raf:0,face:s.querySelector(".face"),back:s.querySelector(".back")};
+  s._st=st;s.classList.add("peel");s.parentElement.classList.add("peel");
+  return st;
+}
+
+// Le geste l (repère de l'étiquette) donne le déplacement D du coin : deux fois celui du doigt, pour que le pli le suive ; jamais vers l'extérieur.
+// L'inclinaison de départ est plafonnée : passé le coin, le pli se met en travers du geste et le rabat reste sur l'étiquette.
+function aim(st,l){
+  const i=st.i,j=1-i,a=[st.sg[0]*l[0],st.sg[1]*l[1]],m=Math.max(0,a[i]),D=[0,0],cap=.35*(i?st.W:st.H);
+  D[i]=st.sg[i]*2*m;
+  D[j]=st.sg[j]*Math.max(0,2*a[j]+BIAS*Math.min(m,cap));
+  st.l=l;st.D=D;
+}
+
+// Anime le geste, comme si le doigt continuait (ou revenait)
+function tween(st,to,ms,ease,done){
+  cancelAnimationFrame(st.raf);
+  const from=st.l.slice(),t0=performance.now();
+  const step=now=>{
+    if(!st.s.isConnected)return;
+    const k=Math.min(1,(now-t0)/ms),e=ease(k);
+    aim(st,[from[0]+(to[0]-from[0])*e,from[1]+(to[1]-from[1])*e]);draw(st);
+    if(k<1)st.raf=requestAnimationFrame(step);else if(done)done();
+  };
+  st.raf=requestAnimationFrame(step);
+}
+
+// Le geste à atteindre, dans le prolongement du geste en cours, pour que toute l'étiquette soit soulevée
+function goal(st){
+  const i=st.i,keep=st.l.slice();
+  let u=norm(st.l);
+  if(st.sg[i]*u[i]<=.2){u=[0,0];u[i]=st.sg[i]}
+  let t=Math.hypot(st.l[0],st.l[1]);
+  for(const max=3*(st.W+st.H);t<max;t+=3){aim(st,[u[0]*t,u[1]*t]);if(progress(st)>=1.03)break}
+  aim(st,keep);
+  return[u[0]*t,u[1]*t];
+}
+
+// Remet l'étiquette à plat, collée
+function flat(st){
+  const s=st.s;cancelAnimationFrame(st.raf);s._st=null;
+  st.face.style.clipPath="";st.back.style.clipPath="";st.back.style.transform="";st.back.style.backgroundImage="";
+  s.classList.remove("peel");if(s.parentElement)s.parentElement.classList.remove("peel");
+}
+
+// Relâchée trop tôt, l'étiquette se recolle
+function settle(st){
+  if(still.matches){flat(st);return}
+  tween(st,[0,0],220,easeOut,()=>flat(st));
+}
+
+// Sans animation : l'étiquette disparaît, le code apparaît
+function off(s){const slot=s.parentElement;s.remove();slot.classList.remove("peel");slot.classList.add("open")}
+
+// Au-delà du seuil, l'étiquette finit de se décoller toute seule, puis tombe
+function complete(st,ms,ease){
+  const s=st.s;if(s.dataset.off)return;s.dataset.off="1";
+  if(still.matches){off(s);return}
+  tween(st,goal(st),ms||Math.max(160,460*(1-progress(st))),ease||easeOut,()=>drop(st));
+}
+
+// Entièrement soulevée, l'étiquette se détache et tombe ; le code se resserre
+function drop(st){
+  const s=st.s,slot=s.parentElement;if(!s.isConnected)return;
+  const tok=slot.firstElementChild,u=norm(st.D),r=st.r,dir=u[0]>=0?1:-1;
   slot.style.width=slot.offsetWidth+"px";slot.style.height=slot.offsetHeight+"px";
   s.style.width=s.offsetWidth+"px";
   s.classList.add("fly");s.classList.remove("lift");
   void slot.offsetWidth;
-  slot.classList.add("open");
+  slot.classList.add("open");slot.classList.remove("peel");
   slot.style.width=tok.offsetWidth+"px";slot.style.height=tok.offsetHeight+"px";
   const clear=()=>{slot.style.width="";slot.style.height=""};
   slot.addEventListener("transitionend",clear,{once:true});setTimeout(clear,700);
-  const start=from==="none"?"rotate(0deg)":from;
   s.animate([
-    {transform:start,opacity:1},
-    {transform:`${start} translate(${dir*14}px,-18px) rotate(${dir*-6}deg) scale(1.04)`,opacity:1,offset:.35},
-    {transform:`translate(${dir*150}px,-90px) rotate(${dir*32}deg) scale(.8)`,opacity:0}
-  ],{duration:620,easing:"cubic-bezier(.35,0,.6,1)",fill:"forwards"}).onfinish=()=>s.remove();
+    {transform:`rotate(${r}deg)`,opacity:1},
+    {transform:`rotate(${r}deg) translate(${(u[0]*60).toFixed(1)}px,${(u[1]*60+70).toFixed(1)}px) rotate(${dir*28}deg) scale(.9)`,opacity:0}
+  ],{duration:520,easing:"cubic-bezier(.45,0,.75,.6)",fill:"forwards"}).onfinish=()=>s.remove();
+}
+
+// Toucher, clavier, « Tout décoller » : l'étiquette se décolle toute seule, par un coin du bas
+function auto(s,dir){
+  if(!s.isConnected||s.dataset.off)return;
+  if(drag&&drag.s===s)drag=null;
+  s.classList.remove("lift");
+  if(still.matches){s.dataset.off="1";off(s);return}
+  let st=s._st;
+  if(st){cancelAnimationFrame(st.raf);if(progress(st)<.02){flat(st);st=null}}
+  if(st){complete(st);return}
+  st=begin(s,[dir,0],[.5,1]);aim(st,[dir*.5,0]);
+  complete(st,760,easeInOut);
 }
 
 let drag=null;
 code.addEventListener("pointerdown",e=>{
   const s=e.target.closest(".lbl");if(!s||s.dataset.off)return;
-  drag={s,x:e.clientX,y:e.clientY,m:0,id:e.pointerId};
+  if(s._st)flat(s._st);
+  drag={s,x:e.clientX,y:e.clientY,m:0,id:e.pointerId,st:null,g:grab(s,e.clientX,e.clientY)};
   try{s.setPointerCapture(e.pointerId)}catch(_){}
   s.classList.add("lift");
 });
 code.addEventListener("pointermove",e=>{
   if(!drag||e.pointerId!==drag.id)return;
+  if(!drag.s.isConnected||drag.s.dataset.off){drag=null;return}
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y,d=Math.hypot(dx,dy);
   drag.m=Math.max(drag.m,d);
-  drag.s.style.transform=`translate(${dx*.45}px,${dy*.45}px) rotate(calc(var(--r) + ${dx*.08}deg))`;
-  if(d>80){const s=drag.s;drag=null;peel(s,Math.sign(dx)||1)}
+  if(!drag.st){if(d<6)return;drag.st=begin(drag.s,toLocal(+drag.s.dataset.r||0,dx,dy),drag.g)}
+  aim(drag.st,toLocal(drag.st.r,dx,dy));draw(drag.st);
+  if(progress(drag.st)>=.6){const st=drag.st;drag=null;st.s.classList.remove("lift");complete(st)}
 });
 const end=e=>{
   if(!drag||e.pointerId!==drag.id)return;
-  const s=drag.s,m=drag.m;drag=null;
-  if(e.type==="pointerup"&&m<6){peel(s,1);return}
-  s.classList.remove("lift");s.style.transform="";
+  const {s,m,st}=drag;drag=null;s.classList.remove("lift");
+  if(!s.isConnected||s.dataset.off)return;
+  if(!st){if(e.type==="pointerup"&&m<6)auto(s,1);return}
+  if(e.type==="pointerup"&&progress(st)>=.25)complete(st);else settle(st);
 };
 code.addEventListener("pointerup",end);
 code.addEventListener("pointercancel",end);
 code.addEventListener("click",e=>{
   const s=e.target.closest(".lbl");
-  if(s&&e.detail===0)peel(s,1);
+  if(s&&e.detail===0)auto(s,1);
 });
 
 document.getElementById("all").addEventListener("click",()=>{
-  [...code.querySelectorAll(".lbl:not([data-off])")].forEach((s,i)=>setTimeout(()=>peel(s,i%2?-1:1),still.matches?0:i*90));
+  [...code.querySelectorAll(".lbl:not([data-off])")].forEach((s,i)=>setTimeout(()=>auto(s,i%2?-1:1),still.matches?0:i*90));
 });
-document.getElementById("reset").addEventListener("click",render);
+document.getElementById("reset").addEventListener("click",()=>{drag=null;render()});
 
 render();
 }
