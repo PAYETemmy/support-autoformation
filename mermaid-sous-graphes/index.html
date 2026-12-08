@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plusieurs sous-graphes Mermaid, définis terme par terme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE precise and minimal: the code speaks, the definitions come on demand
+   IDEA a Mermaid flowchart with two subgraphs shown whole; each elementary term carries 10 definitions, browsed in place; identical terms with the same role (subgraph, end, -->, identifiers, texts) share their definitions
+   PICTURE a bare code block (no file tab, no line numbers) on OLED black; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
+   COLOUR OLED black ground (#000); code colours from the Hello World palette (diagram type #ffd84a, keywords #7aa2ff, identifiers #8fd3ff, texts in brackets or bars #9ee493, directions #ffb86b, arrows #e6e6ea); cursor and bubble violet #6b52f0 with white text; a hovered or pinned term sits on a faint white highlight
+   TYPE JetBrains Mono for the code, Inter for the bubble
+   LAYOUT the code block centred in the page, lines keep their left alignment and two indent levels (4ch and 8ch, 2ch and 4ch on phone); on computer the bubble hangs off the cursor's tip, bottom right; on phone it opens under the tapped term (above it if there is no room), always inside the screen
+   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 10, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
+   PHONE tap a term = its bubble, pinned under it; tap the same term again, swipe the bubble sideways or use ‹ › = next / previous; tap elsewhere = close */
+:root{color-scheme:dark;--bg:#000;--ink:#ececef;--vi:#6b52f0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow-x:clip}
+::-webkit-scrollbar{width:12px;height:12px;background:#000}
+::-webkit-scrollbar-thumb{background:#44474f;border:3px solid #000;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48px) clamp(12px,4vw,48px)}
+.code{font:400 clamp(15px,1.8vw,19px)/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea}
+.ln{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px;min-height:2.2em;padding:4px 0}
+.ln.i1{padding-left:4ch}
+.ln.i2{padding-left:8ch}
+.sp{white-space:pre}
+.t{all:unset;white-space:pre;border-radius:3px;padding:0 1px;cursor:default;-webkit-tap-highlight-color:transparent}
+.t:focus-visible{outline:2px solid #a99bff;outline-offset:2px}
+.t.on{background:rgba(255,255,255,.14)}
+.t.hov{cursor:none}
+.pp{color:#ff7a90}.kw{color:#7aa2ff}.st{color:#9ee493}.nu{color:#ffb86b}.op{color:#e6e6ea}.pu{color:#b9bcc7}.fn{color:#ffd84a}.ns{color:#8fd3ff}
+/* La bulle : une pastille violette, comme l'étiquette d'un curseur partagé */
+.bub{position:fixed;left:0;top:0;z-index:20;display:none;flex-direction:column;gap:3px;width:max-content;max-width:min(320px,calc(100vw - 24px));box-sizing:border-box;padding:8px 13px 9px;background:var(--vi);color:#fff;border-radius:14px;font:500 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}
+.bub.show{display:flex}
+#pb{position:absolute}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11.5px;font-weight:400}
+.ty{font-style:italic;opacity:.88}
+.nav{display:flex;align-items:center;gap:6px;flex:none}
+.pos{opacity:.88;font-variant-numeric:tabular-nums}
+.nv{display:none}
+/* Téléphone : la bulle épinglée se touche (‹ ›, glisser) */
+.bub.touch{pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bub.touch .nv{display:inline-flex;align-items:center;justify-content:center;position:relative;width:30px;height:26px;margin:-4px 0;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;font:500 17px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bub.touch .nv::before{content:"";position:absolute;inset:-9px -7px}
+.bub.touch .nv:focus-visible{outline:2px solid #fff;outline-offset:1px}
+/* Le curseur violet qui remplace celui du système sur un terme */
+#cur{position:fixed;left:0;top:0;z-index:21;width:22px;height:22px;display:none;pointer-events:none;overflow:visible}
+#cur.show{display:block}
+@media(max-width:600px){.ln.i1{padding-left:2ch}.ln.i2{padding-left:4ch}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="sr">Plusieurs sous-graphes Mermaid, définis terme par terme</h1>
+<div class="code" id="code" aria-label="Organigramme Mermaid à deux sous-graphes : chaque terme a dix définitions"></div>
+</main>
+<div class="bub" id="hb" role="tooltip"><span class="bh"><span class="ty"></span><span class="nav"><span class="pos"></span></span></span><span class="tx"></span></div>
+<div class="bub" id="pb" role="status" aria-live="polite"><span class="bh"><span class="ty"></span><span class="nav"><button class="nv" type="button" data-d="-1" aria-label="Définition précédente">‹</button><span class="pos"></span><button class="nv" type="button" data-d="1" aria-label="Définition suivante">›</button></span></span><span class="tx"></span></div>
+<svg id="cur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L18.5 9.2 L11.2 11.2 L8.4 18.6 Z" fill="#6b52f0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+<script>
+{
+// Le cas : un organigramme Mermaid à deux sous-graphes, découpé en termes élémentaires.
+// [classe de définitions, code, couleur, espace après] ; deux termes identiques, de même rôle, partagent leurs définitions
+const TOK = [
+  [0, [["fc", "flowchart", "fn", " "], ["lr", "LR", "nu", ""]]],
+  [1, [["sg", "subgraph", "kw", " "], ["sid", "web", "ns", " "], ["stt", "[Site web]", "st", ""]]],
+  [2, [["dir", "direction", "kw", " "], ["tb", "TB", "nu", ""]]],
+  [2, [["nid", "page", "ns", ""], ["rect", "[Page]", "st", " "], ["lk", "-->", "op", " "], ["nid", "form", "ns", ""], ["rect", "[Formulaire]", "st", ""]]],
+  [1, [["end", "end", "kw", ""]]],
+  [1, [["sg", "subgraph", "kw", " "], ["sid", "srv", "ns", " "], ["stt", "[Serveur]", "st", ""]]],
+  [2, [["nid", "bdd", "ns", ""], ["cyl", "[(Données)]", "st", ""]]],
+  [1, [["end", "end", "kw", ""]]],
+  [1, [["sid", "web", "ns", " "], ["lk", "-->", "op", ""], ["llb", "|envoie|", "st", " "], ["sid", "srv", "ns", ""]]]
+];
+// Pour chaque terme, les 10 manières de le définir les plus pertinentes (TYPES-DE-DEFINITIONS.md),
+// rangées de la plus simple à la plus abstraite : [type, texte]
+const DEF = {
+  fc: [
+    ["genre et critères discriminants", "Le mot-clé qui ouvre un organigramme Mermaid : il annonce que tout ce qui suit décrit des nœuds reliés par des liens."],
+    ["synonymie", "On peut aussi écrire graph, l'ancien nom du même type de diagramme ; flowchart est le plus récent et le plus complet."],
+    ["exemple", "flowchart TD suivi de A --> B suffit à dessiner deux boîtes reliées par une flèche, de haut en bas."],
+    ["caractéristiques observables", "Il occupe la première ligne du code, suivi d'une direction comme LR ou TD."],
+    ["composition", "Un organigramme se compose de nœuds, de liens et, au besoin, de sous-graphes qui regroupent des nœuds."],
+    ["comparaison", "Comme un schéma dessiné à la main, il montre des étapes et leurs liens ; mais ici, c'est Mermaid qui place les boîtes."],
+    ["appartenance à une catégorie", "Il fait partie des déclarations de type de Mermaid, comme sequenceDiagram, classDiagram ou gantt : chaque diagramme commence par l'une d'elles."],
+    ["contexte d'utilisation", "On l'écrit dans un bloc de code mermaid, par exemple dans un fichier Markdown sur GitHub ou dans un éditeur comme Typora."],
+    ["règles", "Il vient avant tout le reste ; seuls des commentaires (%%) ou un en-tête de configuration peuvent le précéder."],
+    ["algorithmique", "Mermaid lit le texte ligne par ligne, construit le graphe, puis calcule la place de chaque boîte avec un algorithme de mise en page (dagre par défaut)."]
+  ],
+  lr: [
+    ["genre et critères discriminants", "Une valeur de direction : elle dit dans quel sens s'enchaînent les éléments de tout le diagramme, ici de gauche à droite."],
+    ["antonymie", "Son contraire est RL : même axe, sens inverse, de droite à gauche."],
+    ["énumération", "Les autres valeurs possibles sont RL (droite à gauche), TB ou TD (haut en bas) et BT (bas en haut)."],
+    ["illustration", "Comme une ligne de texte en français : on part de la gauche et on avance vers la droite."],
+    ["caractéristiques observables", "Sur le dessin, le premier élément est à gauche et les flèches pointent vers la droite."],
+    ["composition", "Deux lettres : L pour Left, R pour Right, « de gauche à droite »."],
+    ["relation hiérarchique", "Elle vaut pour tout le diagramme, sauf dans un sous-graphe qui déclare sa propre direction, comme web avec TB."],
+    ["contexte d'utilisation", "On choisit LR pour un enchaînement qui se lit comme une phrase, ou quand l'écran est plus large que haut."],
+    ["conditions d'application", "Elle s'écrit juste après flowchart, sur la même ligne ; sans elle, Mermaid dessine de haut en bas."],
+    ["résultat attendu", "Ici, le groupe Site web se place à gauche, Serveur à droite, et la flèche envoie va de l'un à l'autre."]
+  ],
+  sg: [
+    ["genre et critères discriminants", "Un mot-clé de Mermaid qui ouvre un sous-graphe : un groupe de nœuds dessinés ensemble, dans un même cadre."],
+    ["synonymie", "On parle aussi de groupe, de cadre ou, en anglais, de cluster."],
+    ["antonymie", "Son contraire est end, qui ferme le sous-graphe : tout ce qui est écrit entre les deux lui appartient."],
+    ["exemple", "Ici, il apparaît deux fois : une fois pour le Site web, une fois pour le Serveur."],
+    ["caractéristiques observables", "Sur le dessin, chaque sous-graphe devient un rectangle encadré, avec son titre en haut."],
+    ["fonction", "Regrouper des nœuds qui vont ensemble, pour que le lecteur voie d'un coup d'œil les grandes parties du système."],
+    ["composition", "La ligne qui l'ouvre se compose de trois éléments : le mot subgraph, un identifiant et, entre crochets, un titre."],
+    ["relation hiérarchique", "Un sous-graphe peut en contenir d'autres : il suffit d'ouvrir un subgraph à l'intérieur d'un autre."],
+    ["règles", "Chaque subgraph doit être fermé par son end ; sinon, Mermaid signale une erreur et ne dessine rien."],
+    ["système de relations", "Un sous-graphe est à la fois un groupe et un élément : on peut le relier à d'autres, comme web -->|envoie| srv."]
+  ],
+  sid: [
+    ["genre et critères discriminants", "Un identifiant de sous-graphe : le nom court par lequel le code désigne un groupe, ici web ou srv."],
+    ["synonymie", "On parle aussi d'id du sous-graphe, de l'anglais identifier."],
+    ["exemple", "web désigne le groupe Site web, srv le groupe Serveur ; on les retrouve à la dernière ligne, de part et d'autre de la flèche."],
+    ["propriétés essentielles", "Il est unique dans le diagramme : deux sous-graphes, ou un sous-graphe et un nœud, ne peuvent pas porter le même."],
+    ["caractéristiques observables", "Il ne s'affiche pas quand un titre est donné : seul le titre entre crochets apparaît en haut du cadre."],
+    ["rôle", "Il sert de poignée : c'est par lui qu'on relie un sous-graphe entier à autre chose."],
+    ["distinction", "À ne pas confondre avec le titre : l'identifiant sert au code, le titre au lecteur."],
+    ["relation de dépendance", "Sans titre entre crochets, c'est lui qui s'afficherait en haut du cadre."],
+    ["conditions d'application", "Il est facultatif si l'on ne relie jamais le groupe : subgraph Serveur seul suffit, le mot servant alors d'identifiant et de titre."],
+    ["règles", "Il ne contient ni espace ni caractère spécial ; pour un nom lisible, on ajoute un titre entre crochets."]
+  ],
+  stt: [
+    ["genre et critères discriminants", "Le titre d'un sous-graphe : le texte, écrit entre crochets, qui s'affiche en haut de son cadre."],
+    ["synonymie", "On l'appelle aussi libellé ou étiquette du sous-graphe."],
+    ["exemple", "Ici, [Site web] titre le premier groupe et [Serveur] le second."],
+    ["illustration", "Comme le titre d'un chapitre : il ne change rien au contenu, mais il aide à s'y retrouver."],
+    ["caractéristiques observables", "Il peut contenir des espaces et des accents, ce que l'identifiant ne permet pas."],
+    ["fonction", "Dire au lecteur ce que représente le groupe, en mots de tous les jours."],
+    ["composition", "Un crochet ouvrant, le texte, un crochet fermant : les crochets ne s'affichent pas."],
+    ["distinction", "À ne pas confondre avec les crochets d'un nœud, comme [Page] : ceux-là donnent une boîte, pas le titre d'un groupe."],
+    ["relation de dépendance", "Il suit toujours l'identifiant, sur la ligne du subgraph : sans identifiant devant lui, il ne serait pas lu comme un titre."],
+    ["règles", "S'il contient des caractères spéciaux, comme des parenthèses, on entoure le texte de guillemets : [\"Serveur (v2)\"]."]
+  ],
+  dir: [
+    ["genre et critères discriminants", "Un mot-clé, utilisé à l'intérieur d'un sous-graphe, qui fixe le sens dans lequel ses nœuds s'enchaînent."],
+    ["exemple", "Ici, direction TB empile Page et Formulaire de haut en bas, alors que le reste du diagramme va de gauche à droite."],
+    ["caractéristiques observables", "Il ne se dessine pas : seul son effet se voit, dans la disposition des nœuds du groupe."],
+    ["fonction", "Donner à un groupe un sens différent de celui du diagramme, pour gagner de la place ou mieux montrer une suite d'étapes."],
+    ["composition", "Il s'écrit avec une valeur, sur la même ligne : direction, puis TB, BT, LR ou RL."],
+    ["distinction", "À ne pas confondre avec la direction écrite après flowchart : celle-ci vaut pour tout le diagramme, direction seulement pour son groupe."],
+    ["relation hiérarchique", "Dans son sous-graphe, il l'emporte sur la direction générale ; à l'extérieur, c'est LR qui s'applique."],
+    ["conditions d'application", "Mermaid l'ignore si un nœud du sous-graphe est relié à un nœud extérieur ; le groupe reprend alors la direction générale."],
+    ["règles", "Il se place à l'intérieur du sous-graphe, entre subgraph et end, de préférence sur la première ligne."],
+    ["critères de validation", "Pour vérifier qu'il agit, on regarde le dessin : si les nœuds du groupe restent alignés comme ailleurs, il a été ignoré."]
+  ],
+  tb: [
+    ["genre et critères discriminants", "Une valeur de direction : de haut en bas, ici pour l'intérieur du sous-graphe web."],
+    ["synonymie", "TD veut dire la même chose : top-down, de haut en bas."],
+    ["antonymie", "Son contraire est BT : de bas en haut."],
+    ["énumération", "Elle fait partie des quatre sens possibles : TB, BT, LR et RL."],
+    ["illustration", "Comme une recette qu'on lit de la première ligne à la dernière : chaque étape sous la précédente."],
+    ["caractéristiques observables", "Dans le groupe Site web, la flèche entre Page et Formulaire pointe vers le bas."],
+    ["composition", "Deux lettres : T pour Top, B pour Bottom, « du haut vers le bas »."],
+    ["opposition", "Elle s'oppose ici à LR, la direction générale : le groupe s'empile pendant que le diagramme s'étire en largeur."],
+    ["conditions d'application", "Elle n'agit que si aucun nœud du groupe n'est relié à l'extérieur ; c'est le cas ici, puisque seul le groupe entier est relié."],
+    ["résultat attendu", "Page en haut, Formulaire en dessous, dans un cadre plus haut que large."]
+  ],
+  nid: [
+    ["genre et critères discriminants", "Un identifiant de nœud : le nom court par lequel le code désigne une boîte, ici page, form ou bdd."],
+    ["synonymie", "On parle aussi d'id du nœud ; en anglais, node id."],
+    ["exemple", "page et form sont reliés par une flèche ; bdd est seul dans son groupe."],
+    ["propriétés essentielles", "Il est unique : écrire deux fois le même identifiant désigne deux fois la même boîte, pas deux boîtes."],
+    ["caractéristiques observables", "Il ne s'affiche pas si un texte entre crochets le suit : on voit Page, pas page."],
+    ["rôle", "Il sert à relier les boîtes : dans les liens, on n'écrit que les identifiants."],
+    ["distinction", "Le code parle de form, le lecteur voit Formulaire : l'un sert à écrire les liens, l'autre à comprendre le dessin."],
+    ["appartenance à une catégorie", "Il appartient au sous-graphe dans lequel il est écrit : page et form à web, bdd à srv."],
+    ["conditions d'application", "Le texte entre crochets s'écrit à la première apparition ; ensuite, l'identifiant seul suffit."],
+    ["règles", "Certains mots sont à éviter comme identifiants, comme end en minuscules, qui casserait le diagramme."]
+  ],
+  rect: [
+    ["genre et critères discriminants", "Le texte d'un nœud, entre crochets : il dit ce qu'affiche la boîte, et les crochets lui donnent la forme d'un rectangle."],
+    ["énumération", "D'autres signes donnent d'autres formes : (texte) aux coins arrondis, ([texte]) en pilule, {texte} en losange, [(texte)] en cylindre."],
+    ["exemple", "page[Page] dessine un rectangle où l'on lit Page ; form[Formulaire], un rectangle où l'on lit Formulaire."],
+    ["illustration", "Comme une étiquette collée sur un carton : le carton, c'est le nœud ; l'étiquette, c'est le texte."],
+    ["caractéristiques observables", "Les crochets ne s'affichent pas : seuls le texte et le cadre rectangulaire apparaissent."],
+    ["fonction", "Montrer au lecteur ce que représente la boîte, en mots clairs."],
+    ["composition", "Deux parties : la forme, donnée par les crochets, et le texte qu'ils entourent."],
+    ["distinction", "Même signe que le titre d'un sous-graphe, mais pas le même rôle : collé à un identifiant de nœud, il dessine une boîte."],
+    ["relation de dépendance", "Il s'écrit collé à l'identifiant du nœud, sans espace : page[Page]."],
+    ["règles", "Des parenthèses ou des accolades dans le texte doivent être protégées par des guillemets, sinon Mermaid y voit une autre forme."]
+  ],
+  cyl: [
+    ["genre et critères discriminants", "Le texte d'un nœud en forme de cylindre : les signes [( et )] dessinent la boîte, Données est ce qu'on y lit."],
+    ["description", "Une boîte arrondie en haut et en bas, comme un tambour posé debout."],
+    ["exemple", "Ici, bdd[(Données)] montre que le serveur garde des informations."],
+    ["finalité", "Faire reconnaître d'un coup d'œil le genre de chose représentée, sans avoir à lire le texte."],
+    ["composition", "Quatre signes autour d'un texte : crochet, parenthèse, texte, parenthèse, crochet."],
+    ["comparaison", "Comparé à [Page], seul l'emballage change : le texte s'écrit pareil, mais la boîte n'a plus la même forme."],
+    ["distinction", "À ne pas confondre avec (Données) seul, qui donnerait un rectangle aux coins arrondis."],
+    ["appartenance à une catégorie", "Il fait partie des formes de nœud de Mermaid, avec le rectangle [ ], le losange { } et le cercle (( ))."],
+    ["contexte d'utilisation", "Par convention, le cylindre représente une base de données ou tout lieu où l'on stocke des informations."],
+    ["règles", "L'ordre des signes compte : [( ouvre et )] ferme ; dans l'autre sens, ([ … ]), on obtient une pilule."]
+  ],
+  lk: [
+    ["genre et critères discriminants", "Un lien fléché : il relie deux éléments du diagramme et indique, par sa pointe, le sens du passage."],
+    ["synonymie", "On parle aussi d'arête ou de flèche ; en anglais, edge ou link."],
+    ["énumération", "Il existe d'autres liens : --- sans pointe, -.-> en pointillés, ==> épais, <--> à double pointe."],
+    ["exemple", "page --> form relie deux nœuds ; web -->|envoie| srv relie deux sous-graphes entiers."],
+    ["caractéristiques observables", "Deux tirets et un chevron : la pointe du chevron montre où va la flèche."],
+    ["fonction", "Montrer un enchaînement : on passe de ce qui est à gauche de la flèche à ce qui est à droite."],
+    ["distinction", "Ici, le même signe sert deux fois, mais pas au même niveau : entre deux boîtes de web, puis entre deux groupes."],
+    ["conditions d'application", "Relier un nœud d'un sous-graphe à un nœud extérieur fait ignorer la direction de ce sous-graphe ; relier les groupes entiers, non."],
+    ["règles", "Une flèche plus longue, comme ---->, demande à Mermaid d'écarter davantage les deux éléments."],
+    ["mathématique", "En mathématiques, c'est un arc : un couple ordonné (départ, arrivée) dans un graphe orienté."]
+  ],
+  end: [
+    ["genre et critères discriminants", "Un mot-clé qui ferme le sous-graphe ouvert juste avant : tout ce qui suit n'en fait plus partie."],
+    ["antonymie", "Son contraire est subgraph, qui ouvre le groupe ; les deux vont toujours par paire."],
+    ["exemple", "Le premier end ferme Site web, le second ferme Serveur."],
+    ["illustration", "Comme la parenthèse fermante d'une phrase : sans elle, on ne sait plus où s'arrête l'aparté."],
+    ["caractéristiques observables", "Il ne se dessine pas : on ne le voit qu'au bord du cadre, là où le groupe s'arrête."],
+    ["comparaison", "Il joue le même rôle que l'accolade fermante } en C++ : il clôt un bloc ouvert plus haut."],
+    ["relation hiérarchique", "Dans des sous-graphes emboîtés, chaque end ferme le plus récent encore ouvert."],
+    ["relation causale", "Sans lui, Mermaid ne sait pas où finit le groupe et refuse de dessiner le diagramme."],
+    ["processus", "Quand Mermaid le lit, il range dans le groupe les nœuds écrits depuis le subgraph, puis revient au niveau du diagramme."],
+    ["règles", "Il s'écrit en minuscules, seul sur sa ligne."]
+  ],
+  llb: [
+    ["genre et critères discriminants", "Le texte d'un lien, entre barres verticales : il s'écrit sur la flèche pour dire ce qu'elle représente."],
+    ["synonymie", "On parle aussi de libellé ou d'étiquette du lien."],
+    ["équivalence", "web -->|envoie| srv revient à écrire web -- envoie --> srv : les deux syntaxes donnent la même flèche."],
+    ["exemple", "Ici, envoie précise que le site web transmet quelque chose au serveur."],
+    ["caractéristiques observables", "Sur le dessin, le mot s'affiche au milieu de la flèche, sans les barres."],
+    ["fonction", "Donner un sens à la relation : la flèche dit « vers », le texte dit « quoi »."],
+    ["composition", "Une barre, le texte, une barre, collées juste après la flèche."],
+    ["relation de dépendance", "Il n'existe pas seul : il s'accroche toujours à la flèche qui le précède."],
+    ["contexte d'utilisation", "Utile dès qu'il y a plusieurs flèches entre les mêmes éléments : le texte les distingue."],
+    ["règles", "Le texte ne doit pas contenir de barre verticale ; pour des caractères spéciaux, on l'entoure de guillemets."]
+  ]
+};
+const code = document.getElementById("code"), hb = document.getElementById("hb"), pb = document.getElementById("pb"), cur = document.getElementById("cur");
+const sel = {};          // définition choisie pour chaque terme (par place dans le code) : on la retrouve en revenant dessus
+let hov = null;          // terme survolé à la souris
+let foc = null;          // terme atteint au clavier
+let pin = null;          // terme dont la bulle est épinglée
+let how = "";            // comment elle l'a été : "cursor", "term" (clavier) ou "touch"
+let mx = 0, my = 0;      // position du curseur
+let acc = 0, last = 0;   // molette
+let ptr = "mouse";       // dernier type de pointeur
+
+// Le code, terme par terme
+let count = 0;
+TOK.forEach(([ind, toks]) => {
+  const ln = document.createElement("div");
+  ln.className = "ln" + (ind ? " i" + ind : "");
+  toks.forEach(([id, c, k, after]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "t " + k; b.textContent = c; b.dataset.id = id; b.dataset.i = String(count++);
+    b.setAttribute("aria-label", c + " : dix définitions");
+    b.setAttribute("aria-pressed", "false");
+    ln.appendChild(b);
+    if (after) { const s = document.createElement("span"); s.className = "sp"; s.textContent = after; ln.appendChild(s); }
+  });
+  code.appendChild(ln);
+});
+
+function fill(el, b) {
+  const id = b.dataset.id, n = DEF[id].length, i = sel[b.dataset.i] || 0, d = DEF[id][i];
+  el.querySelector(".ty").textContent = "par " + d[0];
+  el.querySelector(".pos").textContent = (i + 1) + " / " + n;
+  el.querySelector(".tx").textContent = d[1];
+}
+const vw = () => document.documentElement.clientWidth, vh = () => window.innerHeight;
+// En bas à droite de la pointe du curseur, sans sortir de l'écran
+function atCursor(el, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let l = mx + 14, t = my + 18;
+  if (l + w > vw() - 8) l = Math.max(8, vw() - 8 - w);
+  if (t + h > vh() - 8) t = Math.max(8, my - h - 10);
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+// Sous le terme (au-dessus s'il n'y a pas la place), sans sortir de l'écran
+function under(el, b, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  const l = Math.max(12, Math.min(r.left, vw() - 12 - w));
+  let t = r.bottom + 8;
+  if (t + h > vh() - 12 && r.top - h - 8 >= 12) t = r.top - h - 8;
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+function lit(b) { b.classList.toggle("on", b === hov || b === pin || b === foc); }
+
+// Survol à la souris
+function enter(b) {
+  hov = b; b.classList.add("hov"); lit(b);
+  cur.classList.add("show"); moveCur();
+  if (b === pin) { hb.classList.remove("show"); atCursor(pb, true); }
+  else { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+}
+function leave() {
+  if (!hov) return;
+  const b = hov; hov = null; b.classList.remove("hov"); lit(b);
+  cur.classList.remove("show"); hb.classList.remove("show");
+  if (foc) showFoc(foc);
+}
+function moveCur() { cur.style.transform = "translate(" + (mx - 3) + "px," + (my - 2) + "px)"; }
+
+// Clavier : la bulle s'ouvre sous le terme atteint
+function showFoc(b) {
+  if (b === pin) { hb.classList.remove("show"); return; }
+  fill(hb, b); hb.classList.add("show"); under(hb, b, false);
+}
+
+// Épingler : la bulle reste, jusqu'à un clic dans le vide ou sur un autre terme
+function pinTerm(b, mode) {
+  if (pin && pin !== b) { const old = pin; pin = null; old.setAttribute("aria-pressed", "false"); lit(old); }
+  pin = b; how = mode; b.setAttribute("aria-pressed", "true"); lit(b);
+  fill(pb, b); pb.classList.toggle("touch", mode === "touch"); pb.classList.add("show");
+  if (mode === "cursor") { hb.classList.remove("show"); atCursor(pb, true); }
+  else { if (b === foc || b === hov) hb.classList.remove("show"); under(pb, b, true); }
+}
+function unpin() {
+  if (!pin) return;
+  const b = pin; pin = null; how = ""; b.setAttribute("aria-pressed", "false"); lit(b);
+  pb.classList.remove("show", "touch");
+  if (hov === b) { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+  else if (foc === b) showFoc(b);
+}
+
+// Définition suivante (dir = 1) ou précédente (dir = -1) : 1 → 10, puis retour à 1
+function step(b, dir) {
+  const id = b.dataset.id, n = DEF[id].length, k = b.dataset.i;
+  sel[k] = ((sel[k] || 0) + dir + n) % n;
+  if (b === pin) { fill(pb, b); if (how === "cursor") { if (b === hov) atCursor(pb, true); } else under(pb, b, true); }
+  else if (b === hov) { fill(hb, b); atCursor(hb, false); }
+  else if (b === foc) showFoc(b);
+}
+
+const term = (e) => e.target.closest && e.target.closest(".t");
+document.addEventListener("pointerdown", (e) => { ptr = e.pointerType || "mouse"; }, true);
+code.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b === hov) return;
+  mx = e.clientX; my = e.clientY; leave(); enter(b);
+});
+code.addEventListener("pointerout", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b !== hov || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  leave();
+});
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse") return;
+  mx = e.clientX; my = e.clientY;
+  if (!hov) return;
+  moveCur();
+  if (hov === pin) atCursor(pb, true); else atCursor(hb, false);
+}, { passive: true });
+
+// Molette sur le terme survolé : un cran (ou 40 px de pavé tactile) par définition, avec un court temps mort
+code.addEventListener("wheel", (e) => {
+  const b = term(e); if (!b || b !== hov) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (now - last < 180) { acc = 0; return; }
+  acc += e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  if (Math.abs(acc) < 40) return;
+  const dir = acc > 0 ? 1 : -1; acc = 0; last = now;
+  step(b, dir);
+}, { passive: false });
+
+// Clic, toucher, Entrée
+code.addEventListener("click", (e) => {
+  const b = term(e); if (!b) return;
+  e.stopPropagation();
+  if (e.detail === 0) { pinTerm(b, "term"); return; }
+  if (ptr !== "mouse") { if (b === pin) step(b, 1); else pinTerm(b, "touch"); return; }
+  pinTerm(b, "cursor");
+});
+document.addEventListener("click", (e) => {
+  if (!pin || term(e)) return;
+  if (how === "touch" && pb.contains(e.target)) return;
+  unpin();
+});
+
+// Téléphone : ‹ › et glisser sur la bulle épinglée
+pb.addEventListener("click", (e) => {
+  const nv = e.target.closest(".nv"); if (!nv || !pin) return;
+  e.stopPropagation(); step(pin, +nv.dataset.d);
+});
+let sx = null, sy = 0;
+pb.addEventListener("pointerdown", (e) => { if (how === "touch" && !e.target.closest(".nv")) { sx = e.clientX; sy = e.clientY; } });
+pb.addEventListener("pointerup", (e) => {
+  if (sx === null || !pin) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(pin, dx < 0 ? 1 : -1);
+});
+pb.addEventListener("pointercancel", () => { sx = null; });
+
+// Clavier
+code.addEventListener("focusin", (e) => {
+  const b = term(e); if (!b || !b.matches(":focus-visible")) return;
+  foc = b; lit(b); if (b !== hov) showFoc(b);
+});
+code.addEventListener("focusout", (e) => {
+  const b = term(e); if (!b || b !== foc) return;
+  foc = null; lit(b); if (!hov) hb.classList.remove("show");
+});
+code.addEventListener("keydown", (e) => {
+  const b = term(e); if (!b) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); step(b, e.key === "ArrowDown" ? 1 : -1); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") unpin(); });
+
+// Si l'écran change de taille, la bulle épinglée sous son terme le suit
+addEventListener("resize", () => { if (pin && how !== "cursor") under(pb, pin, true); if (foc && !hov) showFoc(foc); });
+}
+</script>
+</body>
+</html>
