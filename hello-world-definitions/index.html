@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hello World défini, terme par terme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE precise and minimal: the code speaks, the definitions come on demand
+   IDEA the Hello World shown whole; each elementary term (cut as on the Hello World page) carries 10 definitions, browsed in place
+   PICTURE a bare code block (no file tab, no line numbers) on OLED black; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
+   COLOUR OLED black ground (#000); code colours as on the Hello World page (directive #ff7a90, keyword #7aa2ff, main #ffd84a, names #8fd3ff, text #9ee493, number #ffb86b, operator #e6e6ea, punctuation #b9bcc7); cursor and bubble violet #6b52f0 with white text; a hovered or pinned term sits on a faint white highlight
+   TYPE JetBrains Mono for the code, Inter for the bubble
+   LAYOUT the code block centred in the page, lines keep their left alignment; on computer the bubble hangs off the cursor's tip, bottom right; on phone it opens under the tapped term (above it if there is no room), always inside the screen
+   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 10, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
+   PHONE tap a term = its bubble, pinned under it; tap the same term again, swipe the bubble sideways or use ‹ › = next / previous; tap elsewhere = close */
+:root{color-scheme:dark;--bg:#000;--ink:#ececef;--vi:#6b52f0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow-x:clip}
+::-webkit-scrollbar{width:12px;height:12px;background:#000}
+::-webkit-scrollbar-thumb{background:#44474f;border:3px solid #000;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48px) clamp(12px,4vw,48px)}
+.code{font:400 clamp(15px,1.8vw,19px)/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea}
+.ln{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px;min-height:2.2em;padding:4px 0}
+.ln.in{padding-left:4ch}
+.sp{white-space:pre}
+.t{all:unset;white-space:pre;border-radius:3px;padding:0 1px;cursor:default;-webkit-tap-highlight-color:transparent}
+.t:focus-visible{outline:2px solid #a99bff;outline-offset:2px}
+.t.on{background:rgba(255,255,255,.14)}
+.t.hov{cursor:none}
+.pp{color:#ff7a90}.kw{color:#7aa2ff}.st{color:#9ee493}.nu{color:#ffb86b}.op{color:#e6e6ea}.pu{color:#b9bcc7}.fn{color:#ffd84a}.ns{color:#8fd3ff}
+/* La bulle : une pastille violette, comme l'étiquette d'un curseur partagé */
+.bub{position:fixed;left:0;top:0;z-index:20;display:none;flex-direction:column;gap:3px;width:max-content;max-width:min(320px,calc(100vw - 24px));box-sizing:border-box;padding:8px 13px 9px;background:var(--vi);color:#fff;border-radius:14px;font:500 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}
+.bub.show{display:flex}
+#pb{position:absolute}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11.5px;font-weight:400}
+.ty{font-style:italic;opacity:.88}
+.nav{display:flex;align-items:center;gap:6px;flex:none}
+.pos{opacity:.88;font-variant-numeric:tabular-nums}
+.nv{display:none}
+/* Téléphone : la bulle épinglée se touche (‹ ›, glisser) */
+.bub.touch{pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bub.touch .nv{display:inline-flex;align-items:center;justify-content:center;position:relative;width:30px;height:26px;margin:-4px 0;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;font:500 17px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bub.touch .nv::before{content:"";position:absolute;inset:-9px -7px}
+.bub.touch .nv:focus-visible{outline:2px solid #fff;outline-offset:1px}
+/* Le curseur violet qui remplace celui du système sur un terme */
+#cur{position:fixed;left:0;top:0;z-index:21;width:22px;height:22px;display:none;pointer-events:none;overflow:visible}
+#cur.show{display:block}
+@media(max-width:600px){.ln.in{padding-left:2ch}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="sr">Hello World en C++, défini terme par terme</h1>
+<div class="code" id="code" aria-label="Hello World en C++ : chaque terme a dix définitions"></div>
+</main>
+<div class="bub" id="hb" role="tooltip"><span class="bh"><span class="ty"></span><span class="nav"><span class="pos"></span></span></span><span class="tx"></span></div>
+<div class="bub" id="pb" role="status" aria-live="polite"><span class="bh"><span class="ty"></span><span class="nav"><button class="nv" type="button" data-d="-1" aria-label="Définition précédente">‹</button><span class="pos"></span><button class="nv" type="button" data-d="1" aria-label="Définition suivante">›</button></span></span><span class="tx"></span></div>
+<svg id="cur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L18.5 9.2 L11.2 11.2 L8.4 18.6 Z" fill="#6b52f0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+<script>
+{
+// Les 17 termes, découpés comme sur la page Hello World : [id, code, couleur, espace après]
+const TOK = [
+  [0, [["inc", "#include", "pp", " "], ["ios", "<iostream>", "pp", ""]]],
+  [0, []],
+  [0, [["int", "int", "kw", " "], ["main", "main", "fn", ""], ["par", "()", "pu", ""]]],
+  [0, [["acc1", "{", "pu", ""]]],
+  [1, [["std1", "std::", "ns", ""], ["cout", "cout", "ns", " "], ["op1", "<<", "op", " "], ["str", "\"Hello, World!\"", "st", " "], ["op2", "<<", "op", " "], ["endl", "std::endl", "ns", ""], ["pv1", ";", "pu", ""]]],
+  [1, [["ret", "return", "kw", " "], ["zero", "0", "nu", ""], ["pv2", ";", "pu", ""]]],
+  [0, [["acc2", "}", "pu", ""]]]
+];
+// Pour chaque terme, les 10 manières de le définir les plus pertinentes (TYPES-DE-DEFINITIONS.md),
+// rangées de la plus simple à la plus abstraite : [type, texte]
+const DEF = {
+  inc: [
+    ["genre et critères discriminants", "Une directive du préprocesseur, qui se distingue des autres par son effet : recopier ici, avant la compilation, le contenu d'un autre fichier."],
+    ["équivalence", "Revient à un copier-coller du fichier nommé, fait automatiquement juste avant la compilation."],
+    ["exemple", "#include <string> donnerait accès au type std::string ; #include <cmath>, aux fonctions mathématiques comme sqrt."],
+    ["caractéristiques observables", "Elle commence par un dièse, tient sur une seule ligne et ne se termine pas par un point-virgule."],
+    ["distinction", "Entre chevrons < >, le fichier est cherché dans les en-têtes du système ; entre guillemets, d'abord dans le dossier du programme."],
+    ["appartenance à une catégorie", "Elle fait partie des directives du préprocesseur, comme #define ou #ifdef : toutes commencent par # et agissent avant la compilation."],
+    ["relation de dépendance", "Sans elle, le compilateur ne connaît ni cout ni endl : tout ce qui suit dépend de ce qu'elle apporte."],
+    ["procédure", "Le préprocesseur lit le nom entre chevrons, cherche ce fichier parmi les en-têtes du système, puis le recopie à la place de la ligne."],
+    ["résultat attendu", "Après son passage, le code envoyé au compilateur contient, à la place de cette ligne, des milliers de lignes de déclarations."],
+    ["mécanisme explicatif", "Le compilateur doit connaître chaque nom avant de le rencontrer : l'inclusion lui apporte les déclarations écrites ailleurs."]
+  ],
+  ios: [
+    ["genre et critères discriminants", "Un en-tête de la bibliothèque standard : celui qui déclare les flux d'entrée et de sortie."],
+    ["énumération", "Il apporte notamment cin (l'entrée), cout (la sortie), cerr et clog (les messages d'erreur et de suivi)."],
+    ["exemple", "C'est lui qui rend possible la ligne std::cout << \"Hello, World!\" de ce programme."],
+    ["propriétés accidentelles", "Son contenu exact varie d'un compilateur à l'autre ; seul ce qu'il doit déclarer est fixé par la norme."],
+    ["caractéristiques observables", "Il s'écrit entre chevrons et sans extension .h, comme tous les en-têtes de la bibliothèque standard du C++."],
+    ["composition", "Son nom se lit en trois morceaux : i (input, entrée), o (output, sortie) et stream (flux)."],
+    ["comparaison", "Comme <cstdio>, hérité du C, il sert à lire et à écrire ; mais il passe par des flux et des opérateurs plutôt que par printf."],
+    ["appartenance à une catégorie", "Il appartient à la bibliothèque standard du C++, fournie avec tout compilateur : rien à installer."],
+    ["relation hiérarchique", "Il s'appuie sur d'autres en-têtes, comme <istream> et <ostream>, qu'il inclut lui-même."],
+    ["contexte d'utilisation", "On l'inclut dès qu'un programme doit afficher du texte ou en lire au clavier : c'est l'en-tête du tout premier programme."]
+  ],
+  int: [
+    ["genre et critères discriminants", "Un type : celui des nombres entiers, sans virgule, positifs ou négatifs."],
+    ["synonymie", "Synonyme de signed int : sans autre précision, un int peut être négatif."],
+    ["exemple", "0, 42 et -7 sont des int ; 3.5 n'en est pas un."],
+    ["propriétés accidentelles", "Il occupe le plus souvent 4 octets, soit environ ±2,1 milliards ; la norme ne garantit qu'au moins 16 bits."],
+    ["structure", "En mémoire, c'est une suite de bits ; depuis C++20, la norme impose le complément à deux pour les nombres négatifs."],
+    ["opposition", "Son pendant est unsigned int, qui renonce aux nombres négatifs pour monter deux fois plus haut."],
+    ["distinction", "À ne pas confondre avec double, le type des nombres à virgule : 7 / 2 donne 3 avec des int, mais 7.0 / 2 donne 3.5."],
+    ["appartenance à une catégorie", "Il fait partie des types fondamentaux du langage, avec char, bool, float et double."],
+    ["règles", "Devant main, il est obligatoire : la norme impose que main rende un int."],
+    ["mesure", "Sa taille se mesure avec sizeof(int), et ses limites avec std::numeric_limits<int>::min() et max()."]
+  ],
+  main: [
+    ["genre et critères discriminants", "Une fonction qui se distingue de toutes les autres par un seul trait : c'est elle que le système appelle pour lancer le programme."],
+    ["synonymie", "On l'appelle aussi la fonction principale, ou le point d'entrée du programme."],
+    ["exemple", "Ici, main contient les deux ordres du programme : afficher le salut, puis rendre 0."],
+    ["fonction", "Servir de point d'entrée : tout ce que fait le programme part d'elle, directement ou par les fonctions qu'elle appelle."],
+    ["relation de dépendance", "Le programme dépend d'elle pour exister : sans main, l'éditeur de liens refuse de produire un exécutable."],
+    ["contexte d'utilisation", "On la trouve dans tout programme exécutable ; une bibliothèque, faite pour servir à d'autres programmes, n'en a pas."],
+    ["processus", "Au lancement, le système charge le programme, prépare ce qui doit l'être, puis appelle main ; à sa sortie, il récupère le code rendu."],
+    ["conditions d'application", "Elle s'exécute une seule fois, au lancement ; quand elle se termine, le programme se termine."],
+    ["règles", "Elle s'appelle exactement main, rend un int et n'existe qu'une fois par programme ; le programme ne doit jamais l'appeler lui-même."],
+    ["position dans un système", "Elle est la porte entre le système d'exploitation et le code : le système y entre au démarrage et reçoit, à la sortie, le nombre qu'elle rend."]
+  ],
+  par: [
+    ["genre et critères discriminants", "Une liste de paramètres, celle de main, ici vide : elle dit ce que la fonction reçoit en entrant."],
+    ["équivalence", "En C++, () revient exactement à (void) : les deux disent que main ne prend aucun paramètre."],
+    ["exemple", "Avec (int argc, char* argv[]), main recevrait les mots tapés après le nom du programme, au lancement."],
+    ["illustration", "Comme une liste d'ingrédients vide sur une recette : la recette existe, mais ne demande rien pour commencer."],
+    ["structure", "Les parenthèses encadrent la liste : chaque paramètre y a un type et un nom, séparé des autres par une virgule."],
+    ["distinction", "Après un nom qu'on définit, elles déclarent une fonction ; après un nom qu'on utilise, comme f(), elles l'appellent."],
+    ["appartenance à une catégorie", "Elles font partie de la signature de la fonction, avec son nom et son type de retour : int main()."],
+    ["relation de dépendance", "Leur contenu dépend de ce que le système transmet au lancement : pour main, la norme ne garantit que deux formes."],
+    ["contexte d'utilisation", "On les retrouve après chaque nom de fonction, à la définition comme à l'appel : main(), mais aussi sqrt(2.0)."],
+    ["règles", "Elles sont obligatoires, même vides ; en C++, des parenthèses vides veulent dire « aucun paramètre »."]
+  ],
+  acc1: [
+    ["genre et critères discriminants", "Un signe de ponctuation, l'accolade ouvrante, qui marque le début d'un bloc d'instructions."],
+    ["synonymie", "On dit aussi accolade d'ouverture ; en anglais, opening brace."],
+    ["antonymie", "Son contraire est }, l'accolade fermante : l'une ouvre le bloc, l'autre le ferme, et elles vont toujours par paire."],
+    ["illustration", "Comme l'ouverture d'un paragraphe : ce qui suit forme un tout, jusqu'à ce qu'on le referme."],
+    ["fonction", "Délimiter le corps de main : tout ce qui suit, jusqu'à l'accolade fermante, appartient à la fonction."],
+    ["distinction", "À ne pas confondre avec la parenthèse : les parenthèses entourent des paramètres ou des valeurs, les accolades des instructions."],
+    ["relation hiérarchique", "Les blocs s'emboîtent : une { ouverte à l'intérieur d'un bloc en crée un plus petit, qu'il faudra fermer d'abord."],
+    ["relation causale", "En ouvrant un bloc, elle ouvre aussi une portée : ce qui y est déclaré cesse d'exister à l'accolade fermante."],
+    ["contexte d'utilisation", "On la retrouve partout où il faut grouper des instructions : corps de fonction, de boucle, de condition."],
+    ["règles", "Chaque { doit avoir sa } ; une accolade orpheline empêche la compilation."]
+  ],
+  std1: [
+    ["genre et critères discriminants", "Un préfixe d'espace de noms : il dit que le nom qui suit appartient à la bibliothèque standard."],
+    ["exemple", "std::string, std::vector et std::sqrt portent le même préfixe : tous viennent de la bibliothèque standard."],
+    ["illustration", "Comme un nom de famille : cout seul pourrait désigner n'importe qui ; std::cout désigne celui de la famille standard."],
+    ["finalité", "Éviter les conflits de noms : deux bibliothèques peuvent chacune avoir un cout sans se gêner."],
+    ["composition", "Il se compose de std, le nom de l'espace de la bibliothèque standard, et de ::, l'opérateur de résolution de portée."],
+    ["distinction", "Ne pas confondre :: avec le point : le point donne accès au membre d'un objet, :: à un nom rangé dans un espace."],
+    ["appartenance à une catégorie", "Il fait partie des qualificatifs de nom, comme MonEspace:: ou MaClasse::, qui disent où chercher le nom qui suit."],
+    ["conditions d'application", "On peut s'en passer après using namespace std;, mais c'est déconseillé dans un gros programme : les noms risquent de se mélanger."],
+    ["règles", "Tout ce que déclare la bibliothèque standard est rangé dans std ; un programme n'a pas le droit d'y ajouter ses propres noms."],
+    ["mécanisme explicatif", "Le compilateur cherche le nom qui suit uniquement dans l'espace std, sans regarder les noms déclarés ailleurs dans le programme."]
+  ],
+  cout: [
+    ["genre et critères discriminants", "Un objet de la bibliothèque standard, le flux de sortie standard : ce qu'on y envoie part vers le terminal."],
+    ["antonymie", "Son contraire est cin, le flux d'entrée standard, qui lit ce qu'on tape au clavier."],
+    ["caractéristiques observables", "Ce qu'on y envoie apparaît dans le terminal, dans l'ordre où on l'a envoyé."],
+    ["composition", "Son nom se lit c-out : character output, « sortie de caractères »."],
+    ["comportement", "Il garde le texte dans un tampon et l'affiche par paquets : endl, ou la fin du programme, forcent l'affichage."],
+    ["comparaison", "Comme cerr, il écrit vers le terminal ; mais cerr est réservé aux messages d'erreur, et les affiche sans attendre."],
+    ["appartenance à une catégorie", "C'est un objet de type std::ostream, la même famille que les fichiers ouverts en écriture."],
+    ["relation de dépendance", "Il n'est connu du compilateur que grâce à #include <iostream>, et n'est accessible qu'avec le préfixe std::."],
+    ["contexte d'utilisation", "C'est l'outil du tout premier programme, et de tous ceux qui parlent à l'utilisateur dans un terminal."],
+    ["position dans un système", "Il relie le programme à la sortie standard du système, que l'on peut aussi rediriger vers un fichier."]
+  ],
+  op1: [
+    ["genre et critères discriminants", "Un opérateur qui, placé après un flux de sortie, y insère la valeur écrite à sa droite."],
+    ["synonymie", "On l'appelle opérateur d'insertion ; son créateur, Bjarne Stroustrup, le lisait « put to »."],
+    ["antonymie", "Son contraire est >>, l'opérateur d'extraction, qui retire une valeur d'un flux d'entrée comme cin."],
+    ["exemple", "cout << 42 affiche 42 ; cout << 'A' affiche A ; cout << 3.5 affiche 3.5."],
+    ["illustration", "Comme une flèche qui pointe vers cout : la valeur file dans le sens des chevrons, de droite à gauche."],
+    ["comportement", "Il rend le flux lui-même : on peut donc enchaîner les insertions, comme cout << a << b."],
+    ["distinction", "Entre deux nombres entiers, le même signe décale les bits vers la gauche : c'est ce qui l'entoure qui décide de son sens."],
+    ["appartenance à une catégorie", "Il fait partie des opérateurs que le C++ permet de redéfinir : la bibliothèque standard lui a donné ce sens pour les flux."],
+    ["transformation", "Il convertit la valeur en caractères : le nombre 42 devient les caractères '4' et '2' dans le flux."],
+    ["règles", "La valeur à sa droite doit avoir un type que le flux sait écrire : nombres, caractères, chaînes, ou types qui l'ont appris."]
+  ],
+  str: [
+    ["genre et critères discriminants", "Un littéral de chaîne : du texte écrit tel quel dans le code, entre guillemets doubles."],
+    ["description", "Treize caractères (lettres, virgule, espace et point d'exclamation) que le programme affichera tels quels."],
+    ["exemple", "\"Bonjour\" ou \"42\" sont aussi des littéraux de chaîne : entre guillemets, même un nombre devient du texte."],
+    ["propriétés essentielles", "Il est constant : le programme peut le lire et l'afficher, mais pas le modifier."],
+    ["caractéristiques observables", "Dans le terminal, il s'affiche sans les guillemets : ils servent seulement à délimiter le texte dans le code."],
+    ["structure", "En mémoire, chaque caractère devient un nombre (H vaut 72), et un zéro final marque la fin de la chaîne."],
+    ["distinction", "Entre guillemets doubles, c'est une chaîne ; entre apostrophes, comme 'H', ce ne serait qu'un seul caractère."],
+    ["appartenance à une catégorie", "Il fait partie des littéraux du langage, avec les nombres comme 0 ou 3.5 et les caractères comme 'H'."],
+    ["contexte d'utilisation", "C'est le texte traditionnel du premier programme, popularisé par le livre de Kernighan et Ritchie sur le langage C, en 1978."],
+    ["mesure", "Il occupe 14 octets en mémoire : 13 caractères et le zéro final."]
+  ],
+  op2: [
+    ["genre et critères discriminants", "Le même opérateur d'insertion que le premier : il insère dans le flux la valeur écrite à sa droite, ici std::endl."],
+    ["équivalence", "La ligne revient à deux instructions : std::cout << \"Hello, World!\"; puis std::cout << std::endl;."],
+    ["exemple", "On pourrait en enchaîner davantage : cout << \"a\" << \"b\" << \"c\" affiche abc."],
+    ["illustration", "Comme des wagons attachés l'un derrière l'autre : chaque << accroche une valeur de plus au même train."],
+    ["structure", "La ligne forme une chaîne : flux, insertion, valeur, insertion, valeur ; chaque << relie la suite à ce qui précède."],
+    ["comportement", "Comme le premier, il rend le flux à son tour : on pourrait donc en ajouter un troisième."],
+    ["distinction", "Ici encore, ce n'est pas un décalage de bits : ce qui est à sa gauche est un flux, pas un nombre."],
+    ["relation fonctionnelle", "Il n'a de sens qu'avec le premier : c'est parce que celui-ci rend cout que ce second << trouve un flux à sa gauche."],
+    ["processus", "Le calcul se fait de gauche à droite : d'abord cout << \"Hello, World!\", puis le résultat, qui est cout, reçoit endl."],
+    ["résultat attendu", "Une fois les deux insertions faites, le terminal affiche Hello, World! puis passe à la ligne."]
+  ],
+  endl: [
+    ["genre et critères discriminants", "Un manipulateur de flux de la bibliothèque standard : inséré dans un flux, il agit sur lui au lieu d'y écrire une valeur."],
+    ["équivalence", "Revient à insérer '\\n', le saut de ligne, puis à vider le tampon (std::flush)."],
+    ["exemple", "Avec deux std::endl de suite, on obtient une ligne vide entre deux textes."],
+    ["composition", "Il se lit en deux : std::, la bibliothèque standard, et endl, pour end line, « fin de ligne »."],
+    ["comportement", "Il fait passer à la ligne suivante et force l'affichage immédiat de tout ce qui attend dans le tampon."],
+    ["distinction", "À ne pas confondre avec '\\n' seul, qui passe aussi à la ligne mais laisse le texte dans le tampon."],
+    ["appartenance à une catégorie", "Il fait partie des manipulateurs de flux, comme std::flush, std::hex ou std::setw."],
+    ["relation causale", "Sans lui, le texte s'afficherait quand même à la fin du programme, mais l'invite du terminal risquerait de se coller à la même ligne."],
+    ["contexte d'utilisation", "On l'utilise surtout quand le texte doit apparaître tout de suite, par exemple avant une longue attente."],
+    ["conditions d'application", "À réserver aux moments où l'affichage immédiat compte : dans une grosse boucle, vider le tampon à chaque ligne ralentit le programme."]
+  ],
+  pv1: [
+    ["genre et critères discriminants", "Un signe de ponctuation du langage, dont le seul rôle est de terminer une instruction."],
+    ["exemple", "Ici, il clôt l'ordre d'afficher le salut ; la ligne suivante a le sien, après return 0."],
+    ["illustration", "Comme le point à la fin d'une phrase : il dit au compilateur que l'ordre est complet."],
+    ["propriétés essentielles", "Il ne fait rien par lui-même : il marque seulement où l'instruction s'arrête."],
+    ["caractéristiques observables", "Il se place juste après le dernier élément de l'instruction, le plus souvent en fin de ligne, mais rien n'y oblige."],
+    ["comparaison", "Comme en C, en Java ou en JavaScript, il termine les instructions ; Python, lui, s'en passe et utilise le retour à la ligne."],
+    ["distinction", "À ne pas confondre avec la virgule, qui sépare des éléments à l'intérieur d'une même instruction."],
+    ["relation causale", "L'oublier provoque une erreur de compilation, souvent signalée à la ligne suivante, là où le compilateur s'aperçoit du manque."],
+    ["relation fonctionnelle", "C'est lui, et non le retour à la ligne, qui sépare les instructions : on peut en écrire deux sur une ligne, ou une sur plusieurs."],
+    ["règles", "Chaque déclaration et chaque instruction simple s'achève par un point-virgule ; un bloc entre accolades, lui, n'en prend pas."]
+  ],
+  ret: [
+    ["genre et critères discriminants", "Un mot-clé, celui de l'instruction de retour : il termine la fonction en cours et rend une valeur à qui l'a appelée."],
+    ["synonymie", "On parle d'instruction de retour : la fonction « retourne » ou « renvoie » une valeur."],
+    ["exemple", "Dans une fonction carre, return x * x; rendrait le carré de x à qui l'a appelée."],
+    ["comportement", "Dès qu'il s'exécute, la fonction s'arrête : ce qui viendrait après lui ne serait jamais exécuté."],
+    ["opposition", "Il est le pendant de l'appel : l'appel fait entrer dans la fonction, return en fait sortir."],
+    ["appartenance à une catégorie", "Il fait partie des mots-clés réservés du langage : on ne peut pas appeler une variable return."],
+    ["relation de dépendance", "La valeur qu'il rend doit correspondre au type annoncé devant la fonction : ici int, écrit devant main."],
+    ["conditions d'application", "Dans main, on peut l'omettre : atteindre l'accolade fermante revient à écrire return 0;."],
+    ["règles", "Dans une fonction qui rend un int, chaque chemin doit finir par un return avec une valeur ; main est la seule exception."],
+    ["résultat attendu", "Ici, il met fin à main, donc au programme, et transmet 0 au système."]
+  ],
+  zero: [
+    ["genre et critères discriminants", "Un littéral entier, le nombre zéro, utilisé ici comme code de sortie du programme."],
+    ["antonymie", "Son contraire est toute valeur différente de 0, souvent 1 : le programme signale alors un échec."],
+    ["équivalence", "Il a le même sens qu'EXIT_SUCCESS, la constante de <cstdlib> qui dit « réussite » avec un nom."],
+    ["exemple", "Dans un terminal Linux ou macOS, echo $? affiche 0 juste après l'exécution de ce programme."],
+    ["illustration", "Comme un compte rendu d'un seul chiffre laissé au système en partant : 0 veut dire « rien à signaler »."],
+    ["caractéristiques observables", "Le code de sortie ne s'affiche nulle part de lui-même : il faut le demander au terminal."],
+    ["appartenance à une catégorie", "C'est un littéral entier de type int, comme 42 ou -1, écrit en décimal."],
+    ["contexte d'utilisation", "Le terminal, ou le script qui a lancé le programme, lit ce code pour savoir s'il peut continuer."],
+    ["critères de validation", "C'est ce que vérifient les outils : un programme qui rend 0 est considéré comme réussi."],
+    ["mesure", "Sur Linux et macOS, seuls 8 bits du code sont transmis : il va donc de 0 à 255."]
+  ],
+  pv2: [
+    ["genre et critères discriminants", "Le même point-virgule, qui termine cette fois l'instruction return 0."],
+    ["équivalence", "Il joue exactement le même rôle que celui de la ligne précédente : un point-virgule vaut un point-virgule, où qu'il soit."],
+    ["exemple", "return 0; pourrait s'écrire sur deux lignes, return puis 0; : seul le point-virgule marque la fin de l'instruction."],
+    ["caractéristiques observables", "C'est le dernier point-virgule du programme : après lui, il ne reste que l'accolade fermante."],
+    ["comparaison", "Comparé au premier, il clôt un ordre plus court : rendre une valeur, au lieu d'afficher du texte."],
+    ["distinction", "Il ne termine pas le programme mais l'instruction : c'est return qui arrête main, et l'accolade qui ferme le bloc."],
+    ["relation hiérarchique", "Il ferme l'instruction return, elle-même rangée dans le bloc de main : il termine la plus petite des deux."],
+    ["relation causale", "Sans lui, le compilateur lirait return 0 } d'un seul tenant, et signalerait une erreur avant l'accolade."],
+    ["contexte d'utilisation", "Derrière return, il est toujours là, que la valeur rendue soit un nombre, un calcul, ou rien du tout (return;)."],
+    ["règles", "Une instruction return se termine elle aussi par un point-virgule, comme toute instruction simple."]
+  ],
+  acc2: [
+    ["genre et critères discriminants", "L'accolade fermante, qui marque la fin du bloc ouvert par {."],
+    ["synonymie", "On dit aussi accolade de fermeture ; en anglais, closing brace."],
+    ["antonymie", "Son contraire est {, l'accolade ouvrante, à laquelle elle répond."],
+    ["illustration", "Comme le point final d'un chapitre : tout ce qui était ouvert dans main s'achève ici."],
+    ["caractéristiques observables", "Seule sur sa ligne et alignée sous l'accolade ouvrante, elle montre d'un coup d'œil où finit main."],
+    ["fonction", "Clore le corps de main : après elle, il n'y a plus rien à exécuter dans la fonction."],
+    ["relation hiérarchique", "Elle ferme le bloc le plus récemment ouvert : les blocs s'emboîtent, et chaque } ferme la { la plus proche encore ouverte."],
+    ["relation causale", "En fermant le bloc, elle met fin à la portée : ce qui a été déclaré dans main cesse d'exister ici."],
+    ["règles", "Elle ne prend pas de point-virgule, contrairement à la fin d'une classe ou d'une structure, qui en exige un."],
+    ["résultat attendu", "Quand l'exécution l'atteint dans main sans avoir rencontré return, tout se passe comme si on avait écrit return 0;."]
+  ]
+};
+const code = document.getElementById("code"), hb = document.getElementById("hb"), pb = document.getElementById("pb"), cur = document.getElementById("cur");
+const sel = {};          // définition choisie pour chaque terme : on la retrouve en revenant dessus
+let hov = null;          // terme survolé à la souris
+let foc = null;          // terme atteint au clavier
+let pin = null;          // terme dont la bulle est épinglée
+let how = "";            // comment elle l'a été : "cursor", "term" (clavier) ou "touch"
+let mx = 0, my = 0;      // position du curseur
+let acc = 0, last = 0;   // molette
+let ptr = "mouse";       // dernier type de pointeur
+
+// Le code, terme par terme
+TOK.forEach(([ind, toks]) => {
+  const ln = document.createElement("div");
+  ln.className = "ln" + (ind ? " in" : "");
+  toks.forEach(([id, c, k, after]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "t " + k; b.textContent = c; b.dataset.id = id;
+    b.setAttribute("aria-label", c + " : dix définitions");
+    b.setAttribute("aria-pressed", "false");
+    ln.appendChild(b);
+    if (after) { const s = document.createElement("span"); s.className = "sp"; s.textContent = after; ln.appendChild(s); }
+  });
+  code.appendChild(ln);
+});
+
+function fill(el, b) {
+  const id = b.dataset.id, n = DEF[id].length, i = sel[id] || 0, d = DEF[id][i];
+  el.querySelector(".ty").textContent = "par " + d[0];
+  el.querySelector(".pos").textContent = (i + 1) + " / " + n;
+  el.querySelector(".tx").textContent = d[1];
+}
+const vw = () => document.documentElement.clientWidth, vh = () => window.innerHeight;
+// En bas à droite de la pointe du curseur, sans sortir de l'écran
+function atCursor(el, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let l = mx + 14, t = my + 18;
+  if (l + w > vw() - 8) l = Math.max(8, vw() - 8 - w);
+  if (t + h > vh() - 8) t = Math.max(8, my - h - 10);
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+// Sous le terme (au-dessus s'il n'y a pas la place), sans sortir de l'écran
+function under(el, b, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  const l = Math.max(12, Math.min(r.left, vw() - 12 - w));
+  let t = r.bottom + 8;
+  if (t + h > vh() - 12 && r.top - h - 8 >= 12) t = r.top - h - 8;
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+function lit(b) { b.classList.toggle("on", b === hov || b === pin || b === foc); }
+
+// Survol à la souris
+function enter(b) {
+  hov = b; b.classList.add("hov"); lit(b);
+  cur.classList.add("show"); moveCur();
+  if (b === pin) { hb.classList.remove("show"); atCursor(pb, true); }
+  else { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+}
+function leave() {
+  if (!hov) return;
+  const b = hov; hov = null; b.classList.remove("hov"); lit(b);
+  cur.classList.remove("show"); hb.classList.remove("show");
+  if (foc) showFoc(foc);
+}
+function moveCur() { cur.style.transform = "translate(" + (mx - 3) + "px," + (my - 2) + "px)"; }
+
+// Clavier : la bulle s'ouvre sous le terme atteint
+function showFoc(b) {
+  if (b === pin) { hb.classList.remove("show"); return; }
+  fill(hb, b); hb.classList.add("show"); under(hb, b, false);
+}
+
+// Épingler : la bulle reste, jusqu'à un clic dans le vide ou sur un autre terme
+function pinTerm(b, mode) {
+  if (pin && pin !== b) { const old = pin; pin = null; old.setAttribute("aria-pressed", "false"); lit(old); }
+  pin = b; how = mode; b.setAttribute("aria-pressed", "true"); lit(b);
+  fill(pb, b); pb.classList.toggle("touch", mode === "touch"); pb.classList.add("show");
+  if (mode === "cursor") { hb.classList.remove("show"); atCursor(pb, true); }
+  else { if (b === foc || b === hov) hb.classList.remove("show"); under(pb, b, true); }
+}
+function unpin() {
+  if (!pin) return;
+  const b = pin; pin = null; how = ""; b.setAttribute("aria-pressed", "false"); lit(b);
+  pb.classList.remove("show", "touch");
+  if (hov === b) { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+  else if (foc === b) showFoc(b);
+}
+
+// Définition suivante (dir = 1) ou précédente (dir = -1) : 1 → 10, puis retour à 1
+function step(b, dir) {
+  const id = b.dataset.id, n = DEF[id].length;
+  sel[id] = ((sel[id] || 0) + dir + n) % n;
+  if (b === pin) { fill(pb, b); if (how === "cursor") { if (b === hov) atCursor(pb, true); } else under(pb, b, true); }
+  else if (b === hov) { fill(hb, b); atCursor(hb, false); }
+  else if (b === foc) showFoc(b);
+}
+
+const term = (e) => e.target.closest && e.target.closest(".t");
+document.addEventListener("pointerdown", (e) => { ptr = e.pointerType || "mouse"; }, true);
+code.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b === hov) return;
+  mx = e.clientX; my = e.clientY; leave(); enter(b);
+});
+code.addEventListener("pointerout", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b !== hov || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  leave();
+});
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse") return;
+  mx = e.clientX; my = e.clientY;
+  if (!hov) return;
+  moveCur();
+  if (hov === pin) atCursor(pb, true); else atCursor(hb, false);
+}, { passive: true });
+
+// Molette sur le terme survolé : un cran (ou 40 px de pavé tactile) par définition, avec un court temps mort
+code.addEventListener("wheel", (e) => {
+  const b = term(e); if (!b || b !== hov) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (now - last < 180) { acc = 0; return; }
+  acc += e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  if (Math.abs(acc) < 40) return;
+  const dir = acc > 0 ? 1 : -1; acc = 0; last = now;
+  step(b, dir);
+}, { passive: false });
+
+// Clic, toucher, Entrée
+code.addEventListener("click", (e) => {
+  const b = term(e); if (!b) return;
+  e.stopPropagation();
+  if (e.detail === 0) { pinTerm(b, "term"); return; }
+  if (ptr !== "mouse") { if (b === pin) step(b, 1); else pinTerm(b, "touch"); return; }
+  pinTerm(b, "cursor");
+});
+document.addEventListener("click", (e) => {
+  if (!pin || term(e)) return;
+  if (how === "touch" && pb.contains(e.target)) return;
+  unpin();
+});
+
+// Téléphone : ‹ › et glisser sur la bulle épinglée
+pb.addEventListener("click", (e) => {
+  const nv = e.target.closest(".nv"); if (!nv || !pin) return;
+  e.stopPropagation(); step(pin, +nv.dataset.d);
+});
+let sx = null, sy = 0;
+pb.addEventListener("pointerdown", (e) => { if (how === "touch" && !e.target.closest(".nv")) { sx = e.clientX; sy = e.clientY; } });
+pb.addEventListener("pointerup", (e) => {
+  if (sx === null || !pin) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(pin, dx < 0 ? 1 : -1);
+});
+pb.addEventListener("pointercancel", () => { sx = null; });
+
+// Clavier
+code.addEventListener("focusin", (e) => {
+  const b = term(e); if (!b || !b.matches(":focus-visible")) return;
+  foc = b; lit(b); if (b !== hov) showFoc(b);
+});
+code.addEventListener("focusout", (e) => {
+  const b = term(e); if (!b || b !== foc) return;
+  foc = null; lit(b); if (!hov) hb.classList.remove("show");
+});
+code.addEventListener("keydown", (e) => {
+  const b = term(e); if (!b) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); step(b, e.key === "ArrowDown" ? 1 : -1); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") unpin(); });
+
+// Si l'écran change de taille, la bulle épinglée sous son terme le suit
+addEventListener("resize", () => { if (pin && how !== "cursor") under(pb, pin, true); if (foc && !hov) showFoc(foc); });
+}
+</script>
+</body>
+</html>
