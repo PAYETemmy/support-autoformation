@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>55. Création de connexions entre sous-graphes · Niveau 1, Structure fondamentale · Formation flowchart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE precise and minimal: the code speaks, the definitions come on demand
+   IDEA lesson 1.55 of a progressive flowchart course: the creation of connections between subgraphs, two blocks prep [Préparation] and cuisson [Cuisson], then prep --> cuisson, with the subgraph ids used as link ends as distinct terms since the arrow joins whole groups; each elementary term carries 10 definitions, browsed in place
+   PICTURE a bare code block (no file tab, no line numbers, no visible title) on OLED black; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
+   COLOUR OLED black ground (#000); code colours from the Hello World palette (diagram type #ffd84a, keywords #7aa2ff, identifiers #8fd3ff, texts in brackets or bars #9ee493, directions #ffb86b, arrows #e6e6ea); cursor and bubble violet #6b52f0 with white text; a hovered or pinned term sits on a faint white highlight
+   TYPE JetBrains Mono for the code, Inter for the bubble
+   LAYOUT the code block centred in the page, lines keep their left alignment and only break at spaces (a node and its label stay together) and three indent levels (4ch, 8ch and 12ch; 2ch, 4ch and 6ch on phone); on computer the bubble hangs off the cursor's tip, bottom right; on phone it opens under the tapped term (above it if there is no room), always inside the screen
+   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 10, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
+   PHONE tap a term = its bubble, pinned under it; tap the same term again, swipe the bubble sideways or use ‹ › = next / previous; tap elsewhere = close */
+:root{color-scheme:dark;--bg:#000;--ink:#ececef;--vi:#6b52f0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow-x:clip}
+::-webkit-scrollbar{width:12px;height:12px;background:#000}
+::-webkit-scrollbar-thumb{background:#44474f;border:3px solid #000;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48px) clamp(12px,4vw,48px)}
+.code{font:400 clamp(15px,1.8vw,19px)/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea}
+.ln{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px;min-height:2.2em;padding:4px 0}
+.ln.i1{padding-left:4ch}
+.ln.i2{padding-left:8ch}
+.ln.i3{padding-left:12ch}
+.sp{white-space:pre}
+.grp{display:inline-flex;white-space:nowrap}
+.t{all:unset;white-space:pre;border-radius:3px;padding:0 1px;cursor:default;-webkit-tap-highlight-color:transparent}
+.t:focus-visible{outline:2px solid #a99bff;outline-offset:2px}
+.t.on{background:rgba(255,255,255,.14)}
+.t.hov{cursor:none}
+.pp{color:#ff7a90}.kw{color:#7aa2ff}.st{color:#9ee493}.nu{color:#ffb86b}.op{color:#e6e6ea}.pu{color:#b9bcc7}.fn{color:#ffd84a}.ns{color:#8fd3ff}
+/* La bulle : une pastille violette, comme l'étiquette d'un curseur partagé */
+.bub{position:fixed;left:0;top:0;z-index:20;display:none;flex-direction:column;gap:3px;width:max-content;max-width:min(320px,calc(100vw - 24px));box-sizing:border-box;padding:8px 13px 9px;background:var(--vi);color:#fff;border-radius:14px;font:500 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}
+.bub.show{display:flex}
+#pb{position:absolute}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11.5px;font-weight:400}
+.ty{font-style:italic;opacity:.88}
+.nav{display:flex;align-items:center;gap:6px;flex:none}
+.pos{opacity:.88;font-variant-numeric:tabular-nums}
+.nv{display:none}
+/* Téléphone : la bulle épinglée se touche (‹ ›, glisser) */
+.bub.touch{pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bub.touch .nv{display:inline-flex;align-items:center;justify-content:center;position:relative;width:30px;height:26px;margin:-4px 0;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;font:500 17px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bub.touch .nv::before{content:"";position:absolute;inset:-9px -7px}
+.bub.touch .nv:focus-visible{outline:2px solid #fff;outline-offset:1px}
+/* Le curseur violet qui remplace celui du système sur un terme */
+#cur{position:fixed;left:0;top:0;z-index:21;width:22px;height:22px;display:none;pointer-events:none;overflow:visible}
+#cur.show{display:block}
+@media(max-width:600px){.ln.i1{padding-left:2ch}.ln.i2{padding-left:4ch}.ln.i3{padding-left:6ch}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="sr">Formation flowchart, niveau 1, leçon 55 : création de connexions entre sous-graphes</h1>
+<div class="code" id="code" aria-label="Création de connexions entre sous-graphes : chaque terme a dix définitions"></div>
+</main>
+<div class="bub" id="hb" role="tooltip"><span class="bh"><span class="ty"></span><span class="nav"><span class="pos"></span></span></span><span class="tx"></span></div>
+<div class="bub" id="pb" role="status" aria-live="polite"><span class="bh"><span class="ty"></span><span class="nav"><button class="nv" type="button" data-d="-1" aria-label="Définition précédente">‹</button><span class="pos"></span><button class="nv" type="button" data-d="1" aria-label="Définition suivante">›</button></span></span><span class="tx"></span></div>
+<svg id="cur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L18.5 9.2 L11.2 11.2 L8.4 18.6 Z" fill="#6b52f0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+<script>
+{
+// Le cas : la création de connexions entre sous-graphes ; un lien relie deux groupes entiers par leurs identifiants.
+// [classe de définitions, code, couleur, espace après]
+const TOK = [
+  [0, [["fc", "flowchart", "fn", " "], ["td", "TD", "nu", ""]]],
+  [1, [["sg", "subgraph", "kw", " "], ["sid", "prep", "ns", " "], ["so", "[", "pu", ""], ["stt", "Préparation", "st", ""], ["sc", "]", "pu", ""]]],
+  [2, [["nin", "laver", "ns", ""], ["o", "[", "pu", ""], ["lib", "Laver", "st", ""], ["c", "]", "pu", ""]]],
+  [1, [["end", "end", "kw", ""]]],
+  [1, [["sg", "subgraph", "kw", " "], ["sid", "cuisson", "ns", " "], ["so", "[", "pu", ""], ["stt", "Cuisson", "st", ""], ["sc", "]", "pu", ""]]],
+  [2, [["nin", "cuire", "ns", ""], ["o", "[", "pu", ""], ["lib", "Cuire", "st", ""], ["c", "]", "pu", ""]]],
+  [1, [["end", "end", "kw", ""]]],
+  [1, [["sa", "prep", "ns", " "], ["lg", "-->", "op", " "], ["sb", "cuisson", "ns", ""]]]
+];
+// Pour chaque terme, les 10 manières de le définir les plus pertinentes (TYPES-DE-DEFINITIONS.md),
+// rangées de la plus simple à la plus abstraite : [type, texte]
+const DEF = {
+  fc: [
+    ["genre prochain et différence spécifique", "La déclaration du type de diagramme : le premier mot du code, celui qui annonce un organigramme."],
+    ["synonymie", "graph TD fait la même déclaration ; graph est l'ancien nom de flowchart."],
+    ["exemple", "flowchart TD, puis deux groupes, Préparation et Cuisson, reliés entre eux par une flèche."],
+    ["caractéristiques observables", "Il ne se dessine pas : on ne voit que son effet, deux cadres l'un sous l'autre, et une flèche qui va d'un cadre à l'autre."],
+    ["composition", "La ligne de déclaration se compose de deux mots : flowchart, le type, puis TD, la direction."],
+    ["structure", "Elle occupe la première ligne ; viennent ensuite les deux blocs, puis la ligne qui les relie."],
+    ["distinction", "La déclaration choisit le type de diagramme ; les liens entre groupes, eux, s'écrivent avec les identifiants des groupes."],
+    ["appartenance à une catégorie", "Elle fait partie des déclarations de type de Mermaid, comme sequenceDiagram ou gantt : chaque diagramme commence par l'une d'elles."],
+    ["relation causale", "Sans déclaration, Mermaid ne sait pas quel diagramme lire et affiche une erreur au lieu du dessin."],
+    ["règles", "Elle vient en premier ; seuls des commentaires (%%) ou un en-tête de configuration peuvent la précéder."]
+  ],
+  td: [
+    ["genre prochain et différence spécifique", "Une valeur de direction verticale : celle qui fait descendre le diagramme, du haut vers le bas."],
+    ["synonymie", "TB veut dire exactement la même chose : top to bottom, de haut en bas."],
+    ["antonymie", "Son contraire est BT : Cuisson passerait au-dessus de Préparation, et la flèche monterait."],
+    ["énumération", "Les autres valeurs possibles sont TB, BT, LR et RL."],
+    ["caractéristiques observables", "Le cadre Préparation en haut, le cadre Cuisson en dessous, reliés par une flèche."],
+    ["composition", "Deux lettres : T pour Top, D pour Down, « du haut vers le bas »."],
+    ["distinction", "La direction place les cadres comme des boîtes : celui d'où part la flèche au-dessus, l'autre en dessous."],
+    ["relation de dépendance", "Elle suit la flèche entre les groupes : prep au-dessus, cuisson en dessous."],
+    ["contexte d'utilisation", "Avec TD, les groupes reliés se lisent comme les étapes d'un processus, de haut en bas."],
+    ["résultat attendu", "Deux cadres empilés, reliés de bord à bord par une flèche."]
+  ],
+  sg: [
+    ["genre prochain et différence spécifique", "Un bloc, de type sous-graphe : il commence par subgraph, finit par end, et regroupe dans un même cadre les nœuds écrits entre les deux."],
+    ["synonymie", "On parle aussi de groupe, de cadre ou, en anglais, de cluster."],
+    ["antonymie", "Son contraire est end, qui ferme le bloc : tout ce qui est écrit entre les deux lui appartient."],
+    ["exemple", "Il apparaît deux fois : un bloc pour Préparation, un pour Cuisson."],
+    ["caractéristiques observables", "Sur le dessin, chaque subgraph devient un cadre ; un cadre peut être le départ ou l'arrivée d'une flèche."],
+    ["fonction", "Regrouper des nœuds en un ensemble qu'on peut relier comme un tout."],
+    ["composition", "La ligne qui l'ouvre se compose de trois éléments : le mot subgraph, un identifiant et, entre crochets, un titre."],
+    ["structure", "Les groupes sont définis d'abord ; on les relie ensuite, hors des blocs."],
+    ["appartenance à une catégorie", "Il fait partie des blocs de Mermaid : ils s'ouvrent par un mot-clé et se ferment par end."],
+    ["règles", "Chaque subgraph a son end : deux groupes, deux end."]
+  ],
+  sid: [
+    ["genre prochain et différence spécifique", "Un identifiant de sous-graphe : le nom court par lequel le code désigne un groupe, ici prep ou cuisson."],
+    ["synonymie", "On parle aussi d'id du sous-graphe ; en anglais, subgraph id."],
+    ["exemple", "prep désigne Préparation, cuisson désigne Cuisson ; on les retrouve à la dernière ligne, de part et d'autre de la flèche."],
+    ["propriétés essentielles", "Chacun est unique : deux groupes, ou un groupe et un nœud, ne peuvent pas porter le même."],
+    ["caractéristiques observables", "Il ne s'affiche pas quand un titre est donné : seul le titre apparaît, en haut du cadre."],
+    ["rôle", "Il sert de poignée : c'est par lui qu'on relie le groupe entier à autre chose."],
+    ["distinction", "L'identifiant sert au code, le titre au lecteur : on relie prep, on lit Préparation."],
+    ["relation de dépendance", "Sans identifiant, on ne pourrait pas viser le groupe dans un lien."],
+    ["conditions d'application", "Dès qu'on veut relier un groupe, l'identifiant devient indispensable : c'est lui que la flèche vise."],
+    ["règles", "Il ne contient ni espace ni caractère spécial, et il est séparé du titre par un espace : prep [Préparation]."]
+  ],
+  so: [
+    ["genre prochain et différence spécifique", "Un délimiteur de titre de sous-graphe : le crochet ouvrant, qui commence le titre affiché en haut du cadre."],
+    ["antonymie", "Son contraire est ], le crochet fermant du titre."],
+    ["exemple", "Il apparaît deux fois : prep [ et cuisson [."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, on ne voit que le titre, en haut du cadre."],
+    ["fonction", "Annoncer que ce qui suit est le titre du groupe."],
+    ["distinction", "À ne pas confondre avec le crochet d'un nœud : laver[ donne une boîte, prep [ un titre de groupe."],
+    ["relation de dépendance", "Il est séparé de l'identifiant par un espace, prep [, alors que le crochet d'un nœud se colle, laver[."],
+    ["relation causale", "Sans crochets, le titre ne serait pas distingué de l'identifiant : subgraph Cuisine utilise le même mot pour les deux."],
+    ["contexte d'utilisation", "Le titre entre crochets permet un nom lisible, avec espaces et accents, que l'identifiant n'autorise pas."],
+    ["règles", "Il doit être refermé par ], sur la même ligne."]
+  ],
+  stt: [
+    ["genre prochain et différence spécifique", "Le titre d'un sous-graphe : le texte, écrit entre crochets, qui s'affiche en haut de son cadre."],
+    ["synonymie", "On l'appelle aussi libellé du sous-graphe ; en anglais, title."],
+    ["exemple", "Préparation et Cuisson : les deux temps de la recette."],
+    ["illustration", "Comme les titres de deux chapitres, reliés par un « ensuite »."],
+    ["caractéristiques observables", "Il s'affiche en haut de son cadre ; la flèche, elle, part du bord du cadre."],
+    ["fonction", "Dire au lecteur ce que représente chaque groupe, en mots de tous les jours."],
+    ["distinction", "On relie les groupes par leur identifiant, jamais par leur titre : prep --> cuisson, et non Préparation --> Cuisson."],
+    ["relation fonctionnelle", "Avec la flèche, les titres forment une phrase : la préparation, puis la cuisson."],
+    ["contexte d'utilisation", "On choisit des titres de même nature, qui se suivent : deux étapes, deux services, deux lieux."],
+    ["règles", "S'il contient des caractères spéciaux, comme des parenthèses, on l'entoure de guillemets : [\"Cuisson (20 min)\"]."]
+  ],
+  sc: [
+    ["genre prochain et différence spécifique", "Un délimiteur de titre de sous-graphe : le crochet fermant, qui termine le titre."],
+    ["antonymie", "Son contraire est [, le crochet ouvrant du titre."],
+    ["exemple", "Il apparaît deux fois : Préparation] et Cuisson]."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, le titre s'arrête là."],
+    ["fonction", "Fermer le titre : la ligne d'ouverture du sous-graphe est complète."],
+    ["distinction", "Il ferme un titre de groupe, pas une boîte : aucune forme n'est dessinée."],
+    ["relation de dépendance", "Il termine la ligne : le contenu du groupe commence à la ligne suivante."],
+    ["relation causale", "Sans lui, le titre resterait ouvert et Mermaid signalerait une erreur."],
+    ["processus", "Quand Mermaid le rencontre, le groupe est ouvert et titré ; il range ensuite dans le cadre tout ce qui vient avant son end."],
+    ["règles", "Le titre ne s'écrit qu'une fois, sur la ligne du subgraph."]
+  ],
+  nin: [
+    ["genre prochain et différence spécifique", "Un identifiant de nœud contenu dans un sous-graphe : le nom d'une boîte rangée dans un cadre, ici laver ou cuire."],
+    ["synonymie", "On parle aussi de membre du groupe ; en anglais, subgraph node."],
+    ["exemple", "laver est dans Préparation, cuire dans Cuisson."],
+    ["propriétés essentielles", "Ils ne sont reliés à rien directement : c'est leur groupe qui porte le lien."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seuls les libellés apparaissent, chacun dans son cadre."],
+    ["rôle", "Chacun représente le contenu de son groupe."],
+    ["opposition", "Il s'oppose à l'identifiant de son groupe : laver nomme une boîte, prep le cadre qui la contient."],
+    ["relation hiérarchique", "Chacun a pour parent son sous-graphe."],
+    ["conditions d'application", "On pourrait les relier directement, laver --> cuire ; ici, ce sont les groupes entiers qu'on relie."],
+    ["règles", "Il s'écrit sans espace et ne doit pas être un mot réservé comme end en minuscules."]
+  ],
+  o: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le crochet ouvrant, qui commence le libellé et donne à la boîte la forme d'un rectangle."],
+    ["antonymie", "Son contraire est ], le crochet fermant : ensemble, ils encadrent le texte."],
+    ["énumération", "D'autres signes ouvrants donnent d'autres formes : ( coins arrondis, (( cercle, { losange, {{ hexagone, [( cylindre."],
+    ["exemple", "Il apparaît deux fois : laver[ et cuire[."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté gauche du rectangle."],
+    ["fonction", "Choisir la forme rectangulaire et ouvrir le libellé, en un seul signe."],
+    ["distinction", "Le crochet d'un nœud se colle à son identifiant et donne une boîte ; celui d'un titre, après un espace, titre un groupe."],
+    ["relation de dépendance", "Il s'écrit collé à l'identifiant, sans espace : laver[ ; cuire[."],
+    ["contexte d'utilisation", "Le rectangle est la forme des actions, dans chaque groupe."],
+    ["règles", "Il doit être refermé par ] : la boîte n'est complète qu'avec ses deux crochets."]
+  ],
+  lib: [
+    ["genre prochain et différence spécifique", "Le libellé d'un nœud : le texte affiché dans une boîte, ici une action d'une étape."],
+    ["synonymie", "On parle aussi de texte ou d'étiquette du nœud ; en anglais, label."],
+    ["exemple", "Laver dans Préparation, Cuire dans Cuisson."],
+    ["propriétés essentielles", "Il peut contenir des espaces et des accents : c'est du texte libre."],
+    ["caractéristiques observables", "Chaque boîte s'ajuste à son texte, et son cadre s'élargit pour la contenir."],
+    ["fonction", "Dire au lecteur, en mots de tous les jours, ce que représente chaque boîte."],
+    ["distinction", "Le libellé nomme une boîte, le titre nomme son groupe ; la flèche, elle, relie les groupes."],
+    ["relation fonctionnelle", "Avec les titres, les libellés forment une phrase : en préparation, laver ; en cuisson, cuire."],
+    ["contexte d'utilisation", "Les boîtes des différents groupes s'écrivent de la même façon : des actions à l'infinitif."],
+    ["règles", "Des parenthèses dans le texte doivent être protégées par des guillemets : cuire[\"Cuire (feu doux)\"]."]
+  ],
+  c: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le crochet fermant, qui termine le libellé et complète le rectangle."],
+    ["antonymie", "Son contraire est [, le crochet ouvrant, auquel il répond."],
+    ["exemple", "Il apparaît deux fois : Laver] et Cuire]."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté droit du rectangle."],
+    ["fonction", "Fermer le libellé et confirmer la forme : la boîte est complète."],
+    ["distinction", "Il doit répondre au signe ouvrant : ] pour [, } pour {, ) pour (."],
+    ["relation de dépendance", "Il termine sa ligne : la ligne suivante est le end du groupe."],
+    ["relation causale", "Sans lui, la boîte resterait ouverte : Mermaid ne saurait pas où finit le texte et signalerait une erreur."],
+    ["processus", "Quand Mermaid le rencontre, la boîte est complète ; il passe à la ligne suivante."],
+    ["règles", "Le lien s'écrit avant la boîte d'arrivée, jamais entre les crochets."]
+  ],
+  end: [
+    ["genre prochain et différence spécifique", "Le délimiteur de fin d'un bloc sous-graphe : ce qui suit n'appartient plus au groupe."],
+    ["antonymie", "Son contraire est subgraph, qui ouvre le groupe ; les deux vont toujours par paire."],
+    ["exemple", "Le premier ferme Préparation, le second ferme Cuisson."],
+    ["illustration", "Comme la parenthèse fermante d'une phrase : sans elle, on ne sait plus où s'arrête l'aparté."],
+    ["caractéristiques observables", "Il ne se dessine pas : on ne le voit qu'au bord du cadre, là où le groupe s'arrête."],
+    ["comparaison", "Il joue le rôle d'une accolade fermante dans un programme : il clôt un bloc ouvert plus haut."],
+    ["distinction", "Après le dernier end, on revient au niveau du diagramme : c'est là que s'écrit le lien entre les groupes."],
+    ["relation causale", "Sans le premier end, Cuisson serait rangée dans Préparation : les deux groupes ne seraient plus l'un à côté de l'autre."],
+    ["processus", "Quand Mermaid le lit, il range dans le groupe les nœuds écrits depuis subgraph, puis revient au niveau du diagramme."],
+    ["règles", "Il s'écrit en minuscules, seul sur sa ligne, au même retrait que son subgraph."]
+  ],
+  sa: [
+    ["genre prochain et différence spécifique", "Un identifiant de sous-graphe employé comme départ d'un lien : le nom du groupe d'où part la flèche, ici prep."],
+    ["synonymie", "On parle aussi de groupe source ; en anglais, source subgraph."],
+    ["exemple", "prep --> cuisson : le groupe Préparation mène au groupe Cuisson."],
+    ["propriétés essentielles", "Il désigne tout le cadre, et non une de ses boîtes."],
+    ["caractéristiques observables", "Sur le dessin, la flèche part du bord du cadre Préparation, et non de Laver."],
+    ["rôle", "Il ouvre le lien : le groupe entier sert de point de départ."],
+    ["opposition", "Il s'oppose à laver : relier prep, c'est relier le cadre ; relier laver, ce serait relier une boîte."],
+    ["distinction", "Le même mot, prep, sert à nommer le groupe sur la ligne du subgraph et à le viser dans un lien."],
+    ["relation causale", "Une faute de frappe créerait une nouvelle boîte : avec prepa au lieu de prep, Mermaid dessinerait un nœud prepa, hors des cadres."],
+    ["règles", "Il s'écrit exactement comme sur la ligne du subgraph : même orthographe, mêmes minuscules."]
+  ],
+  lg: [
+    ["genre prochain et différence spécifique", "Un lien fléché entre sous-graphes : il relie deux groupes entiers, ici prep et cuisson."],
+    ["synonymie", "On parle aussi de connexion entre groupes ; en anglais, edge between subgraphs."],
+    ["exemple", "prep --> cuisson : après la préparation vient la cuisson."],
+    ["caractéristiques observables", "Sur le dessin, la flèche va du bord d'un cadre au bord de l'autre."],
+    ["fonction", "Montrer l'ordre des grandes parties, sans entrer dans le détail de leurs boîtes."],
+    ["structure", "Il s'écrit comme un lien ordinaire : identifiant, flèche, identifiant ; seuls les identifiants changent de nature."],
+    ["comparaison", "Comme une flèche entre deux chapitres d'un sommaire : elle relie les parties, pas les phrases."],
+    ["distinction", "Il relie des cadres, alors que couper --> cuire relierait deux boîtes de cadres différents."],
+    ["relation de dépendance", "Il suit la direction du diagramme : avec TD, prep au-dessus, cuisson en dessous."],
+    ["règles", "Il s'écrit hors des blocs, après les end : un lien entre groupes n'appartient à aucun des deux."]
+  ],
+  sb: [
+    ["genre prochain et différence spécifique", "Un identifiant de sous-graphe employé comme arrivée d'un lien : le nom du groupe où mène la flèche, ici cuisson."],
+    ["synonymie", "On parle aussi de groupe cible ; en anglais, target subgraph."],
+    ["exemple", "prep --> cuisson : la flèche arrive sur le cadre Cuisson."],
+    ["propriétés essentielles", "Il désigne tout le cadre, et non une de ses boîtes."],
+    ["caractéristiques observables", "Sur le dessin, la pointe touche le bord du cadre Cuisson, et non Cuire."],
+    ["rôle", "Il ferme le lien : le groupe entier sert de point d'arrivée."],
+    ["opposition", "Il s'oppose à prep : prep envoie la flèche, cuisson la reçoit."],
+    ["relation hiérarchique", "Avec TD, son cadre est placé sous celui de prep."],
+    ["relation causale", "Une faute de frappe créerait une nouvelle boîte, hors des cadres, au lieu de viser le groupe."],
+    ["règles", "Il s'écrit exactement comme sur la ligne du subgraph : cuisson, et non Cuisson, qui est le titre."]
+  ]
+};
+const code = document.getElementById("code"), hb = document.getElementById("hb"), pb = document.getElementById("pb"), cur = document.getElementById("cur");
+const sel = {};          // définition choisie pour chaque terme (par place dans le code) : on la retrouve en revenant dessus
+let hov = null;          // terme survolé à la souris
+let foc = null;          // terme atteint au clavier
+let pin = null;          // terme dont la bulle est épinglée
+let how = "";            // comment elle l'a été : "cursor", "term" (clavier) ou "touch"
+let mx = 0, my = 0;      // position du curseur
+let acc = 0, last = 0;   // molette
+let ptr = "mouse";       // dernier type de pointeur
+
+// Le code, terme par terme
+let count = 0;
+TOK.forEach(([ind, toks]) => {
+  const ln = document.createElement("div");
+  ln.className = "ln" + (ind ? " i" + ind : "");
+  let grp = null;  // les termes collés sans espace restent ensemble : la ligne ne se coupe qu'aux espaces
+  toks.forEach(([id, c, k, after]) => {
+    if (!grp) { grp = document.createElement("span"); grp.className = "grp"; ln.appendChild(grp); }
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "t " + k; b.textContent = c; b.dataset.id = id; b.dataset.i = String(count++);
+    b.setAttribute("aria-label", c + " : dix définitions");
+    b.setAttribute("aria-pressed", "false");
+    grp.appendChild(b);
+    if (after) { const s = document.createElement("span"); s.className = "sp"; s.textContent = after; ln.appendChild(s); grp = null; }
+  });
+  code.appendChild(ln);
+});
+
+function fill(el, b) {
+  const id = b.dataset.id, n = DEF[id].length, i = sel[b.dataset.i] || 0, d = DEF[id][i];
+  el.querySelector(".ty").textContent = "par " + d[0];
+  el.querySelector(".pos").textContent = (i + 1) + " / " + n;
+  el.querySelector(".tx").textContent = d[1];
+}
+const vw = () => document.documentElement.clientWidth, vh = () => window.innerHeight;
+// En bas à droite de la pointe du curseur, sans sortir de l'écran
+function atCursor(el, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let l = mx + 14, t = my + 18;
+  if (l + w > vw() - 8) l = Math.max(8, vw() - 8 - w);
+  if (t + h > vh() - 8) t = Math.max(8, my - h - 10);
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+// Sous le terme (au-dessus s'il n'y a pas la place), sans sortir de l'écran
+function under(el, b, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  const l = Math.max(12, Math.min(r.left, vw() - 12 - w));
+  let t = r.bottom + 8;
+  if (t + h > vh() - 12 && r.top - h - 8 >= 12) t = r.top - h - 8;
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+function lit(b) { b.classList.toggle("on", b === hov || b === pin || b === foc); }
+
+// Survol à la souris
+function enter(b) {
+  hov = b; b.classList.add("hov"); lit(b);
+  cur.classList.add("show"); moveCur();
+  if (b === pin) { hb.classList.remove("show"); atCursor(pb, true); }
+  else { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+}
+function leave() {
+  if (!hov) return;
+  const b = hov; hov = null; b.classList.remove("hov"); lit(b);
+  cur.classList.remove("show"); hb.classList.remove("show");
+  if (foc) showFoc(foc);
+}
+function moveCur() { cur.style.transform = "translate(" + (mx - 3) + "px," + (my - 2) + "px)"; }
+
+// Clavier : la bulle s'ouvre sous le terme atteint
+function showFoc(b) {
+  if (b === pin) { hb.classList.remove("show"); return; }
+  fill(hb, b); hb.classList.add("show"); under(hb, b, false);
+}
+
+// Épingler : la bulle reste, jusqu'à un clic dans le vide ou sur un autre terme
+function pinTerm(b, mode) {
+  if (pin && pin !== b) { const old = pin; pin = null; old.setAttribute("aria-pressed", "false"); lit(old); }
+  pin = b; how = mode; b.setAttribute("aria-pressed", "true"); lit(b);
+  fill(pb, b); pb.classList.toggle("touch", mode === "touch"); pb.classList.add("show");
+  if (mode === "cursor") { hb.classList.remove("show"); atCursor(pb, true); }
+  else { if (b === foc || b === hov) hb.classList.remove("show"); under(pb, b, true); }
+}
+function unpin() {
+  if (!pin) return;
+  const b = pin; pin = null; how = ""; b.setAttribute("aria-pressed", "false"); lit(b);
+  pb.classList.remove("show", "touch");
+  if (hov === b) { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+  else if (foc === b) showFoc(b);
+}
+
+// Définition suivante (dir = 1) ou précédente (dir = -1) : 1 → 10, puis retour à 1
+function step(b, dir) {
+  const id = b.dataset.id, n = DEF[id].length, k = b.dataset.i;
+  sel[k] = ((sel[k] || 0) + dir + n) % n;
+  if (b === pin) { fill(pb, b); if (how === "cursor") { if (b === hov) atCursor(pb, true); } else under(pb, b, true); }
+  else if (b === hov) { fill(hb, b); atCursor(hb, false); }
+  else if (b === foc) showFoc(b);
+}
+
+const term = (e) => e.target.closest && e.target.closest(".t");
+document.addEventListener("pointerdown", (e) => { ptr = e.pointerType || "mouse"; }, true);
+code.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b === hov) return;
+  mx = e.clientX; my = e.clientY; leave(); enter(b);
+});
+code.addEventListener("pointerout", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b !== hov || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  leave();
+});
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse") return;
+  mx = e.clientX; my = e.clientY;
+  if (!hov) return;
+  moveCur();
+  if (hov === pin) atCursor(pb, true); else atCursor(hb, false);
+}, { passive: true });
+
+// Molette sur le terme survolé : un cran (ou 40 px de pavé tactile) par définition, avec un court temps mort
+code.addEventListener("wheel", (e) => {
+  const b = term(e); if (!b || b !== hov) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (now - last < 180) { acc = 0; return; }
+  acc += e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  if (Math.abs(acc) < 40) return;
+  const dir = acc > 0 ? 1 : -1; acc = 0; last = now;
+  step(b, dir);
+}, { passive: false });
+
+// Clic, toucher, Entrée
+code.addEventListener("click", (e) => {
+  const b = term(e); if (!b) return;
+  e.stopPropagation();
+  if (e.detail === 0) { pinTerm(b, "term"); return; }
+  if (ptr !== "mouse") { if (b === pin) step(b, 1); else pinTerm(b, "touch"); return; }
+  pinTerm(b, "cursor");
+});
+document.addEventListener("click", (e) => {
+  if (!pin || term(e)) return;
+  if (how === "touch" && pb.contains(e.target)) return;
+  unpin();
+});
+
+// Téléphone : ‹ › et glisser sur la bulle épinglée
+pb.addEventListener("click", (e) => {
+  const nv = e.target.closest(".nv"); if (!nv || !pin) return;
+  e.stopPropagation(); step(pin, +nv.dataset.d);
+});
+let sx = null, sy = 0;
+pb.addEventListener("pointerdown", (e) => { if (how === "touch" && !e.target.closest(".nv")) { sx = e.clientX; sy = e.clientY; } });
+pb.addEventListener("pointerup", (e) => {
+  if (sx === null || !pin) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(pin, dx < 0 ? 1 : -1);
+});
+pb.addEventListener("pointercancel", () => { sx = null; });
+
+// Clavier
+code.addEventListener("focusin", (e) => {
+  const b = term(e); if (!b || !b.matches(":focus-visible")) return;
+  foc = b; lit(b); if (b !== hov) showFoc(b);
+});
+code.addEventListener("focusout", (e) => {
+  const b = term(e); if (!b || b !== foc) return;
+  foc = null; lit(b); if (!hov) hb.classList.remove("show");
+});
+code.addEventListener("keydown", (e) => {
+  const b = term(e); if (!b) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); step(b, e.key === "ArrowDown" ? 1 : -1); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") unpin(); });
+
+// Si l'écran change de taille, la bulle épinglée sous son terme le suit
+addEventListener("resize", () => { if (pin && how !== "cursor") under(pb, pin, true); if (foc && !hov) showFoc(foc); });
+}
+</script>
+</body>
+</html>
