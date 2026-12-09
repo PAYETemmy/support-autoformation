@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>29. Connexion avec plusieurs destinations · Niveau 1, Structure fondamentale · Formation flowchart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE precise and minimal: the code speaks, the definitions come on demand
+   IDEA lesson 1.29 of a progressive flowchart course: the connection with several destinations, tri[Trier] --> verre[Verre] & papier[Papier], with the ampersand as a distinct term since it adds one destination to the same link; each elementary term carries 10 definitions, browsed in place
+   PICTURE a bare code block (no file tab, no line numbers, no visible title) on OLED black; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
+   COLOUR OLED black ground (#000); code colours from the Hello World palette (diagram type #ffd84a, keywords #7aa2ff, identifiers #8fd3ff, texts in brackets or bars #9ee493, directions #ffb86b, arrows #e6e6ea); cursor and bubble violet #6b52f0 with white text; a hovered or pinned term sits on a faint white highlight
+   TYPE JetBrains Mono for the code, Inter for the bubble
+   LAYOUT the code block centred in the page, lines keep their left alignment and only break at spaces (a node and its label stay together) and two indent levels (4ch and 8ch, 2ch and 4ch on phone); on computer the bubble hangs off the cursor's tip, bottom right; on phone it opens under the tapped term (above it if there is no room), always inside the screen
+   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 10, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
+   PHONE tap a term = its bubble, pinned under it; tap the same term again, swipe the bubble sideways or use ‹ › = next / previous; tap elsewhere = close */
+:root{color-scheme:dark;--bg:#000;--ink:#ececef;--vi:#6b52f0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow-x:clip}
+::-webkit-scrollbar{width:12px;height:12px;background:#000}
+::-webkit-scrollbar-thumb{background:#44474f;border:3px solid #000;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48px) clamp(12px,4vw,48px)}
+.code{font:400 clamp(15px,1.8vw,19px)/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea}
+.ln{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px;min-height:2.2em;padding:4px 0}
+.ln.i1{padding-left:4ch}
+.ln.i2{padding-left:8ch}
+.sp{white-space:pre}
+.grp{display:inline-flex;white-space:nowrap}
+.t{all:unset;white-space:pre;border-radius:3px;padding:0 1px;cursor:default;-webkit-tap-highlight-color:transparent}
+.t:focus-visible{outline:2px solid #a99bff;outline-offset:2px}
+.t.on{background:rgba(255,255,255,.14)}
+.t.hov{cursor:none}
+.pp{color:#ff7a90}.kw{color:#7aa2ff}.st{color:#9ee493}.nu{color:#ffb86b}.op{color:#e6e6ea}.pu{color:#b9bcc7}.fn{color:#ffd84a}.ns{color:#8fd3ff}
+/* La bulle : une pastille violette, comme l'étiquette d'un curseur partagé */
+.bub{position:fixed;left:0;top:0;z-index:20;display:none;flex-direction:column;gap:3px;width:max-content;max-width:min(320px,calc(100vw - 24px));box-sizing:border-box;padding:8px 13px 9px;background:var(--vi);color:#fff;border-radius:14px;font:500 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}
+.bub.show{display:flex}
+#pb{position:absolute}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11.5px;font-weight:400}
+.ty{font-style:italic;opacity:.88}
+.nav{display:flex;align-items:center;gap:6px;flex:none}
+.pos{opacity:.88;font-variant-numeric:tabular-nums}
+.nv{display:none}
+/* Téléphone : la bulle épinglée se touche (‹ ›, glisser) */
+.bub.touch{pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bub.touch .nv{display:inline-flex;align-items:center;justify-content:center;position:relative;width:30px;height:26px;margin:-4px 0;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;font:500 17px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bub.touch .nv::before{content:"";position:absolute;inset:-9px -7px}
+.bub.touch .nv:focus-visible{outline:2px solid #fff;outline-offset:1px}
+/* Le curseur violet qui remplace celui du système sur un terme */
+#cur{position:fixed;left:0;top:0;z-index:21;width:22px;height:22px;display:none;pointer-events:none;overflow:visible}
+#cur.show{display:block}
+@media(max-width:600px){.ln.i1{padding-left:2ch}.ln.i2{padding-left:4ch}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="sr">Formation flowchart, niveau 1, leçon 29 : connexion avec plusieurs destinations</h1>
+<div class="code" id="code" aria-label="Connexion avec plusieurs destinations : chaque terme a dix définitions"></div>
+</main>
+<div class="bub" id="hb" role="tooltip"><span class="bh"><span class="ty"></span><span class="nav"><span class="pos"></span></span></span><span class="tx"></span></div>
+<div class="bub" id="pb" role="status" aria-live="polite"><span class="bh"><span class="ty"></span><span class="nav"><button class="nv" type="button" data-d="-1" aria-label="Définition précédente">‹</button><span class="pos"></span><button class="nv" type="button" data-d="1" aria-label="Définition suivante">›</button></span></span><span class="tx"></span></div>
+<svg id="cur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L18.5 9.2 L11.2 11.2 L8.4 18.6 Z" fill="#6b52f0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+<script>
+{
+// Le cas : la connexion avec plusieurs destinations ; l'esperluette (&) ajoute une destination au même lien.
+// [classe de définitions, code, couleur, espace après] ; les termes de même rôle (destinations, crochets, libellés, esperluettes) partagent leurs définitions
+const TOK = [
+  [0, [["fc", "flowchart", "fn", " "], ["td", "TD", "nu", ""]]],
+  [1, [["ns", "tri", "ns", ""], ["o", "[", "pu", ""], ["lib", "Trier", "st", ""], ["c", "]", "pu", " "], ["lk", "-->", "op", " "], ["nd", "verre", "ns", ""], ["o", "[", "pu", ""], ["lib", "Verre", "st", ""], ["c", "]", "pu", " "], ["et", "&", "op", " "], ["nd", "papier", "ns", ""], ["o", "[", "pu", ""], ["lib", "Papier", "st", ""], ["c", "]", "pu", ""]]]
+];
+// Pour chaque terme, les 10 manières de le définir les plus pertinentes (TYPES-DE-DEFINITIONS.md),
+// rangées de la plus simple à la plus abstraite : [type, texte]
+const DEF = {
+  fc: [
+    ["genre prochain et différence spécifique", "La déclaration du type de diagramme : le premier mot du code, celui qui annonce un organigramme."],
+    ["synonymie", "graph TD fait la même déclaration ; graph est l'ancien nom de flowchart."],
+    ["exemple", "flowchart TD, puis tri[Trier] --> verre[Verre] & papier[Papier] : une boîte d'où partent deux flèches."],
+    ["caractéristiques observables", "Il ne se dessine pas : on ne voit que son effet, une boîte en haut et deux flèches vers deux boîtes."],
+    ["composition", "La ligne de déclaration se compose de deux mots : flowchart, le type, puis TD, la direction."],
+    ["structure", "Elle occupe la première ligne ; le lien vient en dessous, en retrait."],
+    ["distinction", "La déclaration choisit le type de diagramme ; le nombre de destinations se décide dans chaque lien, avec &."],
+    ["appartenance à une catégorie", "Elle fait partie des déclarations de type de Mermaid, comme sequenceDiagram ou gantt : chaque diagramme commence par l'une d'elles."],
+    ["relation causale", "Sans déclaration, Mermaid ne sait pas quel diagramme lire et affiche une erreur au lieu du dessin."],
+    ["règles", "Elle vient en premier ; seuls des commentaires (%%) ou un en-tête de configuration peuvent la précéder."]
+  ],
+  td: [
+    ["genre prochain et différence spécifique", "Une valeur de direction verticale : celle qui fait descendre le diagramme, du haut vers le bas."],
+    ["synonymie", "TB veut dire exactement la même chose : top to bottom, de haut en bas."],
+    ["antonymie", "Son contraire est BT : les deux bacs passeraient au-dessus de Trier, et les flèches monteraient."],
+    ["énumération", "Les autres valeurs possibles sont TB, BT, LR et RL."],
+    ["caractéristiques observables", "Trier est en haut ; Verre et Papier sont côte à côte en dessous, sur une même rangée."],
+    ["composition", "Deux lettres : T pour Top, D pour Down, « du haut vers le bas »."],
+    ["distinction", "La direction place les étages ; les destinations d'une même source se rangent côte à côte, sur l'étage suivant."],
+    ["relation de dépendance", "Elle suit les flèches : la source passe au-dessus, ses deux destinations en dessous, au même niveau."],
+    ["conditions d'application", "Elle est facultative : sans elle, Mermaid dessine de haut en bas, exactement comme ici."],
+    ["résultat attendu", "Une boîte en haut, deux en dessous, et deux flèches qui s'écartent en V."]
+  ],
+  ns: [
+    ["genre prochain et différence spécifique", "Un identifiant de nœud de départ commun : le nom de la boîte d'où partent toutes les flèches, ici tri."],
+    ["synonymie", "On parle aussi de source ou d'origine des liens ; en anglais, source."],
+    ["équivalence", "Sans &, il faudrait l'écrire deux fois : tri --> verre, puis tri --> papier."],
+    ["exemple", "tri désigne la boîte où l'on lit Trier, le point d'où partent les deux flèches."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul Trier apparaît ; sur le dessin, deux flèches sortent de cette boîte."],
+    ["rôle", "Il est le départ des deux liens : écrit une seule fois, il vaut pour toutes les destinations."],
+    ["opposition", "Il s'oppose aux destinations : lui envoie deux flèches, chacune n'en reçoit qu'une."],
+    ["relation hiérarchique", "Avec TD, il est placé au-dessus des deux bacs, au centre."],
+    ["conditions d'application", "La forme et le libellé se donnent à sa première apparition ; s'il revient ailleurs, tri seul suffit."],
+    ["règles", "Il s'écrit sans espace et ne doit pas être un mot réservé comme end en minuscules."]
+  ],
+  o: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le crochet ouvrant, qui commence le libellé et donne à la boîte la forme d'un rectangle."],
+    ["antonymie", "Son contraire est ], le crochet fermant : ensemble, ils encadrent le texte."],
+    ["énumération", "D'autres signes ouvrants donnent d'autres formes : ( coins arrondis, (( cercle, { losange, {{ hexagone, [( cylindre, ((( double cercle."],
+    ["exemple", "Il apparaît trois fois, une par boîte : tri[, verre[ et papier[."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté gauche du rectangle."],
+    ["fonction", "Choisir la forme rectangulaire et ouvrir le libellé, en un seul signe."],
+    ["distinction", "Il ne concerne que sa boîte : chaque destination pourrait avoir sa propre forme, même reliée par &."],
+    ["relation de dépendance", "Il s'écrit collé à l'identifiant, sans espace : verre[ ; papier[."],
+    ["contexte d'utilisation", "Le rectangle convient aux étapes et aux catégories ordinaires, comme une action et deux bacs."],
+    ["règles", "Chaque boîte doit être refermée par ] avant la flèche ou l'esperluette qui suit."]
+  ],
+  lib: [
+    ["genre prochain et différence spécifique", "Le libellé d'un nœud : le texte affiché dans la boîte, ici une action ou une catégorie."],
+    ["synonymie", "On parle aussi de texte ou d'étiquette du nœud ; en anglais, label."],
+    ["exemple", "Trier en haut, puis Verre et Papier : chaque déchet part dans son bac."],
+    ["propriétés essentielles", "Il peut contenir des espaces et des accents : c'est du texte libre."],
+    ["caractéristiques observables", "Chaque boîte s'ajuste à son texte : Papier donne un rectangle un peu plus large que Verre."],
+    ["fonction", "Dire au lecteur, en mots de tous les jours, ce que représente chaque boîte."],
+    ["distinction", "Le libellé se lit, l'identifiant se relie : & relie verre et papier ; le lecteur voit Verre et Papier."],
+    ["relation fonctionnelle", "Avec les flèches, les libellés forment une phrase : trier, vers le verre ou vers le papier."],
+    ["contexte d'utilisation", "Pour des destinations, on écrit des noms courts et de même nature : la rangée se lit d'un coup d'œil."],
+    ["règles", "Des parenthèses dans le texte doivent être protégées par des guillemets : papier[\"Papier (carton compris)\"]."]
+  ],
+  c: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le crochet fermant, qui termine le libellé et complète le rectangle."],
+    ["antonymie", "Son contraire est [, le crochet ouvrant, auquel il répond."],
+    ["exemple", "Il apparaît trois fois, une par boîte : Trier], Verre] et Papier]."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté droit du rectangle."],
+    ["fonction", "Fermer le libellé et confirmer la forme : la boîte est complète."],
+    ["distinction", "Il doit répondre au signe ouvrant : ] pour [, ) pour (, ))) pour (((."],
+    ["relation de dépendance", "Il est suivi d'un espace, puis de la flèche ou de l'esperluette : Trier] --> ; Verre] &."],
+    ["relation causale", "Sans lui, la boîte resterait ouverte : Mermaid ne saurait pas où finit le texte et signalerait une erreur."],
+    ["processus", "Quand Mermaid le rencontre, la boîte est complète ; il regarde ensuite s'il vient une flèche, une esperluette ou la fin de la ligne."],
+    ["règles", "La flèche et l'esperluette s'écrivent après la boîte complète, jamais entre les crochets."]
+  ],
+  lk: [
+    ["genre prochain et différence spécifique", "Un lien fléché : il relie deux nœuds et indique le sens ; suivi de plusieurs destinations, il se répète vers chacune."],
+    ["synonymie", "On parle aussi d'arête, de flèche ou de connexion ; en anglais, edge ou link."],
+    ["équivalence", "Écrite une fois, elle vaut deux liens : tri --> verre et tri --> papier."],
+    ["exemple", "tri --> verre & papier se lit : après le tri, le verre ou le papier."],
+    ["caractéristiques observables", "Écrite une seule fois dans le code ; sur le dessin, deux flèches, une par destination."],
+    ["fonction", "Relier la source à chaque destination de la liste, dans le même sens."],
+    ["structure", "Une connexion vers plusieurs destinations s'écrit : départ, flèche, puis les destinations séparées par &."],
+    ["distinction", "Ce n'est pas une chaîne : tri --> verre --> papier mettrait papier après verre, au lieu de les mettre côte à côte."],
+    ["relation de dépendance", "Les deux flèches prennent son allure : avec -.->, elles seraient toutes pointillées ; avec ==>, toutes épaisses."],
+    ["règles", "Il faut au moins une destination après la flèche ; les suivantes s'ajoutent avec &."]
+  ],
+  nd: [
+    ["genre prochain et différence spécifique", "Un identifiant de nœud d'arrivée dans une liste : le nom d'une des boîtes où mène la flèche, ici verre ou papier."],
+    ["synonymie", "On parle aussi de cible ou de destination du lien ; en anglais, target."],
+    ["exemple", "verre et papier désignent les deux bacs : Verre et Papier."],
+    ["propriétés essentielles", "Ils sont à égalité : chacun reçoit sa propre flèche, venue de tri."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seuls les libellés apparaissent ; sur le dessin, chaque boîte reçoit une pointe."],
+    ["rôle", "Chacun ferme un des liens : verre le premier, papier le second."],
+    ["opposition", "Ils s'opposent à tri : eux reçoivent une flèche chacun, lui en envoie deux."],
+    ["relation hiérarchique", "Avec TD, ils sont placés sous tri, sur la même rangée, en général dans l'ordre d'écriture."],
+    ["conditions d'application", "Chacun peut être créé dans la liste même : verre[Verre] après la flèche, papier[Papier] après & ; la boîte naît et se relie d'un coup."],
+    ["règles", "Collé à un lien, un identifiant qui commence par o ou x peut être lu comme une extrémité de lien (dev---ops) : l'espace après la flèche évite ce piège."]
+  ],
+  et: [
+    ["genre prochain et différence spécifique", "Un séparateur de nœuds : l'esperluette, qui ajoute une destination de plus au même lien."],
+    ["synonymie", "On l'appelle esperluette, ou « et commercial » ; en anglais, ampersand."],
+    ["équivalence", "verre & papier vaut deux liens : tri --> verre, puis tri --> papier."],
+    ["description", "Au clavier, c'est la touche 1 sans majuscule, sur un AZERTY ; dans le code, on l'entoure d'espaces."],
+    ["exemple", "& papier ajoute un second bac après verre ; & plastique[Plastique] en ajouterait un troisième."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, on ne voit que la flèche en plus qu'elle crée, vers Papier."],
+    ["fonction", "Regrouper : écrire en une ligne ce qui demanderait autant de lignes que de destinations."],
+    ["distinction", "Elle n'est pas un lien : elle ne relie pas verre à papier, elle les place tous deux au bout de la même flèche."],
+    ["contexte d'utilisation", "On l'emploie pour une répartition ou une diffusion : une source qui alimente plusieurs suites."],
+    ["règles", "Elle se place entre deux nœuds, jamais en fin de ligne : verre & seul est une erreur."]
+  ]
+};
+const code = document.getElementById("code"), hb = document.getElementById("hb"), pb = document.getElementById("pb"), cur = document.getElementById("cur");
+const sel = {};          // définition choisie pour chaque terme (par place dans le code) : on la retrouve en revenant dessus
+let hov = null;          // terme survolé à la souris
+let foc = null;          // terme atteint au clavier
+let pin = null;          // terme dont la bulle est épinglée
+let how = "";            // comment elle l'a été : "cursor", "term" (clavier) ou "touch"
+let mx = 0, my = 0;      // position du curseur
+let acc = 0, last = 0;   // molette
+let ptr = "mouse";       // dernier type de pointeur
+
+// Le code, terme par terme
+let count = 0;
+TOK.forEach(([ind, toks]) => {
+  const ln = document.createElement("div");
+  ln.className = "ln" + (ind ? " i" + ind : "");
+  let grp = null;  // les termes collés sans espace restent ensemble : la ligne ne se coupe qu'aux espaces
+  toks.forEach(([id, c, k, after]) => {
+    if (!grp) { grp = document.createElement("span"); grp.className = "grp"; ln.appendChild(grp); }
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "t " + k; b.textContent = c; b.dataset.id = id; b.dataset.i = String(count++);
+    b.setAttribute("aria-label", c + " : dix définitions");
+    b.setAttribute("aria-pressed", "false");
+    grp.appendChild(b);
+    if (after) { const s = document.createElement("span"); s.className = "sp"; s.textContent = after; ln.appendChild(s); grp = null; }
+  });
+  code.appendChild(ln);
+});
+
+function fill(el, b) {
+  const id = b.dataset.id, n = DEF[id].length, i = sel[b.dataset.i] || 0, d = DEF[id][i];
+  el.querySelector(".ty").textContent = "par " + d[0];
+  el.querySelector(".pos").textContent = (i + 1) + " / " + n;
+  el.querySelector(".tx").textContent = d[1];
+}
+const vw = () => document.documentElement.clientWidth, vh = () => window.innerHeight;
+// En bas à droite de la pointe du curseur, sans sortir de l'écran
+function atCursor(el, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let l = mx + 14, t = my + 18;
+  if (l + w > vw() - 8) l = Math.max(8, vw() - 8 - w);
+  if (t + h > vh() - 8) t = Math.max(8, my - h - 10);
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+// Sous le terme (au-dessus s'il n'y a pas la place), sans sortir de l'écran
+function under(el, b, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  const l = Math.max(12, Math.min(r.left, vw() - 12 - w));
+  let t = r.bottom + 8;
+  if (t + h > vh() - 12 && r.top - h - 8 >= 12) t = r.top - h - 8;
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+function lit(b) { b.classList.toggle("on", b === hov || b === pin || b === foc); }
+
+// Survol à la souris
+function enter(b) {
+  hov = b; b.classList.add("hov"); lit(b);
+  cur.classList.add("show"); moveCur();
+  if (b === pin) { hb.classList.remove("show"); atCursor(pb, true); }
+  else { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+}
+function leave() {
+  if (!hov) return;
+  const b = hov; hov = null; b.classList.remove("hov"); lit(b);
+  cur.classList.remove("show"); hb.classList.remove("show");
+  if (foc) showFoc(foc);
+}
+function moveCur() { cur.style.transform = "translate(" + (mx - 3) + "px," + (my - 2) + "px)"; }
+
+// Clavier : la bulle s'ouvre sous le terme atteint
+function showFoc(b) {
+  if (b === pin) { hb.classList.remove("show"); return; }
+  fill(hb, b); hb.classList.add("show"); under(hb, b, false);
+}
+
+// Épingler : la bulle reste, jusqu'à un clic dans le vide ou sur un autre terme
+function pinTerm(b, mode) {
+  if (pin && pin !== b) { const old = pin; pin = null; old.setAttribute("aria-pressed", "false"); lit(old); }
+  pin = b; how = mode; b.setAttribute("aria-pressed", "true"); lit(b);
+  fill(pb, b); pb.classList.toggle("touch", mode === "touch"); pb.classList.add("show");
+  if (mode === "cursor") { hb.classList.remove("show"); atCursor(pb, true); }
+  else { if (b === foc || b === hov) hb.classList.remove("show"); under(pb, b, true); }
+}
+function unpin() {
+  if (!pin) return;
+  const b = pin; pin = null; how = ""; b.setAttribute("aria-pressed", "false"); lit(b);
+  pb.classList.remove("show", "touch");
+  if (hov === b) { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+  else if (foc === b) showFoc(b);
+}
+
+// Définition suivante (dir = 1) ou précédente (dir = -1) : 1 → 10, puis retour à 1
+function step(b, dir) {
+  const id = b.dataset.id, n = DEF[id].length, k = b.dataset.i;
+  sel[k] = ((sel[k] || 0) + dir + n) % n;
+  if (b === pin) { fill(pb, b); if (how === "cursor") { if (b === hov) atCursor(pb, true); } else under(pb, b, true); }
+  else if (b === hov) { fill(hb, b); atCursor(hb, false); }
+  else if (b === foc) showFoc(b);
+}
+
+const term = (e) => e.target.closest && e.target.closest(".t");
+document.addEventListener("pointerdown", (e) => { ptr = e.pointerType || "mouse"; }, true);
+code.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b === hov) return;
+  mx = e.clientX; my = e.clientY; leave(); enter(b);
+});
+code.addEventListener("pointerout", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b !== hov || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  leave();
+});
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse") return;
+  mx = e.clientX; my = e.clientY;
+  if (!hov) return;
+  moveCur();
+  if (hov === pin) atCursor(pb, true); else atCursor(hb, false);
+}, { passive: true });
+
+// Molette sur le terme survolé : un cran (ou 40 px de pavé tactile) par définition, avec un court temps mort
+code.addEventListener("wheel", (e) => {
+  const b = term(e); if (!b || b !== hov) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (now - last < 180) { acc = 0; return; }
+  acc += e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  if (Math.abs(acc) < 40) return;
+  const dir = acc > 0 ? 1 : -1; acc = 0; last = now;
+  step(b, dir);
+}, { passive: false });
+
+// Clic, toucher, Entrée
+code.addEventListener("click", (e) => {
+  const b = term(e); if (!b) return;
+  e.stopPropagation();
+  if (e.detail === 0) { pinTerm(b, "term"); return; }
+  if (ptr !== "mouse") { if (b === pin) step(b, 1); else pinTerm(b, "touch"); return; }
+  pinTerm(b, "cursor");
+});
+document.addEventListener("click", (e) => {
+  if (!pin || term(e)) return;
+  if (how === "touch" && pb.contains(e.target)) return;
+  unpin();
+});
+
+// Téléphone : ‹ › et glisser sur la bulle épinglée
+pb.addEventListener("click", (e) => {
+  const nv = e.target.closest(".nv"); if (!nv || !pin) return;
+  e.stopPropagation(); step(pin, +nv.dataset.d);
+});
+let sx = null, sy = 0;
+pb.addEventListener("pointerdown", (e) => { if (how === "touch" && !e.target.closest(".nv")) { sx = e.clientX; sy = e.clientY; } });
+pb.addEventListener("pointerup", (e) => {
+  if (sx === null || !pin) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(pin, dx < 0 ? 1 : -1);
+});
+pb.addEventListener("pointercancel", () => { sx = null; });
+
+// Clavier
+code.addEventListener("focusin", (e) => {
+  const b = term(e); if (!b || !b.matches(":focus-visible")) return;
+  foc = b; lit(b); if (b !== hov) showFoc(b);
+});
+code.addEventListener("focusout", (e) => {
+  const b = term(e); if (!b || b !== foc) return;
+  foc = null; lit(b); if (!hov) hb.classList.remove("show");
+});
+code.addEventListener("keydown", (e) => {
+  const b = term(e); if (!b) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); step(b, e.key === "ArrowDown" ? 1 : -1); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") unpin(); });
+
+// Si l'écran change de taille, la bulle épinglée sous son terme le suit
+addEventListener("resize", () => { if (pin && how !== "cursor") under(pb, pin, true); if (foc && !hov) showFoc(foc); });
+}
+</script>
+</body>
+</html>
