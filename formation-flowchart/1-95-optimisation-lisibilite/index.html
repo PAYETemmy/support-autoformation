@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>95. Optimisation de la lisibilité d'un diagramme complexe · Niveau 1, Structure fondamentale · Formation flowchart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE precise and minimal: the code speaks, the definitions come on demand
+   IDEA lesson 1.95 of a progressive flowchart course: the readability of a complex diagram: comments %% naming the parts of the code, short labels, and a colour class for decisions; directives are deprecated since Mermaid 10.5; the same cylinder as clients[(Clients)]; callbacks need securityLevel loose set by the page; both parts share the label definitions; h and constraint keep the picture from being distorted in Mermaid 11.16; the icon only shows if the page loads Font Awesome; the link is aimed at by its order number; the class name is shared by its two occurrences; the class is defined but not yet applied, so the box keeps its default colours; rx and ry are not in the Mermaid documentation, checked with Mermaid 11.16 in Chromium; each elementary term carries 10 definitions, browsed in place
+   PICTURE a bare code block (no file tab, no line numbers, no visible title) on OLED black; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
+   COLOUR OLED black ground (#000); code colours from the Hello World palette (diagram type #ffd84a, keywords #7aa2ff, identifiers #8fd3ff, texts in brackets or bars #9ee493, directions #ffb86b, arrows #e6e6ea); cursor and bubble violet #6b52f0 with white text; a hovered or pinned term sits on a faint white highlight
+   TYPE JetBrains Mono for the code, Inter for the bubble
+   LAYOUT the code block centred in the page, lines keep their left alignment and only break at spaces (a node and its label stay together) and three indent levels (4ch, 8ch and 12ch; 2ch, 4ch and 6ch on phone); on computer the bubble hangs off the cursor's tip, bottom right; on phone it opens under the tapped term (above it if there is no room), always inside the screen
+   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 10, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
+   PHONE tap a term = its bubble, pinned under it; tap the same term again, swipe the bubble sideways or use ‹ › = next / previous; tap elsewhere = close */
+:root{color-scheme:dark;--bg:#000;--ink:#ececef;--vi:#6b52f0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow-x:clip}
+::-webkit-scrollbar{width:12px;height:12px;background:#000}
+::-webkit-scrollbar-thumb{background:#44474f;border:3px solid #000;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48px) clamp(12px,4vw,48px)}
+.code{font:400 clamp(15px,1.8vw,19px)/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea}
+.ln{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px;min-height:2.2em;padding:4px 0}
+.ln.i1{padding-left:4ch}
+.ln.i2{padding-left:8ch}
+.ln.i3{padding-left:12ch}
+.sp{white-space:pre}
+.grp{display:inline-flex;white-space:nowrap}
+.t{all:unset;white-space:pre;border-radius:3px;padding:0 1px;cursor:default;-webkit-tap-highlight-color:transparent}
+.t:focus-visible{outline:2px solid #a99bff;outline-offset:2px}
+.t.on{background:rgba(255,255,255,.14)}
+.t.hov{cursor:none}
+.pp{color:#ff7a90}.kw{color:#7aa2ff}.st{color:#9ee493}.nu{color:#ffb86b}.op{color:#e6e6ea}.pu{color:#b9bcc7}.fn{color:#ffd84a}.ns{color:#8fd3ff}
+/* La bulle : une pastille violette, comme l'étiquette d'un curseur partagé */
+.bub{position:fixed;left:0;top:0;z-index:20;display:none;flex-direction:column;gap:3px;width:max-content;max-width:min(320px,calc(100vw - 24px));box-sizing:border-box;padding:8px 13px 9px;background:var(--vi);color:#fff;border-radius:14px;font:500 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}
+.bub.show{display:flex}
+#pb{position:absolute}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11.5px;font-weight:400}
+.ty{font-style:italic;opacity:.88}
+.nav{display:flex;align-items:center;gap:6px;flex:none}
+.pos{opacity:.88;font-variant-numeric:tabular-nums}
+.nv{display:none}
+/* Téléphone : la bulle épinglée se touche (‹ ›, glisser) */
+.bub.touch{pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bub.touch .nv{display:inline-flex;align-items:center;justify-content:center;position:relative;width:30px;height:26px;margin:-4px 0;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;font:500 17px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bub.touch .nv::before{content:"";position:absolute;inset:-9px -7px}
+.bub.touch .nv:focus-visible{outline:2px solid #fff;outline-offset:1px}
+/* Le curseur violet qui remplace celui du système sur un terme */
+#cur{position:fixed;left:0;top:0;z-index:21;width:22px;height:22px;display:none;pointer-events:none;overflow:visible}
+#cur.show{display:block}
+@media(max-width:600px){.ln.i1{padding-left:2ch}.ln.i2{padding-left:4ch}.ln.i3{padding-left:6ch}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="sr">Formation flowchart, niveau 1, leçon 95 : optimisation de la lisibilité d'un diagramme complexe</h1>
+<div class="code" id="code" aria-label="Optimisation de la lisibilité d'un diagramme complexe : chaque terme a dix définitions"></div>
+</main>
+<div class="bub" id="hb" role="tooltip"><span class="bh"><span class="ty"></span><span class="nav"><span class="pos"></span></span></span><span class="tx"></span></div>
+<div class="bub" id="pb" role="status" aria-live="polite"><span class="bh"><span class="ty"></span><span class="nav"><button class="nv" type="button" data-d="-1" aria-label="Définition précédente">‹</button><span class="pos"></span><button class="nv" type="button" data-d="1" aria-label="Définition suivante">›</button></span></span><span class="tx"></span></div>
+<svg id="cur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L18.5 9.2 L11.2 11.2 L8.4 18.6 Z" fill="#6b52f0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+<script>
+{
+// Le cas : l'optimisation de la lisibilité ; commentaires %%, libellés courts, classe de couleur pour les décisions.
+// [classe de définitions, code, couleur, espace après]
+const TOK = [
+  [0, [["fc", "flowchart", "fn", " "], ["td", "TD", "nu", ""]]],
+  [1, [["cm", "%%", "pu", " "], ["ct", "Étapes du traitement", "pu", ""]]],
+  [1, [["ns", "recevoir", "ns", ""], ["o", "[", "pu", ""], ["slib", "Recevoir", "st", ""], ["c", "]", "pu", " "], ["lk", "-->", "op", " "], ["nd", "complet", "ns", ""], ["ol", "{", "pu", ""], ["q", "Complet ?", "st", ""], ["cl", "}", "pu", ""]]],
+  [1, [["nd", "complet", "ns", " "], ["lk", "-->", "op", ""], ["po", "|", "pu", ""], ["rep", "Oui", "st", ""], ["pf", "|", "pu", " "], ["ns", "traiter", "ns", ""], ["o", "[", "pu", ""], ["slib", "Traiter", "st", ""], ["c", "]", "pu", ""]]],
+  [1, [["nd", "complet", "ns", " "], ["lk", "-->", "op", ""], ["po", "|", "pu", ""], ["rep", "Non", "st", ""], ["pf", "|", "pu", " "], ["ns", "relancer", "ns", ""], ["o", "[", "pu", ""], ["slib", "Relancer", "st", ""], ["c", "]", "pu", ""]]],
+  [1, [["cm", "%%", "pu", " "], ["ct", "Couleur des décisions", "pu", ""]]],
+  [1, [["cdef", "classDef", "kw", " "], ["cname", "decision", "ns", " "], ["fill", "fill", "kw", ""], ["col", ":", "pu", ""], ["v1", "#ffe", "nu", ""]]],
+  [1, [["cls", "class", "kw", " "], ["nd", "complet", "ns", " "], ["cname", "decision", "ns", ""]]]
+];
+// Pour chaque terme, les 10 manières de le définir les plus pertinentes (TYPES-DE-DEFINITIONS.md),
+// rangées de la plus simple à la plus abstraite : [type, texte]
+const DEF = {
+  fc: [
+    ["genre prochain et différence spécifique", "La déclaration du type de diagramme : le premier mot du code, celui qui annonce un organigramme."],
+    ["synonymie", "graph TD fait la même déclaration ; graph est l'ancien nom de flowchart."],
+    ["exemple", "flowchart TD, puis un petit traitement rendu plus lisible : commentaires, libellés courts, décision colorée."],
+    ["caractéristiques observables", "Il ne se dessine pas : on voit son effet, quatre boîtes, dont un losange jaune pâle."],
+    ["composition", "La ligne de déclaration se compose de deux mots : flowchart, le type, puis TD, la direction."],
+    ["structure", "Elle occupe la première ligne ; viennent ensuite deux parties, chacune annoncée par un commentaire."],
+    ["distinction", "La déclaration annonce le diagramme ; les commentaires et la classe, eux, servent la lisibilité."],
+    ["appartenance à une catégorie", "Elle fait partie des déclarations de type de Mermaid, comme sequenceDiagram ou gantt : chaque diagramme commence par l'une d'elles."],
+    ["relation causale", "Sans déclaration, Mermaid ne sait pas quel diagramme lire et affiche une erreur au lieu du dessin."],
+    ["règles", "Elle vient en premier ; seuls des commentaires (%%) ou un en-tête de configuration peuvent la précéder."]
+  ],
+  td: [
+    ["genre prochain et différence spécifique", "Une valeur de direction verticale : celle qui fait descendre le diagramme, du haut vers le bas."],
+    ["synonymie", "TB veut dire exactement la même chose : top to bottom, de haut en bas."],
+    ["antonymie", "Son contraire est BT : la première étape se retrouverait en bas."],
+    ["énumération", "Les autres valeurs possibles sont TB, BT, LR et RL."],
+    ["caractéristiques observables", "Recevoir en haut, le losange au milieu, Traiter et Relancer côte à côte en bas."],
+    ["composition", "Deux lettres : T pour Top, D pour Down, « du haut vers le bas »."],
+    ["distinction", "La direction place les boîtes ; les commentaires, eux, n'apparaissent pas sur le dessin."],
+    ["relation de dépendance", "Elle suit l'ordre de lecture : chaque étape sous la précédente."],
+    ["contexte d'utilisation", "Pour la lisibilité, on garde une seule direction pour tout le diagramme."],
+    ["résultat attendu", "Un dessin court et aéré : trois rectangles, un losange coloré."]
+  ],
+  cm: [
+    ["genre prochain et différence spécifique", "Un marqueur de commentaire : les deux signes pour cent qui font du reste de la ligne une note pour le lecteur du code."],
+    ["synonymie", "On parle de commentaire ; en anglais, comment."],
+    ["exemple", "%% Étapes du traitement : un titre de partie, dans le code."],
+    ["caractéristiques observables", "Il ne s'affiche pas sur le dessin : Mermaid ignore toute la ligne."],
+    ["fonction", "Découper un long code en parties nommées, pour s'y retrouver."],
+    ["distinction", "%% suivi de texte est un commentaire ; %%{ … }%%, avec des accolades, serait une directive."],
+    ["relation de dépendance", "Il ouvre la ligne : tout ce qui suit, jusqu'au bout de la ligne, est ignoré."],
+    ["contexte d'utilisation", "On place un commentaire au-dessus de chaque groupe de lignes : étapes, couleurs, liens."],
+    ["conditions d'application", "Le commentaire ne vaut que pour sa ligne : pour plusieurs lignes, on répète %% au début de chacune."],
+    ["règles", "Il se place sur une ligne à part, suivi d'une espace : %% Couleurs."]
+  ],
+  ct: [
+    ["genre prochain et différence spécifique", "Le texte d'un commentaire : la note écrite après %%, ici Étapes du traitement ou Couleur des décisions."],
+    ["synonymie", "On parle aussi de note ou de remarque."],
+    ["exemple", "Couleur des décisions : annonce les deux lignes qui colorent le losange."],
+    ["propriétés essentielles", "C'est du texte libre : accents, espaces et majuscules sont permis."],
+    ["caractéristiques observables", "Il ne s'affiche pas sur le dessin : il n'existe que dans le code."],
+    ["fonction", "Expliquer au lecteur du code ce que font les lignes qui suivent."],
+    ["distinction", "Le libellé s'adresse au lecteur du dessin ; le commentaire, au lecteur du code."],
+    ["relation fonctionnelle", "Avec les lignes qu'il annonce, il forme une partie nommée du code."],
+    ["contexte d'utilisation", "Dans un grand diagramme, quelques commentaires courts valent mieux qu'un long paragraphe."],
+    ["règles", "Il tient sur une ligne, après %% et une espace."]
+  ],
+  ns: [
+    ["genre prochain et différence spécifique", "Un identifiant d'étape : le nom d'un rectangle, ici recevoir, traiter ou relancer."],
+    ["synonymie", "On parle aussi d'id du nœud ; en anglais, node id."],
+    ["exemple", "recevoir ouvre le traitement ; traiter et relancer sont ses deux suites."],
+    ["propriétés essentielles", "Il s'écrit sans espace ni accent."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul le libellé apparaît dans la boîte."],
+    ["rôle", "Il porte une action, écrite en un mot."],
+    ["distinction", "Les étapes gardent la couleur par défaut : seule la décision est colorée, pour ressortir."],
+    ["relation de dépendance", "Chacun n'apparaît qu'une fois : recevoir en tête, traiter et relancer au bout de leur branche."],
+    ["contexte d'utilisation", "Des verbes courts comme noms : recevoir, traiter, relancer."],
+    ["règles", "Il s'écrit sans espace et ne doit pas être un mot réservé comme end en minuscules."]
+  ],
+  o: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le crochet ouvrant, qui commence le libellé et donne à la boîte la forme d'un rectangle."],
+    ["antonymie", "Son contraire est ], le crochet fermant : ensemble, ils encadrent le texte."],
+    ["énumération", "D'autres signes ouvrants donnent d'autres formes : ( coins arrondis, (( cercle, { losange, {{ hexagone, [( cylindre."],
+    ["exemple", "Il apparaît trois fois : recevoir[, traiter[ et relancer[."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté gauche du rectangle."],
+    ["fonction", "Choisir la forme rectangulaire et ouvrir le libellé, en un seul signe."],
+    ["distinction", "Le crochet donne un rectangle : une étape."],
+    ["relation de dépendance", "Il s'écrit collé à l'identifiant, sans espace : recevoir[."],
+    ["contexte d'utilisation", "Dans un organigramme, le rectangle représente une étape."],
+    ["règles", "Il doit être refermé par ] : la boîte n'est complète qu'avec ses deux crochets."]
+  ],
+  slib: [
+    ["genre prochain et différence spécifique", "Le libellé d'une étape : le texte d'un rectangle, ici Recevoir, Traiter ou Relancer."],
+    ["synonymie", "On parle aussi de texte ou d'étiquette du nœud ; en anglais, label."],
+    ["exemple", "Recevoir, Traiter, Relancer : trois étapes d'un mot chacune."],
+    ["propriétés essentielles", "Il tient en un seul verbe : c'est le plus court possible."],
+    ["caractéristiques observables", "Il s'affiche au centre d'un petit rectangle."],
+    ["fonction", "Dire au lecteur, en mots de tous les jours, ce que représente la boîte."],
+    ["distinction", "Un libellé court laisse les boîtes petites et le dessin aéré."],
+    ["relation fonctionnelle", "Avec la question, il forme un parcours qui se lit d'un coup d'œil."],
+    ["contexte d'utilisation", "Dans un diagramme complexe, on préfère des libellés courts ; le détail peut aller dans un commentaire."],
+    ["règles", "Des parenthèses dans le texte demanderaient des guillemets : relancer[\"Relancer (courriel)\"]."]
+  ],
+  c: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le crochet fermant, qui termine le libellé et complète le rectangle."],
+    ["antonymie", "Son contraire est [, le crochet ouvrant, auquel il répond."],
+    ["exemple", "Il apparaît trois fois : Recevoir], Traiter] et Relancer]."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté droit du rectangle."],
+    ["fonction", "Fermer le libellé et confirmer la forme : la boîte est complète."],
+    ["distinction", "Il doit répondre au signe ouvrant : ] pour [, } pour {, ) pour (."],
+    ["relation de dépendance", "Il se colle au libellé ; une flèche peut suivre, après une espace : Recevoir] -->."],
+    ["relation causale", "Sans lui, la boîte resterait ouverte : Mermaid ne saurait pas où finit le texte et signalerait une erreur."],
+    ["processus", "Quand Mermaid le rencontre, le rectangle est complet ; il passe à la suite."],
+    ["règles", "Le lien s'écrit avant la boîte d'arrivée, jamais entre les crochets."]
+  ],
+  lk: [
+    ["genre prochain et différence spécifique", "Un lien fléché : il relie deux boîtes et indique l'ordre ; suivi d'une réponse entre barres, il devient une branche."],
+    ["synonymie", "On parle aussi d'arête, de flèche ou de connexion ; en anglais, edge ou link."],
+    ["exemple", "recevoir --> complet : après la réception, on vérifie le dossier."],
+    ["caractéristiques observables", "Sur le dessin, trois flèches courtes, faciles à suivre."],
+    ["fonction", "Indiquer l'étape suivante."],
+    ["composition", "Deux tirets pour le trait, un chevron pour la pointe : -->."],
+    ["distinction", "Il n'y a qu'une sorte de flèche ici ; ce sont les réponses, Oui ou Non, qui distinguent les branches."],
+    ["relation de dépendance", "Il part de la boîte écrite à sa gauche et mène à celle écrite à sa droite."],
+    ["contexte d'utilisation", "Pour la lisibilité, on écrit un lien par ligne, dans l'ordre où l'on lit le dessin."],
+    ["règles", "Elle s'écrit entre deux nœuds, séparée d'eux par des espaces."]
+  ],
+  nd: [
+    ["genre prochain et différence spécifique", "Un identifiant de décision : le nom du losange, ici complet, repris ensuite pour le colorer."],
+    ["synonymie", "On parle aussi d'id du nœud ; en anglais, node id."],
+    ["exemple", "complet désigne le losange Complet ?"],
+    ["propriétés essentielles", "Il s'écrit sans espace ni accent."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul le libellé apparaît dans la boîte."],
+    ["rôle", "Il porte la question : deux flèches en partent, une par réponse."],
+    ["distinction", "Il sert à deux choses : partir en branches, puis recevoir une classe dans la ligne class."],
+    ["relation de dépendance", "Il apparaît quatre fois : à sa création, au départ de ses deux branches, puis dans la ligne class."],
+    ["contexte d'utilisation", "Un nom court qui dit ce que l'on vérifie : complet."],
+    ["règles", "Il s'écrit sans espace et ne doit pas être un mot réservé comme end en minuscules."]
+  ],
+  ol: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : l'accolade ouvrante, qui commence la question et fait de la boîte un losange de décision."],
+    ["antonymie", "Son contraire est }, l'accolade fermante : ensemble, elles encadrent la question au centre du losange."],
+    ["énumération", "D'autres signes ouvrants donnent d'autres formes : [ rectangle, ( coins arrondis, (( cercle, {{ hexagone."],
+    ["exemple", "Elle n'apparaît qu'une fois : complet{."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, elle devient la pointe gauche du losange."],
+    ["fonction", "Choisir la forme en losange et ouvrir la question, en un seul signe."],
+    ["distinction", "À ne pas confondre avec {{ : une accolade donne un losange, deux donnent un hexagone."],
+    ["appartenance à une catégorie", "Le losange fait partie des symboles normalisés des organigrammes (norme ISO 5807) : il y signifie décision."],
+    ["relation de dépendance", "Elle s'écrit collée à l'identifiant, sans espace : complet{."],
+    ["règles", "Elle doit être refermée par } ; ouvrir avec { et fermer avec ] casse le diagramme."]
+  ],
+  q: [
+    ["genre prochain et différence spécifique", "Le libellé d'une décision : la question écrite dans le losange, ici Complet ?"],
+    ["synonymie", "On parle aussi de condition ou de test."],
+    ["exemple", "Complet ? : un mot et un point d'interrogation suffisent."],
+    ["propriétés essentielles", "Elle se lit comme une question fermée : on y répond par oui ou par non."],
+    ["caractéristiques observables", "Il s'affiche au centre du losange, sur un fond jaune pâle."],
+    ["fonction", "Poser la question qui choisit la branche."],
+    ["distinction", "Une question courte garde le losange petit : il ne déforme pas le dessin."],
+    ["relation de dépendance", "Il se termine par un point d'interrogation, collé à l'accolade fermante."],
+    ["contexte d'utilisation", "Dans un grand diagramme, on raccourcit les questions au plus court qui reste clair."],
+    ["règles", "Il s'écrit entre accolades : complet{Complet ?}."]
+  ],
+  cl: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : l'accolade fermante, qui termine la question et complète le losange."],
+    ["antonymie", "Son contraire est {, l'accolade ouvrante, à laquelle elle répond."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, elle devient la pointe droite du losange."],
+    ["fonction", "Fermer la question et confirmer la forme : les branches peuvent partir."],
+    ["comparaison", "Elle a l'allure de l'accolade qui ferme un bloc de code, mais pas le même rôle : ici, elle ferme une forme."],
+    ["distinction", "Elle doit répondre au signe ouvrant : } pour {, }} pour {{, ] pour [."],
+    ["relation de dépendance", "Elle se colle à la question : ?}."],
+    ["relation causale", "Si elle manque, Mermaid lit la suite comme faisant partie de la question et finit par signaler une erreur."],
+    ["processus", "Quand Mermaid la rencontre, le losange est complet ; ses deux branches s'écrivent sur les lignes suivantes."],
+    ["règles", "Les branches s'écrivent ensuite, en repartant de l'identifiant : complet -->|Oui| …"]
+  ],
+  po: [
+    ["genre prochain et différence spécifique", "Un délimiteur de libellé de lien : la barre verticale ouvrante, qui commence la réponse portée par la branche."],
+    ["synonymie", "On l'appelle aussi pipe ; au clavier, AltGr + 6 sur un PC en AZERTY, Alt + Maj + L sur Mac."],
+    ["antonymie", "Son contraire est la barre fermante : le même signe, placé après la réponse."],
+    ["exemple", "Elle apparaît deux fois, juste après la flèche : -->|Oui| et -->|Non|."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, on ne voit que la réponse, posée sur la flèche."],
+    ["fonction", "Annoncer que ce qui suit est la réponse, et pas une nouvelle boîte."],
+    ["distinction", "Le crochet ouvre le texte d'une boîte, l'accolade celui d'une décision, la barre celui d'une flèche."],
+    ["relation de dépendance", "Elle s'écrit juste après la flèche : -->|."],
+    ["relation causale", "Sans elle, Mermaid prendrait la réponse pour le nœud d'arrivée et signalerait une erreur."],
+    ["règles", "Elle va toujours par deux : une barre ouvre, une barre ferme."]
+  ],
+  rep: [
+    ["genre prochain et différence spécifique", "Le libellé d'une branche : la réponse, Oui ou Non, écrite sur la flèche qui part d'une décision."],
+    ["synonymie", "On parle aussi d'étiquette de lien ; en anglais, edge label."],
+    ["antonymie", "Oui et Non s'opposent : chaque décision a une branche pour chacun."],
+    ["exemple", "complet -->|Non| relancer : un dossier incomplet est relancé."],
+    ["caractéristiques observables", "Sur le dessin, la réponse s'affiche sur la flèche, sur un petit fond."],
+    ["fonction", "Dire quelle réponse mène à quelle branche."],
+    ["distinction", "Oui et Non mènent à deux étapes côte à côte."],
+    ["relation fonctionnelle", "Avec la question, elle forme une phrase : Complet ? Non : relancer."],
+    ["contexte d'utilisation", "Des réponses écrites toujours de la même façon, Oui et Non, aident à lire vite."],
+    ["règles", "Elle s'écrit entre deux barres verticales, collée à la flèche : -->|Oui|."]
+  ],
+  pf: [
+    ["genre prochain et différence spécifique", "Un délimiteur de libellé de lien : la barre verticale fermante, qui termine la réponse portée par la branche."],
+    ["antonymie", "Son contraire est la barre ouvrante, juste après la flèche : le même signe, à l'autre bout de la réponse."],
+    ["exemple", "Elle apparaît deux fois, après chaque réponse : Oui| et Non|."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, la réponse s'arrête là."],
+    ["fonction", "Fermer la réponse : ce qui suit est de nouveau du code, la suite de la branche."],
+    ["distinction", "Ouvrante et fermante sont le même signe : c'est leur ordre qui les distingue."],
+    ["relation de dépendance", "Elle se colle à la réponse ; une espace la sépare de la boîte où mène la branche."],
+    ["relation causale", "Sans elle, la réponse resterait ouverte jusqu'au bout de la ligne : plus de suite, et Mermaid signalerait une erreur."],
+    ["processus", "Quand Mermaid la rencontre, la branche a sa réponse ; il lit ensuite la boîte où elle mène."],
+    ["règles", "Il en faut exactement deux autour de chaque réponse."]
+  ],
+  cdef: [
+    ["genre prochain et différence spécifique", "Une instruction de définition de classe : le mot-clé qui ouvre la ligne où l'on donne un nom à un ensemble de réglages d'apparence."],
+    ["synonymie", "classDef abrège class definition, définition de classe ; on parle aussi de style nommé."],
+    ["exemple", "classDef decision fill:#ffe crée la classe decision : un fond jaune pâle."],
+    ["propriétés essentielles", "Il ne vise aucune boîte : c'est la ligne class qui dit laquelle reçoit le style."],
+    ["caractéristiques observables", "Il ne se dessine pas : on voit son effet sur le losange, grâce à la ligne class."],
+    ["fonction", "Écrire une seule fois des réglages qu'on pourra ensuite donner à autant de boîtes qu'on veut."],
+    ["composition", "La ligne se compose de trois parties : classDef, le nom de la classe, puis les propriétés, séparées par des virgules."],
+    ["distinction", "style vise une boîte par son identifiant et s'applique aussitôt ; classDef nomme des réglages, qui ne s'appliqueront qu'aux boîtes recevant la classe."],
+    ["relation causale", "Il évite les répétitions : dans un grand diagramme, tous les losanges peuvent recevoir la même classe."],
+    ["règles", "Il s'écrit en un mot, avec un D majuscule : classDef. Écrit classdef, il provoque une erreur."]
+  ],
+  cname: [
+    ["genre prochain et différence spécifique", "Un nom de classe : le mot qui désigne l'ensemble de réglages, ici decision ; il apparaît à la définition puis à l'application."],
+    ["synonymie", "On parle aussi d'identifiant de classe ; en anglais, class name."],
+    ["exemple", "classDef decision crée la classe ; class complet decision la donne au losange."],
+    ["propriétés essentielles", "Il est libre : on le choisit, comme l'identifiant d'une boîte."],
+    ["caractéristiques observables", "Il ne s'affiche nulle part sur le dessin : seuls les réglages qu'il désigne se voient."],
+    ["fonction", "Relier la définition et l'application : c'est le même nom, aux deux endroits."],
+    ["distinction", "Ce n'est pas un identifiant de boîte : decision nomme un style, complet nomme une boîte."],
+    ["relation de dépendance", "Dans la ligne class, il vient en dernier : class complet decision."],
+    ["contexte d'utilisation", "On nomme la classe d'après le rôle des boîtes, decision, plutôt que d'après la couleur : si la couleur change, le nom reste juste."],
+    ["règles", "Il s'écrit en un seul mot, sans espace ni accent : decision, et non décision."]
+  ],
+  fill: [
+    ["genre prochain et différence spécifique", "Une propriété de remplissage : le nom du réglage qui fixe la couleur de fond de la boîte."],
+    ["synonymie", "Fill veut dire remplir ; on parle aussi de fond ou de couleur de remplissage."],
+    ["énumération", "D'autres propriétés existent : stroke pour le contour, stroke-width pour son épaisseur, color pour le texte."],
+    ["exemple", "fill:#ffe donne au losange, par la classe decision, un fond jaune pâle."],
+    ["caractéristiques observables", "Sur le dessin, tout l'intérieur de la boîte prend cette couleur."],
+    ["fonction", "Choisir la couleur du fond."],
+    ["distinction", "fill colore l'intérieur ; les autres propriétés, comme stroke, restent à leur valeur par défaut."],
+    ["relation de dépendance", "Il va toujours avec une valeur, après les deux-points : fill:#ffe."],
+    ["contexte d'utilisation", "On choisit un fond clair, pour que le texte reste lisible."],
+    ["règles", "Il s'écrit en anglais et en minuscules, comme en CSS : fill, et non remplissage."]
+  ],
+  col: [
+    ["genre prochain et différence spécifique", "Un séparateur propriété-valeur : les deux-points qui séparent le nom d'une propriété de sa valeur."],
+    ["synonymie", "On parle de deux-points ; en anglais, colon."],
+    ["exemple", "fill:#ffe : à gauche la propriété, à droite la valeur."],
+    ["caractéristiques observables", "Ils ne s'affichent pas : seul l'effet se voit, sur la boîte."],
+    ["fonction", "Dire où finit le nom de la propriété et où commence sa valeur."],
+    ["comparaison", "Comme dans une feuille de style CSS : propriété, deux-points, valeur."],
+    ["distinction", "Ce ne sont pas des deux-points de ponctuation : ici, ils ont un rôle de code."],
+    ["relation de dépendance", "Ils se collent à la propriété et à la valeur, sans espace : fill:#ffe."],
+    ["relation causale", "Sans eux, fill#ffe ne serait pas compris comme une propriété."],
+    ["règles", "Un deux-points par propriété : ici, une seule propriété, un seul deux-points."]
+  ],
+  v1: [
+    ["genre prochain et différence spécifique", "Une valeur de couleur de fond : le code de la couleur donnée à fill, ici un jaune pâle."],
+    ["synonymie", "On parle de code hexadécimal ; #ffe est l'écriture courte de #ffffee."],
+    ["exemple", "#ffe : beaucoup de rouge et de vert, un peu moins de bleu, d'où un jaune très clair."],
+    ["propriétés essentielles", "Le # annonce un code de couleur ; chaque caractère, de 0 à f, dose une couleur de base : rouge, vert, bleu."],
+    ["caractéristiques observables", "Sur le dessin, il devient le fond jaune pâle du losange."],
+    ["fonction", "Fixer précisément la teinte du fond."],
+    ["composition", "Trois caractères après le # : f pour le rouge, f pour le vert, e pour le bleu."],
+    ["distinction", "Une couleur pâle fait ressortir la boîte sans gêner la lecture du texte."],
+    ["contexte d'utilisation", "Pour la lisibilité, on donne une couleur par rôle : toutes les décisions en jaune, par exemple."],
+    ["règles", "Il s'écrit collé aux deux-points, sans guillemets : fill:#ffe."]
+  ],
+  cls: [
+    ["genre prochain et différence spécifique", "Une instruction d'application de classe : le mot-clé qui ouvre la ligne donnant une classe à une boîte."],
+    ["synonymie", "On parle aussi d'attribution de classe ; class veut dire classe."],
+    ["exemple", "class complet decision donne au losange Complet ? le fond jaune de la classe decision."],
+    ["propriétés essentielles", "Il ne contient aucune propriété : il renvoie à celles de la classe."],
+    ["caractéristiques observables", "Il ne se dessine pas : on voit son effet, le losange prend la couleur de la classe."],
+    ["fonction", "Relier une boîte à une classe définie par classDef."],
+    ["composition", "La ligne se compose de trois parties : class, l'identifiant de la boîte, puis le nom de la classe."],
+    ["distinction", "classDef crée le style, class l'applique : le premier porte des propriétés, le second aucune."],
+    ["relation de dépendance", "Il a besoin d'une classe définie par classDef, avant ou après lui ; sans elle, la boîte garde ses couleurs par défaut."],
+    ["règles", "Il s'écrit en minuscules : class. La forme courte, complet:::decision, collée à la boîte, fait la même chose."]
+  ]
+};
+const code = document.getElementById("code"), hb = document.getElementById("hb"), pb = document.getElementById("pb"), cur = document.getElementById("cur");
+const sel = {};          // définition choisie pour chaque terme (par place dans le code) : on la retrouve en revenant dessus
+let hov = null;          // terme survolé à la souris
+let foc = null;          // terme atteint au clavier
+let pin = null;          // terme dont la bulle est épinglée
+let how = "";            // comment elle l'a été : "cursor", "term" (clavier) ou "touch"
+let mx = 0, my = 0;      // position du curseur
+let acc = 0, last = 0;   // molette
+let ptr = "mouse";       // dernier type de pointeur
+
+// Le code, terme par terme
+let count = 0;
+TOK.forEach(([ind, toks]) => {
+  const ln = document.createElement("div");
+  ln.className = "ln" + (ind ? " i" + ind : "");
+  let grp = null;  // les termes collés sans espace restent ensemble : la ligne ne se coupe qu'aux espaces
+  toks.forEach(([id, c, k, after]) => {
+    if (!grp) { grp = document.createElement("span"); grp.className = "grp"; ln.appendChild(grp); }
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "t " + k; b.textContent = c; b.dataset.id = id; b.dataset.i = String(count++);
+    b.setAttribute("aria-label", c + " : dix définitions");
+    b.setAttribute("aria-pressed", "false");
+    grp.appendChild(b);
+    if (after) { const s = document.createElement("span"); s.className = "sp"; s.textContent = after; ln.appendChild(s); grp = null; }
+  });
+  code.appendChild(ln);
+});
+
+function fill(el, b) {
+  const id = b.dataset.id, n = DEF[id].length, i = sel[b.dataset.i] || 0, d = DEF[id][i];
+  el.querySelector(".ty").textContent = "par " + d[0];
+  el.querySelector(".pos").textContent = (i + 1) + " / " + n;
+  el.querySelector(".tx").textContent = d[1];
+}
+const vw = () => document.documentElement.clientWidth, vh = () => window.innerHeight;
+// En bas à droite de la pointe du curseur, sans sortir de l'écran
+function atCursor(el, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let l = mx + 14, t = my + 18;
+  if (l + w > vw() - 8) l = Math.max(8, vw() - 8 - w);
+  if (t + h > vh() - 8) t = Math.max(8, my - h - 10);
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+// Sous le terme (au-dessus s'il n'y a pas la place), sans sortir de l'écran
+function under(el, b, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  const l = Math.max(12, Math.min(r.left, vw() - 12 - w));
+  let t = r.bottom + 8;
+  if (t + h > vh() - 12 && r.top - h - 8 >= 12) t = r.top - h - 8;
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+function lit(b) { b.classList.toggle("on", b === hov || b === pin || b === foc); }
+
+// Survol à la souris
+function enter(b) {
+  hov = b; b.classList.add("hov"); lit(b);
+  cur.classList.add("show"); moveCur();
+  if (b === pin) { hb.classList.remove("show"); atCursor(pb, true); }
+  else { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+}
+function leave() {
+  if (!hov) return;
+  const b = hov; hov = null; b.classList.remove("hov"); lit(b);
+  cur.classList.remove("show"); hb.classList.remove("show");
+  if (foc) showFoc(foc);
+}
+function moveCur() { cur.style.transform = "translate(" + (mx - 3) + "px," + (my - 2) + "px)"; }
+
+// Clavier : la bulle s'ouvre sous le terme atteint
+function showFoc(b) {
+  if (b === pin) { hb.classList.remove("show"); return; }
+  fill(hb, b); hb.classList.add("show"); under(hb, b, false);
+}
+
+// Épingler : la bulle reste, jusqu'à un clic dans le vide ou sur un autre terme
+function pinTerm(b, mode) {
+  if (pin && pin !== b) { const old = pin; pin = null; old.setAttribute("aria-pressed", "false"); lit(old); }
+  pin = b; how = mode; b.setAttribute("aria-pressed", "true"); lit(b);
+  fill(pb, b); pb.classList.toggle("touch", mode === "touch"); pb.classList.add("show");
+  if (mode === "cursor") { hb.classList.remove("show"); atCursor(pb, true); }
+  else { if (b === foc || b === hov) hb.classList.remove("show"); under(pb, b, true); }
+}
+function unpin() {
+  if (!pin) return;
+  const b = pin; pin = null; how = ""; b.setAttribute("aria-pressed", "false"); lit(b);
+  pb.classList.remove("show", "touch");
+  if (hov === b) { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+  else if (foc === b) showFoc(b);
+}
+
+// Définition suivante (dir = 1) ou précédente (dir = -1) : 1 → 10, puis retour à 1
+function step(b, dir) {
+  const id = b.dataset.id, n = DEF[id].length, k = b.dataset.i;
+  sel[k] = ((sel[k] || 0) + dir + n) % n;
+  if (b === pin) { fill(pb, b); if (how === "cursor") { if (b === hov) atCursor(pb, true); } else under(pb, b, true); }
+  else if (b === hov) { fill(hb, b); atCursor(hb, false); }
+  else if (b === foc) showFoc(b);
+}
+
+const term = (e) => e.target.closest && e.target.closest(".t");
+document.addEventListener("pointerdown", (e) => { ptr = e.pointerType || "mouse"; }, true);
+code.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b === hov) return;
+  mx = e.clientX; my = e.clientY; leave(); enter(b);
+});
+code.addEventListener("pointerout", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b !== hov || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  leave();
+});
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse") return;
+  mx = e.clientX; my = e.clientY;
+  if (!hov) return;
+  moveCur();
+  if (hov === pin) atCursor(pb, true); else atCursor(hb, false);
+}, { passive: true });
+
+// Molette sur le terme survolé : un cran (ou 40 px de pavé tactile) par définition, avec un court temps mort
+code.addEventListener("wheel", (e) => {
+  const b = term(e); if (!b || b !== hov) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (now - last < 180) { acc = 0; return; }
+  acc += e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  if (Math.abs(acc) < 40) return;
+  const dir = acc > 0 ? 1 : -1; acc = 0; last = now;
+  step(b, dir);
+}, { passive: false });
+
+// Clic, toucher, Entrée
+code.addEventListener("click", (e) => {
+  const b = term(e); if (!b) return;
+  e.stopPropagation();
+  if (e.detail === 0) { pinTerm(b, "term"); return; }
+  if (ptr !== "mouse") { if (b === pin) step(b, 1); else pinTerm(b, "touch"); return; }
+  pinTerm(b, "cursor");
+});
+document.addEventListener("click", (e) => {
+  if (!pin || term(e)) return;
+  if (how === "touch" && pb.contains(e.target)) return;
+  unpin();
+});
+
+// Téléphone : ‹ › et glisser sur la bulle épinglée
+pb.addEventListener("click", (e) => {
+  const nv = e.target.closest(".nv"); if (!nv || !pin) return;
+  e.stopPropagation(); step(pin, +nv.dataset.d);
+});
+let sx = null, sy = 0;
+pb.addEventListener("pointerdown", (e) => { if (how === "touch" && !e.target.closest(".nv")) { sx = e.clientX; sy = e.clientY; } });
+pb.addEventListener("pointerup", (e) => {
+  if (sx === null || !pin) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(pin, dx < 0 ? 1 : -1);
+});
+pb.addEventListener("pointercancel", () => { sx = null; });
+
+// Clavier
+code.addEventListener("focusin", (e) => {
+  const b = term(e); if (!b || !b.matches(":focus-visible")) return;
+  foc = b; lit(b); if (b !== hov) showFoc(b);
+});
+code.addEventListener("focusout", (e) => {
+  const b = term(e); if (!b || b !== foc) return;
+  foc = null; lit(b); if (!hov) hb.classList.remove("show");
+});
+code.addEventListener("keydown", (e) => {
+  const b = term(e); if (!b) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); step(b, e.key === "ArrowDown" ? 1 : -1); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") unpin(); });
+
+// Si l'écran change de taille, la bulle épinglée sous son terme le suit
+addEventListener("resize", () => { if (pin && how !== "cursor") under(pb, pin, true); if (foc && !hov) showFoc(foc); });
+}
+</script>
+</body>
+</html>
