@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>58. Application d'un style à plusieurs nœuds · Niveau 1, Structure fondamentale · Formation flowchart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE precise and minimal: the code speaks, the definitions come on demand
+   IDEA lesson 1.58 of a progressive flowchart course: the application of a style to several nodes, feu[Incendie] and gaz[Fuite de gaz] each styled by its own line style … fill:#fdd,stroke:#c00, with each style line and its target as distinct terms since a style line aims at one node only; each elementary term carries 10 definitions, browsed in place
+   PICTURE a bare code block (no file tab, no line numbers, no visible title) on OLED black; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
+   COLOUR OLED black ground (#000); code colours from the Hello World palette (diagram type #ffd84a, keywords #7aa2ff, identifiers #8fd3ff, texts in brackets or bars #9ee493, directions #ffb86b, arrows #e6e6ea); cursor and bubble violet #6b52f0 with white text; a hovered or pinned term sits on a faint white highlight
+   TYPE JetBrains Mono for the code, Inter for the bubble
+   LAYOUT the code block centred in the page, lines keep their left alignment and only break at spaces (a node and its label stay together) and three indent levels (4ch, 8ch and 12ch; 2ch, 4ch and 6ch on phone); on computer the bubble hangs off the cursor's tip, bottom right; on phone it opens under the tapped term (above it if there is no room), always inside the screen
+   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 10, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
+   PHONE tap a term = its bubble, pinned under it; tap the same term again, swipe the bubble sideways or use ‹ › = next / previous; tap elsewhere = close */
+:root{color-scheme:dark;--bg:#000;--ink:#ececef;--vi:#6b52f0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow-x:clip}
+::-webkit-scrollbar{width:12px;height:12px;background:#000}
+::-webkit-scrollbar-thumb{background:#44474f;border:3px solid #000;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48px) clamp(12px,4vw,48px)}
+.code{font:400 clamp(15px,1.8vw,19px)/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea}
+.ln{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px;min-height:2.2em;padding:4px 0}
+.ln.i1{padding-left:4ch}
+.ln.i2{padding-left:8ch}
+.ln.i3{padding-left:12ch}
+.sp{white-space:pre}
+.grp{display:inline-flex;white-space:nowrap}
+.t{all:unset;white-space:pre;border-radius:3px;padding:0 1px;cursor:default;-webkit-tap-highlight-color:transparent}
+.t:focus-visible{outline:2px solid #a99bff;outline-offset:2px}
+.t.on{background:rgba(255,255,255,.14)}
+.t.hov{cursor:none}
+.pp{color:#ff7a90}.kw{color:#7aa2ff}.st{color:#9ee493}.nu{color:#ffb86b}.op{color:#e6e6ea}.pu{color:#b9bcc7}.fn{color:#ffd84a}.ns{color:#8fd3ff}
+/* La bulle : une pastille violette, comme l'étiquette d'un curseur partagé */
+.bub{position:fixed;left:0;top:0;z-index:20;display:none;flex-direction:column;gap:3px;width:max-content;max-width:min(320px,calc(100vw - 24px));box-sizing:border-box;padding:8px 13px 9px;background:var(--vi);color:#fff;border-radius:14px;font:500 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}
+.bub.show{display:flex}
+#pb{position:absolute}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11.5px;font-weight:400}
+.ty{font-style:italic;opacity:.88}
+.nav{display:flex;align-items:center;gap:6px;flex:none}
+.pos{opacity:.88;font-variant-numeric:tabular-nums}
+.nv{display:none}
+/* Téléphone : la bulle épinglée se touche (‹ ›, glisser) */
+.bub.touch{pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bub.touch .nv{display:inline-flex;align-items:center;justify-content:center;position:relative;width:30px;height:26px;margin:-4px 0;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;font:500 17px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bub.touch .nv::before{content:"";position:absolute;inset:-9px -7px}
+.bub.touch .nv:focus-visible{outline:2px solid #fff;outline-offset:1px}
+/* Le curseur violet qui remplace celui du système sur un terme */
+#cur{position:fixed;left:0;top:0;z-index:21;width:22px;height:22px;display:none;pointer-events:none;overflow:visible}
+#cur.show{display:block}
+@media(max-width:600px){.ln.i1{padding-left:2ch}.ln.i2{padding-left:4ch}.ln.i3{padding-left:6ch}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="sr">Formation flowchart, niveau 1, leçon 58 : application d'un style à plusieurs nœuds</h1>
+<div class="code" id="code" aria-label="Application d'un style à plusieurs nœuds : chaque terme a dix définitions"></div>
+</main>
+<div class="bub" id="hb" role="tooltip"><span class="bh"><span class="ty"></span><span class="nav"><span class="pos"></span></span></span><span class="tx"></span></div>
+<div class="bub" id="pb" role="status" aria-live="polite"><span class="bh"><span class="ty"></span><span class="nav"><button class="nv" type="button" data-d="-1" aria-label="Définition précédente">‹</button><span class="pos"></span><button class="nv" type="button" data-d="1" aria-label="Définition suivante">›</button></span></span><span class="tx"></span></div>
+<svg id="cur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L18.5 9.2 L11.2 11.2 L8.4 18.6 Z" fill="#6b52f0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+<script>
+{
+// Le cas : l'application d'un style à plusieurs nœuds ; une ligne style par boîte, avec les mêmes propriétés répétées.
+// [classe de définitions, code, couleur, espace après]
+const TOK = [
+  [0, [["fc", "flowchart", "fn", " "], ["td", "TD", "nu", ""]]],
+  [1, [["nid", "feu", "ns", ""], ["o", "[", "pu", ""], ["lib", "Incendie", "st", ""], ["c", "]", "pu", ""]]],
+  [1, [["nid", "gaz", "ns", ""], ["o", "[", "pu", ""], ["lib", "Fuite de gaz", "st", ""], ["c", "]", "pu", ""]]],
+  [1, [["sty", "style", "kw", " "], ["tgt", "feu", "ns", " "], ["fill", "fill", "kw", ""], ["col", ":", "pu", ""], ["v1", "#fdd", "nu", ""], ["com", ",", "pu", ""], ["stroke", "stroke", "kw", ""], ["col", ":", "pu", ""], ["v2", "#c00", "nu", ""]]],
+  [1, [["sty", "style", "kw", " "], ["tgt", "gaz", "ns", " "], ["fill", "fill", "kw", ""], ["col", ":", "pu", ""], ["v1", "#fdd", "nu", ""], ["com", ",", "pu", ""], ["stroke", "stroke", "kw", ""], ["col", ":", "pu", ""], ["v2", "#c00", "nu", ""]]]
+];
+// Pour chaque terme, les 10 manières de le définir les plus pertinentes (TYPES-DE-DEFINITIONS.md),
+// rangées de la plus simple à la plus abstraite : [type, texte]
+const DEF = {
+  fc: [
+    ["genre prochain et différence spécifique", "La déclaration du type de diagramme : le premier mot du code, celui qui annonce un organigramme."],
+    ["synonymie", "graph TD fait la même déclaration ; graph est l'ancien nom de flowchart."],
+    ["exemple", "flowchart TD, puis deux boîtes de danger, Incendie et Fuite de gaz, colorées de la même façon."],
+    ["caractéristiques observables", "Il ne se dessine pas : on ne voit que son effet, deux boîtes au même fond rose et au même contour rouge."],
+    ["composition", "La ligne de déclaration se compose de deux mots : flowchart, le type, puis TD, la direction."],
+    ["structure", "Elle occupe la première ligne ; viennent ensuite les deux boîtes, puis une ligne style pour chacune."],
+    ["distinction", "La déclaration choisit le type de diagramme ; l'apparence se règle boîte par boîte, une ligne style par boîte."],
+    ["appartenance à une catégorie", "Elle fait partie des déclarations de type de Mermaid, comme sequenceDiagram ou gantt : chaque diagramme commence par l'une d'elles."],
+    ["relation causale", "Sans déclaration, Mermaid ne sait pas quel diagramme lire et affiche une erreur au lieu du dessin."],
+    ["règles", "Elle vient en premier ; seuls des commentaires (%%) ou un en-tête de configuration peuvent la précéder."]
+  ],
+  td: [
+    ["genre prochain et différence spécifique", "Une valeur de direction verticale : celle qui fait descendre le diagramme, du haut vers le bas."],
+    ["synonymie", "TB veut dire exactement la même chose : top to bottom, de haut en bas."],
+    ["antonymie", "Son contraire est BT ; sans lien entre les boîtes, le dessin changerait peu."],
+    ["énumération", "Les autres valeurs possibles sont TB, BT, LR et RL."],
+    ["caractéristiques observables", "Deux boîtes colorées, côte à côte : rien ne les relie."],
+    ["composition", "Deux lettres : T pour Top, D pour Down, « du haut vers le bas »."],
+    ["distinction", "La direction place les boîtes ; le style ne change que leur apparence."],
+    ["relation de dépendance", "Elle ne dépend pas du style : des boîtes colorées se rangent comme les autres."],
+    ["contexte d'utilisation", "Elle prépare la suite : des liens ajoutés plus tard rangeraient les boîtes de haut en bas."],
+    ["résultat attendu", "Deux boîtes de même couleur, côte à côte."]
+  ],
+  nid: [
+    ["genre prochain et différence spécifique", "Un identifiant de nœud : le nom d'une des boîtes à colorer, ici feu ou gaz."],
+    ["synonymie", "On parle aussi d'id du nœud ; en anglais, node id."],
+    ["exemple", "feu désigne Incendie, gaz désigne Fuite de gaz."],
+    ["propriétés essentielles", "Chacun doit être cité dans sa propre ligne style : un identifiant par ligne."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seuls les libellés apparaissent, dans les boîtes colorées."],
+    ["rôle", "Chacun sert de poignée : c'est par lui que style trouve la boîte."],
+    ["opposition", "Ils s'opposent aux libellés : on vise feu et gaz, pas Incendie et Fuite de gaz."],
+    ["relation hiérarchique", "Chaque boîte est créée avant d'être stylée."],
+    ["conditions d'application", "La forme et le libellé se donnent à la création ; le style se donne à part, sur sa ligne."],
+    ["règles", "Il s'écrit sans espace et ne doit pas être un mot réservé comme end en minuscules."]
+  ],
+  o: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le crochet ouvrant, qui commence le libellé et donne à la boîte la forme d'un rectangle."],
+    ["antonymie", "Son contraire est ], le crochet fermant : ensemble, ils encadrent le texte."],
+    ["énumération", "D'autres signes ouvrants donnent d'autres formes : ( coins arrondis, (( cercle, { losange, {{ hexagone, [( cylindre."],
+    ["exemple", "Il apparaît deux fois : feu[ et gaz[."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté gauche du rectangle."],
+    ["fonction", "Choisir la forme rectangulaire et ouvrir le libellé, en un seul signe."],
+    ["distinction", "Le crochet choisit la forme ; la couleur, elle, vient de style."],
+    ["relation de dépendance", "Il s'écrit collé à l'identifiant, sans espace : feu[ ; gaz[."],
+    ["contexte d'utilisation", "Le rectangle garde sa forme : style ne change que ses couleurs."],
+    ["règles", "Il doit être refermé par ] : la boîte n'est complète qu'avec ses deux crochets."]
+  ],
+  lib: [
+    ["genre prochain et différence spécifique", "Le libellé d'un nœud : le texte affiché dans la boîte, ici un danger."],
+    ["synonymie", "On parle aussi de texte ou d'étiquette du nœud ; en anglais, label."],
+    ["exemple", "Incendie et Fuite de gaz : deux dangers, qu'on colore pareil."],
+    ["propriétés essentielles", "Il peut contenir des espaces et des accents : c'est du texte libre."],
+    ["caractéristiques observables", "Il s'affiche par-dessus la couleur de fond : le même rose pour les deux boîtes."],
+    ["fonction", "Dire au lecteur, en mots de tous les jours, ce que représente chaque boîte."],
+    ["distinction", "Le libellé distingue les boîtes ; le style, identique, montre qu'elles sont de la même famille."],
+    ["relation fonctionnelle", "Avec leur style commun, les libellés forment une liste : les dangers, en rouge."],
+    ["contexte d'utilisation", "On colore pareil les boîtes de même nature : tous les dangers, toutes les erreurs."],
+    ["règles", "Des parenthèses dans le texte doivent être protégées par des guillemets : gaz[\"Fuite de gaz (cuisine)\"]."]
+  ],
+  c: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le crochet fermant, qui termine le libellé et complète le rectangle."],
+    ["antonymie", "Son contraire est [, le crochet ouvrant, auquel il répond."],
+    ["exemple", "Il apparaît deux fois : Incendie] et Fuite de gaz]."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté droit du rectangle."],
+    ["fonction", "Fermer le libellé et confirmer la forme : la boîte est complète."],
+    ["distinction", "Il doit répondre au signe ouvrant : ] pour [, } pour {, ) pour (."],
+    ["relation de dépendance", "Il termine la ligne de la boîte ; les styles viennent après."],
+    ["relation causale", "Sans lui, la boîte resterait ouverte : Mermaid ne saurait pas où finit le texte et signalerait une erreur."],
+    ["processus", "Quand Mermaid le rencontre, la boîte est complète ; il passe à la ligne suivante."],
+    ["règles", "Le lien s'écrit avant la boîte d'arrivée, jamais entre les crochets."]
+  ],
+  sty: [
+    ["genre prochain et différence spécifique", "Une instruction de style : le mot-clé qui ouvre la ligne réglant l'apparence d'un nœud."],
+    ["synonymie", "On parle aussi de mise en forme ; en anglais, style."],
+    ["exemple", "Il apparaît deux fois : style feu, puis style gaz, avec les mêmes propriétés."],
+    ["propriétés essentielles", "Une ligne style ne vise qu'une boîte : pour deux boîtes, il faut deux lignes."],
+    ["caractéristiques observables", "Il ne se dessine pas : on ne voit que son effet, sur chaque boîte visée."],
+    ["fonction", "Donner la même apparence à plusieurs boîtes, une ligne après l'autre."],
+    ["composition", "Chaque ligne se compose de trois parties : style, l'identifiant de la boîte, puis les propriétés séparées par des virgules."],
+    ["distinction", "La même apparence s'écrit deux fois : c'est la limite de style, que les classes permettent de dépasser."],
+    ["relation causale", "Si l'on change d'avis sur la couleur, il faut la corriger sur chaque ligne, au risque d'en oublier une."],
+    ["règles", "Il s'écrit en minuscules, en début de ligne, sur une ligne à part."]
+  ],
+  tgt: [
+    ["genre prochain et différence spécifique", "Un identifiant de nœud visé par un style : le nom de la boîte mise en forme par cette ligne, ici feu ou gaz."],
+    ["synonymie", "On parle aussi de cible du style ; en anglais, target."],
+    ["exemple", "style feu, puis style gaz : chaque ligne nomme sa boîte."],
+    ["propriétés essentielles", "La documentation de Mermaid ne prévoit qu'une boîte par ligne style."],
+    ["caractéristiques observables", "Il ne s'affiche pas : c'est la boîte qu'il désigne qui change d'apparence."],
+    ["fonction", "Dire à style quelle boîte modifier."],
+    ["opposition", "Il s'oppose au libellé : on vise feu, l'identifiant, et non Incendie, le texte."],
+    ["distinction", "C'est le seul mot qui change d'une ligne à l'autre : les propriétés, elles, sont identiques."],
+    ["relation causale", "Avec un identifiant mal écrit, le style ne toucherait pas la bonne boîte."],
+    ["règles", "Il s'écrit exactement comme à la création de la boîte : mêmes lettres, mêmes minuscules."]
+  ],
+  fill: [
+    ["genre prochain et différence spécifique", "Une propriété de remplissage : le nom du réglage qui fixe la couleur de fond de la boîte."],
+    ["synonymie", "Fill veut dire remplir ; on parle aussi de fond ou de couleur de remplissage."],
+    ["énumération", "D'autres propriétés existent : stroke pour le contour, stroke-width pour son épaisseur, color pour le texte."],
+    ["exemple", "fill:#fdd, deux fois : Incendie et Fuite de gaz ont le même fond rose."],
+    ["caractéristiques observables", "Sur le dessin, l'intérieur des deux boîtes prend cette couleur."],
+    ["fonction", "Choisir la couleur du fond."],
+    ["distinction", "fill colore l'intérieur, stroke le contour : deux réglages indépendants."],
+    ["relation de dépendance", "Il va toujours avec une valeur, après les deux-points : fill:#fdd."],
+    ["contexte d'utilisation", "On répète la même valeur pour des boîtes de la même famille."],
+    ["règles", "Il s'écrit en anglais et en minuscules, comme en CSS : fill, et non remplissage."]
+  ],
+  col: [
+    ["genre prochain et différence spécifique", "Un séparateur propriété-valeur : les deux-points qui séparent le nom d'une propriété de sa valeur."],
+    ["synonymie", "On parle de deux-points ; en anglais, colon."],
+    ["exemple", "Quatre fois : fill:#fdd et stroke:#c00, sur chacune des deux lignes."],
+    ["caractéristiques observables", "Ils ne s'affichent pas : seul l'effet se voit, sur la boîte."],
+    ["fonction", "Dire où finit le nom de la propriété et où commence sa valeur."],
+    ["comparaison", "Comme dans une feuille de style CSS : propriété, deux-points, valeur."],
+    ["distinction", "Ce ne sont pas des deux-points de ponctuation : ici, ils ont un rôle de code."],
+    ["relation de dépendance", "Ils se collent à la propriété et à la valeur, sans espace : fill:#fdd."],
+    ["relation causale", "Sans eux, fill#fdd ne serait pas compris comme une propriété."],
+    ["règles", "Un deux-points par propriété : quatre propriétés, quatre deux-points."]
+  ],
+  v1: [
+    ["genre prochain et différence spécifique", "Une valeur de couleur de fond : le code de la couleur donnée à fill, ici un rose pâle."],
+    ["synonymie", "On parle de code hexadécimal ; #fdd est l'écriture courte de #ffdddd."],
+    ["exemple", "#fdd, deux fois : le même rose pâle pour les deux boîtes."],
+    ["propriétés essentielles", "Le # annonce un code de couleur ; chaque caractère, de 0 à f, dose une couleur de base : rouge, vert, bleu."],
+    ["caractéristiques observables", "Sur le dessin, il devient le fond rose de la boîte."],
+    ["fonction", "Fixer précisément la teinte du fond."],
+    ["composition", "Trois caractères après le # : un pour le rouge, f ; un pour le vert, d ; un pour le bleu, d."],
+    ["distinction", "Il colore le fond ; #c00, plus loin, colore le contour."],
+    ["contexte d'utilisation", "Copiée à l'identique, la valeur garantit la même couleur ; une faute de frappe donnerait deux roses différents."],
+    ["règles", "Il s'écrit collé aux deux-points, sans guillemets : fill:#fdd."]
+  ],
+  com: [
+    ["genre prochain et différence spécifique", "Un séparateur de propriétés : la virgule qui sépare deux réglages sur la même ligne de style."],
+    ["synonymie", "On parle de virgule ; en anglais, comma."],
+    ["exemple", "Une par ligne : fill:#fdd,stroke:#c00."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : seuls ses effets se voient, les deux réglages appliqués ensemble."],
+    ["fonction", "Enchaîner plusieurs propriétés pour la même boîte, en une seule ligne."],
+    ["comparaison", "Elle joue le rôle du point-virgule d'une feuille de style CSS : elle termine une propriété avant la suivante."],
+    ["distinction", "Elle sépare les propriétés entre elles ; les deux-points séparent chaque propriété de sa valeur."],
+    ["relation de dépendance", "Il n'en faut pas après la dernière propriété : la ligne s'arrête sur une valeur."],
+    ["relation causale", "Sans elle, les deux réglages se colleraient en un seul, illisible."],
+    ["règles", "On l'écrit sans espace autour, comme dans la documentation de Mermaid : fill:#fdd,stroke:#c00."]
+  ],
+  stroke: [
+    ["genre prochain et différence spécifique", "Une propriété de contour : le nom du réglage qui fixe la couleur du trait autour de la boîte."],
+    ["synonymie", "Stroke veut dire trait ; on parle aussi de bordure ou de contour."],
+    ["énumération", "Il a des compléments : stroke-width pour l'épaisseur du trait, stroke-dasharray pour un trait pointillé."],
+    ["exemple", "stroke:#c00, deux fois : le même contour rouge autour des deux boîtes."],
+    ["caractéristiques observables", "Sur le dessin, seul le bord de la boîte prend cette couleur."],
+    ["fonction", "Choisir la couleur du contour."],
+    ["distinction", "stroke colore le bord, fill l'intérieur : on peut les régler séparément."],
+    ["relation de dépendance", "Il va toujours avec une valeur, après les deux-points : stroke:#c00."],
+    ["contexte d'utilisation", "Un contour plus foncé que le fond fait ressortir la boîte."],
+    ["règles", "Il s'écrit en anglais et en minuscules : stroke, et non contour."]
+  ],
+  v2: [
+    ["genre prochain et différence spécifique", "Une valeur de couleur de contour : le code de la couleur donnée à stroke, ici un rouge foncé."],
+    ["synonymie", "On parle de code hexadécimal ; #c00 est l'écriture courte de #cc0000."],
+    ["exemple", "#c00, deux fois : le même rouge foncé."],
+    ["propriétés essentielles", "Le 0 veut dire « rien de cette couleur » : ici, ni vert ni bleu."],
+    ["caractéristiques observables", "Sur le dessin, il devient le trait rouge autour de la boîte."],
+    ["fonction", "Fixer précisément la teinte du contour."],
+    ["composition", "Trois caractères après le # : c pour le rouge, 0 pour le vert, 0 pour le bleu."],
+    ["distinction", "Il colore le contour ; #fdd, plus tôt, colore le fond."],
+    ["contexte d'utilisation", "On le choisit plus foncé que le fond, dans la même famille : un rouge sombre autour d'un rose pâle."],
+    ["règles", "Il termine la ligne : après la dernière valeur, pas de virgule."]
+  ]
+};
+const code = document.getElementById("code"), hb = document.getElementById("hb"), pb = document.getElementById("pb"), cur = document.getElementById("cur");
+const sel = {};          // définition choisie pour chaque terme (par place dans le code) : on la retrouve en revenant dessus
+let hov = null;          // terme survolé à la souris
+let foc = null;          // terme atteint au clavier
+let pin = null;          // terme dont la bulle est épinglée
+let how = "";            // comment elle l'a été : "cursor", "term" (clavier) ou "touch"
+let mx = 0, my = 0;      // position du curseur
+let acc = 0, last = 0;   // molette
+let ptr = "mouse";       // dernier type de pointeur
+
+// Le code, terme par terme
+let count = 0;
+TOK.forEach(([ind, toks]) => {
+  const ln = document.createElement("div");
+  ln.className = "ln" + (ind ? " i" + ind : "");
+  let grp = null;  // les termes collés sans espace restent ensemble : la ligne ne se coupe qu'aux espaces
+  toks.forEach(([id, c, k, after]) => {
+    if (!grp) { grp = document.createElement("span"); grp.className = "grp"; ln.appendChild(grp); }
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "t " + k; b.textContent = c; b.dataset.id = id; b.dataset.i = String(count++);
+    b.setAttribute("aria-label", c + " : dix définitions");
+    b.setAttribute("aria-pressed", "false");
+    grp.appendChild(b);
+    if (after) { const s = document.createElement("span"); s.className = "sp"; s.textContent = after; ln.appendChild(s); grp = null; }
+  });
+  code.appendChild(ln);
+});
+
+function fill(el, b) {
+  const id = b.dataset.id, n = DEF[id].length, i = sel[b.dataset.i] || 0, d = DEF[id][i];
+  el.querySelector(".ty").textContent = "par " + d[0];
+  el.querySelector(".pos").textContent = (i + 1) + " / " + n;
+  el.querySelector(".tx").textContent = d[1];
+}
+const vw = () => document.documentElement.clientWidth, vh = () => window.innerHeight;
+// En bas à droite de la pointe du curseur, sans sortir de l'écran
+function atCursor(el, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let l = mx + 14, t = my + 18;
+  if (l + w > vw() - 8) l = Math.max(8, vw() - 8 - w);
+  if (t + h > vh() - 8) t = Math.max(8, my - h - 10);
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+// Sous le terme (au-dessus s'il n'y a pas la place), sans sortir de l'écran
+function under(el, b, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  const l = Math.max(12, Math.min(r.left, vw() - 12 - w));
+  let t = r.bottom + 8;
+  if (t + h > vh() - 12 && r.top - h - 8 >= 12) t = r.top - h - 8;
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+function lit(b) { b.classList.toggle("on", b === hov || b === pin || b === foc); }
+
+// Survol à la souris
+function enter(b) {
+  hov = b; b.classList.add("hov"); lit(b);
+  cur.classList.add("show"); moveCur();
+  if (b === pin) { hb.classList.remove("show"); atCursor(pb, true); }
+  else { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+}
+function leave() {
+  if (!hov) return;
+  const b = hov; hov = null; b.classList.remove("hov"); lit(b);
+  cur.classList.remove("show"); hb.classList.remove("show");
+  if (foc) showFoc(foc);
+}
+function moveCur() { cur.style.transform = "translate(" + (mx - 3) + "px," + (my - 2) + "px)"; }
+
+// Clavier : la bulle s'ouvre sous le terme atteint
+function showFoc(b) {
+  if (b === pin) { hb.classList.remove("show"); return; }
+  fill(hb, b); hb.classList.add("show"); under(hb, b, false);
+}
+
+// Épingler : la bulle reste, jusqu'à un clic dans le vide ou sur un autre terme
+function pinTerm(b, mode) {
+  if (pin && pin !== b) { const old = pin; pin = null; old.setAttribute("aria-pressed", "false"); lit(old); }
+  pin = b; how = mode; b.setAttribute("aria-pressed", "true"); lit(b);
+  fill(pb, b); pb.classList.toggle("touch", mode === "touch"); pb.classList.add("show");
+  if (mode === "cursor") { hb.classList.remove("show"); atCursor(pb, true); }
+  else { if (b === foc || b === hov) hb.classList.remove("show"); under(pb, b, true); }
+}
+function unpin() {
+  if (!pin) return;
+  const b = pin; pin = null; how = ""; b.setAttribute("aria-pressed", "false"); lit(b);
+  pb.classList.remove("show", "touch");
+  if (hov === b) { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+  else if (foc === b) showFoc(b);
+}
+
+// Définition suivante (dir = 1) ou précédente (dir = -1) : 1 → 10, puis retour à 1
+function step(b, dir) {
+  const id = b.dataset.id, n = DEF[id].length, k = b.dataset.i;
+  sel[k] = ((sel[k] || 0) + dir + n) % n;
+  if (b === pin) { fill(pb, b); if (how === "cursor") { if (b === hov) atCursor(pb, true); } else under(pb, b, true); }
+  else if (b === hov) { fill(hb, b); atCursor(hb, false); }
+  else if (b === foc) showFoc(b);
+}
+
+const term = (e) => e.target.closest && e.target.closest(".t");
+document.addEventListener("pointerdown", (e) => { ptr = e.pointerType || "mouse"; }, true);
+code.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b === hov) return;
+  mx = e.clientX; my = e.clientY; leave(); enter(b);
+});
+code.addEventListener("pointerout", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b !== hov || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  leave();
+});
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse") return;
+  mx = e.clientX; my = e.clientY;
+  if (!hov) return;
+  moveCur();
+  if (hov === pin) atCursor(pb, true); else atCursor(hb, false);
+}, { passive: true });
+
+// Molette sur le terme survolé : un cran (ou 40 px de pavé tactile) par définition, avec un court temps mort
+code.addEventListener("wheel", (e) => {
+  const b = term(e); if (!b || b !== hov) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (now - last < 180) { acc = 0; return; }
+  acc += e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  if (Math.abs(acc) < 40) return;
+  const dir = acc > 0 ? 1 : -1; acc = 0; last = now;
+  step(b, dir);
+}, { passive: false });
+
+// Clic, toucher, Entrée
+code.addEventListener("click", (e) => {
+  const b = term(e); if (!b) return;
+  e.stopPropagation();
+  if (e.detail === 0) { pinTerm(b, "term"); return; }
+  if (ptr !== "mouse") { if (b === pin) step(b, 1); else pinTerm(b, "touch"); return; }
+  pinTerm(b, "cursor");
+});
+document.addEventListener("click", (e) => {
+  if (!pin || term(e)) return;
+  if (how === "touch" && pb.contains(e.target)) return;
+  unpin();
+});
+
+// Téléphone : ‹ › et glisser sur la bulle épinglée
+pb.addEventListener("click", (e) => {
+  const nv = e.target.closest(".nv"); if (!nv || !pin) return;
+  e.stopPropagation(); step(pin, +nv.dataset.d);
+});
+let sx = null, sy = 0;
+pb.addEventListener("pointerdown", (e) => { if (how === "touch" && !e.target.closest(".nv")) { sx = e.clientX; sy = e.clientY; } });
+pb.addEventListener("pointerup", (e) => {
+  if (sx === null || !pin) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(pin, dx < 0 ? 1 : -1);
+});
+pb.addEventListener("pointercancel", () => { sx = null; });
+
+// Clavier
+code.addEventListener("focusin", (e) => {
+  const b = term(e); if (!b || !b.matches(":focus-visible")) return;
+  foc = b; lit(b); if (b !== hov) showFoc(b);
+});
+code.addEventListener("focusout", (e) => {
+  const b = term(e); if (!b || b !== foc) return;
+  foc = null; lit(b); if (!hov) hb.classList.remove("show");
+});
+code.addEventListener("keydown", (e) => {
+  const b = term(e); if (!b) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); step(b, e.key === "ArrowDown" ? 1 : -1); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") unpin(); });
+
+// Si l'écran change de taille, la bulle épinglée sous son terme le suit
+addEventListener("resize", () => { if (pin && how !== "cursor") under(pb, pin, true); if (foc && !hov) showFoc(foc); });
+}
+</script>
+</body>
+</html>
