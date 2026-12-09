@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>47. Représentation d'une boucle avec sortie anticipée · Niveau 1, Structure fondamentale · Formation flowchart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE precise and minimal: the code speaks, the definitions come on demand
+   IDEA lesson 1.47 of a progressive flowchart course: the representation of a loop with an early exit, reste{Pages à lire ?} loop with lire --> trouve{Réponse trouvée ?}, trouve -->|Oui| noter, trouve -->|Non| reste, reste -->|Non| abandon, with the exit test and both exits as distinct terms since the loop can be left before the end; each elementary term carries 10 definitions, browsed in place
+   PICTURE a bare code block (no file tab, no line numbers, no visible title) on OLED black; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
+   COLOUR OLED black ground (#000); code colours from the Hello World palette (diagram type #ffd84a, keywords #7aa2ff, identifiers #8fd3ff, texts in brackets or bars #9ee493, directions #ffb86b, arrows #e6e6ea); cursor and bubble violet #6b52f0 with white text; a hovered or pinned term sits on a faint white highlight
+   TYPE JetBrains Mono for the code, Inter for the bubble
+   LAYOUT the code block centred in the page, lines keep their left alignment and only break at spaces (a node and its label stay together) and two indent levels (4ch and 8ch, 2ch and 4ch on phone); on computer the bubble hangs off the cursor's tip, bottom right; on phone it opens under the tapped term (above it if there is no room), always inside the screen
+   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 10, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
+   PHONE tap a term = its bubble, pinned under it; tap the same term again, swipe the bubble sideways or use ‹ › = next / previous; tap elsewhere = close */
+:root{color-scheme:dark;--bg:#000;--ink:#ececef;--vi:#6b52f0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow-x:clip}
+::-webkit-scrollbar{width:12px;height:12px;background:#000}
+::-webkit-scrollbar-thumb{background:#44474f;border:3px solid #000;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48px) clamp(12px,4vw,48px)}
+.code{font:400 clamp(15px,1.8vw,19px)/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea}
+.ln{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px;min-height:2.2em;padding:4px 0}
+.ln.i1{padding-left:4ch}
+.ln.i2{padding-left:8ch}
+.sp{white-space:pre}
+.grp{display:inline-flex;white-space:nowrap}
+.t{all:unset;white-space:pre;border-radius:3px;padding:0 1px;cursor:default;-webkit-tap-highlight-color:transparent}
+.t:focus-visible{outline:2px solid #a99bff;outline-offset:2px}
+.t.on{background:rgba(255,255,255,.14)}
+.t.hov{cursor:none}
+.pp{color:#ff7a90}.kw{color:#7aa2ff}.st{color:#9ee493}.nu{color:#ffb86b}.op{color:#e6e6ea}.pu{color:#b9bcc7}.fn{color:#ffd84a}.ns{color:#8fd3ff}
+/* La bulle : une pastille violette, comme l'étiquette d'un curseur partagé */
+.bub{position:fixed;left:0;top:0;z-index:20;display:none;flex-direction:column;gap:3px;width:max-content;max-width:min(320px,calc(100vw - 24px));box-sizing:border-box;padding:8px 13px 9px;background:var(--vi);color:#fff;border-radius:14px;font:500 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}
+.bub.show{display:flex}
+#pb{position:absolute}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11.5px;font-weight:400}
+.ty{font-style:italic;opacity:.88}
+.nav{display:flex;align-items:center;gap:6px;flex:none}
+.pos{opacity:.88;font-variant-numeric:tabular-nums}
+.nv{display:none}
+/* Téléphone : la bulle épinglée se touche (‹ ›, glisser) */
+.bub.touch{pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bub.touch .nv{display:inline-flex;align-items:center;justify-content:center;position:relative;width:30px;height:26px;margin:-4px 0;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;font:500 17px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bub.touch .nv::before{content:"";position:absolute;inset:-9px -7px}
+.bub.touch .nv:focus-visible{outline:2px solid #fff;outline-offset:1px}
+/* Le curseur violet qui remplace celui du système sur un terme */
+#cur{position:fixed;left:0;top:0;z-index:21;width:22px;height:22px;display:none;pointer-events:none;overflow:visible}
+#cur.show{display:block}
+@media(max-width:600px){.ln.i1{padding-left:2ch}.ln.i2{padding-left:4ch}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="sr">Formation flowchart, niveau 1, leçon 47 : représentation d'une boucle avec sortie anticipée</h1>
+<div class="code" id="code" aria-label="Représentation d'une boucle avec sortie anticipée : chaque terme a dix définitions"></div>
+</main>
+<div class="bub" id="hb" role="tooltip"><span class="bh"><span class="ty"></span><span class="nav"><span class="pos"></span></span></span><span class="tx"></span></div>
+<div class="bub" id="pb" role="status" aria-live="polite"><span class="bh"><span class="ty"></span><span class="nav"><button class="nv" type="button" data-d="-1" aria-label="Définition précédente">‹</button><span class="pos"></span><button class="nv" type="button" data-d="1" aria-label="Définition suivante">›</button></span></span><span class="tx"></span></div>
+<svg id="cur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L18.5 9.2 L11.2 11.2 L8.4 18.6 Z" fill="#6b52f0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+<script>
+{
+// Le cas : la boucle avec sortie anticipée ; un second losange, dans le corps, permet de quitter la boucle avant la fin.
+// [classe de définitions, code, couleur, espace après]
+const TOK = [
+  [0, [["fc", "flowchart", "fn", " "], ["td", "TD", "nu", ""]]],
+  [1, [["nq", "reste", "ns", ""], ["ol", "{", "pu", ""], ["qt", "Pages à lire ?", "st", ""], ["cl", "}", "pu", " "], ["lk", "-->", "op", ""], ["po", "|", "pu", ""], ["rep", "Oui", "st", ""], ["pf", "|", "pu", " "], ["nb", "lire", "ns", ""], ["o", "[", "pu", ""], ["lib", "Lire une page", "st", ""], ["c", "]", "pu", ""]]],
+  [1, [["nb", "lire", "ns", " "], ["la", "-->", "op", " "], ["nx", "trouve", "ns", ""], ["ol", "{", "pu", ""], ["qx", "Réponse trouvée ?", "st", ""], ["cl", "}", "pu", ""]]],
+  [1, [["nx", "trouve", "ns", " "], ["lk", "-->", "op", ""], ["po", "|", "pu", ""], ["rep", "Oui", "st", ""], ["pf", "|", "pu", " "], ["ne", "noter", "ns", ""], ["o", "[", "pu", ""], ["lib", "Noter la réponse", "st", ""], ["c", "]", "pu", ""]]],
+  [1, [["nx", "trouve", "ns", " "], ["lk", "-->", "op", ""], ["po", "|", "pu", ""], ["rep", "Non", "st", ""], ["pf", "|", "pu", " "], ["nq", "reste", "ns", ""]]],
+  [1, [["nq", "reste", "ns", " "], ["lk", "-->", "op", ""], ["po", "|", "pu", ""], ["rep", "Non", "st", ""], ["pf", "|", "pu", " "], ["nn", "abandon", "ns", ""], ["o", "[", "pu", ""], ["lib", "Abandonner", "st", ""], ["c", "]", "pu", ""]]]
+];
+// Pour chaque terme, les 10 manières de le définir les plus pertinentes (TYPES-DE-DEFINITIONS.md),
+// rangées de la plus simple à la plus abstraite : [type, texte]
+const DEF = {
+  fc: [
+    ["genre prochain et différence spécifique", "La déclaration du type de diagramme : le premier mot du code, celui qui annonce un organigramme."],
+    ["synonymie", "graph TD fait la même déclaration ; graph est l'ancien nom de flowchart."],
+    ["exemple", "flowchart TD, puis une boucle avec sortie anticipée : on lit page après page, mais on s'arrête dès que la réponse est trouvée."],
+    ["caractéristiques observables", "Il ne se dessine pas : on ne voit que son effet, deux losanges, une action, une flèche qui remonte, et deux sorties."],
+    ["composition", "La ligne de déclaration se compose de deux mots : flowchart, le type, puis TD, la direction."],
+    ["structure", "Elle occupe la première ligne ; viennent ensuite le test de boucle, le corps, le test de sortie, ses deux branches, puis la sortie normale."],
+    ["distinction", "La déclaration choisit le type de diagramme ; la sortie anticipée, elle, vient d'un second losange, placé dans le corps de la boucle."],
+    ["appartenance à une catégorie", "Elle fait partie des déclarations de type de Mermaid, comme sequenceDiagram ou gantt : chaque diagramme commence par l'une d'elles."],
+    ["relation causale", "Sans déclaration, Mermaid ne sait pas quel diagramme lire et affiche une erreur au lieu du dessin."],
+    ["règles", "Elle vient en premier ; seuls des commentaires (%%) ou un en-tête de configuration peuvent la précéder."]
+  ],
+  td: [
+    ["genre prochain et différence spécifique", "Une valeur de direction verticale : celle qui fait descendre le diagramme, du haut vers le bas."],
+    ["synonymie", "TB veut dire exactement la même chose : top to bottom, de haut en bas."],
+    ["antonymie", "Son contraire est BT : les sorties passeraient en haut, et la flèche de retour descendrait."],
+    ["énumération", "Les autres valeurs possibles sont TB, BT, LR et RL."],
+    ["caractéristiques observables", "Pages à lire ? en haut, Lire une page, puis Réponse trouvée ? ; une flèche Non remonte ; Noter la réponse et Abandonner en bas."],
+    ["composition", "Deux lettres : T pour Top, D pour Down, « du haut vers le bas »."],
+    ["distinction", "La direction place les étages : le second test est sous le corps, à l'intérieur de la boucle."],
+    ["relation de dépendance", "Elle range les boîtes en suivant les flèches qui avancent ; la flèche de retour remonte sans changer leur place."],
+    ["contexte d'utilisation", "Avec TD, on voit les deux portes de sortie : l'une en haut, prévue, l'autre au milieu, anticipée."],
+    ["résultat attendu", "Deux losanges l'un sous l'autre, une action entre eux, une flèche qui remonte, et deux sorties en bas."]
+  ],
+  nq: [
+    ["genre prochain et différence spécifique", "Un identifiant de test de boucle : le nom du losange qui vérifie s'il reste des pages, ici reste."],
+    ["synonymie", "On parle aussi de condition de boucle ; en anglais, loop condition."],
+    ["exemple", "reste désigne le losange Pages à lire ? ; il apparaît trois fois dans le code."],
+    ["propriétés essentielles", "Il donne la sortie normale : quand il n'y a plus de pages, on sort."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul Pages à lire ? apparaît, en haut du dessin."],
+    ["rôle", "Il est l'entrée de la boucle et sa porte de sortie prévue."],
+    ["opposition", "Il s'oppose à trouve : reste fait sortir quand tout est lu, trouve fait sortir avant."],
+    ["relation hiérarchique", "Avec TD, il est en haut : le corps et le second test sont en dessous."],
+    ["relation de dépendance", "Il reçoit la flèche de retour : trouve -->|Non| reste ramène à lui."],
+    ["règles", "Il s'écrit sans espace et ne doit pas être un mot réservé comme end en minuscules."]
+  ],
+  ol: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : l'accolade ouvrante, qui commence une question et fait de la boîte un losange de décision."],
+    ["antonymie", "Son contraire est }, l'accolade fermante : ensemble, elles encadrent une question au centre du losange."],
+    ["énumération", "D'autres signes ouvrants donnent d'autres formes : [ rectangle, ( coins arrondis, (( cercle, {{ hexagone."],
+    ["exemple", "Elle apparaît deux fois, une par losange : reste{ et trouve{."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, elle devient la pointe gauche du losange."],
+    ["fonction", "Choisir la forme en losange et ouvrir une question, en un seul signe."],
+    ["distinction", "À ne pas confondre avec {{ : une accolade donne un losange, deux donnent un hexagone."],
+    ["appartenance à une catégorie", "Le losange fait partie des symboles normalisés des organigrammes (norme ISO 5807) : il y signifie décision."],
+    ["relation de dépendance", "Elle s'écrit collée à l'identifiant, sans espace : reste{ ; trouve{."],
+    ["règles", "Elle doit être refermée par } ; ouvrir avec { et fermer avec ] casse le diagramme."]
+  ],
+  qt: [
+    ["genre prochain et différence spécifique", "Le libellé du test de boucle : la question qui vérifie, avant chaque tour, qu'il reste du travail."],
+    ["synonymie", "On parle aussi de condition de continuation ; en anglais, while condition."],
+    ["exemple", "Pages à lire ? : oui, on lit une page ; non, on abandonne."],
+    ["propriétés essentielles", "Elle est posée avant chaque page : c'est la sortie prévue de la boucle."],
+    ["caractéristiques observables", "Elle s'affiche au centre du losange du haut ; Oui et Non, eux, s'affichent sur les flèches."],
+    ["fonction", "Empêcher la boucle de tourner quand tout a été lu."],
+    ["distinction", "Elle ne dit rien de la réponse cherchée : c'est l'autre losange qui s'en charge."],
+    ["relation causale", "Sans elle, on chercherait encore après la dernière page."],
+    ["contexte d'utilisation", "On la garde même avec une sortie anticipée : la réponse n'est peut-être pas dans le livre."],
+    ["règles", "Des accolades ou des parenthèses dans le texte obligent à l'entourer de guillemets : {\"Pages à lire (encore) ?\"}."]
+  ],
+  cl: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : l'accolade fermante, qui termine la question et complète le losange."],
+    ["antonymie", "Son contraire est {, l'accolade ouvrante, à laquelle elle répond."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, elle devient la pointe droite du losange."],
+    ["fonction", "Fermer la question et confirmer la forme : les branches peuvent partir."],
+    ["comparaison", "Elle a l'allure de l'accolade qui ferme un bloc de code, mais pas le même rôle : ici, elle ferme une forme."],
+    ["distinction", "Elle doit répondre au signe ouvrant : } pour {, }} pour {{, ] pour [."],
+    ["relation de dépendance", "La première est suivie de la branche Oui ; la seconde termine sa ligne : le second losange naît au bout de la flèche."],
+    ["relation causale", "Si elle manque, Mermaid lit la suite comme faisant partie de la question et finit par signaler une erreur."],
+    ["processus", "Quand Mermaid la rencontre, la question est complète ; il lit la suite de la ligne, ou passe à la suivante."],
+    ["règles", "Chaque losange n'est fermé qu'une fois : ensuite, son identifiant seul suffit."]
+  ],
+  lk: [
+    ["genre prochain et différence spécifique", "Un lien fléché de branche : il part d'un des deux tests, vers la suite que choisit la réponse."],
+    ["synonymie", "On parle aussi de branche ; en anglais, branch."],
+    ["équivalence", "trouve -- Oui --> noter fait la même chose : la réponse se glisse au milieu de la flèche."],
+    ["exemple", "trouve -->|Oui| noter : la réponse est trouvée, on sort tout de suite."],
+    ["caractéristiques observables", "Écrite quatre fois : deux flèches par losange."],
+    ["fonction", "Mener d'une question à la suite : un tour de plus, une sortie normale, ou une sortie anticipée."],
+    ["structure", "Une branche s'écrit : test, flèche, réponse entre barres, suite."],
+    ["distinction", "Deux flèches sortent de la boucle : celle de reste, prévue, et celle de trouve, anticipée."],
+    ["relation de dépendance", "trouve -->|Non| reste remonte : c'est la flèche de retour, celle qui fait tourner la boucle."],
+    ["règles", "Une ligne par branche : chacune porte sa propre réponse."]
+  ],
+  po: [
+    ["genre prochain et différence spécifique", "Un délimiteur de libellé de lien : la barre verticale ouvrante, qui commence la réponse portée par la branche."],
+    ["synonymie", "On l'appelle aussi pipe ; au clavier, AltGr + 6 sur un PC en AZERTY, Alt + Maj + L sur Mac."],
+    ["antonymie", "Son contraire est la barre fermante : le même signe, placé après la réponse."],
+    ["exemple", "-->| ouvre chaque réponse : Oui ou Non."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, on ne voit que la réponse, posée sur la flèche."],
+    ["fonction", "Annoncer que ce qui suit est la réponse, et pas une nouvelle boîte."],
+    ["distinction", "Le crochet ouvre le texte d'une boîte, l'accolade celui d'une décision, la barre celui d'une flèche."],
+    ["relation de dépendance", "Elle s'écrit juste après la flèche : -->|."],
+    ["relation causale", "Sans elle, Mermaid prendrait la réponse pour le nœud d'arrivée et signalerait une erreur."],
+    ["règles", "Elle va toujours par deux : une barre ouvre, une barre ferme."]
+  ],
+  rep: [
+    ["genre prochain et différence spécifique", "Le libellé d'une branche : la réponse, Oui ou Non, écrite sur la flèche qui en part."],
+    ["synonymie", "On parle aussi de branche vraie et de branche fausse ; en anglais, Yes et No."],
+    ["antonymie", "Oui et Non sont contraires : chaque losange a une flèche de chaque."],
+    ["exemple", "Le Oui de reste mène à Lire une page ; le Oui de trouve mène à Noter la réponse."],
+    ["propriétés essentielles", "Le même mot n'a pas le même effet selon le losange : le Oui de reste fait entrer dans la boucle, le Oui de trouve en fait sortir."],
+    ["caractéristiques observables", "Elle s'affiche au milieu de la flèche, sur un petit fond qui masque le trait derrière elle."],
+    ["fonction", "Dire quelle branche suivre, à chaque losange."],
+    ["distinction", "Une réponse se lit avec sa question : toujours celle du losange d'où part la flèche."],
+    ["contexte d'utilisation", "On garde Oui et Non pour toutes les questions : le lecteur n'a qu'un code à retenir."],
+    ["règles", "Elle se place entre deux barres, juste après la flèche : -->|Oui|, -->|Non|."]
+  ],
+  pf: [
+    ["genre prochain et différence spécifique", "Un délimiteur de libellé de lien : la barre verticale fermante, qui termine la réponse portée par la branche."],
+    ["antonymie", "Son contraire est la barre ouvrante, juste après la flèche : le même signe, à l'autre bout de la réponse."],
+    ["exemple", "Oui| et Non| : chaque réponse est refermée avant sa suite."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, la réponse s'arrête là."],
+    ["fonction", "Fermer la réponse : ce qui suit est de nouveau du code, la suite de la branche."],
+    ["distinction", "Ouvrante et fermante sont le même signe : c'est leur ordre qui les distingue."],
+    ["relation de dépendance", "Elle est suivie d'un espace, puis de la suite : |Oui| lire ; |Non| reste."],
+    ["relation causale", "Sans elle, la réponse resterait ouverte jusqu'au bout de la ligne : plus de suite, et Mermaid signalerait une erreur."],
+    ["processus", "Quand Mermaid la rencontre, la branche a sa réponse ; il lit ensuite la boîte où elle mène."],
+    ["règles", "Il en faut exactement deux autour de chaque réponse."]
+  ],
+  nb: [
+    ["genre prochain et différence spécifique", "Un identifiant de corps de boucle : le nom de l'action répétée, ici lire."],
+    ["synonymie", "On parle aussi de corps de boucle ; en anglais, loop body."],
+    ["exemple", "lire désigne Lire une page."],
+    ["propriétés essentielles", "Elle peut être interrompue : après chaque page, on regarde si l'on peut s'arrêter."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul Lire une page apparaît, entre les deux losanges."],
+    ["rôle", "Il est le travail de la boucle : à chaque tour, une page de plus."],
+    ["opposition", "Il s'oppose à noter : lire se répète, noter n'arrive qu'une fois, et seulement si l'on trouve."],
+    ["relation hiérarchique", "Avec TD, il est entre les deux tests : celui de la boucle au-dessus, celui de la sortie en dessous."],
+    ["relation de dépendance", "La seconde fois, il s'écrit seul : lire --> trouve repart de l'action vers le test de sortie."],
+    ["règles", "Il s'écrit sans espace et ne doit pas être un mot réservé comme end en minuscules."]
+  ],
+  o: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le crochet ouvrant, qui commence le libellé et donne à la boîte la forme d'un rectangle."],
+    ["antonymie", "Son contraire est ], le crochet fermant : ensemble, ils encadrent le texte."],
+    ["énumération", "D'autres signes ouvrants donnent d'autres formes : ( coins arrondis, (( cercle, { losange, {{ hexagone, [( cylindre."],
+    ["exemple", "Il apparaît trois fois : lire[, noter[ et abandon[."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté gauche du rectangle."],
+    ["fonction", "Choisir la forme rectangulaire et ouvrir le libellé, en un seul signe."],
+    ["distinction", "Le crochet fait une action, l'accolade une question : lire[ donne un rectangle, trouve{ un losange."],
+    ["relation de dépendance", "Il s'écrit collé à l'identifiant, sans espace : lire[ ; noter[ ; abandon[."],
+    ["contexte d'utilisation", "Le rectangle est la forme des actions, dans la boucle comme à ses sorties."],
+    ["règles", "Il doit être refermé par ] : la boîte n'est complète qu'avec ses deux crochets."]
+  ],
+  lib: [
+    ["genre prochain et différence spécifique", "Le libellé d'une action : le texte affiché dans la boîte, ici le travail de la boucle ou ce qui suit une sortie."],
+    ["synonymie", "On parle aussi de texte ou d'étiquette du nœud ; en anglais, label."],
+    ["exemple", "Lire une page ; puis Noter la réponse si on la trouve, ou Abandonner si les pages sont épuisées."],
+    ["propriétés essentielles", "Il peut contenir des espaces et des accents : c'est du texte libre."],
+    ["caractéristiques observables", "Chaque boîte s'ajuste à son texte : Noter la réponse donne le rectangle le plus large."],
+    ["fonction", "Dire au lecteur, en mots de tous les jours, ce que représente chaque boîte."],
+    ["distinction", "Les deux sorties disent pourquoi on sort : Noter la réponse, c'est réussir ; Abandonner, c'est avoir tout lu sans trouver."],
+    ["relation fonctionnelle", "Avec les tests, les libellés forment une phrase : tant qu'il reste des pages, lire une page ; dès que la réponse est trouvée, la noter et s'arrêter."],
+    ["contexte d'utilisation", "Chaque sortie a sa propre boîte : on voit tout de suite qu'elles n'ont pas le même sens."],
+    ["règles", "Des parenthèses dans le texte doivent être protégées par des guillemets : noter[\"Noter la réponse (page et ligne)\"]."]
+  ],
+  c: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le crochet fermant, qui termine le libellé et complète le rectangle."],
+    ["antonymie", "Son contraire est [, le crochet ouvrant, auquel il répond."],
+    ["exemple", "Il apparaît trois fois : Lire une page], Noter la réponse] et Abandonner]."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté droit du rectangle."],
+    ["fonction", "Fermer le libellé et confirmer la forme : la boîte est complète."],
+    ["distinction", "Il doit répondre au signe ouvrant : ] pour [, } pour {, ) pour (."],
+    ["relation de dépendance", "Il termine sa ligne : la suivante reprend une boîte par son identifiant."],
+    ["relation causale", "Sans lui, la boîte resterait ouverte : Mermaid ne saurait pas où finit le texte et signalerait une erreur."],
+    ["processus", "Quand Mermaid le rencontre, la boîte est complète ; il passe à la ligne suivante."],
+    ["règles", "Le lien s'écrit avant la boîte d'arrivée, jamais entre les crochets."]
+  ],
+  la: [
+    ["genre prochain et différence spécifique", "Un lien fléché sans texte : il mène du corps de la boucle au test de sortie, ici de lire à trouve."],
+    ["synonymie", "On parle aussi d'arête, de flèche ou de connexion ; en anglais, edge ou link."],
+    ["exemple", "lire --> trouve : après chaque page, on regarde si la réponse y était."],
+    ["propriétés essentielles", "Il est suivi à chaque tour, sans condition."],
+    ["caractéristiques observables", "Sur le dessin, une flèche qui descend de Lire une page vers le second losange."],
+    ["fonction", "Conduire au point où l'on peut sortir avant la fin."],
+    ["structure", "Il place le test de sortie à l'intérieur de la boucle, entre le corps et le retour."],
+    ["distinction", "Il ne porte pas de texte : seules les flèches qui sortent des losanges portent Oui ou Non."],
+    ["relation causale", "Sans lui, la question de la réponse ne serait jamais posée : on lirait tout le livre."],
+    ["règles", "Il s'écrit avant le losange : le test de sortie est créé au bout de cette flèche, trouve{Réponse trouvée ?}."]
+  ],
+  nx: [
+    ["genre prochain et différence spécifique", "Un identifiant de test de sortie anticipée : le nom du losange placé dans le corps de la boucle, ici trouve."],
+    ["synonymie", "On parle aussi de condition d'interruption ; en anglais, break condition."],
+    ["exemple", "trouve désigne le losange Réponse trouvée ? ; il apparaît trois fois dans le code."],
+    ["propriétés essentielles", "Il est à l'intérieur de la boucle : il est posé à chaque tour, après l'action."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul Réponse trouvée ? apparaît, sous Lire une page."],
+    ["rôle", "Il ouvre une seconde porte de sortie : on peut quitter la boucle avant que le test principal le décide."],
+    ["comparaison", "Comme l'instruction sortir, ou break, d'un programme : si trouvé, quitter la boucle."],
+    ["relation hiérarchique", "Il dépend de reste : on ne le pose que si l'on est entré dans la boucle."],
+    ["relation de dépendance", "C'est de lui que part le retour : trouve -->|Non| reste fait tourner la boucle."],
+    ["règles", "Il s'écrit sans espace ; chaque losange a son identifiant : reste et trouve ne doivent pas porter le même nom."]
+  ],
+  qx: [
+    ["genre prochain et différence spécifique", "Le libellé du test de sortie anticipée : la question qui permet de quitter la boucle avant la fin."],
+    ["synonymie", "On parle aussi de condition d'arrêt anticipé ; en anglais, break."],
+    ["exemple", "Réponse trouvée ? : oui, on note et on s'arrête ; non, on continue la lecture."],
+    ["propriétés essentielles", "Elle est posée à chaque tour, dans le corps : c'est elle qui rend la sortie anticipée possible."],
+    ["caractéristiques observables", "Elle s'affiche dans le second losange, sous l'action."],
+    ["fonction", "Éviter un travail inutile : pas besoin de lire la suite quand on a trouvé."],
+    ["distinction", "Elle ne remplace pas le test de boucle : les deux sorties coexistent."],
+    ["relation causale", "Sans elle, on lirait le livre jusqu'au bout, même après avoir trouvé."],
+    ["contexte d'utilisation", "On l'emploie pour une recherche : on s'arrête dès que l'objet cherché apparaît."],
+    ["règles", "Des accolades ou des parenthèses dans le texte obligent à l'entourer de guillemets : {\"Réponse trouvée (sur la page) ?\"}."]
+  ],
+  ne: [
+    ["genre prochain et différence spécifique", "Un identifiant de nœud de sortie anticipée : le nom de l'étape atteinte quand on quitte la boucle avant la fin, ici noter."],
+    ["synonymie", "On parle aussi de sortie par interruption ; en anglais, early exit."],
+    ["exemple", "noter désigne Noter la réponse, ce qu'on fait dès qu'on a trouvé."],
+    ["propriétés essentielles", "Elle n'est atteinte qu'une fois, et seulement si la réponse est trouvée."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul Noter la réponse apparaît, sous le second losange."],
+    ["rôle", "Il marque une sortie par le milieu : la boucle n'a pas fait tous ses tours."],
+    ["opposition", "Il s'oppose à abandon : noter est la sortie anticipée, abandon la sortie prévue."],
+    ["relation hiérarchique", "Avec TD, il est placé sous le test de sortie."],
+    ["conditions d'application", "La boîte est créée au bout de la flèche Oui : -->|Oui| noter[Noter la réponse] la crée et la relie d'un coup."],
+    ["règles", "Collé à un lien, un identifiant qui commence par o ou x peut être lu comme une extrémité de lien (dev---ops) : l'espace après la flèche évite ce piège."]
+  ],
+  nn: [
+    ["genre prochain et différence spécifique", "Un identifiant de nœud de sortie normale : le nom de l'étape atteinte quand la boucle a fait tous ses tours, ici abandon."],
+    ["synonymie", "On parle aussi de sortie prévue ; en anglais, normal exit."],
+    ["exemple", "abandon désigne Abandonner, ce qu'on fait quand toutes les pages sont lues sans trouver."],
+    ["propriétés essentielles", "Elle n'est atteinte que si la sortie anticipée n'a jamais servi."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul Abandonner apparaît, sous le test de boucle."],
+    ["rôle", "Il marque la fin prévue : la boucle est allée jusqu'au bout."],
+    ["opposition", "Il s'oppose à noter : noter arrive en cours de route, abandon tout à la fin."],
+    ["distinction", "L'identifiant peut être un nom, abandon, quand le libellé est un verbe, Abandonner."],
+    ["relation hiérarchique", "Avec TD, il est placé sous le test de boucle, à côté du corps."],
+    ["conditions d'application", "La boîte est créée au bout de la dernière flèche : -->|Non| abandon[Abandonner] la crée et la relie d'un coup."]
+  ]
+};
+const code = document.getElementById("code"), hb = document.getElementById("hb"), pb = document.getElementById("pb"), cur = document.getElementById("cur");
+const sel = {};          // définition choisie pour chaque terme (par place dans le code) : on la retrouve en revenant dessus
+let hov = null;          // terme survolé à la souris
+let foc = null;          // terme atteint au clavier
+let pin = null;          // terme dont la bulle est épinglée
+let how = "";            // comment elle l'a été : "cursor", "term" (clavier) ou "touch"
+let mx = 0, my = 0;      // position du curseur
+let acc = 0, last = 0;   // molette
+let ptr = "mouse";       // dernier type de pointeur
+
+// Le code, terme par terme
+let count = 0;
+TOK.forEach(([ind, toks]) => {
+  const ln = document.createElement("div");
+  ln.className = "ln" + (ind ? " i" + ind : "");
+  let grp = null;  // les termes collés sans espace restent ensemble : la ligne ne se coupe qu'aux espaces
+  toks.forEach(([id, c, k, after]) => {
+    if (!grp) { grp = document.createElement("span"); grp.className = "grp"; ln.appendChild(grp); }
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "t " + k; b.textContent = c; b.dataset.id = id; b.dataset.i = String(count++);
+    b.setAttribute("aria-label", c + " : dix définitions");
+    b.setAttribute("aria-pressed", "false");
+    grp.appendChild(b);
+    if (after) { const s = document.createElement("span"); s.className = "sp"; s.textContent = after; ln.appendChild(s); grp = null; }
+  });
+  code.appendChild(ln);
+});
+
+function fill(el, b) {
+  const id = b.dataset.id, n = DEF[id].length, i = sel[b.dataset.i] || 0, d = DEF[id][i];
+  el.querySelector(".ty").textContent = "par " + d[0];
+  el.querySelector(".pos").textContent = (i + 1) + " / " + n;
+  el.querySelector(".tx").textContent = d[1];
+}
+const vw = () => document.documentElement.clientWidth, vh = () => window.innerHeight;
+// En bas à droite de la pointe du curseur, sans sortir de l'écran
+function atCursor(el, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let l = mx + 14, t = my + 18;
+  if (l + w > vw() - 8) l = Math.max(8, vw() - 8 - w);
+  if (t + h > vh() - 8) t = Math.max(8, my - h - 10);
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+// Sous le terme (au-dessus s'il n'y a pas la place), sans sortir de l'écran
+function under(el, b, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  const l = Math.max(12, Math.min(r.left, vw() - 12 - w));
+  let t = r.bottom + 8;
+  if (t + h > vh() - 12 && r.top - h - 8 >= 12) t = r.top - h - 8;
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+function lit(b) { b.classList.toggle("on", b === hov || b === pin || b === foc); }
+
+// Survol à la souris
+function enter(b) {
+  hov = b; b.classList.add("hov"); lit(b);
+  cur.classList.add("show"); moveCur();
+  if (b === pin) { hb.classList.remove("show"); atCursor(pb, true); }
+  else { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+}
+function leave() {
+  if (!hov) return;
+  const b = hov; hov = null; b.classList.remove("hov"); lit(b);
+  cur.classList.remove("show"); hb.classList.remove("show");
+  if (foc) showFoc(foc);
+}
+function moveCur() { cur.style.transform = "translate(" + (mx - 3) + "px," + (my - 2) + "px)"; }
+
+// Clavier : la bulle s'ouvre sous le terme atteint
+function showFoc(b) {
+  if (b === pin) { hb.classList.remove("show"); return; }
+  fill(hb, b); hb.classList.add("show"); under(hb, b, false);
+}
+
+// Épingler : la bulle reste, jusqu'à un clic dans le vide ou sur un autre terme
+function pinTerm(b, mode) {
+  if (pin && pin !== b) { const old = pin; pin = null; old.setAttribute("aria-pressed", "false"); lit(old); }
+  pin = b; how = mode; b.setAttribute("aria-pressed", "true"); lit(b);
+  fill(pb, b); pb.classList.toggle("touch", mode === "touch"); pb.classList.add("show");
+  if (mode === "cursor") { hb.classList.remove("show"); atCursor(pb, true); }
+  else { if (b === foc || b === hov) hb.classList.remove("show"); under(pb, b, true); }
+}
+function unpin() {
+  if (!pin) return;
+  const b = pin; pin = null; how = ""; b.setAttribute("aria-pressed", "false"); lit(b);
+  pb.classList.remove("show", "touch");
+  if (hov === b) { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+  else if (foc === b) showFoc(b);
+}
+
+// Définition suivante (dir = 1) ou précédente (dir = -1) : 1 → 10, puis retour à 1
+function step(b, dir) {
+  const id = b.dataset.id, n = DEF[id].length, k = b.dataset.i;
+  sel[k] = ((sel[k] || 0) + dir + n) % n;
+  if (b === pin) { fill(pb, b); if (how === "cursor") { if (b === hov) atCursor(pb, true); } else under(pb, b, true); }
+  else if (b === hov) { fill(hb, b); atCursor(hb, false); }
+  else if (b === foc) showFoc(b);
+}
+
+const term = (e) => e.target.closest && e.target.closest(".t");
+document.addEventListener("pointerdown", (e) => { ptr = e.pointerType || "mouse"; }, true);
+code.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b === hov) return;
+  mx = e.clientX; my = e.clientY; leave(); enter(b);
+});
+code.addEventListener("pointerout", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b !== hov || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  leave();
+});
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse") return;
+  mx = e.clientX; my = e.clientY;
+  if (!hov) return;
+  moveCur();
+  if (hov === pin) atCursor(pb, true); else atCursor(hb, false);
+}, { passive: true });
+
+// Molette sur le terme survolé : un cran (ou 40 px de pavé tactile) par définition, avec un court temps mort
+code.addEventListener("wheel", (e) => {
+  const b = term(e); if (!b || b !== hov) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (now - last < 180) { acc = 0; return; }
+  acc += e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  if (Math.abs(acc) < 40) return;
+  const dir = acc > 0 ? 1 : -1; acc = 0; last = now;
+  step(b, dir);
+}, { passive: false });
+
+// Clic, toucher, Entrée
+code.addEventListener("click", (e) => {
+  const b = term(e); if (!b) return;
+  e.stopPropagation();
+  if (e.detail === 0) { pinTerm(b, "term"); return; }
+  if (ptr !== "mouse") { if (b === pin) step(b, 1); else pinTerm(b, "touch"); return; }
+  pinTerm(b, "cursor");
+});
+document.addEventListener("click", (e) => {
+  if (!pin || term(e)) return;
+  if (how === "touch" && pb.contains(e.target)) return;
+  unpin();
+});
+
+// Téléphone : ‹ › et glisser sur la bulle épinglée
+pb.addEventListener("click", (e) => {
+  const nv = e.target.closest(".nv"); if (!nv || !pin) return;
+  e.stopPropagation(); step(pin, +nv.dataset.d);
+});
+let sx = null, sy = 0;
+pb.addEventListener("pointerdown", (e) => { if (how === "touch" && !e.target.closest(".nv")) { sx = e.clientX; sy = e.clientY; } });
+pb.addEventListener("pointerup", (e) => {
+  if (sx === null || !pin) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(pin, dx < 0 ? 1 : -1);
+});
+pb.addEventListener("pointercancel", () => { sx = null; });
+
+// Clavier
+code.addEventListener("focusin", (e) => {
+  const b = term(e); if (!b || !b.matches(":focus-visible")) return;
+  foc = b; lit(b); if (b !== hov) showFoc(b);
+});
+code.addEventListener("focusout", (e) => {
+  const b = term(e); if (!b || b !== foc) return;
+  foc = null; lit(b); if (!hov) hb.classList.remove("show");
+});
+code.addEventListener("keydown", (e) => {
+  const b = term(e); if (!b) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); step(b, e.key === "ArrowDown" ? 1 : -1); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") unpin(); });
+
+// Si l'écran change de taille, la bulle épinglée sous son terme le suit
+addEventListener("resize", () => { if (pin && how !== "cursor") under(pb, pin, true); if (foc && !hov) showFoc(foc); });
+}
+</script>
+</body>
+</html>
