@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>94. Modélisation d'un système avec plusieurs sous-processus · Niveau 1, Structure fondamentale · Formation flowchart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE precise and minimal: the code speaks, the definitions come on demand
+   IDEA lesson 1.94 of a progressive flowchart course: a system made of several sub-processes: three subroutine boxes [[ ]] between Début and Fin, each standing for a process detailed elsewhere; directives are deprecated since Mermaid 10.5; the same cylinder as clients[(Clients)]; callbacks need securityLevel loose set by the page; both parts share the label definitions; h and constraint keep the picture from being distorted in Mermaid 11.16; the icon only shows if the page loads Font Awesome; the link is aimed at by its order number; the class name is shared by its two occurrences; the class is defined but not yet applied, so the box keeps its default colours; rx and ry are not in the Mermaid documentation, checked with Mermaid 11.16 in Chromium; each elementary term carries 10 definitions, browsed in place
+   PICTURE a bare code block (no file tab, no line numbers, no visible title) on OLED black; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
+   COLOUR OLED black ground (#000); code colours from the Hello World palette (diagram type #ffd84a, keywords #7aa2ff, identifiers #8fd3ff, texts in brackets or bars #9ee493, directions #ffb86b, arrows #e6e6ea); cursor and bubble violet #6b52f0 with white text; a hovered or pinned term sits on a faint white highlight
+   TYPE JetBrains Mono for the code, Inter for the bubble
+   LAYOUT the code block centred in the page, lines keep their left alignment and only break at spaces (a node and its label stay together) and three indent levels (4ch, 8ch and 12ch; 2ch, 4ch and 6ch on phone); on computer the bubble hangs off the cursor's tip, bottom right; on phone it opens under the tapped term (above it if there is no room), always inside the screen
+   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 10, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
+   PHONE tap a term = its bubble, pinned under it; tap the same term again, swipe the bubble sideways or use ‹ › = next / previous; tap elsewhere = close */
+:root{color-scheme:dark;--bg:#000;--ink:#ececef;--vi:#6b52f0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow-x:clip}
+::-webkit-scrollbar{width:12px;height:12px;background:#000}
+::-webkit-scrollbar-thumb{background:#44474f;border:3px solid #000;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48px) clamp(12px,4vw,48px)}
+.code{font:400 clamp(15px,1.8vw,19px)/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea}
+.ln{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px;min-height:2.2em;padding:4px 0}
+.ln.i1{padding-left:4ch}
+.ln.i2{padding-left:8ch}
+.ln.i3{padding-left:12ch}
+.sp{white-space:pre}
+.grp{display:inline-flex;white-space:nowrap}
+.t{all:unset;white-space:pre;border-radius:3px;padding:0 1px;cursor:default;-webkit-tap-highlight-color:transparent}
+.t:focus-visible{outline:2px solid #a99bff;outline-offset:2px}
+.t.on{background:rgba(255,255,255,.14)}
+.t.hov{cursor:none}
+.pp{color:#ff7a90}.kw{color:#7aa2ff}.st{color:#9ee493}.nu{color:#ffb86b}.op{color:#e6e6ea}.pu{color:#b9bcc7}.fn{color:#ffd84a}.ns{color:#8fd3ff}
+/* La bulle : une pastille violette, comme l'étiquette d'un curseur partagé */
+.bub{position:fixed;left:0;top:0;z-index:20;display:none;flex-direction:column;gap:3px;width:max-content;max-width:min(320px,calc(100vw - 24px));box-sizing:border-box;padding:8px 13px 9px;background:var(--vi);color:#fff;border-radius:14px;font:500 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}
+.bub.show{display:flex}
+#pb{position:absolute}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11.5px;font-weight:400}
+.ty{font-style:italic;opacity:.88}
+.nav{display:flex;align-items:center;gap:6px;flex:none}
+.pos{opacity:.88;font-variant-numeric:tabular-nums}
+.nv{display:none}
+/* Téléphone : la bulle épinglée se touche (‹ ›, glisser) */
+.bub.touch{pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bub.touch .nv{display:inline-flex;align-items:center;justify-content:center;position:relative;width:30px;height:26px;margin:-4px 0;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;font:500 17px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bub.touch .nv::before{content:"";position:absolute;inset:-9px -7px}
+.bub.touch .nv:focus-visible{outline:2px solid #fff;outline-offset:1px}
+/* Le curseur violet qui remplace celui du système sur un terme */
+#cur{position:fixed;left:0;top:0;z-index:21;width:22px;height:22px;display:none;pointer-events:none;overflow:visible}
+#cur.show{display:block}
+@media(max-width:600px){.ln.i1{padding-left:2ch}.ln.i2{padding-left:4ch}.ln.i3{padding-left:6ch}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="sr">Formation flowchart, niveau 1, leçon 94 : modélisation d'un système avec plusieurs sous-processus</h1>
+<div class="code" id="code" aria-label="Modélisation d'un système avec plusieurs sous-processus : chaque terme a dix définitions"></div>
+</main>
+<div class="bub" id="hb" role="tooltip"><span class="bh"><span class="ty"></span><span class="nav"><span class="pos"></span></span></span><span class="tx"></span></div>
+<div class="bub" id="pb" role="status" aria-live="polite"><span class="bh"><span class="ty"></span><span class="nav"><button class="nv" type="button" data-d="-1" aria-label="Définition précédente">‹</button><span class="pos"></span><button class="nv" type="button" data-d="1" aria-label="Définition suivante">›</button></span></span><span class="tx"></span></div>
+<svg id="cur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L18.5 9.2 L11.2 11.2 L8.4 18.6 Z" fill="#6b52f0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+<script>
+{
+// Le cas : un système avec plusieurs sous-processus ; trois boîtes [[ ]] (processus prédéfini) entre Début et Fin.
+// [classe de définitions, code, couleur, espace après]
+const TOK = [
+  [0, [["fc", "flowchart", "fn", " "], ["td", "TD", "nu", ""]]],
+  [1, [["nt", "debut", "ns", ""], ["oa", "(", "pu", ""], ["tlib", "Début", "st", ""], ["ca", ")", "pu", " "], ["lk", "-->", "op", " "], ["np", "inscrire", "ns", ""], ["os", "[[", "pu", ""], ["plib", "Inscrire le client", "st", ""], ["cs", "]]", "pu", ""]]],
+  [1, [["np", "inscrire", "ns", " "], ["lk", "-->", "op", " "], ["np", "payer", "ns", ""], ["os", "[[", "pu", ""], ["plib", "Encaisser le paiement", "st", ""], ["cs", "]]", "pu", ""]]],
+  [1, [["np", "payer", "ns", " "], ["lk", "-->", "op", " "], ["np", "livrer", "ns", ""], ["os", "[[", "pu", ""], ["plib", "Livrer la commande", "st", ""], ["cs", "]]", "pu", ""]]],
+  [1, [["np", "livrer", "ns", " "], ["lk", "-->", "op", " "], ["nt", "fin", "ns", ""], ["oa", "(", "pu", ""], ["tlib", "Fin", "st", ""], ["ca", ")", "pu", ""]]]
+];
+// Pour chaque terme, les 10 manières de le définir les plus pertinentes (TYPES-DE-DEFINITIONS.md),
+// rangées de la plus simple à la plus abstraite : [type, texte]
+const DEF = {
+  fc: [
+    ["genre prochain et différence spécifique", "La déclaration du type de diagramme : le premier mot du code, celui qui annonce un organigramme."],
+    ["synonymie", "graph TD fait la même déclaration ; graph est l'ancien nom de flowchart."],
+    ["exemple", "flowchart TD, puis un système fait de trois sous-processus : inscrire le client, encaisser, livrer."],
+    ["caractéristiques observables", "Il ne se dessine pas : on voit son effet, trois boîtes à double trait entre Début et Fin."],
+    ["composition", "La ligne de déclaration se compose de deux mots : flowchart, le type, puis TD, la direction."],
+    ["structure", "Elle occupe la première ligne ; viennent ensuite quatre lignes de liens, du début à la fin."],
+    ["distinction", "La déclaration annonce le diagramme ; la forme à double trait, elle, signale chaque sous-processus."],
+    ["appartenance à une catégorie", "Elle fait partie des déclarations de type de Mermaid, comme sequenceDiagram ou gantt : chaque diagramme commence par l'une d'elles."],
+    ["relation causale", "Sans déclaration, Mermaid ne sait pas quel diagramme lire et affiche une erreur au lieu du dessin."],
+    ["règles", "Elle vient en premier ; seuls des commentaires (%%) ou un en-tête de configuration peuvent la précéder."]
+  ],
+  td: [
+    ["genre prochain et différence spécifique", "Une valeur de direction verticale : celle qui fait descendre le diagramme, du haut vers le bas."],
+    ["synonymie", "TB veut dire exactement la même chose : top to bottom, de haut en bas."],
+    ["antonymie", "Son contraire est BT : le début se retrouverait en bas."],
+    ["énumération", "Les autres valeurs possibles sont TB, BT, LR et RL."],
+    ["caractéristiques observables", "Début en haut, Fin en bas, les trois sous-processus entre les deux."],
+    ["composition", "Deux lettres : T pour Top, D pour Down, « du haut vers le bas »."],
+    ["distinction", "La direction place les boîtes ; la forme dit si une étape est simple ou détaillée ailleurs."],
+    ["relation de dépendance", "Elle suit l'ordre des sous-processus : chacun sous celui qui le précède."],
+    ["contexte d'utilisation", "On garde TD pour une vue d'ensemble qui se lit de haut en bas."],
+    ["résultat attendu", "Une colonne : Début, trois boîtes à double trait, Fin."]
+  ],
+  nt: [
+    ["genre prochain et différence spécifique", "Un identifiant de terminal : le nom d'une boîte qui ouvre ou ferme le système, ici debut ou fin."],
+    ["synonymie", "On parle aussi d'id du nœud ; en anglais, node id."],
+    ["exemple", "debut désigne la boîte Début ; fin, la boîte Fin."],
+    ["propriétés essentielles", "Il s'écrit sans espace ni accent : debut, et non début."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul le libellé apparaît dans la boîte."],
+    ["rôle", "Il marque une borne : les sous-processus s'enchaînent entre debut et fin."],
+    ["distinction", "Les terminaux sont des boîtes simples : seuls les sous-processus ont le double trait."],
+    ["relation de dépendance", "Chacun n'apparaît qu'une fois : debut en tête, fin en bout de chaîne."],
+    ["contexte d'utilisation", "Des noms comme debut et fin rendent le code lisible : on repère tout de suite les deux bouts."],
+    ["règles", "Il s'écrit sans espace et ne doit pas être un mot réservé comme end en minuscules."]
+  ],
+  oa: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : la parenthèse ouvrante, qui commence le libellé et arrondit les coins de la boîte."],
+    ["antonymie", "Son contraire est ), la parenthèse fermante : ensemble, elles encadrent le texte."],
+    ["énumération", "D'autres signes ouvrants donnent d'autres formes : [ rectangle, (( cercle, { losange, ([ pilule."],
+    ["exemple", "Elle apparaît deux fois : debut( et fin(."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, elle devient le bord gauche, arrondi, de la boîte."],
+    ["fonction", "Choisir la forme arrondie et ouvrir le libellé, en un seul signe."],
+    ["distinction", "Les bouts du processus sont arrondis, les étapes rectangulaires : on voit d'un coup d'œil où ça commence et où ça finit."],
+    ["appartenance à une catégorie", "La boîte arrondie rappelle le symbole de terminaison des organigrammes (norme ISO 5807) : il marque le début ou la fin."],
+    ["relation de dépendance", "Elle s'écrit collée à l'identifiant, sans espace : debut(."],
+    ["règles", "Une seule parenthèse de chaque côté : deux, ((, donneraient un cercle."]
+  ],
+  tlib: [
+    ["genre prochain et différence spécifique", "Le libellé d'un terminal : le texte d'une boîte arrondie, ici Début ou Fin."],
+    ["synonymie", "On parle aussi de texte ou d'étiquette du nœud ; en anglais, label."],
+    ["exemple", "Début et Fin : les deux bouts du système."],
+    ["propriétés essentielles", "Il tient en un mot : Début, Fin."],
+    ["caractéristiques observables", "Il s'affiche dans une boîte aux coins arrondis."],
+    ["fonction", "Dire au lecteur, en mots de tous les jours, ce que représente la boîte."],
+    ["distinction", "Le libellé dit début ou fin ; la forme arrondie le dit aussi, par convention."],
+    ["relation fonctionnelle", "Avec la forme arrondie, il encadre les sous-processus."],
+    ["contexte d'utilisation", "Dans une vue d'ensemble, on garde un seul début et une seule fin, même si chaque sous-processus a les siens."],
+    ["règles", "Il s'écrit entre parenthèses : debut(Début), fin(Fin)."]
+  ],
+  ca: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : la parenthèse fermante, qui termine le libellé et complète la boîte arrondie."],
+    ["antonymie", "Son contraire est (, la parenthèse ouvrante, à laquelle elle répond."],
+    ["exemple", "Elle apparaît deux fois : Début) et Fin)."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, elle devient le bord droit, arrondi, de la boîte."],
+    ["fonction", "Fermer le libellé et confirmer la forme : la boîte est complète."],
+    ["distinction", "Elle doit répondre au signe ouvrant : ) pour (, ] pour [."],
+    ["relation de dépendance", "Elle se colle au libellé ; une flèche peut suivre, après une espace : Début) -->."],
+    ["relation causale", "Sans elle, la boîte resterait ouverte : Mermaid ne saurait pas où finit le texte et signalerait une erreur."],
+    ["processus", "Quand Mermaid la rencontre, la boîte arrondie est complète ; il passe à la suite."],
+    ["règles", "Une seule parenthèse ici : deux, )), refermeraient un cercle."]
+  ],
+  lk: [
+    ["genre prochain et différence spécifique", "Un lien fléché : il relie deux boîtes et indique l'ordre des sous-processus."],
+    ["synonymie", "On parle aussi d'arête, de flèche ou de connexion ; en anglais, edge ou link."],
+    ["exemple", "inscrire --> payer : une fois le client inscrit, on encaisse."],
+    ["caractéristiques observables", "Sur le dessin, quatre flèches qui descendent, sans branche."],
+    ["fonction", "Indiquer le sous-processus suivant."],
+    ["composition", "Deux tirets pour le trait, un chevron pour la pointe : -->."],
+    ["distinction", "La flèche relie des sous-processus entiers : elle part quand le premier est fini."],
+    ["relation de dépendance", "Il part de la boîte écrite à sa gauche et mène à celle écrite à sa droite."],
+    ["contexte d'utilisation", "Une vue d'ensemble reste simple : les branches et les boucles se cachent à l'intérieur des sous-processus."],
+    ["règles", "Elle s'écrit entre deux nœuds, séparée d'eux par des espaces."]
+  ],
+  np: [
+    ["genre prochain et différence spécifique", "Un identifiant de sous-processus : le nom d'une boîte qui renvoie à un processus détaillé ailleurs, ici inscrire, payer ou livrer."],
+    ["synonymie", "On parle aussi d'id du nœud ; en anglais, node id."],
+    ["exemple", "inscrire, payer et livrer désignent les trois sous-processus de la vente."],
+    ["propriétés essentielles", "Il s'écrit sans espace ni accent."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul le libellé apparaît dans la boîte."],
+    ["rôle", "Il porte un sous-processus : une étape qui, à elle seule, cache tout un diagramme."],
+    ["distinction", "Une étape simple se fait d'un geste ; un sous-processus regroupe plusieurs étapes, décrites à part."],
+    ["relation de dépendance", "Chacun apparaît deux fois : à sa création, puis au départ de sa flèche."],
+    ["contexte d'utilisation", "Des verbes comme noms, comme pour une étape : inscrire, payer, livrer."],
+    ["règles", "Il s'écrit sans espace et ne doit pas être un mot réservé comme end en minuscules."]
+  ],
+  os: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le double crochet ouvrant, qui commence le libellé et fait de la boîte un sous-processus."],
+    ["antonymie", "Son contraire est ]], le double crochet fermant : ensemble, ils encadrent le nom du sous-processus."],
+    ["énumération", "D'autres signes ouvrants donnent d'autres formes : [ rectangle, ( coins arrondis, { losange, [( cylindre."],
+    ["exemple", "Il apparaît trois fois : inscrire[[, payer[[ et livrer[[."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, la boîte prend un double trait sur ses côtés."],
+    ["fonction", "Choisir la forme de sous-processus et ouvrir le libellé, en deux signes collés."],
+    ["distinction", "À ne pas confondre avec [ : un seul crochet donne une étape simple, deux crochets une étape détaillée ailleurs."],
+    ["appartenance à une catégorie", "Cette forme reprend le symbole du processus prédéfini des organigrammes (norme ISO 5807) : une étape décrite dans un autre diagramme."],
+    ["relation de dépendance", "Il s'écrit collé à l'identifiant, sans espace : inscrire[[ ; les deux crochets aussi doivent se toucher."],
+    ["règles", "Il doit être refermé par ]] : deux crochets ouvrants, deux crochets fermants."]
+  ],
+  plib: [
+    ["genre prochain et différence spécifique", "Le libellé d'un sous-processus : le texte d'une boîte à double trait, ici Inscrire le client, Encaisser le paiement ou Livrer la commande."],
+    ["synonymie", "On parle aussi de texte ou d'étiquette du nœud ; en anglais, label."],
+    ["exemple", "Inscrire le client : derrière ce nom, tout un processus d'inscription."],
+    ["propriétés essentielles", "Il commence par un verbe, comme une étape : Inscrire, Encaisser, Livrer."],
+    ["caractéristiques observables", "Il s'affiche au centre de la boîte, entre les doubles traits."],
+    ["fonction", "Dire au lecteur, en mots de tous les jours, ce que représente la boîte."],
+    ["distinction", "Le libellé nomme le sous-processus sans le détailler : le détail est dans un autre diagramme."],
+    ["relation fonctionnelle", "Mis bout à bout, les sous-processus donnent la vue d'ensemble du système."],
+    ["contexte d'utilisation", "On découpe un grand système en sous-processus pour que chaque diagramme reste lisible."],
+    ["règles", "Des parenthèses dans le texte demanderaient des guillemets : payer[[\"Encaisser (carte)\"]]."]
+  ],
+  cs: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le double crochet fermant, qui termine le libellé et complète la boîte de sous-processus."],
+    ["antonymie", "Son contraire est [[, le double crochet ouvrant, auquel il répond."],
+    ["exemple", "Il apparaît trois fois : client]], paiement]] et commande]]."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté droit, à double trait."],
+    ["fonction", "Fermer le libellé et confirmer la forme : la boîte de sous-processus est complète."],
+    ["distinction", "Il doit répondre au signe ouvrant : ]] pour [[, ] pour [."],
+    ["relation de dépendance", "Il se colle au dernier mot du libellé, sans espace."],
+    ["relation causale", "Avec un seul crochet fermant, la forme n'est pas refermée, et Mermaid signale une erreur."],
+    ["processus", "Quand Mermaid le rencontre, la boîte de sous-processus est complète ; il passe à la suite."],
+    ["règles", "Un lien peut partir de ce nœud sur la même ligne, après une espace."]
+  ]
+};
+const code = document.getElementById("code"), hb = document.getElementById("hb"), pb = document.getElementById("pb"), cur = document.getElementById("cur");
+const sel = {};          // définition choisie pour chaque terme (par place dans le code) : on la retrouve en revenant dessus
+let hov = null;          // terme survolé à la souris
+let foc = null;          // terme atteint au clavier
+let pin = null;          // terme dont la bulle est épinglée
+let how = "";            // comment elle l'a été : "cursor", "term" (clavier) ou "touch"
+let mx = 0, my = 0;      // position du curseur
+let acc = 0, last = 0;   // molette
+let ptr = "mouse";       // dernier type de pointeur
+
+// Le code, terme par terme
+let count = 0;
+TOK.forEach(([ind, toks]) => {
+  const ln = document.createElement("div");
+  ln.className = "ln" + (ind ? " i" + ind : "");
+  let grp = null;  // les termes collés sans espace restent ensemble : la ligne ne se coupe qu'aux espaces
+  toks.forEach(([id, c, k, after]) => {
+    if (!grp) { grp = document.createElement("span"); grp.className = "grp"; ln.appendChild(grp); }
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "t " + k; b.textContent = c; b.dataset.id = id; b.dataset.i = String(count++);
+    b.setAttribute("aria-label", c + " : dix définitions");
+    b.setAttribute("aria-pressed", "false");
+    grp.appendChild(b);
+    if (after) { const s = document.createElement("span"); s.className = "sp"; s.textContent = after; ln.appendChild(s); grp = null; }
+  });
+  code.appendChild(ln);
+});
+
+function fill(el, b) {
+  const id = b.dataset.id, n = DEF[id].length, i = sel[b.dataset.i] || 0, d = DEF[id][i];
+  el.querySelector(".ty").textContent = "par " + d[0];
+  el.querySelector(".pos").textContent = (i + 1) + " / " + n;
+  el.querySelector(".tx").textContent = d[1];
+}
+const vw = () => document.documentElement.clientWidth, vh = () => window.innerHeight;
+// En bas à droite de la pointe du curseur, sans sortir de l'écran
+function atCursor(el, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let l = mx + 14, t = my + 18;
+  if (l + w > vw() - 8) l = Math.max(8, vw() - 8 - w);
+  if (t + h > vh() - 8) t = Math.max(8, my - h - 10);
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+// Sous le terme (au-dessus s'il n'y a pas la place), sans sortir de l'écran
+function under(el, b, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  const l = Math.max(12, Math.min(r.left, vw() - 12 - w));
+  let t = r.bottom + 8;
+  if (t + h > vh() - 12 && r.top - h - 8 >= 12) t = r.top - h - 8;
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+function lit(b) { b.classList.toggle("on", b === hov || b === pin || b === foc); }
+
+// Survol à la souris
+function enter(b) {
+  hov = b; b.classList.add("hov"); lit(b);
+  cur.classList.add("show"); moveCur();
+  if (b === pin) { hb.classList.remove("show"); atCursor(pb, true); }
+  else { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+}
+function leave() {
+  if (!hov) return;
+  const b = hov; hov = null; b.classList.remove("hov"); lit(b);
+  cur.classList.remove("show"); hb.classList.remove("show");
+  if (foc) showFoc(foc);
+}
+function moveCur() { cur.style.transform = "translate(" + (mx - 3) + "px," + (my - 2) + "px)"; }
+
+// Clavier : la bulle s'ouvre sous le terme atteint
+function showFoc(b) {
+  if (b === pin) { hb.classList.remove("show"); return; }
+  fill(hb, b); hb.classList.add("show"); under(hb, b, false);
+}
+
+// Épingler : la bulle reste, jusqu'à un clic dans le vide ou sur un autre terme
+function pinTerm(b, mode) {
+  if (pin && pin !== b) { const old = pin; pin = null; old.setAttribute("aria-pressed", "false"); lit(old); }
+  pin = b; how = mode; b.setAttribute("aria-pressed", "true"); lit(b);
+  fill(pb, b); pb.classList.toggle("touch", mode === "touch"); pb.classList.add("show");
+  if (mode === "cursor") { hb.classList.remove("show"); atCursor(pb, true); }
+  else { if (b === foc || b === hov) hb.classList.remove("show"); under(pb, b, true); }
+}
+function unpin() {
+  if (!pin) return;
+  const b = pin; pin = null; how = ""; b.setAttribute("aria-pressed", "false"); lit(b);
+  pb.classList.remove("show", "touch");
+  if (hov === b) { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+  else if (foc === b) showFoc(b);
+}
+
+// Définition suivante (dir = 1) ou précédente (dir = -1) : 1 → 10, puis retour à 1
+function step(b, dir) {
+  const id = b.dataset.id, n = DEF[id].length, k = b.dataset.i;
+  sel[k] = ((sel[k] || 0) + dir + n) % n;
+  if (b === pin) { fill(pb, b); if (how === "cursor") { if (b === hov) atCursor(pb, true); } else under(pb, b, true); }
+  else if (b === hov) { fill(hb, b); atCursor(hb, false); }
+  else if (b === foc) showFoc(b);
+}
+
+const term = (e) => e.target.closest && e.target.closest(".t");
+document.addEventListener("pointerdown", (e) => { ptr = e.pointerType || "mouse"; }, true);
+code.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b === hov) return;
+  mx = e.clientX; my = e.clientY; leave(); enter(b);
+});
+code.addEventListener("pointerout", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b !== hov || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  leave();
+});
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse") return;
+  mx = e.clientX; my = e.clientY;
+  if (!hov) return;
+  moveCur();
+  if (hov === pin) atCursor(pb, true); else atCursor(hb, false);
+}, { passive: true });
+
+// Molette sur le terme survolé : un cran (ou 40 px de pavé tactile) par définition, avec un court temps mort
+code.addEventListener("wheel", (e) => {
+  const b = term(e); if (!b || b !== hov) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (now - last < 180) { acc = 0; return; }
+  acc += e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  if (Math.abs(acc) < 40) return;
+  const dir = acc > 0 ? 1 : -1; acc = 0; last = now;
+  step(b, dir);
+}, { passive: false });
+
+// Clic, toucher, Entrée
+code.addEventListener("click", (e) => {
+  const b = term(e); if (!b) return;
+  e.stopPropagation();
+  if (e.detail === 0) { pinTerm(b, "term"); return; }
+  if (ptr !== "mouse") { if (b === pin) step(b, 1); else pinTerm(b, "touch"); return; }
+  pinTerm(b, "cursor");
+});
+document.addEventListener("click", (e) => {
+  if (!pin || term(e)) return;
+  if (how === "touch" && pb.contains(e.target)) return;
+  unpin();
+});
+
+// Téléphone : ‹ › et glisser sur la bulle épinglée
+pb.addEventListener("click", (e) => {
+  const nv = e.target.closest(".nv"); if (!nv || !pin) return;
+  e.stopPropagation(); step(pin, +nv.dataset.d);
+});
+let sx = null, sy = 0;
+pb.addEventListener("pointerdown", (e) => { if (how === "touch" && !e.target.closest(".nv")) { sx = e.clientX; sy = e.clientY; } });
+pb.addEventListener("pointerup", (e) => {
+  if (sx === null || !pin) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(pin, dx < 0 ? 1 : -1);
+});
+pb.addEventListener("pointercancel", () => { sx = null; });
+
+// Clavier
+code.addEventListener("focusin", (e) => {
+  const b = term(e); if (!b || !b.matches(":focus-visible")) return;
+  foc = b; lit(b); if (b !== hov) showFoc(b);
+});
+code.addEventListener("focusout", (e) => {
+  const b = term(e); if (!b || b !== foc) return;
+  foc = null; lit(b); if (!hov) hb.classList.remove("show");
+});
+code.addEventListener("keydown", (e) => {
+  const b = term(e); if (!b) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); step(b, e.key === "ArrowDown" ? 1 : -1); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") unpin(); });
+
+// Si l'écran change de taille, la bulle épinglée sous son terme le suit
+addEventListener("resize", () => { if (pin && how !== "cursor") under(pb, pin, true); if (foc && !hov) showFoc(foc); });
+}
+</script>
+</body>
+</html>
