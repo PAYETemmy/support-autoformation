@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>48. Représentation d'une structure conditionnelle complexe · Niveau 1, Structure fondamentale · Formation flowchart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE precise and minimal: the code speaks, the definitions come on demand
+   IDEA lesson 1.48 of a progressive flowchart course: the representation of a complex conditional structure, age{Majeur ?} -->|Oui| permis{Permis ?} -->|Oui| conduire, age & permis -->|Non| bus, with the shared No arrow and both conditions as distinct terms since an AND needs every Yes and one No is enough to fail; each elementary term carries 10 definitions, browsed in place
+   PICTURE a bare code block (no file tab, no line numbers, no visible title) on OLED black; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
+   COLOUR OLED black ground (#000); code colours from the Hello World palette (diagram type #ffd84a, keywords #7aa2ff, identifiers #8fd3ff, texts in brackets or bars #9ee493, directions #ffb86b, arrows #e6e6ea); cursor and bubble violet #6b52f0 with white text; a hovered or pinned term sits on a faint white highlight
+   TYPE JetBrains Mono for the code, Inter for the bubble
+   LAYOUT the code block centred in the page, lines keep their left alignment and only break at spaces (a node and its label stay together) and two indent levels (4ch and 8ch, 2ch and 4ch on phone); on computer the bubble hangs off the cursor's tip, bottom right; on phone it opens under the tapped term (above it if there is no room), always inside the screen
+   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 10, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
+   PHONE tap a term = its bubble, pinned under it; tap the same term again, swipe the bubble sideways or use ‹ › = next / previous; tap elsewhere = close */
+:root{color-scheme:dark;--bg:#000;--ink:#ececef;--vi:#6b52f0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow-x:clip}
+::-webkit-scrollbar{width:12px;height:12px;background:#000}
+::-webkit-scrollbar-thumb{background:#44474f;border:3px solid #000;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48px) clamp(12px,4vw,48px)}
+.code{font:400 clamp(15px,1.8vw,19px)/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea}
+.ln{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px;min-height:2.2em;padding:4px 0}
+.ln.i1{padding-left:4ch}
+.ln.i2{padding-left:8ch}
+.sp{white-space:pre}
+.grp{display:inline-flex;white-space:nowrap}
+.t{all:unset;white-space:pre;border-radius:3px;padding:0 1px;cursor:default;-webkit-tap-highlight-color:transparent}
+.t:focus-visible{outline:2px solid #a99bff;outline-offset:2px}
+.t.on{background:rgba(255,255,255,.14)}
+.t.hov{cursor:none}
+.pp{color:#ff7a90}.kw{color:#7aa2ff}.st{color:#9ee493}.nu{color:#ffb86b}.op{color:#e6e6ea}.pu{color:#b9bcc7}.fn{color:#ffd84a}.ns{color:#8fd3ff}
+/* La bulle : une pastille violette, comme l'étiquette d'un curseur partagé */
+.bub{position:fixed;left:0;top:0;z-index:20;display:none;flex-direction:column;gap:3px;width:max-content;max-width:min(320px,calc(100vw - 24px));box-sizing:border-box;padding:8px 13px 9px;background:var(--vi);color:#fff;border-radius:14px;font:500 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}
+.bub.show{display:flex}
+#pb{position:absolute}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11.5px;font-weight:400}
+.ty{font-style:italic;opacity:.88}
+.nav{display:flex;align-items:center;gap:6px;flex:none}
+.pos{opacity:.88;font-variant-numeric:tabular-nums}
+.nv{display:none}
+/* Téléphone : la bulle épinglée se touche (‹ ›, glisser) */
+.bub.touch{pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bub.touch .nv{display:inline-flex;align-items:center;justify-content:center;position:relative;width:30px;height:26px;margin:-4px 0;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;font:500 17px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bub.touch .nv::before{content:"";position:absolute;inset:-9px -7px}
+.bub.touch .nv:focus-visible{outline:2px solid #fff;outline-offset:1px}
+/* Le curseur violet qui remplace celui du système sur un terme */
+#cur{position:fixed;left:0;top:0;z-index:21;width:22px;height:22px;display:none;pointer-events:none;overflow:visible}
+#cur.show{display:block}
+@media(max-width:600px){.ln.i1{padding-left:2ch}.ln.i2{padding-left:4ch}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="sr">Formation flowchart, niveau 1, leçon 48 : représentation d'une structure conditionnelle complexe</h1>
+<div class="code" id="code" aria-label="Représentation d'une structure conditionnelle complexe : chaque terme a dix définitions"></div>
+</main>
+<div class="bub" id="hb" role="tooltip"><span class="bh"><span class="ty"></span><span class="nav"><span class="pos"></span></span></span><span class="tx"></span></div>
+<div class="bub" id="pb" role="status" aria-live="polite"><span class="bh"><span class="ty"></span><span class="nav"><button class="nv" type="button" data-d="-1" aria-label="Définition précédente">‹</button><span class="pos"></span><button class="nv" type="button" data-d="1" aria-label="Définition suivante">›</button></span></span><span class="tx"></span></div>
+<svg id="cur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L18.5 9.2 L11.2 11.2 L8.4 18.6 Z" fill="#6b52f0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+<script>
+{
+// Le cas : la structure conditionnelle complexe ; une condition composée (ET) en deux losanges, dont les branches Non convergent vers la même issue.
+// [classe de définitions, code, couleur, espace après]
+const TOK = [
+  [0, [["fc", "flowchart", "fn", " "], ["td", "TD", "nu", ""]]],
+  [1, [["n1", "age", "ns", ""], ["ol", "{", "pu", ""], ["q1", "Majeur ?", "st", ""], ["cl", "}", "pu", " "], ["lk", "-->", "op", ""], ["po", "|", "pu", ""], ["rep", "Oui", "st", ""], ["pf", "|", "pu", " "], ["n2", "permis", "ns", ""], ["ol", "{", "pu", ""], ["q2", "Permis ?", "st", ""], ["cl", "}", "pu", ""]]],
+  [1, [["n2", "permis", "ns", " "], ["lk", "-->", "op", ""], ["po", "|", "pu", ""], ["rep", "Oui", "st", ""], ["pf", "|", "pu", " "], ["nd", "conduire", "ns", ""], ["o", "[", "pu", ""], ["lib", "Conduire", "st", ""], ["c", "]", "pu", ""]]],
+  [1, [["n1", "age", "ns", " "], ["et", "&", "op", " "], ["n2", "permis", "ns", " "], ["lkn", "-->", "op", ""], ["po", "|", "pu", ""], ["rep", "Non", "st", ""], ["pf", "|", "pu", " "], ["nr", "bus", "ns", ""], ["o", "[", "pu", ""], ["lib", "Prendre le bus", "st", ""], ["c", "]", "pu", ""]]]
+];
+// Pour chaque terme, les 10 manières de le définir les plus pertinentes (TYPES-DE-DEFINITIONS.md),
+// rangées de la plus simple à la plus abstraite : [type, texte]
+const DEF = {
+  fc: [
+    ["genre prochain et différence spécifique", "La déclaration du type de diagramme : le premier mot du code, celui qui annonce un organigramme."],
+    ["synonymie", "graph TD fait la même déclaration ; graph est l'ancien nom de flowchart."],
+    ["exemple", "flowchart TD, puis une condition composée : pour conduire, il faut être majeur ET avoir le permis ; sinon, prendre le bus."],
+    ["caractéristiques observables", "Il ne se dessine pas : on ne voit que son effet, deux losanges, deux issues, et deux flèches Non qui se rejoignent."],
+    ["composition", "La ligne de déclaration se compose de deux mots : flowchart, le type, puis TD, la direction."],
+    ["structure", "Elle occupe la première ligne ; viennent ensuite le premier test, le second avec son Oui, puis la ligne qui réunit les deux Non."],
+    ["distinction", "La déclaration choisit le type de diagramme ; la condition composée, elle, se construit avec plusieurs losanges et une convergence."],
+    ["appartenance à une catégorie", "Elle fait partie des déclarations de type de Mermaid, comme sequenceDiagram ou gantt : chaque diagramme commence par l'une d'elles."],
+    ["relation causale", "Sans déclaration, Mermaid ne sait pas quel diagramme lire et affiche une erreur au lieu du dessin."],
+    ["règles", "Elle vient en premier ; seuls des commentaires (%%) ou un en-tête de configuration peuvent la précéder."]
+  ],
+  td: [
+    ["genre prochain et différence spécifique", "Une valeur de direction verticale : celle qui fait descendre le diagramme, du haut vers le bas."],
+    ["synonymie", "TB veut dire exactement la même chose : top to bottom, de haut en bas."],
+    ["antonymie", "Son contraire est BT : les issues passeraient en haut, la première question en bas."],
+    ["énumération", "Les autres valeurs possibles sont TB, BT, LR et RL."],
+    ["caractéristiques observables", "Majeur ? en haut, Permis ? en dessous ; Conduire et Prendre le bus en bas, Prendre le bus atteint par deux flèches."],
+    ["composition", "Deux lettres : T pour Top, D pour Down, « du haut vers le bas »."],
+    ["distinction", "La direction place les étages : chaque condition ajoute un étage, et les issues sont tout en bas."],
+    ["relation de dépendance", "Elle suit les flèches : premier test, second test, puis les issues."],
+    ["contexte d'utilisation", "Avec TD, on suit le chemin des Oui en descendant ; les Non partent sur le côté, vers la même issue."],
+    ["résultat attendu", "Deux losanges l'un sous l'autre, Conduire sous le second, Prendre le bus atteint depuis les deux."]
+  ],
+  n1: [
+    ["genre prochain et différence spécifique", "Un identifiant de première condition : le nom du losange qui teste la première partie de la condition composée, ici age."],
+    ["synonymie", "On parle aussi de premier test ; en anglais, first condition."],
+    ["exemple", "age désigne le losange Majeur ? ; il apparaît deux fois : à sa création, puis dans la convergence des Non."],
+    ["propriétés essentielles", "Sa réponse Non suffit à conclure : sans être majeur, inutile de demander le permis."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul Majeur ? apparaît, en haut du dessin."],
+    ["rôle", "Il est le premier filtre : son Oui mène à la seconde condition, son Non directement au bus."],
+    ["opposition", "Il s'oppose à permis par sa place : on le teste toujours, permis seulement après un Oui."],
+    ["relation hiérarchique", "Il est au sommet : la seconde condition dépend de lui."],
+    ["relation de dépendance", "La seconde fois, il s'écrit seul, à gauche de & : age & permis -->|Non| bus."],
+    ["règles", "Il s'écrit sans espace et ne doit pas être un mot réservé comme end en minuscules."]
+  ],
+  ol: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : l'accolade ouvrante, qui commence la question et fait de la boîte un losange de décision."],
+    ["antonymie", "Son contraire est }, l'accolade fermante : ensemble, elles encadrent la question au centre du losange."],
+    ["énumération", "D'autres signes ouvrants donnent d'autres formes : [ rectangle, ( coins arrondis, (( cercle, {{ hexagone."],
+    ["exemple", "Elle apparaît deux fois, une par condition : age{ et permis{."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, elle devient la pointe gauche du losange."],
+    ["fonction", "Choisir la forme en losange et ouvrir la question, en un seul signe."],
+    ["distinction", "À ne pas confondre avec {{ : une accolade donne un losange, deux donnent un hexagone."],
+    ["appartenance à une catégorie", "Le losange fait partie des symboles normalisés des organigrammes (norme ISO 5807) : il y signifie décision."],
+    ["relation de dépendance", "Elle s'écrit collée à l'identifiant, sans espace : age{ ; permis{."],
+    ["règles", "Elle doit être refermée par } ; ouvrir avec { et fermer avec ] casse le diagramme."]
+  ],
+  q1: [
+    ["genre prochain et différence spécifique", "Le libellé de la première condition : la question qui forme la première moitié du ET, ici Majeur ?"],
+    ["synonymie", "On parle aussi de première condition ; en anglais, first condition."],
+    ["exemple", "Majeur ? : non, on prend le bus ; oui, on passe à la question du permis."],
+    ["propriétés essentielles", "Elle doit être vraie, mais ne suffit pas : il faut aussi que la seconde le soit."],
+    ["caractéristiques observables", "Elle s'affiche dans le losange du haut ; Oui et Non, eux, s'affichent sur les flèches."],
+    ["fonction", "Écarter d'abord ceux qui ne pourront de toute façon pas conduire."],
+    ["distinction", "Seule, elle ne décide que du refus ; pour accepter, il faut les deux Oui."],
+    ["relation fonctionnelle", "Avec la seconde, elle forme une condition composée : majeur ET permis."],
+    ["contexte d'utilisation", "On met en premier la condition la plus simple à vérifier : l'âge se lit sur une pièce d'identité."],
+    ["règles", "Des accolades ou des parenthèses dans le texte obligent à l'entourer de guillemets : {\"Majeur (18 ans) ?\"}."]
+  ],
+  cl: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : l'accolade fermante, qui termine la question et complète le losange."],
+    ["antonymie", "Son contraire est {, l'accolade ouvrante, à laquelle elle répond."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, elle devient la pointe droite du losange."],
+    ["fonction", "Fermer la question et confirmer la forme : les branches peuvent partir."],
+    ["comparaison", "Elle a l'allure de l'accolade qui ferme un bloc de code, mais pas le même rôle : ici, elle ferme une forme."],
+    ["distinction", "Elle doit répondre au signe ouvrant : } pour {, }} pour {{, ] pour [."],
+    ["relation de dépendance", "La première est suivie de la branche Oui ; la seconde termine la ligne : la seconde condition naît au bout de la flèche."],
+    ["relation causale", "Si elle manque, Mermaid lit la suite comme faisant partie de la question et finit par signaler une erreur."],
+    ["processus", "Quand Mermaid la rencontre, la question est complète ; il lit la suite de la ligne, ou passe à la suivante."],
+    ["règles", "Chaque losange n'est fermé qu'une fois : ensuite, son identifiant seul suffit."]
+  ],
+  lk: [
+    ["genre prochain et différence spécifique", "Un lien fléché de branche Oui : il mène d'une condition remplie à la suite, ici vers la seconde condition, puis vers Conduire."],
+    ["synonymie", "On parle aussi de branche vraie ; en anglais, true branch."],
+    ["équivalence", "age -- Oui --> permis fait la même chose : la réponse se glisse au milieu de la flèche."],
+    ["exemple", "age -->|Oui| permis : majeur, on vérifie le permis."],
+    ["caractéristiques observables", "Écrite deux fois ; sur le dessin, les flèches Oui descendent d'un losange à l'autre, puis vers Conduire."],
+    ["fonction", "Avancer vers l'issue favorable, condition après condition."],
+    ["structure", "Une branche s'écrit : condition, flèche, réponse entre barres, suite."],
+    ["distinction", "Il faut suivre deux flèches Oui pour arriver à Conduire ; une seule flèche Non suffit pour arriver au bus."],
+    ["relation de dépendance", "La seconde flèche Oui ne peut être suivie qu'après la première : les conditions s'enchaînent."],
+    ["règles", "Une ligne par branche Oui : chacune part de sa propre condition."]
+  ],
+  po: [
+    ["genre prochain et différence spécifique", "Un délimiteur de libellé de lien : la barre verticale ouvrante, qui commence la réponse portée par la branche."],
+    ["synonymie", "On l'appelle aussi pipe ; au clavier, AltGr + 6 sur un PC en AZERTY, Alt + Maj + L sur Mac."],
+    ["antonymie", "Son contraire est la barre fermante : le même signe, placé après la réponse."],
+    ["exemple", "-->| ouvre chaque réponse : Oui, Oui, puis Non."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, on ne voit que la réponse, posée sur la flèche."],
+    ["fonction", "Annoncer que ce qui suit est la réponse, et pas une nouvelle boîte."],
+    ["distinction", "Le crochet ouvre le texte d'une boîte, l'accolade celui d'une décision, la barre celui d'une flèche."],
+    ["relation de dépendance", "Elle s'écrit juste après la flèche : -->|."],
+    ["relation causale", "Sans elle, Mermaid prendrait la réponse pour le nœud d'arrivée et signalerait une erreur."],
+    ["règles", "Elle va toujours par deux : une barre ouvre, une barre ferme."]
+  ],
+  rep: [
+    ["genre prochain et différence spécifique", "Le libellé d'une branche : la réponse, Oui ou Non, écrite sur la flèche qui en part."],
+    ["synonymie", "On parle aussi de branche vraie et de branche fausse ; en anglais, Yes et No."],
+    ["antonymie", "Oui et Non sont contraires : chaque losange a une flèche de chaque."],
+    ["exemple", "Les deux Oui mènent à Conduire ; le Non, écrit une fois, vaut pour les deux losanges."],
+    ["propriétés essentielles", "Dans un ET, les réponses ne pèsent pas pareil : il faut tous les Oui pour réussir, un seul Non pour échouer."],
+    ["caractéristiques observables", "Elle s'affiche au milieu de la flèche, sur un petit fond qui masque le trait derrière elle."],
+    ["fonction", "Dire quelle branche suivre, à chaque losange."],
+    ["distinction", "Une réponse se lit avec sa question : le Non de la dernière ligne vaut pour age comme pour permis."],
+    ["contexte d'utilisation", "On garde Oui et Non pour toutes les questions : le lecteur n'a qu'un code à retenir."],
+    ["règles", "Elle se place entre deux barres, juste après la flèche : -->|Oui|, -->|Non|."]
+  ],
+  pf: [
+    ["genre prochain et différence spécifique", "Un délimiteur de libellé de lien : la barre verticale fermante, qui termine la réponse portée par la branche."],
+    ["antonymie", "Son contraire est la barre ouvrante, juste après la flèche : le même signe, à l'autre bout de la réponse."],
+    ["exemple", "Oui| et Non| : chaque réponse est refermée avant sa suite."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, la réponse s'arrête là."],
+    ["fonction", "Fermer la réponse : ce qui suit est de nouveau du code, la suite de la branche."],
+    ["distinction", "Ouvrante et fermante sont le même signe : c'est leur ordre qui les distingue."],
+    ["relation de dépendance", "Elle est suivie d'un espace, puis de la suite : |Oui| permis ; |Non| bus."],
+    ["relation causale", "Sans elle, la réponse resterait ouverte jusqu'au bout de la ligne : plus de suite, et Mermaid signalerait une erreur."],
+    ["processus", "Quand Mermaid la rencontre, la branche a sa réponse ; il lit ensuite la boîte où elle mène."],
+    ["règles", "Il en faut exactement deux autour de chaque réponse."]
+  ],
+  n2: [
+    ["genre prochain et différence spécifique", "Un identifiant de seconde condition : le nom du losange qui teste la seconde partie de la condition composée, ici permis."],
+    ["synonymie", "On parle aussi de second test ; en anglais, second condition."],
+    ["exemple", "permis désigne le losange Permis ? ; il apparaît trois fois dans le code."],
+    ["propriétés essentielles", "Il n'est atteint que par le Oui de age : on ne le teste que si la première condition est remplie."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul Permis ? apparaît, sous Majeur ?"],
+    ["rôle", "Il est le dernier filtre : son Oui mène à Conduire."],
+    ["comparaison", "Comme un ET logique : majeur ET permis, les deux doivent être vrais."],
+    ["relation hiérarchique", "Il dépend de age : il vient après lui, au bout de sa flèche Oui."],
+    ["relation de dépendance", "Il apparaît aussi à droite de & : son Non rejoint celui de age."],
+    ["règles", "Il s'écrit sans espace ; chaque losange a son identifiant : age et permis ne doivent pas porter le même nom."]
+  ],
+  q2: [
+    ["genre prochain et différence spécifique", "Le libellé de la seconde condition : la question qui forme la seconde moitié du ET, ici Permis ?"],
+    ["synonymie", "On parle aussi de seconde condition ; en anglais, second condition."],
+    ["exemple", "Permis ? : oui, on conduit ; non, on prend le bus."],
+    ["propriétés essentielles", "Elle n'est posée qu'aux majeurs : pour les autres, la réponse ne changerait rien."],
+    ["caractéristiques observables", "Elle s'affiche dans le second losange, sous Majeur ?"],
+    ["fonction", "Vérifier la dernière condition avant d'accepter."],
+    ["distinction", "Un seul losange, Majeur et permis ?, dirait la même chose ; deux losanges montrent laquelle échoue."],
+    ["relation fonctionnelle", "Avec la première, elle forme une condition composée : si majeur et permis, conduire ; sinon, bus."],
+    ["contexte d'utilisation", "Pour un OU, on ferait l'inverse : ce sont les branches Oui qui se rejoindraient."],
+    ["règles", "Des accolades ou des parenthèses dans le texte obligent à l'entourer de guillemets : {\"Permis (B) ?\"}."]
+  ],
+  nd: [
+    ["genre prochain et différence spécifique", "Un identifiant de nœud d'issue favorable : le nom de l'étape atteinte quand toutes les conditions sont remplies, ici conduire."],
+    ["synonymie", "On parle aussi d'issue positive ; en anglais, success."],
+    ["exemple", "conduire désigne Conduire."],
+    ["propriétés essentielles", "On n'y arrive que par un seul chemin : Oui, puis Oui."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul Conduire apparaît, sous le second losange."],
+    ["rôle", "Il est l'issue du ET : les deux conditions sont vraies."],
+    ["opposition", "Il s'oppose à bus : conduire demande les deux Oui, bus un seul Non."],
+    ["relation hiérarchique", "Avec TD, il est tout en bas du chemin des Oui."],
+    ["conditions d'application", "La boîte est créée au bout de la seconde flèche Oui : -->|Oui| conduire[Conduire] la crée et la relie d'un coup."],
+    ["règles", "Collé à un lien, un identifiant qui commence par o ou x peut être lu comme une extrémité de lien (dev---ops) : l'espace après la flèche évite ce piège."]
+  ],
+  o: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le crochet ouvrant, qui commence le libellé et donne à la boîte la forme d'un rectangle."],
+    ["antonymie", "Son contraire est ], le crochet fermant : ensemble, ils encadrent le texte."],
+    ["énumération", "D'autres signes ouvrants donnent d'autres formes : ( coins arrondis, (( cercle, { losange, {{ hexagone, [( cylindre."],
+    ["exemple", "Il apparaît deux fois : conduire[ et bus[."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté gauche du rectangle."],
+    ["fonction", "Choisir la forme rectangulaire et ouvrir le libellé, en un seul signe."],
+    ["distinction", "Le crochet fait une issue, l'accolade une condition : bus[ donne un rectangle, age{ un losange."],
+    ["relation de dépendance", "Il s'écrit collé à l'identifiant, sans espace : conduire[ ; bus[."],
+    ["contexte d'utilisation", "Le rectangle est la forme des issues, comme Conduire et Prendre le bus."],
+    ["règles", "Il doit être refermé par ] : la boîte n'est complète qu'avec ses deux crochets."]
+  ],
+  lib: [
+    ["genre prochain et différence spécifique", "Le libellé d'une issue : le texte affiché dans la boîte, ici ce qu'on fait selon le résultat des conditions."],
+    ["synonymie", "On parle aussi de texte ou d'étiquette du nœud ; en anglais, label."],
+    ["exemple", "Conduire si l'on est majeur et titulaire du permis ; Prendre le bus dans tous les autres cas."],
+    ["propriétés essentielles", "Il peut contenir des espaces et des accents : c'est du texte libre."],
+    ["caractéristiques observables", "Chaque boîte s'ajuste à son texte : Prendre le bus donne un rectangle plus large que Conduire."],
+    ["fonction", "Dire au lecteur, en mots de tous les jours, ce que représente chaque boîte."],
+    ["distinction", "Une issue s'écrit à l'infinitif, une condition en question : Conduire, mais Permis ?"],
+    ["relation fonctionnelle", "Les libellés forment une phrase : si majeur et permis, conduire ; sinon, prendre le bus."],
+    ["contexte d'utilisation", "Les deux issues s'écrivent de la même façon, pour qu'on les compare d'un coup d'œil : deux actions à l'infinitif."],
+    ["règles", "Des parenthèses dans le texte doivent être protégées par des guillemets : bus[\"Prendre le bus (ligne 2)\"]."]
+  ],
+  c: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le crochet fermant, qui termine le libellé et complète le rectangle."],
+    ["antonymie", "Son contraire est [, le crochet ouvrant, auquel il répond."],
+    ["exemple", "Il apparaît deux fois : Conduire] et Prendre le bus]."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté droit du rectangle."],
+    ["fonction", "Fermer le libellé et confirmer la forme : la boîte est complète."],
+    ["distinction", "Il doit répondre au signe ouvrant : ] pour [, } pour {, ) pour (."],
+    ["relation de dépendance", "Il termine sa ligne : la branche est complète."],
+    ["relation causale", "Sans lui, la boîte resterait ouverte : Mermaid ne saurait pas où finit le texte et signalerait une erreur."],
+    ["processus", "Quand Mermaid le rencontre, la branche est complète ; il passe à la ligne suivante."],
+    ["règles", "Le lien s'écrit avant la boîte d'arrivée, jamais entre les crochets."]
+  ],
+  et: [
+    ["genre prochain et différence spécifique", "Un séparateur de nœuds : l'esperluette, qui fait partir la même flèche Non de deux conditions à la fois."],
+    ["synonymie", "On l'appelle esperluette, ou « et commercial » ; en anglais, ampersand."],
+    ["équivalence", "age & permis -->|Non| bus vaut deux lignes : age -->|Non| bus, puis permis -->|Non| bus."],
+    ["description", "Au clavier, c'est la touche 1 sans majuscule, sur un AZERTY ; dans le code, on l'entoure d'espaces."],
+    ["exemple", "age & permis : les deux losanges, réunis avant la flèche Non."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, on voit deux flèches Non qui arrivent sur Prendre le bus."],
+    ["fonction", "Regrouper les sorties qui mènent au même endroit, avec la même réponse."],
+    ["distinction", "Ici, la même réponse sur les deux flèches est voulue : les deux Non mènent au bus."],
+    ["contexte d'utilisation", "On l'emploie quand plusieurs conditions ont la même issue en cas d'échec."],
+    ["règles", "Elle se place entre deux nœuds, jamais en début de ligne."]
+  ],
+  lkn: [
+    ["genre prochain et différence spécifique", "Un lien fléché de convergence des échecs : il mène les branches Non des deux conditions vers la même issue, ici le bus."],
+    ["synonymie", "On parle aussi de sortie commune ; en anglais, merge."],
+    ["équivalence", "Écrite une fois, elle vaut deux flèches Non : age -->|Non| bus et permis -->|Non| bus."],
+    ["exemple", "age & permis -->|Non| bus : pas majeur, ou pas de permis, on prend le bus."],
+    ["caractéristiques observables", "Écrite une seule fois ; sur le dessin, deux flèches marquées Non qui se rejoignent sur Prendre le bus."],
+    ["fonction", "Envoyer tous les échecs au même endroit, quelle que soit la condition qui a échoué."],
+    ["structure", "Elle s'écrit : les conditions séparées par &, la flèche, la réponse entre barres, puis l'issue."],
+    ["distinction", "Elle porte une réponse, à la différence de la convergence vers une étape commune : ici, ce sont des sorties de losanges."],
+    ["relation causale", "Sans elle, il faudrait deux lignes au lieu d'une, ou deux boîtes Prendre le bus."],
+    ["règles", "La réponse entre barres s'applique à toutes les flèches créées : avec &, Non est écrit sur chacune."]
+  ],
+  nr: [
+    ["genre prochain et différence spécifique", "Un identifiant de nœud d'issue commune : le nom de l'étape atteinte dès qu'une condition échoue, ici bus."],
+    ["synonymie", "On parle aussi d'issue par défaut ; en anglais, fallback."],
+    ["exemple", "bus désigne Prendre le bus."],
+    ["propriétés essentielles", "Il reçoit plusieurs flèches Non : une par condition qui peut échouer."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul Prendre le bus apparaît ; deux pointes arrivent sur sa boîte."],
+    ["rôle", "Il est l'issue du « sinon » du ET : il suffit qu'une condition soit fausse."],
+    ["opposition", "Il s'oppose à conduire : un seul chemin mène à conduire, deux mènent à bus."],
+    ["relation hiérarchique", "Avec TD, il est placé en bas, à côté de Conduire."],
+    ["conditions d'application", "La boîte est créée au bout de la flèche commune : -->|Non| bus[Prendre le bus] la crée et la relie aux deux losanges d'un coup."],
+    ["règles", "Collé à un lien, un identifiant qui commence par o ou x peut être lu comme une extrémité de lien (dev---ops) : l'espace après la flèche évite ce piège."]
+  ]
+};
+const code = document.getElementById("code"), hb = document.getElementById("hb"), pb = document.getElementById("pb"), cur = document.getElementById("cur");
+const sel = {};          // définition choisie pour chaque terme (par place dans le code) : on la retrouve en revenant dessus
+let hov = null;          // terme survolé à la souris
+let foc = null;          // terme atteint au clavier
+let pin = null;          // terme dont la bulle est épinglée
+let how = "";            // comment elle l'a été : "cursor", "term" (clavier) ou "touch"
+let mx = 0, my = 0;      // position du curseur
+let acc = 0, last = 0;   // molette
+let ptr = "mouse";       // dernier type de pointeur
+
+// Le code, terme par terme
+let count = 0;
+TOK.forEach(([ind, toks]) => {
+  const ln = document.createElement("div");
+  ln.className = "ln" + (ind ? " i" + ind : "");
+  let grp = null;  // les termes collés sans espace restent ensemble : la ligne ne se coupe qu'aux espaces
+  toks.forEach(([id, c, k, after]) => {
+    if (!grp) { grp = document.createElement("span"); grp.className = "grp"; ln.appendChild(grp); }
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "t " + k; b.textContent = c; b.dataset.id = id; b.dataset.i = String(count++);
+    b.setAttribute("aria-label", c + " : dix définitions");
+    b.setAttribute("aria-pressed", "false");
+    grp.appendChild(b);
+    if (after) { const s = document.createElement("span"); s.className = "sp"; s.textContent = after; ln.appendChild(s); grp = null; }
+  });
+  code.appendChild(ln);
+});
+
+function fill(el, b) {
+  const id = b.dataset.id, n = DEF[id].length, i = sel[b.dataset.i] || 0, d = DEF[id][i];
+  el.querySelector(".ty").textContent = "par " + d[0];
+  el.querySelector(".pos").textContent = (i + 1) + " / " + n;
+  el.querySelector(".tx").textContent = d[1];
+}
+const vw = () => document.documentElement.clientWidth, vh = () => window.innerHeight;
+// En bas à droite de la pointe du curseur, sans sortir de l'écran
+function atCursor(el, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let l = mx + 14, t = my + 18;
+  if (l + w > vw() - 8) l = Math.max(8, vw() - 8 - w);
+  if (t + h > vh() - 8) t = Math.max(8, my - h - 10);
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+// Sous le terme (au-dessus s'il n'y a pas la place), sans sortir de l'écran
+function under(el, b, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  const l = Math.max(12, Math.min(r.left, vw() - 12 - w));
+  let t = r.bottom + 8;
+  if (t + h > vh() - 12 && r.top - h - 8 >= 12) t = r.top - h - 8;
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+function lit(b) { b.classList.toggle("on", b === hov || b === pin || b === foc); }
+
+// Survol à la souris
+function enter(b) {
+  hov = b; b.classList.add("hov"); lit(b);
+  cur.classList.add("show"); moveCur();
+  if (b === pin) { hb.classList.remove("show"); atCursor(pb, true); }
+  else { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+}
+function leave() {
+  if (!hov) return;
+  const b = hov; hov = null; b.classList.remove("hov"); lit(b);
+  cur.classList.remove("show"); hb.classList.remove("show");
+  if (foc) showFoc(foc);
+}
+function moveCur() { cur.style.transform = "translate(" + (mx - 3) + "px," + (my - 2) + "px)"; }
+
+// Clavier : la bulle s'ouvre sous le terme atteint
+function showFoc(b) {
+  if (b === pin) { hb.classList.remove("show"); return; }
+  fill(hb, b); hb.classList.add("show"); under(hb, b, false);
+}
+
+// Épingler : la bulle reste, jusqu'à un clic dans le vide ou sur un autre terme
+function pinTerm(b, mode) {
+  if (pin && pin !== b) { const old = pin; pin = null; old.setAttribute("aria-pressed", "false"); lit(old); }
+  pin = b; how = mode; b.setAttribute("aria-pressed", "true"); lit(b);
+  fill(pb, b); pb.classList.toggle("touch", mode === "touch"); pb.classList.add("show");
+  if (mode === "cursor") { hb.classList.remove("show"); atCursor(pb, true); }
+  else { if (b === foc || b === hov) hb.classList.remove("show"); under(pb, b, true); }
+}
+function unpin() {
+  if (!pin) return;
+  const b = pin; pin = null; how = ""; b.setAttribute("aria-pressed", "false"); lit(b);
+  pb.classList.remove("show", "touch");
+  if (hov === b) { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+  else if (foc === b) showFoc(b);
+}
+
+// Définition suivante (dir = 1) ou précédente (dir = -1) : 1 → 10, puis retour à 1
+function step(b, dir) {
+  const id = b.dataset.id, n = DEF[id].length, k = b.dataset.i;
+  sel[k] = ((sel[k] || 0) + dir + n) % n;
+  if (b === pin) { fill(pb, b); if (how === "cursor") { if (b === hov) atCursor(pb, true); } else under(pb, b, true); }
+  else if (b === hov) { fill(hb, b); atCursor(hb, false); }
+  else if (b === foc) showFoc(b);
+}
+
+const term = (e) => e.target.closest && e.target.closest(".t");
+document.addEventListener("pointerdown", (e) => { ptr = e.pointerType || "mouse"; }, true);
+code.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b === hov) return;
+  mx = e.clientX; my = e.clientY; leave(); enter(b);
+});
+code.addEventListener("pointerout", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b !== hov || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  leave();
+});
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse") return;
+  mx = e.clientX; my = e.clientY;
+  if (!hov) return;
+  moveCur();
+  if (hov === pin) atCursor(pb, true); else atCursor(hb, false);
+}, { passive: true });
+
+// Molette sur le terme survolé : un cran (ou 40 px de pavé tactile) par définition, avec un court temps mort
+code.addEventListener("wheel", (e) => {
+  const b = term(e); if (!b || b !== hov) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (now - last < 180) { acc = 0; return; }
+  acc += e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  if (Math.abs(acc) < 40) return;
+  const dir = acc > 0 ? 1 : -1; acc = 0; last = now;
+  step(b, dir);
+}, { passive: false });
+
+// Clic, toucher, Entrée
+code.addEventListener("click", (e) => {
+  const b = term(e); if (!b) return;
+  e.stopPropagation();
+  if (e.detail === 0) { pinTerm(b, "term"); return; }
+  if (ptr !== "mouse") { if (b === pin) step(b, 1); else pinTerm(b, "touch"); return; }
+  pinTerm(b, "cursor");
+});
+document.addEventListener("click", (e) => {
+  if (!pin || term(e)) return;
+  if (how === "touch" && pb.contains(e.target)) return;
+  unpin();
+});
+
+// Téléphone : ‹ › et glisser sur la bulle épinglée
+pb.addEventListener("click", (e) => {
+  const nv = e.target.closest(".nv"); if (!nv || !pin) return;
+  e.stopPropagation(); step(pin, +nv.dataset.d);
+});
+let sx = null, sy = 0;
+pb.addEventListener("pointerdown", (e) => { if (how === "touch" && !e.target.closest(".nv")) { sx = e.clientX; sy = e.clientY; } });
+pb.addEventListener("pointerup", (e) => {
+  if (sx === null || !pin) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(pin, dx < 0 ? 1 : -1);
+});
+pb.addEventListener("pointercancel", () => { sx = null; });
+
+// Clavier
+code.addEventListener("focusin", (e) => {
+  const b = term(e); if (!b || !b.matches(":focus-visible")) return;
+  foc = b; lit(b); if (b !== hov) showFoc(b);
+});
+code.addEventListener("focusout", (e) => {
+  const b = term(e); if (!b || b !== foc) return;
+  foc = null; lit(b); if (!hov) hb.classList.remove("show");
+});
+code.addEventListener("keydown", (e) => {
+  const b = term(e); if (!b) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); step(b, e.key === "ArrowDown" ? 1 : -1); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") unpin(); });
+
+// Si l'écran change de taille, la bulle épinglée sous son terme le suit
+addEventListener("resize", () => { if (pin && how !== "cursor") under(pb, pin, true); if (foc && !hov) showFoc(foc); });
+}
+</script>
+</body>
+</html>
