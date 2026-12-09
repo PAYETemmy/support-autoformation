@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>46. Représentation d'une boucle avec compteur · Niveau 1, Structure fondamentale · Formation flowchart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE precise and minimal: the code speaks, the definitions come on demand
+   IDEA lesson 1.46 of a progressive flowchart course: the representation of a loop with a counter, init[i = 0] --> test, test -->|Oui| tour --> incr[i = i + 1] --> test, test -->|Non| fin, with the counter steps as distinct terms since the counter is set, tested and increased in separate boxes; each elementary term carries 10 definitions, browsed in place
+   PICTURE a bare code block (no file tab, no line numbers, no visible title) on OLED black; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
+   COLOUR OLED black ground (#000); code colours from the Hello World palette (diagram type #ffd84a, keywords #7aa2ff, identifiers #8fd3ff, texts in brackets or bars #9ee493, directions #ffb86b, arrows #e6e6ea); cursor and bubble violet #6b52f0 with white text; a hovered or pinned term sits on a faint white highlight
+   TYPE JetBrains Mono for the code, Inter for the bubble
+   LAYOUT the code block centred in the page, lines keep their left alignment and only break at spaces (a node and its label stay together) and two indent levels (4ch and 8ch, 2ch and 4ch on phone); on computer the bubble hangs off the cursor's tip, bottom right; on phone it opens under the tapped term (above it if there is no room), always inside the screen
+   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 10, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
+   PHONE tap a term = its bubble, pinned under it; tap the same term again, swipe the bubble sideways or use ‹ › = next / previous; tap elsewhere = close */
+:root{color-scheme:dark;--bg:#000;--ink:#ececef;--vi:#6b52f0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow-x:clip}
+::-webkit-scrollbar{width:12px;height:12px;background:#000}
+::-webkit-scrollbar-thumb{background:#44474f;border:3px solid #000;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48px) clamp(12px,4vw,48px)}
+.code{font:400 clamp(15px,1.8vw,19px)/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea}
+.ln{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px;min-height:2.2em;padding:4px 0}
+.ln.i1{padding-left:4ch}
+.ln.i2{padding-left:8ch}
+.sp{white-space:pre}
+.grp{display:inline-flex;white-space:nowrap}
+.t{all:unset;white-space:pre;border-radius:3px;padding:0 1px;cursor:default;-webkit-tap-highlight-color:transparent}
+.t:focus-visible{outline:2px solid #a99bff;outline-offset:2px}
+.t.on{background:rgba(255,255,255,.14)}
+.t.hov{cursor:none}
+.pp{color:#ff7a90}.kw{color:#7aa2ff}.st{color:#9ee493}.nu{color:#ffb86b}.op{color:#e6e6ea}.pu{color:#b9bcc7}.fn{color:#ffd84a}.ns{color:#8fd3ff}
+/* La bulle : une pastille violette, comme l'étiquette d'un curseur partagé */
+.bub{position:fixed;left:0;top:0;z-index:20;display:none;flex-direction:column;gap:3px;width:max-content;max-width:min(320px,calc(100vw - 24px));box-sizing:border-box;padding:8px 13px 9px;background:var(--vi);color:#fff;border-radius:14px;font:500 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}
+.bub.show{display:flex}
+#pb{position:absolute}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11.5px;font-weight:400}
+.ty{font-style:italic;opacity:.88}
+.nav{display:flex;align-items:center;gap:6px;flex:none}
+.pos{opacity:.88;font-variant-numeric:tabular-nums}
+.nv{display:none}
+/* Téléphone : la bulle épinglée se touche (‹ ›, glisser) */
+.bub.touch{pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bub.touch .nv{display:inline-flex;align-items:center;justify-content:center;position:relative;width:30px;height:26px;margin:-4px 0;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;font:500 17px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bub.touch .nv::before{content:"";position:absolute;inset:-9px -7px}
+.bub.touch .nv:focus-visible{outline:2px solid #fff;outline-offset:1px}
+/* Le curseur violet qui remplace celui du système sur un terme */
+#cur{position:fixed;left:0;top:0;z-index:21;width:22px;height:22px;display:none;pointer-events:none;overflow:visible}
+#cur.show{display:block}
+@media(max-width:600px){.ln.i1{padding-left:2ch}.ln.i2{padding-left:4ch}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="sr">Formation flowchart, niveau 1, leçon 46 : représentation d'une boucle avec compteur</h1>
+<div class="code" id="code" aria-label="Représentation d'une boucle avec compteur : chaque terme a dix définitions"></div>
+</main>
+<div class="bub" id="hb" role="tooltip"><span class="bh"><span class="ty"></span><span class="nav"><span class="pos"></span></span></span><span class="tx"></span></div>
+<div class="bub" id="pb" role="status" aria-live="polite"><span class="bh"><span class="ty"></span><span class="nav"><button class="nv" type="button" data-d="-1" aria-label="Définition précédente">‹</button><span class="pos"></span><button class="nv" type="button" data-d="1" aria-label="Définition suivante">›</button></span></span><span class="tx"></span></div>
+<svg id="cur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L18.5 9.2 L11.2 11.2 L8.4 18.6 Z" fill="#6b52f0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+<script>
+{
+// Le cas : la boucle avec compteur ; le compteur est réglé dans des boîtes séparées : départ (i = 0), test, augmentation (i = i + 1).
+// [classe de définitions, code, couleur, espace après]
+const TOK = [
+  [0, [["fc", "flowchart", "fn", " "], ["td", "TD", "nu", ""]]],
+  [1, [["ncpt", "init", "ns", ""], ["o", "[", "pu", ""], ["cpt", "i = 0", "st", ""], ["c", "]", "pu", " "], ["la", "-->", "op", " "], ["nq", "test", "ns", ""], ["ol", "{", "pu", ""], ["qt", "i inférieur à 3 ?", "st", ""], ["cl", "}", "pu", ""]]],
+  [1, [["nq", "test", "ns", " "], ["lk", "-->", "op", ""], ["po", "|", "pu", ""], ["rep", "Oui", "st", ""], ["pf", "|", "pu", " "], ["nb", "tour", "ns", ""], ["o", "[", "pu", ""], ["lib", "Courir un tour", "st", ""], ["c", "]", "pu", ""]]],
+  [1, [["nb", "tour", "ns", " "], ["la", "-->", "op", " "], ["ncpt", "incr", "ns", ""], ["o", "[", "pu", ""], ["cpt", "i = i + 1", "st", ""], ["c", "]", "pu", ""]]],
+  [1, [["ncpt", "incr", "ns", " "], ["lr", "-->", "op", " "], ["nq", "test", "ns", ""]]],
+  [1, [["nq", "test", "ns", " "], ["lk", "-->", "op", ""], ["po", "|", "pu", ""], ["rep", "Non", "st", ""], ["pf", "|", "pu", " "], ["nf", "fin", "ns", ""], ["o", "[", "pu", ""], ["lib", "S'étirer", "st", ""], ["c", "]", "pu", ""]]]
+];
+// Pour chaque terme, les 10 manières de le définir les plus pertinentes (TYPES-DE-DEFINITIONS.md),
+// rangées de la plus simple à la plus abstraite : [type, texte]
+const DEF = {
+  fc: [
+    ["genre prochain et différence spécifique", "La déclaration du type de diagramme : le premier mot du code, celui qui annonce un organigramme."],
+    ["synonymie", "graph TD fait la même déclaration ; graph est l'ancien nom de flowchart."],
+    ["exemple", "flowchart TD, puis une boucle avec compteur : i part de 0, on court un tour, i augmente de 1, jusqu'à 3 tours."],
+    ["caractéristiques observables", "Il ne se dessine pas : on ne voit que son effet, une mise à zéro, un losange, deux étapes, une flèche qui remonte, et une sortie."],
+    ["composition", "La ligne de déclaration se compose de deux mots : flowchart, le type, puis TD, la direction."],
+    ["structure", "Elle occupe la première ligne ; viennent ensuite la mise à zéro et le test, le corps, l'augmentation du compteur, le retour, puis la sortie."],
+    ["distinction", "La déclaration choisit le type de diagramme ; le compteur, lui, se lit dans trois boîtes : sa valeur de départ, son test, son augmentation."],
+    ["appartenance à une catégorie", "Elle fait partie des déclarations de type de Mermaid, comme sequenceDiagram ou gantt : chaque diagramme commence par l'une d'elles."],
+    ["relation causale", "Sans déclaration, Mermaid ne sait pas quel diagramme lire et affiche une erreur au lieu du dessin."],
+    ["règles", "Elle vient en premier ; seuls des commentaires (%%) ou un en-tête de configuration peuvent la précéder."]
+  ],
+  td: [
+    ["genre prochain et différence spécifique", "Une valeur de direction verticale : celle qui fait descendre le diagramme, du haut vers le bas."],
+    ["synonymie", "TB veut dire exactement la même chose : top to bottom, de haut en bas."],
+    ["antonymie", "Son contraire est BT : la mise à zéro passerait en bas, et la flèche de retour descendrait."],
+    ["énumération", "Les autres valeurs possibles sont TB, BT, LR et RL."],
+    ["caractéristiques observables", "i = 0 en haut, puis le losange, Courir un tour, i = i + 1 ; une flèche remonte vers le losange ; S'étirer à côté."],
+    ["composition", "Deux lettres : T pour Top, D pour Down, « du haut vers le bas »."],
+    ["distinction", "La direction place les étages : le compteur est mis à zéro au-dessus de la boucle, une seule fois."],
+    ["relation de dépendance", "Elle range les boîtes en suivant les flèches qui avancent ; la flèche de retour remonte sans changer leur place."],
+    ["contexte d'utilisation", "Avec TD, la vie du compteur se lit de haut en bas : départ, test, travail, augmentation."],
+    ["résultat attendu", "Une boîte de départ, un losange, deux boîtes en dessous, une flèche qui remonte au losange, et une sortie à côté."]
+  ],
+  ncpt: [
+    ["genre prochain et différence spécifique", "Un identifiant d'étape de compteur : le nom d'une boîte qui règle le compteur, ici init pour le départ, incr pour l'augmentation."],
+    ["synonymie", "On parle aussi d'initialisation et d'incrémentation ; en anglais, init et increment."],
+    ["exemple", "init désigne i = 0 ; incr désigne i = i + 1."],
+    ["propriétés essentielles", "Ces deux étapes ne font aucun travail visible : elles ne servent qu'à compter."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seuls i = 0 et i = i + 1 apparaissent, dans des rectangles."],
+    ["rôle", "init prépare la boucle, une seule fois ; incr fait avancer le compteur, à chaque tour."],
+    ["opposition", "Ils s'opposent l'un à l'autre : init est avant la boucle, hors d'elle ; incr est dedans."],
+    ["relation hiérarchique", "init est au-dessus du test ; incr est sous le corps, juste avant le retour."],
+    ["relation de dépendance", "incr apparaît deux fois : à sa création, puis au départ de la flèche qui remonte au test."],
+    ["règles", "Ils s'écrivent sans espace : init et incr, deux abréviations courantes, sans accent."]
+  ],
+  o: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le crochet ouvrant, qui commence le libellé et donne à la boîte la forme d'un rectangle."],
+    ["antonymie", "Son contraire est ], le crochet fermant : ensemble, ils encadrent le texte."],
+    ["énumération", "D'autres signes ouvrants donnent d'autres formes : ( coins arrondis, (( cercle, { losange, {{ hexagone, [( cylindre."],
+    ["exemple", "Il apparaît quatre fois : init[, tour[, incr[ et fin[."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté gauche du rectangle."],
+    ["fonction", "Choisir la forme rectangulaire et ouvrir le libellé, en un seul signe."],
+    ["distinction", "Le crochet fait une étape, l'accolade le test : init[ donne un rectangle, test{ un losange."],
+    ["relation de dépendance", "Il s'écrit collé à l'identifiant, sans espace : init[ ; tour[ ; incr[ ; fin[."],
+    ["contexte d'utilisation", "Le rectangle sert aussi bien aux actions qu'aux opérations sur le compteur."],
+    ["règles", "Il doit être refermé par ] : la boîte n'est complète qu'avec ses deux crochets."]
+  ],
+  cpt: [
+    ["genre prochain et différence spécifique", "Le libellé d'une opération sur le compteur : le texte qui fixe ou augmente la valeur de i, ici i = 0 ou i = i + 1."],
+    ["synonymie", "On parle aussi d'affectation : i = 0 met i à zéro, i = i + 1 l'augmente de un ; en anglais, assignment."],
+    ["exemple", "i = 0 avant la boucle ; i = i + 1 à la fin de chaque tour."],
+    ["propriétés essentielles", "Ici, le signe = ne veut pas dire « est égal à », mais « prend la valeur » : i = i + 1 n'est pas une équation."],
+    ["caractéristiques observables", "Il s'affiche dans un rectangle, comme une action."],
+    ["fonction", "Tenir le compte des tours : 0 au départ, puis 1, 2, 3."],
+    ["distinction", "Le compteur avance dans le corps de la boucle, et non dans l'en-tête comme dans une boucle Pour."],
+    ["relation causale", "Sans i = i + 1, i resterait à 0 : la condition serait toujours vraie, et la boucle ne finirait jamais."],
+    ["contexte d'utilisation", "On l'écrit comme dans le programme visé : i = 0 et i = i + 1, ou i ← 0 et i ← i + 1 en pseudo-code."],
+    ["règles", "Des parenthèses dans le texte doivent être protégées par des guillemets : incr[\"i = i + 1 (un tour de plus)\"]."]
+  ],
+  c: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : le crochet fermant, qui termine le libellé et complète le rectangle."],
+    ["antonymie", "Son contraire est [, le crochet ouvrant, auquel il répond."],
+    ["exemple", "Il apparaît quatre fois : i = 0], Courir un tour], i = i + 1] et S'étirer]."],
+    ["caractéristiques observables", "Il ne s'affiche pas : sur le dessin, il devient le côté droit du rectangle."],
+    ["fonction", "Fermer le libellé et confirmer la forme : la boîte est complète."],
+    ["distinction", "Il doit répondre au signe ouvrant : ] pour [, } pour {, ) pour (."],
+    ["relation de dépendance", "Il termine la boîte ; la flèche, s'il y en a une, vient après un espace."],
+    ["relation causale", "Sans lui, la boîte resterait ouverte : Mermaid ne saurait pas où finit le texte et signalerait une erreur."],
+    ["processus", "Quand Mermaid le rencontre, la boîte est complète ; il passe à la suite de la ligne, ou à la ligne suivante."],
+    ["règles", "Le lien s'écrit avant la boîte d'arrivée, jamais entre les crochets."]
+  ],
+  la: [
+    ["genre prochain et différence spécifique", "Un lien fléché sans texte : il mène d'une étape à la suivante, ici du départ au test, et du corps à l'augmentation."],
+    ["synonymie", "On parle aussi d'arête, de flèche ou de connexion ; en anglais, edge ou link."],
+    ["exemple", "init --> test : on met i à 0, puis on teste ; tour --> incr : on court, puis on compte."],
+    ["propriétés essentielles", "Il est suivi à chaque passage, sans condition."],
+    ["caractéristiques observables", "Écrite deux fois ; sur le dessin, deux flèches qui descendent."],
+    ["fonction", "Enchaîner les étapes qui ne demandent pas de choix."],
+    ["structure", "La première flèche entre dans la boucle ; la seconde reste dedans."],
+    ["distinction", "Elles ne portent pas de texte : seules les flèches qui sortent du losange portent Oui ou Non."],
+    ["relation causale", "Sans tour --> incr, on courrait sans compter : la boucle ne finirait jamais."],
+    ["règles", "Il faut un nœud de chaque côté ; l'étape d'arrivée peut être créée sur la même ligne : --> incr[i = i + 1]."]
+  ],
+  nq: [
+    ["genre prochain et différence spécifique", "Un identifiant de nœud de test de compteur : le nom du losange qui compare le compteur à sa limite, ici test."],
+    ["synonymie", "On parle aussi de condition de boucle ; en anglais, loop condition."],
+    ["exemple", "test désigne le losange i inférieur à 3 ? ; il apparaît quatre fois : à sa création, au départ des deux branches, au bout du retour."],
+    ["propriétés essentielles", "Il est visité avant chaque tour : quatre passages en tout, pour trois tours."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul i inférieur à 3 ? apparaît ; une flèche y revient d'en bas."],
+    ["rôle", "Il est la porte de la boucle : on entre et on sort par lui."],
+    ["opposition", "Il s'oppose à incr : test lit le compteur, incr le modifie."],
+    ["relation hiérarchique", "Il est sous init : la mise à zéro vient avant le premier test."],
+    ["relation de dépendance", "Il reçoit deux flèches : celle de init, au premier passage, et celle de incr, aux suivants."],
+    ["règles", "Il s'écrit sans espace et ne doit pas être un mot réservé comme end en minuscules."]
+  ],
+  ol: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : l'accolade ouvrante, qui commence la condition et fait de la boîte un losange de décision."],
+    ["antonymie", "Son contraire est }, l'accolade fermante : ensemble, elles encadrent la condition au centre du losange."],
+    ["énumération", "D'autres signes ouvrants donnent d'autres formes : [ rectangle, ( coins arrondis, (( cercle, {{ hexagone."],
+    ["exemple", "Elle n'apparaît qu'une fois, en fin de première ligne : test{ ; ensuite, test seul suffit."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, elle devient la pointe gauche du losange."],
+    ["fonction", "Choisir la forme en losange et ouvrir la condition, en un seul signe."],
+    ["distinction", "À ne pas confondre avec {{ : une accolade donne un losange, deux donnent un hexagone."],
+    ["appartenance à une catégorie", "Le losange fait partie des symboles normalisés des organigrammes (norme ISO 5807) : il y signifie décision."],
+    ["relation de dépendance", "Elle s'écrit collée à l'identifiant, sans espace : test{."],
+    ["règles", "Elle doit être refermée par } ; ouvrir avec { et fermer avec ] casse le diagramme."]
+  ],
+  qt: [
+    ["genre prochain et différence spécifique", "Le libellé d'un test de compteur : la condition qui compare i à sa limite, ici 3."],
+    ["synonymie", "On parle aussi de condition d'arrêt ; en notation, i < 3."],
+    ["exemple", "i inférieur à 3 ? : oui pour i = 0, 1 et 2 ; non pour i = 3."],
+    ["propriétés essentielles", "Elle donne exactement trois tours : i vaut 0, 1, puis 2 ; à 3, on sort."],
+    ["caractéristiques observables", "Elle s'affiche au centre du losange ; Oui et Non, eux, s'affichent sur les flèches."],
+    ["fonction", "Arrêter la boucle au bon nombre de tours."],
+    ["distinction", "Inférieur à 3, et non inférieur ou égal : avec i ≤ 3, on ferait un quatrième tour."],
+    ["relation fonctionnelle", "Avec le compteur, elle forme une phrase : tant que i est inférieur à 3, courir un tour et augmenter i."],
+    ["contexte d'utilisation", "On écrit le test en mots ou en symboles selon le public : en mots, il se lit sans connaître la notation."],
+    ["règles", "Des accolades ou des parenthèses dans le texte obligent à l'entourer de guillemets : {\"i inférieur à 3 (tours) ?\"}."]
+  ],
+  cl: [
+    ["genre prochain et différence spécifique", "Un délimiteur de forme : l'accolade fermante, qui termine la condition et complète le losange."],
+    ["antonymie", "Son contraire est {, l'accolade ouvrante, à laquelle elle répond."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, elle devient la pointe droite du losange."],
+    ["fonction", "Fermer la condition et confirmer la forme : les branches peuvent partir."],
+    ["comparaison", "Elle a l'allure de l'accolade qui ferme un bloc de code, mais pas le même rôle : ici, elle ferme une forme."],
+    ["distinction", "Elle doit répondre au signe ouvrant : } pour {, }} pour {{, ] pour [."],
+    ["relation de dépendance", "Elle termine la première ligne : les branches partent des lignes suivantes."],
+    ["relation causale", "Si elle manque, Mermaid lit la suite comme faisant partie de la condition et finit par signaler une erreur."],
+    ["processus", "Quand Mermaid la rencontre, le test est complet ; il passe à la ligne suivante."],
+    ["règles", "Elle n'apparaît qu'une fois : les branches et le retour réutilisent test, sans accolades."]
+  ],
+  lk: [
+    ["genre prochain et différence spécifique", "Un lien fléché de branche : il part du test, vers le corps pour un tour de plus, ou vers la sortie."],
+    ["synonymie", "On parle aussi de branche ; en anglais, branch."],
+    ["équivalence", "test -- Oui --> tour fait la même chose : la réponse se glisse au milieu de la flèche."],
+    ["exemple", "test -->|Non| fin : i vaut 3, on s'étire."],
+    ["caractéristiques observables", "Écrite deux fois : la flèche Oui descend vers le corps, la flèche Non sort de la boucle."],
+    ["fonction", "Mener du test à ce que décide la réponse : un tour de plus, ou la fin."],
+    ["structure", "Une branche s'écrit : test, flèche, réponse entre barres, suite."],
+    ["distinction", "Ces flèches partent du test ; la flèche de retour, elle, y arrive, depuis incr."],
+    ["relation de dépendance", "La flèche Oui est suivie trois fois ; la flèche Non, une seule fois."],
+    ["règles", "Une ligne par branche : chacune porte sa propre réponse."]
+  ],
+  po: [
+    ["genre prochain et différence spécifique", "Un délimiteur de libellé de lien : la barre verticale ouvrante, qui commence la réponse portée par la branche."],
+    ["synonymie", "On l'appelle aussi pipe ; au clavier, AltGr + 6 sur un PC en AZERTY, Alt + Maj + L sur Mac."],
+    ["antonymie", "Son contraire est la barre fermante : le même signe, placé après la réponse."],
+    ["exemple", "-->| ouvre la réponse : Oui sur la deuxième ligne, Non sur la dernière."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, on ne voit que la réponse, posée sur la flèche."],
+    ["fonction", "Annoncer que ce qui suit est la réponse, et pas une nouvelle boîte."],
+    ["distinction", "Le crochet ouvre le texte d'une boîte, l'accolade celui d'une décision, la barre celui d'une flèche."],
+    ["relation de dépendance", "Elle s'écrit juste après la flèche : -->|."],
+    ["relation causale", "Sans elle, Mermaid prendrait la réponse pour le nœud d'arrivée et signalerait une erreur."],
+    ["règles", "Elle va toujours par deux : une barre ouvre, une barre ferme."]
+  ],
+  rep: [
+    ["genre prochain et différence spécifique", "Le libellé d'une branche : la réponse au test du compteur, Oui pour continuer, Non pour sortir."],
+    ["synonymie", "On parle aussi de branche vraie et de branche fausse ; en anglais, Yes et No."],
+    ["antonymie", "Oui et Non sont contraires : Oui tant que i est inférieur à 3, Non dès que i vaut 3."],
+    ["exemple", "Oui mène à Courir un tour ; Non mène à S'étirer."],
+    ["propriétés essentielles", "Le compteur décide seul de la réponse : trois Oui, puis un Non."],
+    ["caractéristiques observables", "Elle s'affiche au milieu de la flèche, sur un petit fond qui masque le trait derrière elle."],
+    ["fonction", "Dire, à chaque passage, si l'on refait un tour."],
+    ["distinction", "La réponse ne dépend pas de l'envie : elle se calcule à partir de i."],
+    ["contexte d'utilisation", "On garde Oui et Non, comme dans toutes les boucles à losange."],
+    ["règles", "Elle se place entre deux barres, juste après la flèche : -->|Oui|, -->|Non|."]
+  ],
+  pf: [
+    ["genre prochain et différence spécifique", "Un délimiteur de libellé de lien : la barre verticale fermante, qui termine la réponse portée par la branche."],
+    ["antonymie", "Son contraire est la barre ouvrante, juste après la flèche : le même signe, à l'autre bout de la réponse."],
+    ["exemple", "Oui| et Non| : chaque réponse est refermée avant sa suite."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : sur le dessin, la réponse s'arrête là."],
+    ["fonction", "Fermer la réponse : ce qui suit est de nouveau du code, la suite de la branche."],
+    ["distinction", "Ouvrante et fermante sont le même signe : c'est leur ordre qui les distingue."],
+    ["relation de dépendance", "Elle est suivie d'un espace, puis de la suite : |Oui| tour ; |Non| fin."],
+    ["relation causale", "Sans elle, la réponse resterait ouverte jusqu'au bout de la ligne : plus de suite, et Mermaid signalerait une erreur."],
+    ["processus", "Quand Mermaid la rencontre, la branche a sa réponse ; il lit ensuite la boîte où elle mène."],
+    ["règles", "Il en faut exactement deux autour de chaque réponse."]
+  ],
+  nb: [
+    ["genre prochain et différence spécifique", "Un identifiant de corps de boucle : le nom de l'action répétée à chaque tour, ici tour."],
+    ["synonymie", "On parle aussi de corps de boucle ; en anglais, loop body."],
+    ["exemple", "tour désigne Courir un tour, l'action faite trois fois."],
+    ["propriétés essentielles", "Elle est faite autant de fois que le compteur le permet : trois."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul Courir un tour apparaît, sous le test."],
+    ["rôle", "Il est le travail de la boucle ; le compteur ne fait que le compter."],
+    ["opposition", "Il s'oppose à incr : tour fait le travail, incr le compte."],
+    ["relation hiérarchique", "Il est placé entre le test et l'augmentation du compteur."],
+    ["relation de dépendance", "La seconde fois, il s'écrit seul : tour --> incr repart de l'action vers le compteur."],
+    ["règles", "Il s'écrit sans espace et ne doit pas être un mot réservé comme end en minuscules."]
+  ],
+  lib: [
+    ["genre prochain et différence spécifique", "Le libellé d'une action : le texte affiché dans la boîte, ici le travail de la boucle ou ce qui la suit."],
+    ["synonymie", "On parle aussi de texte ou d'étiquette du nœud ; en anglais, label."],
+    ["exemple", "Courir un tour, trois fois, puis S'étirer."],
+    ["propriétés essentielles", "Il peut contenir des espaces, des accents et des apostrophes : S'étirer s'écrit tel quel."],
+    ["caractéristiques observables", "Chaque boîte s'ajuste à son texte : Courir un tour donne un rectangle plus large que S'étirer."],
+    ["fonction", "Dire au lecteur, en mots de tous les jours, ce que représente chaque boîte."],
+    ["distinction", "Une action s'écrit en mots, une opération sur le compteur en symboles : Courir un tour, mais i = i + 1."],
+    ["relation fonctionnelle", "Avec le compteur, les libellés forment une phrase : courir un tour, trois fois, puis s'étirer."],
+    ["contexte d'utilisation", "Le nombre de tours n'est pas dans le texte : il se lit dans le compteur, 0 au départ, 3 à la limite."],
+    ["règles", "Des parenthèses dans le texte doivent être protégées par des guillemets : tour[\"Courir un tour (400 m)\"]."]
+  ],
+  lr: [
+    ["genre prochain et différence spécifique", "Un lien fléché de retour : il ramène de l'augmentation du compteur au test, ici de incr à test."],
+    ["synonymie", "On parle aussi de rebouclage ; en anglais, back edge."],
+    ["exemple", "incr --> test : i vient d'augmenter, on le compare de nouveau à 3."],
+    ["propriétés essentielles", "Il part de incr, et non du corps : on compte d'abord le tour, puis on teste."],
+    ["caractéristiques observables", "Sur le dessin, une flèche qui remonte de i = i + 1 jusqu'au losange."],
+    ["fonction", "Faire tourner la boucle avec le compteur à jour."],
+    ["structure", "Il ferme le circuit : test, corps, augmentation, retour au test."],
+    ["distinction", "Il ne porte pas de texte : il est suivi après chaque tour, sans condition."],
+    ["relation causale", "S'il partait de tour au lieu de incr, le compteur ne serait jamais augmenté, et la boucle tournerait sans fin."],
+    ["règles", "Il doit viser exactement le test : test, écrit comme à la première ligne."]
+  ],
+  nf: [
+    ["genre prochain et différence spécifique", "Un identifiant de nœud de sortie de boucle : le nom de l'étape atteinte quand le compteur a atteint sa limite, ici fin."],
+    ["synonymie", "On parle aussi de suite du programme ; en anglais, exit."],
+    ["exemple", "fin désigne S'étirer, ce qu'on fait après les trois tours."],
+    ["propriétés essentielles", "Elle n'est atteinte qu'une fois, quand i vaut 3."],
+    ["caractéristiques observables", "Il ne s'affiche pas : seul S'étirer apparaît, à côté de la boucle."],
+    ["rôle", "Il marque la fin de la boucle : après lui, le compteur ne sert plus."],
+    ["opposition", "Il s'oppose à tour : tour se répète, fin arrive une seule fois."],
+    ["distinction", "On l'appelle fin, et non end : end en minuscules est un mot réservé de Mermaid."],
+    ["relation hiérarchique", "Avec TD, il est placé sous le test, à côté du corps."],
+    ["conditions d'application", "La boîte est créée au bout de la flèche Non : -->|Non| fin[S'étirer] la crée et la relie d'un coup."]
+  ]
+};
+const code = document.getElementById("code"), hb = document.getElementById("hb"), pb = document.getElementById("pb"), cur = document.getElementById("cur");
+const sel = {};          // définition choisie pour chaque terme (par place dans le code) : on la retrouve en revenant dessus
+let hov = null;          // terme survolé à la souris
+let foc = null;          // terme atteint au clavier
+let pin = null;          // terme dont la bulle est épinglée
+let how = "";            // comment elle l'a été : "cursor", "term" (clavier) ou "touch"
+let mx = 0, my = 0;      // position du curseur
+let acc = 0, last = 0;   // molette
+let ptr = "mouse";       // dernier type de pointeur
+
+// Le code, terme par terme
+let count = 0;
+TOK.forEach(([ind, toks]) => {
+  const ln = document.createElement("div");
+  ln.className = "ln" + (ind ? " i" + ind : "");
+  let grp = null;  // les termes collés sans espace restent ensemble : la ligne ne se coupe qu'aux espaces
+  toks.forEach(([id, c, k, after]) => {
+    if (!grp) { grp = document.createElement("span"); grp.className = "grp"; ln.appendChild(grp); }
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "t " + k; b.textContent = c; b.dataset.id = id; b.dataset.i = String(count++);
+    b.setAttribute("aria-label", c + " : dix définitions");
+    b.setAttribute("aria-pressed", "false");
+    grp.appendChild(b);
+    if (after) { const s = document.createElement("span"); s.className = "sp"; s.textContent = after; ln.appendChild(s); grp = null; }
+  });
+  code.appendChild(ln);
+});
+
+function fill(el, b) {
+  const id = b.dataset.id, n = DEF[id].length, i = sel[b.dataset.i] || 0, d = DEF[id][i];
+  el.querySelector(".ty").textContent = "par " + d[0];
+  el.querySelector(".pos").textContent = (i + 1) + " / " + n;
+  el.querySelector(".tx").textContent = d[1];
+}
+const vw = () => document.documentElement.clientWidth, vh = () => window.innerHeight;
+// En bas à droite de la pointe du curseur, sans sortir de l'écran
+function atCursor(el, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let l = mx + 14, t = my + 18;
+  if (l + w > vw() - 8) l = Math.max(8, vw() - 8 - w);
+  if (t + h > vh() - 8) t = Math.max(8, my - h - 10);
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+// Sous le terme (au-dessus s'il n'y a pas la place), sans sortir de l'écran
+function under(el, b, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  const l = Math.max(12, Math.min(r.left, vw() - 12 - w));
+  let t = r.bottom + 8;
+  if (t + h > vh() - 12 && r.top - h - 8 >= 12) t = r.top - h - 8;
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+function lit(b) { b.classList.toggle("on", b === hov || b === pin || b === foc); }
+
+// Survol à la souris
+function enter(b) {
+  hov = b; b.classList.add("hov"); lit(b);
+  cur.classList.add("show"); moveCur();
+  if (b === pin) { hb.classList.remove("show"); atCursor(pb, true); }
+  else { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+}
+function leave() {
+  if (!hov) return;
+  const b = hov; hov = null; b.classList.remove("hov"); lit(b);
+  cur.classList.remove("show"); hb.classList.remove("show");
+  if (foc) showFoc(foc);
+}
+function moveCur() { cur.style.transform = "translate(" + (mx - 3) + "px," + (my - 2) + "px)"; }
+
+// Clavier : la bulle s'ouvre sous le terme atteint
+function showFoc(b) {
+  if (b === pin) { hb.classList.remove("show"); return; }
+  fill(hb, b); hb.classList.add("show"); under(hb, b, false);
+}
+
+// Épingler : la bulle reste, jusqu'à un clic dans le vide ou sur un autre terme
+function pinTerm(b, mode) {
+  if (pin && pin !== b) { const old = pin; pin = null; old.setAttribute("aria-pressed", "false"); lit(old); }
+  pin = b; how = mode; b.setAttribute("aria-pressed", "true"); lit(b);
+  fill(pb, b); pb.classList.toggle("touch", mode === "touch"); pb.classList.add("show");
+  if (mode === "cursor") { hb.classList.remove("show"); atCursor(pb, true); }
+  else { if (b === foc || b === hov) hb.classList.remove("show"); under(pb, b, true); }
+}
+function unpin() {
+  if (!pin) return;
+  const b = pin; pin = null; how = ""; b.setAttribute("aria-pressed", "false"); lit(b);
+  pb.classList.remove("show", "touch");
+  if (hov === b) { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+  else if (foc === b) showFoc(b);
+}
+
+// Définition suivante (dir = 1) ou précédente (dir = -1) : 1 → 10, puis retour à 1
+function step(b, dir) {
+  const id = b.dataset.id, n = DEF[id].length, k = b.dataset.i;
+  sel[k] = ((sel[k] || 0) + dir + n) % n;
+  if (b === pin) { fill(pb, b); if (how === "cursor") { if (b === hov) atCursor(pb, true); } else under(pb, b, true); }
+  else if (b === hov) { fill(hb, b); atCursor(hb, false); }
+  else if (b === foc) showFoc(b);
+}
+
+const term = (e) => e.target.closest && e.target.closest(".t");
+document.addEventListener("pointerdown", (e) => { ptr = e.pointerType || "mouse"; }, true);
+code.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b === hov) return;
+  mx = e.clientX; my = e.clientY; leave(); enter(b);
+});
+code.addEventListener("pointerout", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b !== hov || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  leave();
+});
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse") return;
+  mx = e.clientX; my = e.clientY;
+  if (!hov) return;
+  moveCur();
+  if (hov === pin) atCursor(pb, true); else atCursor(hb, false);
+}, { passive: true });
+
+// Molette sur le terme survolé : un cran (ou 40 px de pavé tactile) par définition, avec un court temps mort
+code.addEventListener("wheel", (e) => {
+  const b = term(e); if (!b || b !== hov) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (now - last < 180) { acc = 0; return; }
+  acc += e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  if (Math.abs(acc) < 40) return;
+  const dir = acc > 0 ? 1 : -1; acc = 0; last = now;
+  step(b, dir);
+}, { passive: false });
+
+// Clic, toucher, Entrée
+code.addEventListener("click", (e) => {
+  const b = term(e); if (!b) return;
+  e.stopPropagation();
+  if (e.detail === 0) { pinTerm(b, "term"); return; }
+  if (ptr !== "mouse") { if (b === pin) step(b, 1); else pinTerm(b, "touch"); return; }
+  pinTerm(b, "cursor");
+});
+document.addEventListener("click", (e) => {
+  if (!pin || term(e)) return;
+  if (how === "touch" && pb.contains(e.target)) return;
+  unpin();
+});
+
+// Téléphone : ‹ › et glisser sur la bulle épinglée
+pb.addEventListener("click", (e) => {
+  const nv = e.target.closest(".nv"); if (!nv || !pin) return;
+  e.stopPropagation(); step(pin, +nv.dataset.d);
+});
+let sx = null, sy = 0;
+pb.addEventListener("pointerdown", (e) => { if (how === "touch" && !e.target.closest(".nv")) { sx = e.clientX; sy = e.clientY; } });
+pb.addEventListener("pointerup", (e) => {
+  if (sx === null || !pin) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(pin, dx < 0 ? 1 : -1);
+});
+pb.addEventListener("pointercancel", () => { sx = null; });
+
+// Clavier
+code.addEventListener("focusin", (e) => {
+  const b = term(e); if (!b || !b.matches(":focus-visible")) return;
+  foc = b; lit(b); if (b !== hov) showFoc(b);
+});
+code.addEventListener("focusout", (e) => {
+  const b = term(e); if (!b || b !== foc) return;
+  foc = null; lit(b); if (!hov) hb.classList.remove("show");
+});
+code.addEventListener("keydown", (e) => {
+  const b = term(e); if (!b) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); step(b, e.key === "ArrowDown" ? 1 : -1); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") unpin(); });
+
+// Si l'écran change de taille, la bulle épinglée sous son terme le suit
+addEventListener("resize", () => { if (pin && how !== "cursor") under(pb, pin, true); if (foc && !hov) showFoc(foc); });
+}
+</script>
+</body>
+</html>
