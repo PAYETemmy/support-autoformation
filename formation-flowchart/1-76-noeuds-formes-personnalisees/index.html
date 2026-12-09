@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>76. Utilisation de nœuds avec formes personnalisées · Niveau 1, Structure fondamentale · Formation flowchart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE precise and minimal: the code speaks, the definitions come on demand
+   IDEA lesson 1.76 of a progressive flowchart course: nodes with custom shapes, clients@{ shape: cyl, label: "Clients" }, with shape, the shape name cyl, label and each separator as distinct terms; the same cylinder as clients[(Clients)]; callbacks need securityLevel loose set by the page; both parts share the label definitions; h and constraint keep the picture from being distorted in Mermaid 11.16; the icon only shows if the page loads Font Awesome; the link is aimed at by its order number; the class name is shared by its two occurrences; the class is defined but not yet applied, so the box keeps its default colours; rx and ry are not in the Mermaid documentation, checked with Mermaid 11.16 in Chromium; each elementary term carries 10 definitions, browsed in place
+   PICTURE a bare code block (no file tab, no line numbers, no visible title) on OLED black; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
+   COLOUR OLED black ground (#000); code colours from the Hello World palette (diagram type #ffd84a, keywords #7aa2ff, identifiers #8fd3ff, texts in brackets or bars #9ee493, directions #ffb86b, arrows #e6e6ea); cursor and bubble violet #6b52f0 with white text; a hovered or pinned term sits on a faint white highlight
+   TYPE JetBrains Mono for the code, Inter for the bubble
+   LAYOUT the code block centred in the page, lines keep their left alignment and only break at spaces (a node and its label stay together) and three indent levels (4ch, 8ch and 12ch; 2ch, 4ch and 6ch on phone); on computer the bubble hangs off the cursor's tip, bottom right; on phone it opens under the tapped term (above it if there is no room), always inside the screen
+   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 10, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
+   PHONE tap a term = its bubble, pinned under it; tap the same term again, swipe the bubble sideways or use ‹ › = next / previous; tap elsewhere = close */
+:root{color-scheme:dark;--bg:#000;--ink:#ececef;--vi:#6b52f0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow-x:clip}
+::-webkit-scrollbar{width:12px;height:12px;background:#000}
+::-webkit-scrollbar-thumb{background:#44474f;border:3px solid #000;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48px) clamp(12px,4vw,48px)}
+.code{font:400 clamp(15px,1.8vw,19px)/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea}
+.ln{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px;min-height:2.2em;padding:4px 0}
+.ln.i1{padding-left:4ch}
+.ln.i2{padding-left:8ch}
+.ln.i3{padding-left:12ch}
+.sp{white-space:pre}
+.grp{display:inline-flex;white-space:nowrap}
+.t{all:unset;white-space:pre;border-radius:3px;padding:0 1px;cursor:default;-webkit-tap-highlight-color:transparent}
+.t:focus-visible{outline:2px solid #a99bff;outline-offset:2px}
+.t.on{background:rgba(255,255,255,.14)}
+.t.hov{cursor:none}
+.pp{color:#ff7a90}.kw{color:#7aa2ff}.st{color:#9ee493}.nu{color:#ffb86b}.op{color:#e6e6ea}.pu{color:#b9bcc7}.fn{color:#ffd84a}.ns{color:#8fd3ff}
+/* La bulle : une pastille violette, comme l'étiquette d'un curseur partagé */
+.bub{position:fixed;left:0;top:0;z-index:20;display:none;flex-direction:column;gap:3px;width:max-content;max-width:min(320px,calc(100vw - 24px));box-sizing:border-box;padding:8px 13px 9px;background:var(--vi);color:#fff;border-radius:14px;font:500 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}
+.bub.show{display:flex}
+#pb{position:absolute}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11.5px;font-weight:400}
+.ty{font-style:italic;opacity:.88}
+.nav{display:flex;align-items:center;gap:6px;flex:none}
+.pos{opacity:.88;font-variant-numeric:tabular-nums}
+.nv{display:none}
+/* Téléphone : la bulle épinglée se touche (‹ ›, glisser) */
+.bub.touch{pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bub.touch .nv{display:inline-flex;align-items:center;justify-content:center;position:relative;width:30px;height:26px;margin:-4px 0;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;font:500 17px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bub.touch .nv::before{content:"";position:absolute;inset:-9px -7px}
+.bub.touch .nv:focus-visible{outline:2px solid #fff;outline-offset:1px}
+/* Le curseur violet qui remplace celui du système sur un terme */
+#cur{position:fixed;left:0;top:0;z-index:21;width:22px;height:22px;display:none;pointer-events:none;overflow:visible}
+#cur.show{display:block}
+@media(max-width:600px){.ln.i1{padding-left:2ch}.ln.i2{padding-left:4ch}.ln.i3{padding-left:6ch}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="sr">Formation flowchart, niveau 1, leçon 76 : utilisation de nœuds avec formes personnalisées</h1>
+<div class="code" id="code" aria-label="Utilisation de nœuds avec formes personnalisées : chaque terme a dix définitions"></div>
+</main>
+<div class="bub" id="hb" role="tooltip"><span class="bh"><span class="ty"></span><span class="nav"><span class="pos"></span></span></span><span class="tx"></span></div>
+<div class="bub" id="pb" role="status" aria-live="polite"><span class="bh"><span class="ty"></span><span class="nav"><button class="nv" type="button" data-d="-1" aria-label="Définition précédente">‹</button><span class="pos"></span><button class="nv" type="button" data-d="1" aria-label="Définition suivante">›</button></span></span><span class="tx"></span></div>
+<svg id="cur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L18.5 9.2 L11.2 11.2 L8.4 18.6 Z" fill="#6b52f0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+<script>
+{
+// Le cas : des nœuds avec formes personnalisées ; clients@{ shape: cyl, label: "Clients" }, la forme choisie par son nom.
+// [classe de définitions, code, couleur, espace après]
+const TOK = [
+  [0, [["fc", "flowchart", "fn", " "], ["td", "TD", "nu", ""]]],
+  [1, [["nid", "clients", "ns", ""], ["at", "@", "op", ""], ["ob", "{", "pu", " "], ["sk", "shape", "kw", ""], ["col", ":", "pu", " "], ["sv", "cyl", "nu", ""], ["com", ",", "pu", " "], ["lk", "label", "kw", ""], ["col", ":", "pu", " "], ["q", "\"", "pu", ""], ["lab", "Clients", "st", ""], ["q", "\"", "pu", " "], ["cb", "}", "pu", ""]]]
+];
+// Pour chaque terme, les 10 manières de le définir les plus pertinentes (TYPES-DE-DEFINITIONS.md),
+// rangées de la plus simple à la plus abstraite : [type, texte]
+const DEF = {
+  td: [
+    ["genre prochain et différence spécifique", "Une valeur de direction verticale : celle qui fait descendre le diagramme, du haut vers le bas."],
+    ["synonymie", "TB veut dire exactement la même chose : top to bottom, de haut en bas."],
+    ["antonymie", "Son contraire est BT ; avec une seule boîte, le dessin ne changerait pas."],
+    ["énumération", "Les autres valeurs possibles sont TB, BT, LR et RL."],
+    ["caractéristiques observables", "Une seule boîte, au centre : rien à placer au-dessus ni en dessous."],
+    ["composition", "Deux lettres : T pour Top, D pour Down, « du haut vers le bas »."],
+    ["distinction", "La direction place les boîtes ; shape ne change que leur forme."],
+    ["relation de dépendance", "Elle ne dépend pas de la forme : une boîte se range de la même façon, quelle que soit sa forme."],
+    ["contexte d'utilisation", "Elle prépare la suite : si d'autres boîtes s'ajoutent, elles se rangeront de haut en bas."],
+    ["résultat attendu", "Un cylindre Clients, seul au centre."]
+  ],
+  nid: [
+    ["genre prochain et différence spécifique", "Un identifiant de nœud : le nom interne de la boîte, ici clients."],
+    ["synonymie", "On parle aussi d'id du nœud ; en anglais, node id."],
+    ["exemple", "clients désigne la boîte dont on choisit la forme."],
+    ["propriétés essentielles", "Il s'écrit sans espace ni accent."],
+    ["caractéristiques observables", "Il ne s'affiche pas, sauf si label manque : il sert alors de texte."],
+    ["rôle", "Il sert de poignée : c'est par lui qu'on relierait la boîte à d'autres."],
+    ["distinction", "Il est suivi de @{ et non de crochets : la boîte se décrit par des propriétés."],
+    ["relation hiérarchique", "Il vient en premier, avant l'arobase et les propriétés."],
+    ["conditions d'application", "Une boîte déjà créée peut être reprise par son identifiant seul : clients --> suite."],
+    ["règles", "Il s'écrit sans espace et ne doit pas être un mot réservé comme end en minuscules."]
+  ],
+  at: [
+    ["genre prochain et différence spécifique", "Un signe d'ouverture de propriétés : l'arobase qui relie l'identifiant de la boîte à la liste de ses propriétés."],
+    ["synonymie", "On parle d'arobase ; en anglais, at."],
+    ["exemple", "clients@{ … } : la boîte clients, puis ses propriétés entre accolades."],
+    ["caractéristiques observables", "Elle ne s'affiche pas : on voit la forme demandée."],
+    ["fonction", "Annoncer qu'au lieu de crochets, la boîte se décrit par des propriétés nommées."],
+    ["comparaison", "Comme une fiche à remplir : chaque propriété est une case, avec son nom et sa valeur."],
+    ["distinction", "Les crochets donnent une forme et un texte ; @{ } permet aussi une image, une icône ou une forme nommée."],
+    ["relation de dépendance", "Elle se colle à l'identifiant et à l'accolade : clients@{."],
+    ["contexte d'utilisation", "Cette écriture existe depuis Mermaid 11.3 : une version plus ancienne ne la comprend pas."],
+    ["règles", "Elle s'écrit sans espace, entre l'identifiant et l'accolade : clients@{."]
+  ],
+  ob: [
+    ["genre prochain et différence spécifique", "Une accolade ouvrante : le signe qui ouvre la liste des propriétés de la boîte."],
+    ["synonymie", "On parle d'accolade ; en anglais, curly brace."],
+    ["antonymie", "Son contraire est l'accolade fermante, qui termine la liste."],
+    ["exemple", "{ shape: cyl, label: \"Clients\" } : deux propriétés entre deux accolades."],
+    ["caractéristiques observables", "Elle ne s'affiche pas."],
+    ["fonction", "Marquer le début des propriétés."],
+    ["distinction", "Collée à @, elle ouvre des propriétés ; collée directement à l'identifiant, sans @, elle ferait un losange."],
+    ["relation de dépendance", "Elle suit l'arobase sans espace ; une espace la sépare de la première propriété."],
+    ["conditions d'application", "Tout doit tenir sur une seule ligne : écrites sur plusieurs lignes, les propriétés provoquent une erreur avec Mermaid 11.16."],
+    ["règles", "Une accolade ouvrante appelle toujours une fermante : clients@{ … }."]
+  ],
+  sk: [
+    ["genre prochain et différence spécifique", "Une propriété de forme : le nom du réglage qui choisit la forme de la boîte par son nom."],
+    ["synonymie", "Shape veut dire forme."],
+    ["exemple", "shape: cyl dessine un cylindre, la forme des bases de données."],
+    ["caractéristiques observables", "Sur le dessin, la boîte prend la forme demandée."],
+    ["fonction", "Choisir une forme par un nom, au lieu d'un jeu de signes autour du texte."],
+    ["distinction", "clients[(Clients)] et clients@{ shape: cyl, label: \"Clients\" } donnent la même boîte : seule l'écriture change."],
+    ["relation de dépendance", "Sa valeur est un nom de forme, sans guillemets."],
+    ["relation causale", "Un nom inconnu, comme cylindre, provoque une erreur : No such shape."],
+    ["contexte d'utilisation", "Cette écriture, apparue avec Mermaid 11.3, donne accès à une trentaine de formes de plus que les signes."],
+    ["règles", "Il s'écrit en minuscules, suivi des deux-points et d'une espace : shape: ."]
+  ],
+  col: [
+    ["genre prochain et différence spécifique", "Un séparateur propriété-valeur : les deux-points qui séparent le nom d'une propriété de sa valeur."],
+    ["synonymie", "On parle de deux-points ; en anglais, colon."],
+    ["exemple", "shape: cyl : à gauche la propriété, à droite la valeur."],
+    ["caractéristiques observables", "Ils ne s'affichent pas."],
+    ["fonction", "Dire où finit le nom de la propriété et où commence sa valeur."],
+    ["distinction", "Ici, une espace les suit : shape: cyl ; dans une ligne style, rien ne les suit : fill:#fdd."],
+    ["relation de dépendance", "Ils se collent au nom de la propriété : shape:, label:."],
+    ["relation causale", "Sans l'espace qui les suit, la propriété n'est plus reconnue : shape:cyl laisserait un simple rectangle."],
+    ["contexte d'utilisation", "Deux propriétés, deux deux-points."],
+    ["règles", "Un deux-points par propriété, collé à son nom, puis une espace."]
+  ],
+  com: [
+    ["genre prochain et différence spécifique", "Un séparateur de propriétés : la virgule qui sépare deux propriétés de la boîte."],
+    ["synonymie", "On parle de virgule ; en anglais, comma."],
+    ["exemple", "shape: cyl, label: \"Clients\" : une virgule pour deux propriétés."],
+    ["caractéristiques observables", "Elle ne s'affiche pas."],
+    ["fonction", "Enchaîner les propriétés sur la même ligne."],
+    ["distinction", "Ici, une espace la suit ; dans une ligne style, on l'écrit sans espace : fill:#fdd,stroke:#c00."],
+    ["relation de dépendance", "Il n'en faut pas après la dernière propriété, juste avant l'accolade."],
+    ["relation causale", "Sans elle, deux propriétés se colleraient, et Mermaid signalerait une erreur."],
+    ["contexte d'utilisation", "L'ordre des propriétés ne compte pas : les virgules les séparent, quel que soit leur ordre."],
+    ["règles", "Elle se colle à la valeur qui la précède ; une espace la sépare de la propriété suivante."]
+  ],
+  lk: [
+    ["genre prochain et différence spécifique", "Une propriété de libellé : le nom du réglage qui donne le texte affiché dans la forme."],
+    ["synonymie", "Label veut dire étiquette."],
+    ["exemple", "label: \"Clients\" écrit Clients dans la forme."],
+    ["caractéristiques observables", "Sur le dessin, le texte s'affiche au centre de la forme."],
+    ["fonction", "Nommer ce que représente la boîte."],
+    ["distinction", "Avec des signes, le texte va entre eux ; avec @{ }, il passe par label."],
+    ["relation de dépendance", "Il est facultatif : sans label, la boîte affiche son identifiant, clients."],
+    ["contexte d'utilisation", "Les guillemets ne sont pas obligatoires pour un mot simple : label: Clients marche aussi."],
+    ["conditions d'application", "Il ne sert qu'avec @{ } : dans une boîte à crochets, le texte s'écrit directement."],
+    ["règles", "Il s'écrit en minuscules : label."]
+  ],
+  q: [
+    ["genre prochain et différence spécifique", "Un délimiteur de texte : le guillemet droit qui ouvre ou ferme une valeur écrite en toutes lettres."],
+    ["synonymie", "On parle de guillemets droits ; en anglais, double quote."],
+    ["exemple", "\"Clients\" : un guillemet avant le texte, un après."],
+    ["propriétés essentielles", "L'ouvrant et le fermant sont le même signe : seule leur place les distingue."],
+    ["caractéristiques observables", "Ils ne s'affichent pas : on voit Clients, sans guillemets."],
+    ["fonction", "Garder le texte d'un seul tenant, même s'il contient des espaces ou des signes."],
+    ["distinction", "Le nom de la forme s'en passe : shape: cyl, sans guillemets."],
+    ["relation de dépendance", "Ils vont par paire, autour de la même valeur."],
+    ["contexte d'utilisation", "Ils entourent ici le seul texte du libellé."],
+    ["règles", "On met le même signe des deux côtés : \"…\"."]
+  ],
+  lab: [
+    ["genre prochain et différence spécifique", "Le texte du libellé : les mots affichés dans la forme, ici Clients."],
+    ["synonymie", "On parle aussi de texte ou d'étiquette de la boîte."],
+    ["exemple", "Clients : la base de données des clients."],
+    ["propriétés essentielles", "Il peut contenir des espaces : \"Fichier clients\"."],
+    ["caractéristiques observables", "Il s'affiche au centre de la forme."],
+    ["fonction", "Dire au lecteur ce que représente la boîte."],
+    ["distinction", "La forme dit le genre de chose ; le texte dit laquelle."],
+    ["relation de dépendance", "Il s'écrit entre guillemets, après label: ."],
+    ["contexte d'utilisation", "Un mot ou deux suffisent : la forme dit déjà beaucoup."],
+    ["règles", "Il s'écrit entre guillemets droits : \"Clients\"."]
+  ],
+  cb: [
+    ["genre prochain et différence spécifique", "Une accolade fermante : le signe qui termine la liste des propriétés de la boîte."],
+    ["synonymie", "On parle d'accolade fermante ; en anglais, closing curly brace."],
+    ["antonymie", "Son contraire est l'accolade ouvrante, collée à l'arobase."],
+    ["exemple", "… label: \"Clients\" } : la dernière propriété, puis l'accolade qui ferme."],
+    ["caractéristiques observables", "Elle ne s'affiche pas."],
+    ["fonction", "Marquer la fin des propriétés : après elle, la boîte est complète."],
+    ["relation de dépendance", "Elle se place sur la même ligne que l'ouvrante, après une espace."],
+    ["relation causale", "Sans elle, Mermaid ne sait pas où finissent les propriétés, et signale une erreur."],
+    ["processus", "Quand Mermaid la rencontre, il dessine la boîte avec toutes ses propriétés."],
+    ["règles", "Pas de virgule juste avant elle : la dernière propriété s'arrête sur sa valeur."]
+  ],
+  fc: [
+    ["genre prochain et différence spécifique", "La déclaration du type de diagramme : le premier mot du code, celui qui annonce un organigramme."],
+    ["synonymie", "graph TD fait la même déclaration ; graph est l'ancien nom de flowchart."],
+    ["exemple", "flowchart TD, puis une boîte clients dont la forme est choisie par son nom, cyl."],
+    ["caractéristiques observables", "Il ne se dessine pas : on voit son effet, un cylindre."],
+    ["composition", "La ligne de déclaration se compose de deux mots : flowchart, le type, puis TD, la direction."],
+    ["structure", "Elle occupe la première ligne ; vient ensuite la boîte, avec ses propriétés."],
+    ["distinction", "La déclaration choisit le type de diagramme ; la forme, elle, se choisit par la propriété shape."],
+    ["appartenance à une catégorie", "Elle fait partie des déclarations de type de Mermaid, comme sequenceDiagram ou gantt : chaque diagramme commence par l'une d'elles."],
+    ["relation causale", "Sans déclaration, Mermaid ne sait pas quel diagramme lire et affiche une erreur au lieu du dessin."],
+    ["règles", "Elle vient en premier ; seuls des commentaires (%%) ou un en-tête de configuration peuvent la précéder."]
+  ],
+  sv: [
+    ["genre prochain et différence spécifique", "Une valeur de forme : le nom court d'une forme de Mermaid, ici cyl, le cylindre."],
+    ["synonymie", "cyl abrège cylinder, cylindre ; la documentation accepte aussi database et db."],
+    ["exemple", "shape: cyl : une boîte en forme de cylindre, pour une base de données."],
+    ["caractéristiques observables", "Sur le dessin, un cylindre : un rectangle aux bords haut et bas arrondis."],
+    ["fonction", "Dire quelle forme dessiner."],
+    ["distinction", "Ce cylindre est le même que celui des signes [( )] : seule l'écriture change."],
+    ["appartenance à une catégorie", "Il fait partie de la liste des formes de Mermaid, chacune avec un nom court et un sens."],
+    ["relation de dépendance", "Il suit shape:, après une espace."],
+    ["contexte d'utilisation", "On choisit la forme selon son sens : un cylindre pour des données enregistrées."],
+    ["règles", "Il s'écrit en minuscules, sans guillemets."]
+  ]
+};
+const code = document.getElementById("code"), hb = document.getElementById("hb"), pb = document.getElementById("pb"), cur = document.getElementById("cur");
+const sel = {};          // définition choisie pour chaque terme (par place dans le code) : on la retrouve en revenant dessus
+let hov = null;          // terme survolé à la souris
+let foc = null;          // terme atteint au clavier
+let pin = null;          // terme dont la bulle est épinglée
+let how = "";            // comment elle l'a été : "cursor", "term" (clavier) ou "touch"
+let mx = 0, my = 0;      // position du curseur
+let acc = 0, last = 0;   // molette
+let ptr = "mouse";       // dernier type de pointeur
+
+// Le code, terme par terme
+let count = 0;
+TOK.forEach(([ind, toks]) => {
+  const ln = document.createElement("div");
+  ln.className = "ln" + (ind ? " i" + ind : "");
+  let grp = null;  // les termes collés sans espace restent ensemble : la ligne ne se coupe qu'aux espaces
+  toks.forEach(([id, c, k, after]) => {
+    if (!grp) { grp = document.createElement("span"); grp.className = "grp"; ln.appendChild(grp); }
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "t " + k; b.textContent = c; b.dataset.id = id; b.dataset.i = String(count++);
+    b.setAttribute("aria-label", c + " : dix définitions");
+    b.setAttribute("aria-pressed", "false");
+    grp.appendChild(b);
+    if (after) { const s = document.createElement("span"); s.className = "sp"; s.textContent = after; ln.appendChild(s); grp = null; }
+  });
+  code.appendChild(ln);
+});
+
+function fill(el, b) {
+  const id = b.dataset.id, n = DEF[id].length, i = sel[b.dataset.i] || 0, d = DEF[id][i];
+  el.querySelector(".ty").textContent = "par " + d[0];
+  el.querySelector(".pos").textContent = (i + 1) + " / " + n;
+  el.querySelector(".tx").textContent = d[1];
+}
+const vw = () => document.documentElement.clientWidth, vh = () => window.innerHeight;
+// En bas à droite de la pointe du curseur, sans sortir de l'écran
+function atCursor(el, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let l = mx + 14, t = my + 18;
+  if (l + w > vw() - 8) l = Math.max(8, vw() - 8 - w);
+  if (t + h > vh() - 8) t = Math.max(8, my - h - 10);
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+// Sous le terme (au-dessus s'il n'y a pas la place), sans sortir de l'écran
+function under(el, b, abs) {
+  el.style.left = "0px"; el.style.top = "0px";
+  const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  const l = Math.max(12, Math.min(r.left, vw() - 12 - w));
+  let t = r.bottom + 8;
+  if (t + h > vh() - 12 && r.top - h - 8 >= 12) t = r.top - h - 8;
+  el.style.left = (l + (abs ? scrollX : 0)) + "px"; el.style.top = (t + (abs ? scrollY : 0)) + "px";
+}
+function lit(b) { b.classList.toggle("on", b === hov || b === pin || b === foc); }
+
+// Survol à la souris
+function enter(b) {
+  hov = b; b.classList.add("hov"); lit(b);
+  cur.classList.add("show"); moveCur();
+  if (b === pin) { hb.classList.remove("show"); atCursor(pb, true); }
+  else { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+}
+function leave() {
+  if (!hov) return;
+  const b = hov; hov = null; b.classList.remove("hov"); lit(b);
+  cur.classList.remove("show"); hb.classList.remove("show");
+  if (foc) showFoc(foc);
+}
+function moveCur() { cur.style.transform = "translate(" + (mx - 3) + "px," + (my - 2) + "px)"; }
+
+// Clavier : la bulle s'ouvre sous le terme atteint
+function showFoc(b) {
+  if (b === pin) { hb.classList.remove("show"); return; }
+  fill(hb, b); hb.classList.add("show"); under(hb, b, false);
+}
+
+// Épingler : la bulle reste, jusqu'à un clic dans le vide ou sur un autre terme
+function pinTerm(b, mode) {
+  if (pin && pin !== b) { const old = pin; pin = null; old.setAttribute("aria-pressed", "false"); lit(old); }
+  pin = b; how = mode; b.setAttribute("aria-pressed", "true"); lit(b);
+  fill(pb, b); pb.classList.toggle("touch", mode === "touch"); pb.classList.add("show");
+  if (mode === "cursor") { hb.classList.remove("show"); atCursor(pb, true); }
+  else { if (b === foc || b === hov) hb.classList.remove("show"); under(pb, b, true); }
+}
+function unpin() {
+  if (!pin) return;
+  const b = pin; pin = null; how = ""; b.setAttribute("aria-pressed", "false"); lit(b);
+  pb.classList.remove("show", "touch");
+  if (hov === b) { fill(hb, b); hb.classList.add("show"); atCursor(hb, false); }
+  else if (foc === b) showFoc(b);
+}
+
+// Définition suivante (dir = 1) ou précédente (dir = -1) : 1 → 10, puis retour à 1
+function step(b, dir) {
+  const id = b.dataset.id, n = DEF[id].length, k = b.dataset.i;
+  sel[k] = ((sel[k] || 0) + dir + n) % n;
+  if (b === pin) { fill(pb, b); if (how === "cursor") { if (b === hov) atCursor(pb, true); } else under(pb, b, true); }
+  else if (b === hov) { fill(hb, b); atCursor(hb, false); }
+  else if (b === foc) showFoc(b);
+}
+
+const term = (e) => e.target.closest && e.target.closest(".t");
+document.addEventListener("pointerdown", (e) => { ptr = e.pointerType || "mouse"; }, true);
+code.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b === hov) return;
+  mx = e.clientX; my = e.clientY; leave(); enter(b);
+});
+code.addEventListener("pointerout", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = term(e); if (!b || b !== hov || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  leave();
+});
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse") return;
+  mx = e.clientX; my = e.clientY;
+  if (!hov) return;
+  moveCur();
+  if (hov === pin) atCursor(pb, true); else atCursor(hb, false);
+}, { passive: true });
+
+// Molette sur le terme survolé : un cran (ou 40 px de pavé tactile) par définition, avec un court temps mort
+code.addEventListener("wheel", (e) => {
+  const b = term(e); if (!b || b !== hov) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (now - last < 180) { acc = 0; return; }
+  acc += e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  if (Math.abs(acc) < 40) return;
+  const dir = acc > 0 ? 1 : -1; acc = 0; last = now;
+  step(b, dir);
+}, { passive: false });
+
+// Clic, toucher, Entrée
+code.addEventListener("click", (e) => {
+  const b = term(e); if (!b) return;
+  e.stopPropagation();
+  if (e.detail === 0) { pinTerm(b, "term"); return; }
+  if (ptr !== "mouse") { if (b === pin) step(b, 1); else pinTerm(b, "touch"); return; }
+  pinTerm(b, "cursor");
+});
+document.addEventListener("click", (e) => {
+  if (!pin || term(e)) return;
+  if (how === "touch" && pb.contains(e.target)) return;
+  unpin();
+});
+
+// Téléphone : ‹ › et glisser sur la bulle épinglée
+pb.addEventListener("click", (e) => {
+  const nv = e.target.closest(".nv"); if (!nv || !pin) return;
+  e.stopPropagation(); step(pin, +nv.dataset.d);
+});
+let sx = null, sy = 0;
+pb.addEventListener("pointerdown", (e) => { if (how === "touch" && !e.target.closest(".nv")) { sx = e.clientX; sy = e.clientY; } });
+pb.addEventListener("pointerup", (e) => {
+  if (sx === null || !pin) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(pin, dx < 0 ? 1 : -1);
+});
+pb.addEventListener("pointercancel", () => { sx = null; });
+
+// Clavier
+code.addEventListener("focusin", (e) => {
+  const b = term(e); if (!b || !b.matches(":focus-visible")) return;
+  foc = b; lit(b); if (b !== hov) showFoc(b);
+});
+code.addEventListener("focusout", (e) => {
+  const b = term(e); if (!b || b !== foc) return;
+  foc = null; lit(b); if (!hov) hb.classList.remove("show");
+});
+code.addEventListener("keydown", (e) => {
+  const b = term(e); if (!b) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); step(b, e.key === "ArrowDown" ? 1 : -1); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") unpin(); });
+
+// Si l'écran change de taille, la bulle épinglée sous son terme le suit
+addEventListener("resize", () => { if (pin && how !== "cursor") under(pb, pin, true); if (foc && !hov) showFoc(foc); });
+}
+</script>
+</body>
+</html>
