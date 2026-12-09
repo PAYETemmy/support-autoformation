@@ -10,9 +10,9 @@
 <style>
 /* VOICE precise and minimal: the code speaks, the definitions come on demand
    IDEA lesson 1.1 of a progressive flowchart course: a first flowchart shown whole; each elementary term carries 10 definitions, browsed in place; identical terms with the same role (identifiers, texts, -->) share their definitions; B written again is a term of its own, a reference to a node already declared
-   PICTURE a bare code block (no file tab, no line numbers) on OLED black, under the level in small grey capitals and the lesson title; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
+   PICTURE a bare code block (no file tab, no line numbers, no visible title) on OLED black; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
    COLOUR OLED black ground (#000); code colours from the Hello World palette (diagram type #ffd84a, keywords #7aa2ff, identifiers #8fd3ff, texts in brackets or bars #9ee493, directions #ffb86b, arrows #e6e6ea); cursor and bubble violet #6b52f0 with white text; a hovered or pinned term sits on a faint white highlight
-   TYPE JetBrains Mono for the code, Inter for the bubble and the lesson title
+   TYPE JetBrains Mono for the code, Inter for the bubble
    LAYOUT the code block centred in the page, lines keep their left alignment and two indent levels (4ch and 8ch, 2ch and 4ch on phone); on computer the bubble hangs off the cursor's tip, bottom right; on phone it opens under the tapped term (above it if there is no room), always inside the screen
    COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 10, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
    PHONE tap a term = its bubble, pinned under it; tap the same term again, swipe the bubble sideways or use ‹ › = next / previous; tap elsewhere = close */
@@ -21,8 +21,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow-x:clip}
 ::-webkit-scrollbar{width:12px;height:12px;background:#000}
 ::-webkit-scrollbar-thumb{background:#44474f;border:3px solid #000;border-radius:6px}
-.cap{margin:0 0 6px;font:500 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9a9eab}
-.lesson{margin:0 0 clamp(18px,3vw,28px);font:600 clamp(20px,2.6vw,26px)/1.25 Inter,system-ui,sans-serif;color:#ececef}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48px) clamp(12px,4vw,48px)}
 .code{font:400 clamp(15px,1.8vw,19px)/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea}
 .ln{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px;min-height:2.2em;padding:4px 0}
@@ -56,8 +55,7 @@ main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48p
 </head>
 <body>
 <main>
-<p class="cap">Niveau 1 · Structure fondamentale</p>
-<h1 class="lesson">1. Premier flowchart</h1>
+<h1 class="sr">Formation flowchart, niveau 1, leçon 1 : premier flowchart</h1>
 <div class="code" id="code" aria-label="Premier flowchart Mermaid : chaque terme a dix définitions"></div>
 </main>
 <div class="bub" id="hb" role="tooltip"><span class="bh"><span class="ty"></span><span class="nav"><span class="pos"></span></span></span><span class="tx"></span></div>
