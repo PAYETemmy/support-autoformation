@@ -1,13 +1,5 @@
 # Types de définitions
 
-## Règle d'emploi
-
-Pour chaque élément à définir, on retient les 10 manières de le définir les plus pertinentes, parmi les 97. Ce sont elles que la molette fait défiler, rangées dans l'ordre des niveaux : de la plus simple à la plus abstraite.
-
-- On écarte un type quand il ne s'applique pas à l'élément. *Exemple* : une définition par axiomes du `;`.
-- On écarte un type quand il répète un autre. *Exemple* : pour du code, les définitions par fonction, par rôle, par finalité et par relation fonctionnelle donnent souvent la même phrase ; on n'en garde qu'une.
-- Le genre est le genre prochain : la catégorie la plus proche qui contient la chose (un bloc, une instruction de saut, une valeur…). Pas un genre trop large (élément, mot), ni la catégorie du mot qui l'écrit (mot-clé, signe). *Exemple* : `subgraph` est un bloc, de type sous-graphe ; `return`, une instruction de saut.
-
 ## Niveau 1 — Définitions fondamentales
 
 1. Définition par genre prochain et différence spécifique
