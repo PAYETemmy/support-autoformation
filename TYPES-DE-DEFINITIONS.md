@@ -111,7 +111,7 @@
 89. Définition par exigence (condition à laquelle le système doit répondre.)
 90. Définition par contrainte (condition limitant les possibilités.)
 91. Définition par ressource
-92. Définition par capacité
+92. Définition par capacité (aptitude à accomplir une fonction ou une activité.)
 93. Définition par possibilités (établies par rapport au cas donné)
 94. Définition par propriété (caractéristique appartenant à un élément.)
 95. Définition par attribut (caractéristique utilisée pour décrire un objet.)
