@@ -111,9 +111,10 @@
 89. Définition par contrainte
 90. Définition par ressource
 91. Définition par capacité
-92. Définition par propriété
-93. Définition par attribut
-94. Définition par invariant
-95. Définition par risque
-96. Définition par critère
-97. Définition par moyen
+92. Définition par possibilités (établies par rapport au cas donné)
+93. Définition par propriété
+94. Définition par attribut
+95. Définition par invariant
+96. Définition par risque
+97. Définition par critère
+98. Définition par moyen

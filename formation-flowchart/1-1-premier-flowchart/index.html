@@ -9,12 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 /* VOICE precise and minimal: the code speaks, the definitions come on demand
-   IDEA lesson 1.1 of a progressive flowchart course: a first flowchart shown whole; each elementary term carries the 43 definitions of the systems ontology (level 7 of TYPES-DE-DEFINITIONS.md), in the list's order, browsed in place; identical terms with the same role (identifiers, texts, -->) share their definitions; B written again is a term of its own, a reference to a node already declared
+   IDEA lesson 1.1 of a progressive flowchart course: a first flowchart shown whole; each elementary term carries the 44 definitions of the systems ontology (level 7 of TYPES-DE-DEFINITIONS.md), in the list's order, browsed in place; identical terms with the same role (identifiers, texts, -->) share their definitions; B written again is a term of its own, a reference to a node already declared
    PICTURE a bare code block (no file tab, no line numbers, no visible title) on OLED black; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
    COLOUR OLED black ground (#000); code colours from the Hello World palette (diagram type #ffd84a, keywords #7aa2ff, identifiers #8fd3ff, texts in brackets or bars #9ee493, directions #ffb86b, arrows #e6e6ea); cursor and bubble violet #6b52f0 with white text; a hovered or pinned term sits on a faint white highlight
    TYPE JetBrains Mono for the code, Inter for the bubble
    LAYOUT the code block centred in the page, lines keep their left alignment and two indent levels (4ch and 8ch, 2ch and 4ch on phone); on computer the bubble hangs off the cursor's tip, bottom right; on phone it opens under the tapped term (above it if there is no room), always inside the screen
-   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 43, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
+   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 44, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
    PHONE tap a term = its bubble, pinned under it; tap the same term again, swipe the bubble sideways or use ‹ › = next / previous; tap elsewhere = close */
 :root{color-scheme:dark;--bg:#000;--ink:#ececef;--vi:#6b52f0}
 html,body{margin:0}
@@ -56,7 +56,7 @@ main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48p
 <body>
 <main>
 <h1 class="sr">Formation flowchart, niveau 1, leçon 1 : premier flowchart</h1>
-<div class="code" id="code" aria-label="Premier flowchart : chaque terme a quarante-trois définitions"></div>
+<div class="code" id="code" aria-label="Premier flowchart : chaque terme a quarante-quatre définitions"></div>
 </main>
 <div class="bub" id="hb" role="tooltip"><span class="bh"><span class="ty"></span><span class="nav"><span class="pos"></span></span></span><span class="tx"></span></div>
 <div class="bub" id="pb" role="status" aria-live="polite"><span class="bh"><span class="ty"></span><span class="nav"><button class="nv" type="button" data-d="-1" aria-label="Définition précédente">‹</button><span class="pos"></span><button class="nv" type="button" data-d="1" aria-label="Définition suivante">›</button></span></span><span class="tx"></span></div>
@@ -64,7 +64,7 @@ main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48p
 
 <script>
 {
-// Le cas : un premier flowchart, découpé en termes élémentaires ; chaque terme reçoit les 43 définitions de l'ontologie des systèmes.
+// Le cas : un premier flowchart, découpé en termes élémentaires ; chaque terme reçoit les 44 définitions de l'ontologie des systèmes.
 // [classe de définitions, code, couleur, espace après]
 const TOK = [
   [0, [["fc", "flowchart", "fn", " "], ["td", "TD", "nu", ""]]],
@@ -112,6 +112,7 @@ const DEF = {
     ["contrainte", "Il doit venir en premier ; seuls des commentaires (%%) ou un en-tête de configuration peuvent le précéder."],
     ["ressource", "Il fait travailler le moteur de Mermaid et sa mise en page automatique, qui place les boîtes."],
     ["capacité", "Il ouvre l'accès à des boîtes de nombreuses formes, à plusieurs sortes de liens et à des groupes de boîtes."],
+    ["possibilités", "Dans ce cas, flowchart permet d'allonger la routine sans changer de type : ajouter une étape, comme Prendre une douche, ou une question, comme Il pleut ?"],
     ["propriété", "Il est unique : un bloc de code ne contient qu'une déclaration de type."],
     ["attribut", "Il s'écrit en minuscules et peut être suivi d'une direction : TD, TB, BT, LR ou RL."],
     ["invariant", "Quel que soit le diagramme, la déclaration reste le même mot, flowchart, en tête du code."],
@@ -157,6 +158,7 @@ const DEF = {
     ["contrainte", "Il s'écrit sur la même ligne que flowchart, séparé par une espace."],
     ["ressource", "Il s'appuie sur la mise en page automatique de Mermaid, qui calcule la place de chaque boîte."],
     ["capacité", "Il peut orienter un diagramme de toute taille, de trois boîtes à des centaines."],
+    ["possibilités", "Pour cette routine de trois étapes, TD la lit comme une liste ; LR la montrerait comme une frise, de gauche à droite, tout aussi lisible."],
     ["propriété", "TD et TB sont équivalents : du haut vers le bas."],
     ["attribut", "Deux lettres majuscules : T pour Top, D pour Down."],
     ["invariant", "Quelles que soient les boîtes ajoutées, chaque flèche continue de descendre."],
@@ -202,6 +204,7 @@ const DEF = {
     ["contrainte", "Il ne contient pas d'espace ; certains mots sont à éviter, comme end en minuscules."],
     ["ressource", "Il ne demande qu'un nom libre, choisi par celui qui écrit le code."],
     ["capacité", "Un diagramme peut contenir autant d'identifiants que de boîtes."],
+    ["possibilités", "Ici, A, B et C pourraient devenir lever, cafe et depart : des noms qui rappellent chaque étape de la routine."],
     ["propriété", "Il est invisible quand un libellé le suit : on voit Se lever, pas A."],
     ["attribut", "Un nom court, sans espace : ici une lettre majuscule."],
     ["invariant", "Où qu'on l'écrive, A désigne toujours la même boîte."],
@@ -247,6 +250,7 @@ const DEF = {
     ["contrainte", "Il se colle à l'identifiant, sans espace ; des parenthèses dans le texte demandent des guillemets : A[\"Se lever (tôt)\"]."],
     ["ressource", "Il utilise la police et les couleurs du thème de Mermaid pour s'afficher."],
     ["capacité", "Il peut contenir des espaces, des accents et plusieurs mots : Partir au travail."],
+    ["possibilités", "Ici, Se lever et Partir au travail, le début et la fin de la routine, pourraient prendre la forme arrondie : A(Se lever), C(Partir au travail)."],
     ["propriété", "Les crochets ne s'affichent pas : on ne voit que le texte, dans un cadre rectangulaire."],
     ["attribut", "Un texte libre, et une forme : ici, le rectangle."],
     ["invariant", "La forme reste un rectangle tant que les signes restent des crochets."],
@@ -292,6 +296,7 @@ const DEF = {
     ["contrainte", "Il s'écrit avec au moins deux tirets avant le chevron : -> provoque une erreur ; ----> écarte davantage les boîtes."],
     ["ressource", "Il utilise la mise en page de Mermaid, qui trace la flèche entre les deux boîtes."],
     ["capacité", "Il peut relier n'importe quelles boîtes du diagramme, proches ou lointaines, et même revenir en arrière."],
+    ["possibilités", "Dans cette routine, une flèche pourrait aussi sauter une étape, A --> C, pour un matin sans café."],
     ["propriété", "Il est orienté : A --> B ne veut pas dire la même chose que B --> A."],
     ["attribut", "Deux tirets et un chevron, avec une pointe à l'arrivée."],
     ["invariant", "Le départ est toujours à gauche de la flèche dans le code, l'arrivée à droite."],
@@ -337,6 +342,7 @@ const DEF = {
     ["contrainte", "Écrit avec des crochets et un autre texte, B[…] changerait le libellé de cette même boîte."],
     ["ressource", "Il s'appuie sur la boîte créée à la ligne précédente."],
     ["capacité", "Il peut être repris aussi souvent qu'on veut : B peut servir de départ ou d'arrivée à d'autres liens."],
+    ["possibilités", "Ici, B permet d'ajouter une étape après le café sans réécrire son texte : B --> D[Lire les nouvelles]."],
     ["propriété", "Il n'ajoute aucune boîte au dessin : il y en a trois, pas quatre."],
     ["attribut", "Un identifiant seul, sans crochets ni texte."],
     ["invariant", "La boîte reste la même : Prendre un café, au milieu de la colonne."],
