@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sommaire · Formation flowchart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE nothing but the list: each line opens a lesson
+   IDEA template of the course's table of contents; empty on purpose, filled by following MODELE-SOMMAIRE.md
+   PICTURE one column of plain lines on OLED black, chapter names as quiet grey labels
+   COLOUR OLED black ground (#000); lesson titles #ececef; numbers and chapter names grey #8a8d96; hover, focus and touch light violet #a99bff
+   TYPE Inter; numbers in tabular figures, right-aligned so that titles line up
+   LAYOUT one column, 640px at most, centred; a chapter name above its lessons; a line = number + title; no visible page title
+   COMPUTER hover or focus a line = its text turns violet
+   PHONE under 600px wide, every line is at least 44px high */
+:root{color-scheme:dark;--bg:#000;--ink:#ececef;--mute:#8a8d96;--vi:#a99bff}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:clamp(28px,7vw,72px) clamp(16px,5vw,40px)}
+section+section{margin-top:clamp(28px,5vw,40px)}
+h2{margin:0 0 4px;font-size:13px;font-weight:500;color:var(--mute)}
+ol{list-style:none;margin:0;padding:0}
+a{display:flex;align-items:baseline;gap:14px;padding:5px 0;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+a:hover,a:focus-visible{color:var(--vi);outline:none}
+a:active{color:var(--vi)}
+.n{flex:none;min-width:2ch;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+@media (max-width:599px){a{min-height:44px;box-sizing:border-box;padding:10px 0}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="sr">Formation flowchart : sommaire</h1>
+<!-- Les chapitres se placent ici, un <section> chacun : voir MODELE-SOMMAIRE.md -->
+</main>
+</body>
+</html>
