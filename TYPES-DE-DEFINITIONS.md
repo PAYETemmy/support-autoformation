@@ -2,7 +2,7 @@
 
 ## Règle d'emploi
 
-Pour chaque élément à définir, on retient les 10 manières de le définir les plus pertinentes, parmi les 64. Ce sont elles que la molette fait défiler, rangées dans l'ordre des niveaux : de la plus simple à la plus abstraite.
+Pour chaque élément à définir, on retient les 10 manières de le définir les plus pertinentes, parmi les 94. Ce sont elles que la molette fait défiler, rangées dans l'ordre des niveaux : de la plus simple à la plus abstraite.
 
 - On écarte un type quand il ne s'applique pas à l'élément. *Exemple* : une définition par axiomes du `;`.
 - On écarte un type quand il répète un autre. *Exemple* : pour du code, les définitions par fonction, par rôle, par finalité et par relation fonctionnelle donnent souvent la même phrase ; on n'en garde qu'une.
@@ -82,13 +82,43 @@ Pour chaque élément à définir, on retient les 10 manières de le définir le
 
 ## Niveau 7 — Ontologie des systèmes
 
-55. Définition par frontière
-56. Définition par environnement
-57. Définition par entrées et sorties
-58. Définition par état
-59. Définition par transition d'état
-60. Définition par flux
-61. Définition par rétroaction
-62. Définition par interaction
-63. Définition par émergence
-64. Définition par niveau d'organisation
+55. Définition par rôle fonctionnel associé
+56. Définition par finalité
+57. Définition par mission
+58. Définition par contribution
+59. Définition par dépendance fonctionnelle
+60. Définition par interaction
+61. Définition par interface
+62. Définition par responsabilité fonctionnelle
+63. Définition par criticité
+64. Définition par composant systémique
+65. Définition par sous-système
+66. Définition par structure (organisation des éléments et de leurs relations)
+67. Définition par architecture (organisation conceptuelle et structurelle du système)
+68. Définition par hiérarchie
+69. Définition par frontière (limites séparant le système de son environnement)
+70. Définition par environnement
+71. Définition par réseau
+72. Définition par configuration
+73. Définition par processus
+74. Définition par opération
+75. Définition par mécanisme
+76. Définition par comportement
+77. Définition par flux
+78. Définition par état
+79. Définition par transition
+80. Définition par régulation
+81. Définition par performance
+82. Définition par objet
+83. Définition par périmètre
+84. Définition par référentiel
+85. Définition par exigence
+86. Définition par contrainte
+87. Définition par ressource
+88. Définition par capacité
+89. Définition par propriété
+90. Définition par attribut
+91. Définition par invariant
+92. Définition par risque
+93. Définition par critère
+94. Définition par moyen
