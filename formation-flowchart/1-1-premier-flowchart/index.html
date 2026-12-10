@@ -9,12 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 /* VOICE precise and minimal: the code speaks, the definitions come on demand
-   IDEA lesson 1.1 of a progressive flowchart course: a first flowchart shown whole; each elementary term carries the 44 definitions of the systems ontology (level 7 of TYPES-DE-DEFINITIONS.md), in the list's order, browsed in place; identical terms with the same role (identifiers, texts, -->) share their definitions; B written again is a term of its own, a reference to a node already declared
+   IDEA lesson 1.1 of a progressive flowchart course: a first flowchart shown whole; each elementary term carries the 45 definitions of the systems ontology (level 7 of TYPES-DE-DEFINITIONS.md), in the list's order, browsed in place; identical terms with the same role (identifiers, texts, -->) share their definitions; B written again is a term of its own, a reference to a node already declared
    PICTURE a bare code block (no file tab, no line numbers, no visible title) on OLED black; on computer a violet cursor carrying a violet pill bubble, as in a shared-cursor tool
    COLOUR OLED black ground (#000); code colours from the Hello World palette (diagram type #ffd84a, keywords #7aa2ff, identifiers #8fd3ff, texts in brackets or bars #9ee493, directions #ffb86b, arrows #e6e6ea); cursor and bubble violet #6b52f0 with white text; a hovered or pinned term sits on a faint white highlight
    TYPE JetBrains Mono for the code, Inter for the bubble
    LAYOUT the code block centred in the page, lines keep their left alignment and two indent levels (4ch and 8ch, 2ch and 4ch on phone); on computer the bubble hangs off the cursor's tip, bottom right; on phone it opens under the tapped term (above it if there is no room), always inside the screen
-   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 44, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
+   COMPUTER hover a term = its bubble, on definition 1 or on the one last chosen for that term; mouse wheel on the term = next / previous definition (1 → 45, then back to 1), the page does not scroll; click = the bubble stays where it is, until a click in the void or on another term; keyboard: Tab to a term, ↑ ↓ to browse, Entrée to pin, Échap to close
    PHONE tap a term = its bubble, pinned under it; tap the same term again, swipe the bubble sideways or use ‹ › = next / previous; tap elsewhere = close */
 :root{color-scheme:dark;--bg:#000;--ink:#ececef;--vi:#6b52f0}
 html,body{margin:0}
@@ -56,7 +56,7 @@ main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48p
 <body>
 <main>
 <h1 class="sr">Formation flowchart, niveau 1, leçon 1 : premier flowchart</h1>
-<div class="code" id="code" aria-label="Premier flowchart : chaque terme a quarante-quatre définitions"></div>
+<div class="code" id="code" aria-label="Premier flowchart : chaque terme a quarante-cinq définitions"></div>
 </main>
 <div class="bub" id="hb" role="tooltip"><span class="bh"><span class="ty"></span><span class="nav"><span class="pos"></span></span></span><span class="tx"></span></div>
 <div class="bub" id="pb" role="status" aria-live="polite"><span class="bh"><span class="ty"></span><span class="nav"><button class="nv" type="button" data-d="-1" aria-label="Définition précédente">‹</button><span class="pos"></span><button class="nv" type="button" data-d="1" aria-label="Définition suivante">›</button></span></span><span class="tx"></span></div>
@@ -64,7 +64,7 @@ main{width:100%;max-width:900px;box-sizing:border-box;padding:clamp(16px,4vw,48p
 
 <script>
 {
-// Le cas : un premier flowchart, découpé en termes élémentaires ; chaque terme reçoit les 44 définitions de l'ontologie des systèmes.
+// Le cas : un premier flowchart, découpé en termes élémentaires ; chaque terme reçoit les 45 définitions de l'ontologie des systèmes.
 // [classe de définitions, code, couleur, espace après]
 const TOK = [
   [0, [["fc", "flowchart", "fn", " "], ["td", "TD", "nu", ""]]],
@@ -77,6 +77,7 @@ const DEF = {
   fc: [
     ["genre prochain et différence spécifique", "La déclaration du type de diagramme : le mot qui annonce un organigramme, fait de nœuds reliés par des liens."],
     ["rôle fonctionnel associé", "Il ouvre le code et dit à Mermaid quelle grammaire appliquer aux lignes qui suivent."],
+    ["fonction", "Il sert à choisir le type de diagramme : ici, un organigramme."],
     ["fonction globale", "Faire de tout le code un organigramme : sans lui, les autres lignes ne forment aucun diagramme."],
     ["finalité", "Permettre à Mermaid de dessiner un organigramme, et non un autre type de diagramme."],
     ["finalité globale", "Rendre lisible, sous forme d'image, une suite d'étapes : ici, une routine du matin."],
@@ -123,6 +124,7 @@ const DEF = {
   td: [
     ["genre prochain et différence spécifique", "Une valeur de direction : celle qui fait descendre le diagramme, du haut vers le bas."],
     ["rôle fonctionnel associé", "Il oriente le dessin : il dit à Mermaid dans quel sens ranger les boîtes."],
+    ["fonction", "Il sert à choisir le sens du diagramme : ici, du haut vers le bas."],
     ["fonction globale", "Donner au diagramme entier son sens de lecture."],
     ["finalité", "Que les étapes se lisent de haut en bas, dans l'ordre où elles se suivent."],
     ["finalité globale", "Rendre la routine lisible comme une liste : Se lever en haut, Partir au travail en bas."],
@@ -169,6 +171,7 @@ const DEF = {
   nid: [
     ["genre prochain et différence spécifique", "Un identifiant de nœud : le nom court par lequel le code désigne une boîte, ici A, B ou C."],
     ["rôle fonctionnel associé", "Il nomme une boîte pour que les liens puissent la désigner."],
+    ["fonction", "Il sert à nommer une boîte dans le code."],
     ["fonction globale", "Relier le texte du code aux boîtes du dessin : chaque identifiant devient une boîte."],
     ["finalité", "Pouvoir parler d'une boîte sans répéter son texte."],
     ["finalité globale", "Que le diagramme forme un ensemble cohérent : chaque étape, une seule boîte, reliée aux autres."],
@@ -215,6 +218,7 @@ const DEF = {
   rect: [
     ["genre prochain et différence spécifique", "Le libellé d'un nœud : le texte, écrit entre crochets, qui s'affiche dans la boîte ; les crochets lui donnent la forme d'un rectangle."],
     ["rôle fonctionnel associé", "Il dit au lecteur ce que représente la boîte, et lui donne sa forme."],
+    ["fonction", "Il sert à écrire, dans la boîte, le nom de l'étape : Se lever, Prendre un café, Partir au travail."],
     ["fonction globale", "Rendre le diagramme compréhensible : c'est lui qu'on lit sur le dessin."],
     ["finalité", "Que le lecteur sache, en lisant la boîte, de quelle étape il s'agit."],
     ["finalité globale", "Raconter la routine en mots : Se lever, Prendre un café, Partir au travail."],
@@ -261,6 +265,7 @@ const DEF = {
   lk: [
     ["genre prochain et différence spécifique", "Un lien fléché : il relie deux nœuds et indique, par sa pointe, dans quel sens on passe de l'un à l'autre."],
     ["rôle fonctionnel associé", "Il relie deux boîtes et dit dans quel ordre les lire."],
+    ["fonction", "Il sert à relier deux boîtes, de l'une vers l'autre."],
     ["fonction globale", "Faire des boîtes un enchaînement, et non une simple collection."],
     ["finalité", "Montrer ce qui vient après quoi."],
     ["finalité globale", "Que la routine se lise comme une suite : se lever, puis prendre un café, puis partir."],
@@ -307,6 +312,7 @@ const DEF = {
   nref: [
     ["genre prochain et différence spécifique", "Une référence à un nœud déjà déclaré : le même identifiant B, écrit sans texte, désigne la même boîte qu'à la ligne d'avant."],
     ["rôle fonctionnel associé", "Il reprend la boîte B pour en faire le départ du second lien."],
+    ["fonction", "Il sert à reprendre une boîte déjà créée."],
     ["fonction globale", "Prolonger la chaîne : il relie la suite du diagramme à ce qui a déjà été écrit."],
     ["finalité", "Continuer à partir de Prendre un café sans créer une nouvelle boîte."],
     ["finalité globale", "Que les trois étapes forment une seule chaîne continue, et non deux morceaux séparés."],

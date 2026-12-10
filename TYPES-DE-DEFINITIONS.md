@@ -76,45 +76,46 @@
 
 55. Définition par genre prochain et différence spécifique
 56. Définition par rôle fonctionnel associé
-57. Définition par fonction globale
-58. Définition par finalité
-59. Définition par finalité globale
-60. Définition par mission
-61. Définition par contribution
-62. Définition par dépendance fonctionnelle
-63. Définition par interaction
-64. Définition par interface
-65. Définition par responsabilité fonctionnelle
-66. Définition par criticité
-67. Définition par composant systémique
-68. Définition par sous-système
-69. Définition par structure (organisation des éléments et de leurs relations)
-70. Définition par architecture (organisation conceptuelle et structurelle du système)
-71. Définition par hiérarchie
-72. Définition par frontière (limites séparant le système de son environnement)
-73. Définition par environnement
-74. Définition par réseau
-75. Définition par configuration
-76. Définition par processus
-77. Définition par opération
-78. Définition par mécanisme
-79. Définition par comportement
-80. Définition par flux
-81. Définition par état
-82. Définition par transition
-83. Définition par régulation
-84. Définition par performance
-85. Définition par objet
-86. Définition par périmètre
-87. Définition par référentiel
-88. Définition par exigence
-89. Définition par contrainte
-90. Définition par ressource
-91. Définition par capacité
-92. Définition par possibilités (établies par rapport au cas donné)
-93. Définition par propriété
-94. Définition par attribut
-95. Définition par invariant
-96. Définition par risque
-97. Définition par critère
-98. Définition par moyen
+57. Définition par fonction
+58. Définition par fonction globale
+59. Définition par finalité
+60. Définition par finalité globale
+61. Définition par mission
+62. Définition par contribution
+63. Définition par dépendance fonctionnelle
+64. Définition par interaction
+65. Définition par interface
+66. Définition par responsabilité fonctionnelle
+67. Définition par criticité
+68. Définition par composant systémique
+69. Définition par sous-système
+70. Définition par structure (organisation des éléments et de leurs relations)
+71. Définition par architecture (organisation conceptuelle et structurelle du système)
+72. Définition par hiérarchie
+73. Définition par frontière (limites séparant le système de son environnement)
+74. Définition par environnement
+75. Définition par réseau
+76. Définition par configuration
+77. Définition par processus
+78. Définition par opération
+79. Définition par mécanisme
+80. Définition par comportement
+81. Définition par flux
+82. Définition par état
+83. Définition par transition
+84. Définition par régulation
+85. Définition par performance
+86. Définition par objet
+87. Définition par périmètre
+88. Définition par référentiel
+89. Définition par exigence
+90. Définition par contrainte
+91. Définition par ressource
+92. Définition par capacité
+93. Définition par possibilités (établies par rapport au cas donné)
+94. Définition par propriété
+95. Définition par attribut
+96. Définition par invariant
+97. Définition par risque
+98. Définition par critère
+99. Définition par moyen
