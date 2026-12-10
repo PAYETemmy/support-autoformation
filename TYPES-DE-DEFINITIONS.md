@@ -76,7 +76,7 @@
 
 55. Définition par genre prochain et différence spécifique
 56. Définition par rôle fonctionnel associé
-57. Définition par fonction
+57. Définition par fonction (Que fait l'élément ?)
 58. Définition par fonction globale
 59. Définition par finalité
 60. Définition par finalité globale
@@ -84,38 +84,39 @@
 62. Définition par contribution
 63. Définition par dépendance fonctionnelle
 64. Définition par interaction
-65. Définition par interface
+65. Définition par interface (Par quel moyen interagit-il avec les autres éléments ?)
 66. Définition par responsabilité fonctionnelle
-67. Définition par criticité
+67. Définition par criticité (Quelle est l'importance de cet élément pour le système ?)
 68. Définition par composant systémique
 69. Définition par sous-système
 70. Définition par structure (organisation des éléments et de leurs relations)
 71. Définition par architecture (organisation conceptuelle et structurelle du système)
 72. Définition par hiérarchie
 73. Définition par frontière (limites séparant le système de son environnement)
-74. Définition par environnement
-75. Définition par réseau
+74. Définition par environnement (Ensemble des éléments extérieurs en relation avec le système.)
+75. Définition par réseau (Ensemble d'éléments interconnectés.)
 76. Définition par configuration
-77. Définition par processus
+77. Définition par processus (Ensemble organisé d'activités produisant un résultat.)
 78. Définition par opération
-79. Définition par mécanisme
-80. Définition par comportement
-81. Définition par flux
+79. Définition par mécanisme (Ensemble de relations ou de phénomènes produisant un effet.)
+80. Définition par comportement (Manière dont un système réagit dans certaines conditions.)
+81. Définition par flux (Circulation d'informations, de matières ou d'énergie.)
 82. Définition par état
-83. Définition par transition
-84. Définition par régulation
-85. Définition par performance
-86. Définition par objet
-87. Définition par périmètre
-88. Définition par référentiel
-89. Définition par exigence
-90. Définition par contrainte
+83. Définition par transition (Passage d'un état à un autre)
+84. Définition par régulation (Ajustement du fonctionnement pour maintenir un état souhaité.)
+85. Définition par performance (Niveau d'accomplissement d'une fonction.)
+86. Définition par objet (entité que l'on souhaite étudier.)
+87. Définition par périmètre (domaine délimité de l'étude.)
+88. Définition par référentiel (ensemble de références permettant d'interpréter ou d'évaluer.)
+89. Définition par exigence (condition à laquelle le système doit répondre.)
+90. Définition par contrainte (condition limitant les possibilités.)
 91. Définition par ressource
 92. Définition par capacité
 93. Définition par possibilités (établies par rapport au cas donné)
-94. Définition par propriété
-95. Définition par attribut
-96. Définition par invariant
-97. Définition par risque
-98. Définition par critère
-99. Définition par moyen
+94. Définition par propriété (caractéristique appartenant à un élément.)
+95. Définition par attribut (caractéristique utilisée pour décrire un objet.)
+96. Définition par invariant (propriété qui demeure constante dans certaines transformations.)
+97. Définition par risque (possibilité d'un événement ayant des conséquences.)
+98. Définition par critère (caractéristique utilisée pour apprécier ou comparer.)
+99. Définition par moyen (ce qui permet concrètement de réaliser la fonction.)
+
