@@ -2,10 +2,13 @@
 
 Le modèle est `modele-sommaire.html`. Il est vide exprès : on le copie, puis on le remplit.
 
+Le sommaire rempli est `index.html`, dans le même dossier.
+
 ## Contenu
 
 - Un bloc par chapitre, dans l'ordre du cours : le nom du chapitre, puis ses leçons.
 - Une ligne par leçon : son numéro, son titre, et le lien vers sa page.
+- Après les chapitres, une dernière ligne sans numéro ni nom de chapitre : « Types de définitions », vers `TYPES-DE-DEFINITIONS.md` (sa page sur GitHub).
 - Rien d'autre : ni titre visible, ni texte d'introduction, ni icône.
 
 ## Code d'un chapitre

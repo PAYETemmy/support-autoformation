@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sommaire · Formation flowchart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE nothing but the list: each line opens a lesson
+   IDEA the course's table of contents: 10 chapters, 99 lessons, then the definition types; built from modele-sommaire.html by following MODELE-SOMMAIRE.md
+   PICTURE one column of plain lines on OLED black, chapter names as quiet grey labels
+   COLOUR OLED black ground (#000); lesson titles #ececef; numbers and chapter names grey #8a8d96; hover, focus and touch light violet #a99bff
+   TYPE Inter; numbers in tabular figures, right-aligned so that titles line up
+   LAYOUT one column, 640px at most, centred; a chapter name above its lessons; a line = number + title; no visible page title
+   COMPUTER hover or focus a line = its text turns violet
+   PHONE under 600px wide, every line is at least 44px high */
+:root{color-scheme:dark;--bg:#000;--ink:#ececef;--mute:#8a8d96;--vi:#a99bff}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:clamp(28px,7vw,72px) clamp(16px,5vw,40px)}
+section+section{margin-top:clamp(28px,5vw,40px)}
+h2{margin:0 0 4px;font-size:13px;font-weight:500;color:var(--mute)}
+ol{list-style:none;margin:0;padding:0}
+a{display:flex;align-items:baseline;gap:14px;padding:5px 0;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+a:hover,a:focus-visible{color:var(--vi);outline:none}
+a:active{color:var(--vi)}
+.n{flex:none;min-width:2ch;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+@media (max-width:599px){a{min-height:44px;box-sizing:border-box;padding:10px 0}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="sr">Formation flowchart : sommaire</h1>
+<section>
+  <h2>Structure fondamentale</h2>
+  <ol>
+    <li><a href="1-1-premier-flowchart/"><span class="n">1</span>Premier flowchart</a></li>
+    <li><a href="1-2-declaration-flowchart-vertical/"><span class="n">2</span>Déclaration d'un flowchart vertical</a></li>
+    <li><a href="1-3-declaration-flowchart-horizontal/"><span class="n">3</span>Déclaration d'un flowchart horizontal</a></li>
+    <li><a href="1-4-declaration-flowchart-gauche-droite/"><span class="n">4</span>Déclaration d'un flowchart de gauche à droite</a></li>
+    <li><a href="1-5-declaration-flowchart-droite-gauche/"><span class="n">5</span>Déclaration d'un flowchart de droite à gauche</a></li>
+    <li><a href="1-6-creation-noeud-simple/"><span class="n">6</span>Création d'un nœud simple</a></li>
+    <li><a href="1-7-creation-plusieurs-noeuds/"><span class="n">7</span>Création de plusieurs nœuds</a></li>
+    <li><a href="1-8-attribution-identifiant-noeud/"><span class="n">8</span>Attribution d'un identifiant à un nœud</a></li>
+    <li><a href="1-9-attribution-libelle-noeud/"><span class="n">9</span>Attribution d'un libellé à un nœud</a></li>
+    <li><a href="1-10-creation-chaine-noeuds/"><span class="n">10</span>Création d'une chaîne de nœuds</a></li>
+  </ol>
+</section>
+<section>
+  <h2>Formes des noeuds</h2>
+  <ol>
+    <li><a href="1-11-noeud-rectangulaire/"><span class="n">11</span>Nœud rectangulaire</a></li>
+    <li><a href="1-12-noeud-angles-arrondis/"><span class="n">12</span>Nœud à angles arrondis</a></li>
+    <li><a href="1-13-noeud-circulaire/"><span class="n">13</span>Nœud circulaire</a></li>
+    <li><a href="1-14-noeud-losange/"><span class="n">14</span>Nœud en forme de losange</a></li>
+    <li><a href="1-15-noeud-hexagonal/"><span class="n">15</span>Nœud hexagonal</a></li>
+    <li><a href="1-16-noeud-parallelogramme/"><span class="n">16</span>Nœud en forme de parallélogramme</a></li>
+    <li><a href="1-17-noeud-trapeze/"><span class="n">17</span>Nœud en forme de trapèze</a></li>
+    <li><a href="1-18-noeud-cylindrique/"><span class="n">18</span>Nœud cylindrique</a></li>
+    <li><a href="1-19-noeud-asymetrique/"><span class="n">19</span>Nœud asymétrique</a></li>
+    <li><a href="1-20-noeud-double-cercle/"><span class="n">20</span>Nœud en forme de double cercle</a></li>
+  </ol>
+</section>
+<section>
+  <h2>Relations et connexions</h2>
+  <ol>
+    <li><a href="1-21-connexion-simple-deux-noeuds/"><span class="n">21</span>Connexion simple entre deux nœuds</a></li>
+    <li><a href="1-22-connexion-fleche-directionnelle/"><span class="n">22</span>Connexion avec flèche directionnelle</a></li>
+    <li><a href="1-23-connexion-sans-fleche/"><span class="n">23</span>Connexion sans flèche</a></li>
+    <li><a href="1-24-connexion-avec-libelle/"><span class="n">24</span>Connexion avec libellé</a></li>
+    <li><a href="1-25-connexion-fleche-deux-sens/"><span class="n">25</span>Connexion avec flèche dans les deux sens</a></li>
+    <li><a href="1-26-connexion-ligne-pointillee/"><span class="n">26</span>Connexion avec ligne pointillée</a></li>
+    <li><a href="1-27-connexion-ligne-epaisse/"><span class="n">27</span>Connexion avec ligne épaisse</a></li>
+    <li><a href="1-28-connexion-ligne-invisible/"><span class="n">28</span>Connexion avec ligne invisible</a></li>
+    <li><a href="1-29-connexion-plusieurs-destinations/"><span class="n">29</span>Connexion avec plusieurs destinations</a></li>
+    <li><a href="1-30-connexion-plusieurs-origines/"><span class="n">30</span>Connexion avec plusieurs origines</a></li>
+  </ol>
+</section>
+<section>
+  <h2>Logique décisionnelle</h2>
+  <ol>
+    <li><a href="1-31-creation-decision/"><span class="n">31</span>Création d'une décision</a></li>
+    <li><a href="1-32-creation-bifurcation-conditionnelle/"><span class="n">32</span>Création d'une bifurcation conditionnelle</a></li>
+    <li><a href="1-33-creation-alternative-oui-non/"><span class="n">33</span>Création d'une alternative Oui / Non</a></li>
+    <li><a href="1-34-creation-decision-plusieurs-branches/"><span class="n">34</span>Création d'une décision à plusieurs branches</a></li>
+    <li><a href="1-35-creation-conditions-imbriquees/"><span class="n">35</span>Création de conditions imbriquées</a></li>
+    <li><a href="1-36-creation-chaine-decisions/"><span class="n">36</span>Création d'une chaîne de décisions</a></li>
+    <li><a href="1-37-creation-convergence-apres-decision/"><span class="n">37</span>Création d'une convergence après décision</a></li>
+    <li><a href="1-38-creation-decision-sorties-nommees/"><span class="n">38</span>Création d'une décision avec plusieurs sorties nommées</a></li>
+  </ol>
+</section>
+<section>
+  <h2>Structures algorithmiques</h2>
+  <ol>
+    <li><a href="1-39-representation-sequence-lineaire/"><span class="n">39</span>Représentation d'une séquence linéaire</a></li>
+    <li><a href="1-40-representation-selection-simple/"><span class="n">40</span>Représentation d'une sélection simple</a></li>
+    <li><a href="1-41-representation-selection-multiple/"><span class="n">41</span>Représentation d'une sélection multiple</a></li>
+    <li><a href="1-42-representation-boucle-tant-que/"><span class="n">42</span>Représentation d'une boucle Tant que</a></li>
+    <li><a href="1-43-representation-boucle-pour/"><span class="n">43</span>Représentation d'une boucle Pour</a></li>
+    <li><a href="1-44-representation-boucle-repeter-jusqua/"><span class="n">44</span>Représentation d'une boucle Répéter jusqu'à</a></li>
+    <li><a href="1-45-representation-boucle-imbriquee/"><span class="n">45</span>Représentation d'une boucle imbriquée</a></li>
+    <li><a href="1-46-representation-boucle-compteur/"><span class="n">46</span>Représentation d'une boucle avec compteur</a></li>
+    <li><a href="1-47-representation-boucle-sortie-anticipee/"><span class="n">47</span>Représentation d'une boucle avec sortie anticipée</a></li>
+    <li><a href="1-48-representation-structure-conditionnelle-complexe/"><span class="n">48</span>Représentation d'une structure conditionnelle complexe</a></li>
+  </ol>
+</section>
+<section>
+  <h2>Organisation du diagramme</h2>
+  <ol>
+    <li><a href="1-49-creation-sous-graphe/"><span class="n">49</span>Création d'un sous-graphe</a></li>
+    <li><a href="1-50-creation-plusieurs-sous-graphes/"><span class="n">50</span>Création de plusieurs sous-graphes</a></li>
+    <li><a href="1-51-orientation-independante-sous-graphe/"><span class="n">51</span>Orientation indépendante d'un sous-graphe</a></li>
+    <li><a href="1-52-imbrication-sous-graphes/"><span class="n">52</span>Imbrication de sous-graphes</a></li>
+    <li><a href="1-53-regroupement-noeuds-par-fonction/"><span class="n">53</span>Regroupement de nœuds par fonction</a></li>
+    <li><a href="1-54-regroupement-noeuds-par-etape/"><span class="n">54</span>Regroupement de nœuds par étape</a></li>
+    <li><a href="1-55-creation-connexions-entre-sous-graphes/"><span class="n">55</span>Création de connexions entre sous-graphes</a></li>
+    <li><a href="1-56-definition-titre-diagramme/"><span class="n">56</span>Définition d'un titre de diagramme</a></li>
+  </ol>
+</section>
+<section>
+  <h2>Mise en forme</h2>
+  <ol>
+    <li><a href="1-57-application-style-noeud/"><span class="n">57</span>Application d'un style à un nœud</a></li>
+    <li><a href="1-58-application-style-plusieurs-noeuds/"><span class="n">58</span>Application d'un style à plusieurs nœuds</a></li>
+    <li><a href="1-59-definition-couleur-fond/"><span class="n">59</span>Définition d'une couleur de fond</a></li>
+    <li><a href="1-60-definition-couleur-bordure/"><span class="n">60</span>Définition d'une couleur de bordure</a></li>
+    <li><a href="1-61-definition-couleur-texte/"><span class="n">61</span>Définition de la couleur du texte</a></li>
+    <li><a href="1-62-definition-epaisseur-bordures/"><span class="n">62</span>Définition de l'épaisseur des bordures</a></li>
+    <li><a href="1-63-definition-arrondi-bordures/"><span class="n">63</span>Définition de l'arrondi des bordures</a></li>
+    <li><a href="1-64-definition-classe-style/"><span class="n">64</span>Définition d'une classe de style</a></li>
+    <li><a href="1-65-application-classe-noeud/"><span class="n">65</span>Application d'une classe à un nœud</a></li>
+    <li><a href="1-66-personnalisation-connexions/"><span class="n">66</span>Personnalisation des connexions</a></li>
+    <li><a href="1-67-utilisation-themes/"><span class="n">67</span>Utilisation de thèmes</a></li>
+    <li><a href="1-68-personnalisation-globale-diagramme/"><span class="n">68</span>Personnalisation globale du diagramme</a></li>
+  </ol>
+</section>
+<section>
+  <h2>Fonctionnalités avancées</h2>
+  <ol>
+    <li><a href="1-69-ajout-icone-noeud/"><span class="n">69</span>Ajout d'une icône dans un nœud</a></li>
+    <li><a href="1-70-ajout-image-noeud/"><span class="n">70</span>Ajout d'une image dans un nœud</a></li>
+    <li><a href="1-71-noeud-texte-enrichi/"><span class="n">71</span>Création d'un nœud contenant du texte enrichi</a></li>
+    <li><a href="1-72-noeud-retour-ligne/"><span class="n">72</span>Création d'un nœud avec retour à la ligne</a></li>
+    <li><a href="1-73-ajout-lien-hypertexte/"><span class="n">73</span>Ajout d'un lien hypertexte à un nœud</a></li>
+    <li><a href="1-74-ajout-infobulle/"><span class="n">74</span>Ajout d'une infobulle</a></li>
+    <li><a href="1-75-ajout-interaction-clic/"><span class="n">75</span>Ajout d'une interaction au clic</a></li>
+    <li><a href="1-76-noeuds-formes-personnalisees/"><span class="n">76</span>Utilisation de nœuds avec formes personnalisées</a></li>
+    <li><a href="1-77-formes-experimentales/"><span class="n">77</span>Utilisation des formes expérimentales</a></li>
+    <li><a href="1-78-directives-configuration/"><span class="n">78</span>Utilisation des directives de configuration</a></li>
+  </ol>
+</section>
+<section>
+  <h2>Modélisation complexe</h2>
+  <ol>
+    <li><a href="1-79-algorithme-complet/"><span class="n">79</span>Représentation d'un algorithme complet</a></li>
+    <li><a href="1-80-systeme-connexion/"><span class="n">80</span>Représentation d'un système de connexion</a></li>
+    <li><a href="1-81-traitement-donnees/"><span class="n">81</span>Représentation d'un processus de traitement de données</a></li>
+    <li><a href="1-82-processus-validation/"><span class="n">82</span>Représentation d'un processus de validation</a></li>
+    <li><a href="1-83-gestion-erreurs/"><span class="n">83</span>Représentation d'un système de gestion d'erreurs</a></li>
+    <li><a href="1-84-systeme-controle/"><span class="n">84</span>Représentation d'un système de contrôle</a></li>
+    <li><a href="1-85-architecture-logicielle/"><span class="n">85</span>Représentation d'une architecture logicielle</a></li>
+    <li><a href="1-86-processus-metier/"><span class="n">86</span>Représentation d'un processus métier</a></li>
+    <li><a href="1-87-systeme-decisionnel/"><span class="n">87</span>Représentation d'un système décisionnel</a></li>
+    <li><a href="1-88-processus-parallele/"><span class="n">88</span>Représentation d'un processus parallèle</a></li>
+  </ol>
+</section>
+<section>
+  <h2>Maîtrise et optimisation</h2>
+  <ol>
+    <li><a href="1-89-combinaison-structures/"><span class="n">89</span>Combinaison de plusieurs structures algorithmiques</a></li>
+    <li><a href="1-90-processus-embranchements-multiples/"><span class="n">90</span>Modélisation d'un processus à embranchements multiples</a></li>
+    <li><a href="1-91-processus-cyclique-complexe/"><span class="n">91</span>Modélisation d'un processus cyclique complexe</a></li>
+    <li><a href="1-92-systeme-etats-multiples/"><span class="n">92</span>Modélisation d'un système à états multiples</a></li>
+    <li><a href="1-93-processus-distribue/"><span class="n">93</span>Modélisation d'un processus distribué</a></li>
+    <li><a href="1-94-systeme-sous-processus/"><span class="n">94</span>Modélisation d'un système avec plusieurs sous-processus</a></li>
+    <li><a href="1-95-optimisation-lisibilite/"><span class="n">95</span>Optimisation de la lisibilité d'un diagramme complexe</a></li>
+    <li><a href="1-96-organisation-hierarchique/"><span class="n">96</span>Organisation hiérarchique d'un grand flowchart</a></li>
+    <li><a href="1-97-connexions-croisees/"><span class="n">97</span>Gestion des connexions croisées</a></li>
+    <li><a href="1-98-flowchart-modulaire/"><span class="n">98</span>Conception d'un flowchart modulaire</a></li>
+    <li><a href="1-99-flowchart-cahier-des-charges/"><span class="n">99</span>Conception d'un flowchart complet à partir d'un cahier des charges</a></li>
+  </ol>
+</section>
+<section>
+  <ol>
+    <li><a href="https://github.com/PAYETemmy/support-autoformation/blob/main/TYPES-DE-DEFINITIONS.md"><span class="n"></span>Types de définitions</a></li>
+  </ol>
+</section>
+</main>
+</body>
+</html>
