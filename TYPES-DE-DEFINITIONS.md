@@ -2,7 +2,7 @@
 
 ## Règle d'emploi
 
-Pour chaque élément à définir, on retient les 10 manières de le définir les plus pertinentes, parmi les 54. Ce sont elles que la molette fait défiler, rangées dans l'ordre des niveaux : de la plus simple à la plus abstraite.
+Pour chaque élément à définir, on retient les 10 manières de le définir les plus pertinentes, parmi les 64. Ce sont elles que la molette fait défiler, rangées dans l'ordre des niveaux : de la plus simple à la plus abstraite.
 
 - On écarte un type quand il ne s'applique pas à l'élément. *Exemple* : une définition par axiomes du `;`.
 - On écarte un type quand il répète un autre. *Exemple* : pour du code, les définitions par fonction, par rôle, par finalité et par relation fonctionnelle donnent souvent la même phrase ; on n'en garde qu'une.
@@ -79,3 +79,16 @@ Pour chaque élément à définir, on retient les 10 manières de le définir le
 52. Définition par position dans un système
 53. Définition par délimitation conceptuelle
 54. Définition par reconstruction théorique
+
+## Niveau 7 — Ontologie des systèmes
+
+55. Définition par frontière
+56. Définition par environnement
+57. Définition par entrées et sorties
+58. Définition par état
+59. Définition par transition d'état
+60. Définition par flux
+61. Définition par rétroaction
+62. Définition par interaction
+63. Définition par émergence
+64. Définition par niveau d'organisation
